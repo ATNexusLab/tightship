@@ -38,7 +38,7 @@ and confirm with Enter. On a yes or no question, an arrow switches the answer. N
 choose Install on the summary:
 
 ```text
-+  tightship v1.4.0
++  tightship v1.4.1
 |
 |  Harnesses
 *  Where should tightship be installed?
