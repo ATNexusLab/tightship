@@ -70,6 +70,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1 | iex"
 ```
 
+On Windows 11 with Smart App Control on, read
+[Windows and Smart App Control](docs/guides/install/README.md#windows-and-smart-app-control) first.
+
 The installer detects your CLIs, asks where to install and which options to turn on, and writes nothing
 until you confirm the summary. The install guides
 ([Claude Code](docs/guides/install/claude-code/README.md), [Cursor](docs/guides/install/cursor/README.md),

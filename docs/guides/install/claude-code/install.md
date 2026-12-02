@@ -30,6 +30,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "& ([scriptblock]::Create((irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1))) -Harness claude-code"
 ```
 
+On Windows 11 with Smart App Control on, read
+[Windows and Smart App Control](../README.md#windows-and-smart-app-control) first.
+
 Without `--harness`, the first question lists every CLI it found, so one run can install Cursor and
 Antigravity CLI as well.
 

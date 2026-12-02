@@ -4,7 +4,7 @@ mod common;
 use std::env;
 use std::process::{Command, Output};
 
-use common::{Sandbox, assert_fails_with, assert_succeeds, run, stdout_of};
+use common::{Sandbox, assert_fails_with, assert_succeeds, run, stderr_of, stdout_of};
 
 const BINARIES: [&str; 4] = [
     "macos/tightship",
@@ -88,6 +88,40 @@ fn a_machine_without_a_binary_fails() {
     let output = launch(&sandbox, "SunOS", "i86pc");
 
     assert_fails_with(&output, "error: tightship has no binary for SunOS i86pc");
+}
+
+#[test]
+fn a_binary_windows_blocks_ends_quietly_with_a_pointer() {
+    let sandbox = plugin();
+    script(
+        &sandbox,
+        "bin/windows-x64/tightship.exe",
+        "#!/bin/sh\nexit 126\n",
+    );
+
+    let output = launch(&sandbox, "MINGW64_NT-10.0", "x86_64");
+
+    assert_succeeds(&output);
+    assert_eq!(stdout_of(&output), "");
+    assert!(
+        stderr_of(&output).contains("Windows blocked tightship.exe"),
+        "stderr: {}",
+        stderr_of(&output)
+    );
+}
+
+#[test]
+fn a_failure_of_a_binary_windows_runs_keeps_its_code() {
+    let sandbox = plugin();
+    script(
+        &sandbox,
+        "bin/windows-x64/tightship.exe",
+        "#!/bin/sh\n[ \"$1\" = --help ] && exit 0\necho 'error: the vault is missing' >&2\nexit 1\n",
+    );
+
+    let output = launch(&sandbox, "MINGW64_NT-10.0", "x86_64");
+
+    assert_fails_with(&output, "error: the vault is missing");
 }
 
 #[cfg(unix)]
