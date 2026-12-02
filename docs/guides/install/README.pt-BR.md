@@ -45,5 +45,13 @@ acompanha.
 Superfícies web não têm suporte: claude.ai, claude.ai/code, os Cloud Agents do Cursor e os Remote Agents do
 Antigravity. O tightship trabalha num checkout na sua máquina.
 
+## Windows e o Controle Inteligente de Aplicativos
+
+O `tightship.exe` ainda não tem assinatura de código, e o Controle Inteligente de Aplicativos do Windows 11
+bloqueia programas sem assinatura. Com ele ligado, os hooks e a linha de status não fazem nada: desde a 1.4.1
+eles terminam em silêncio, onde a 1.4.0 mostrava `SessionStart:startup hook failed` a cada sessão. Para
+rodar o tightship, desligue o Controle Inteligente de Aplicativos em Segurança do Windows → Controle de
+aplicativos e do navegador → Configurações do Controle Inteligente de Aplicativos.
+
 Guias de instalação: [Claude Code](claude-code/README.pt-BR.md) · [Cursor](cursor/README.pt-BR.md) ·
 [Antigravity CLI](antigravity-cli/README.pt-BR.md).

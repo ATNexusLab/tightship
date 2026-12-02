@@ -34,12 +34,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "& ([scriptblock]::Create((irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1))) -Harness cursor -Yes"
 ```
 
+On Windows 11 with Smart App Control on, read
+[Windows and Smart App Control](../README.md#windows-and-smart-app-control) first.
+
 Every question starts on its default, so pressing Enter through all of them installs with the defaults,
 the vault at `~/ai-memory` included; a `-` on the vault question leaves it for later. On a
 yes or no question, an arrow switches the answer. Nothing is written until you choose Install on the summary:
 
 ```text
-+  tightship v1.4.0
++  tightship v1.4.1
 |
 |  Options
 *  Load the working contract in every session?

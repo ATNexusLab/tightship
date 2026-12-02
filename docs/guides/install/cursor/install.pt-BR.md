@@ -33,12 +33,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "& ([scriptblock]::Create((irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1))) -Harness cursor -Yes"
 ```
 
+No Windows 11 com o Controle Inteligente de Aplicativos ligado, leia antes
+[Windows e o Controle Inteligente de Aplicativos](../README.pt-BR.md#windows-e-o-controle-inteligente-de-aplicativos).
+
 Cada pergunta já começa no padrão, então apertar Enter em todas instala com os padrões, inclusive o
 vault em `~/ai-memory`; um `-` na pergunta do vault o deixa para depois. Numa pergunta de sim
 ou não, uma seta troca a resposta. Nada é gravado antes de você escolher Install no resumo:
 
 ```text
-+  tightship v1.4.0
++  tightship v1.4.1
 |
 |  Options
 *  Load the working contract in every session?
