@@ -71,6 +71,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1 | iex"
 ```
 
+No Windows 11 com o Controle Inteligente de Aplicativos ligado, leia antes
+[Windows e o Controle Inteligente de Aplicativos](docs/guides/install/README.pt-BR.md#windows-e-o-controle-inteligente-de-aplicativos).
+
 O instalador detecta seus CLIs, pergunta onde instalar e quais opções ligar, e não grava nada antes de você
 confirmar o resumo. Os guias de instalação ([Claude Code](docs/guides/install/claude-code/README.pt-BR.md),
 [Cursor](docs/guides/install/cursor/README.pt-BR.md), [Antigravity CLI](docs/guides/install/antigravity-cli/README.pt-BR.md))

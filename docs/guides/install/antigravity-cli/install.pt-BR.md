@@ -28,6 +28,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1 | iex"
 ```
 
+No Windows 11 com o Controle Inteligente de Aplicativos ligado, leia antes
+[Windows e o Controle Inteligente de Aplicativos](../README.pt-BR.md#windows-e-o-controle-inteligente-de-aplicativos).
+
 Cada pergunta já começa no padrão, então apertar Enter em todas instala com os padrões, inclusive o
 vault em `~/ai-memory`; um `-` na pergunta do vault o deixa para depois. A primeira lista os
 CLIs encontrados, já marcados: mova com ↑ e ↓, marque ou desmarque com espaço e confirme com Enter. Numa

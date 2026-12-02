@@ -28,6 +28,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1 | iex"
 ```
 
+On Windows 11 with Smart App Control on, read
+[Windows and Smart App Control](../README.md#windows-and-smart-app-control) first.
+
 Every question starts on its default, so pressing Enter through all of them installs with the defaults,
 the vault at `~/ai-memory` included; a `-` on the vault question leaves it for later. The
 first question lists the CLIs it found, already checked: move with ↑ and ↓, check or uncheck one with space,

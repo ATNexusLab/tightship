@@ -44,5 +44,12 @@ there comes from a session in use, and a cell not checked yet links the issue th
 Web surfaces are not supported: claude.ai, claude.ai/code, Cursor's Cloud Agents, and Antigravity's Remote
 Agents. tightship works on a checkout on your machine.
 
+## Windows and Smart App Control
+
+`tightship.exe` has no code signature yet, and Smart App Control in Windows 11 blocks unsigned programs.
+While it is on, the hooks and the status line do nothing: since 1.4.1 they end quietly, where 1.4.0 showed
+`SessionStart:startup hook failed` at every session. To run tightship, turn Smart App Control off in
+Windows Security → App & browser control → Smart App Control settings.
+
 Install guides: [Claude Code](claude-code/README.md) · [Cursor](cursor/README.md) ·
 [Antigravity CLI](antigravity-cli/README.md).

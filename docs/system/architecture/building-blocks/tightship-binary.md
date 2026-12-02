@@ -46,7 +46,9 @@ and hooks under `cmd /c` find, M3, #59, #116) that runs `bin/<platform>/tightshi
 so a piece calls `tightship` by name. Until epic #8, `cargo xtask build` compiles only the platform of the
 machine that builds. From epic #8, Windows on arm64 runs the `windows-x64` binary emulated, the hooks and the
 status line run the launcher through `sh`, and the launcher restores the executable bit of the binary and its
-own when an install dropped it.
+own when an install dropped it. On Windows, a binary that fails and then cannot print its usage either was
+blocked by Windows, as Smart App Control blocks an unsigned one: both launchers then print where to read
+about it on stderr and exit 0, so a hook does not fail at every session.
 
 Inside, the code is split by domain, `vault/`, `hook/`, `status/` (M1, #7), and `update/`, with
 `options.rs` (M3, #59), a pure core, and the I/O at the edges, `system/` holding the environment, file,

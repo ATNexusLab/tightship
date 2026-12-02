@@ -30,6 +30,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "& ([scriptblock]::Create((irm https://github.com/ATNexusLab/tightship/releases/latest/download/install.ps1))) -Harness claude-code"
 ```
 
+No Windows 11 com o Controle Inteligente de Aplicativos ligado, leia antes
+[Windows e o Controle Inteligente de Aplicativos](../README.pt-BR.md#windows-e-o-controle-inteligente-de-aplicativos).
+
 Sem `--harness`, a primeira pergunta lista todos os CLIs encontrados, então uma execução também pode instalar
 o Cursor e o Antigravity CLI.
 
