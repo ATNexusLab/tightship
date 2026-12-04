@@ -22,9 +22,10 @@
   | Codex | 0.162.1 | M4 |
 
   The minimum supported version is 2.1.295 for Claude Code
-  ([NFR-FLEX-01](non-functional/flexibility.md#nfr-flex-01)) and 1.4.0 for Antigravity CLI
-  ([NFR-FLEX-03](non-functional/flexibility.md#nfr-flex-03)); for Cursor and Codex it is
-  [OQ-04](open-questions.md#oq-04).
+  ([NFR-FLEX-01](non-functional/flexibility.md#nfr-flex-01)), 1.4.0 for Antigravity CLI
+  ([NFR-FLEX-03](non-functional/flexibility.md#nfr-flex-03)), and 0.174.0 for Codex CLI
+  ([NFR-FLEX-04](non-functional/flexibility.md#nfr-flex-04)). The Cursor minimums are listed in
+  [NFR-FLEX-02](non-functional/flexibility.md#nfr-flex-02).
 - **Adopter prerequisites:** nothing on macOS and Linux; Git for Windows on Windows for Claude Code, so
   that its hooks run under Git Bash (Antigravity CLI on Windows runs `bin/tightship.cmd` under `cmd /c`).
   The vault is a git repository, so the memory option needs git on every system

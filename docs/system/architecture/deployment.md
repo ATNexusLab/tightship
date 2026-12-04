@@ -84,3 +84,9 @@ the maintainer merges a new version of `Cargo.toml` into `main`; the
 [release pipeline](building-blocks/release-pipeline.md) publishes it as the latest release. The merge waits
 for the [release checklist](../../guides/release/checklist.md) to pass on `develop` on macOS, Linux, and
 Windows (M1, #8; M3, #59).
+
+## Codex deployment (M4, #142)
+
+The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
+a stable user-reviewed session hook, a versioned release store, and an independent sandboxed verifier.
+The release artifact and local CLI and desktop checks join the existing release flow.

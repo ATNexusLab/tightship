@@ -87,7 +87,9 @@ The system shall pass every functional acceptance criterion in Codex.
 **Acceptance criteria**
 
 - **NFR-FLEX-04.1** — 100% of the functional acceptance criteria pass in Codex at its minimum supported
-  version, except those its spec records as impossible in that harness, each with its reason.
+  version (CLI 0.174.0), except those its
+  [spec](../../../work/specs/codex-plugin/codex-plugin.md) records as impossible in that harness,
+  each with its reason.
 
 <a id="nfr-flex-05"></a>
 

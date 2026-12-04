@@ -62,3 +62,9 @@ following the option, and creates the entry from the manifest's `repository` whe
 
 Every other key of the file keeps its value and its order, and the file is written only when the value
 changes.
+
+## Codex active release (M4, #142)
+
+The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) adds versioned release directories
+and a durable active-version record. The record contains the version from the verified manifest and is
+replaced under the update lock after Codex selects the same installed version.

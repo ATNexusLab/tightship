@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles OQ-04, OQ-06, and OQ-08.
+It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
+the native CLI footer and terminal title under the existing status-line option.
+
 ## [4.6.0] - 2026-11-17
 
 Each harness runs on more than one surface, and the plugin was checked on some of them only. Change request
