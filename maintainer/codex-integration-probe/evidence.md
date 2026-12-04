@@ -1,0 +1,63 @@
+# Codex native integration qualification evidence
+
+Recorded on 2026-12-04 using Codex CLI 0.174.0 on macOS 27.2.1 (arm64). Install and upgrade use a
+fixture marketplace and two local fixture versions. The full Tightship scenarios run in #180–#184
+and the release-candidate surface checks run in #185.
+
+## Results
+
+| Scenarios | Probe result | Observation |
+| --- | --- | --- |
+| 1 | Passed with a live session | `plugin add --json` selected `probe@tightship-qualification` at 1.0.0. Invoking `$probe:probe` returned `QUALIFICATION_REFERENCE_1.0.0 qualify-179-exact-arg`, including the marker from the skill's relative reference. |
+| 2 | Passed with the recording provider | Startup sent the full contract, map, and scoped memory as developer context. The first request after `/compact` and the first continuation inside the automatic-compaction turn each sent the full contract and exactly one checkpoint. Both passed with local compaction and with Responses compaction v2. |
+| 3 | Passed with the recording provider | Disabling contract suppressed contract and map at startup and suppressed contract after compaction. Memory remained active. Disabling memory suppressed its startup payload and its checkpoint. Contract remained active. Pending hook trust produced zero fixture markers in developer context at startup and after automatic compaction. |
+| 5 | Passed with a live session | The verifier confirmed both fixture file contents, including the untracked file. Native `apply_patch` rejected the direct write under read-only permissions. The MCP shell wrote inside the copy, and macOS denied its write to the original with `Operation not permitted`. A separate write to shared temporary storage was also denied. Original Git status and tracked and untracked file hashes matched before and after. |
+| 6 | Passed for native selection and hook approval | Reinstalling through the same marketplace selected 1.0.1 and retained the user hook's approval hash. A fresh thread sent the 1.0.1 release marker, full contract, and scoped memory without another review. The updater, rollback, cleanup, and uninstall remain in #183. |
+| 7 | Passed for the live two-window footer and title activity | Native account data supplied 300-minute and 10,080-minute windows. At 80 columns the four footer items fit on one line with `GPT-6.2-Astra ultra`. At 60 columns the model label was ellipsized while both allowances and the context item remained readable. Title output included the project and animated spinner. |
+
+The contract probe compared the **8,000-character fixture contract** byte for byte, excluding the
+surrounding hook context. Its SHA-256 was
+`e0518117c471d7cc5913850ed7c31c44367494eba767b41d18701e9414b07690` for the source, startup, and both
+post-compaction paths with each compaction protocol. The actual rendered Tightship contract and vault
+payloads are covered by #181.
+
+The verifier run with the default MCP approval mode refused both write checks before the shell ran.
+With `approval_mode = "approve"` scoped to the two fixture tools, both reached the shell while
+direct editing remained under the read-only session policy. This configuration is needed when
+qualifying the production MCP shell under an approval policy of `never`.
+[Codex 0.174.0 config schema][config-schema]
+
+The one-window footer case is pending a live account response containing a single usage window.
+The pinned title source recognizes `task-progress` and displays progress from `update_plan`.
+Runtime rendering of that item is pending a session that exposes the plan tool. Installer
+configuration and restoration checks remain in #184. [Native title items][title-items]
+
+### Baseline coverage
+
+| Baseline segment | Native items in 0.174.0 |
+| --- | --- |
+| Folder, branch, model, and effort | Title `project`, footer `git-branch`, and footer `model-with-reasoning`. The preset omits the branch to leave room for allowances. |
+| Context | `context-remaining` or `context-used`. Separate `total-input-tokens` and `context-window-size` items can show the counts. |
+| Five-hour and seven-day gauges | `five-hour-limit` and `weekly-limit` show remaining allowance. The native footer has no reset-time fields for these items. The session status overlay showed both reset times. |
+| Pull request | `pull-request-number` supplies the number. The native lists have no PR review-state item. |
+| Repository owner/name, worktree name, and agent name | No dedicated native item in either list. The project item can show the directory name. |
+
+The mappings use the versioned native item definitions.
+[Baseline segments](../../docs/work/specs/status-line/show-the-status-line.md#render-stdout)
+· [Native footer items][footer-items] · [Native title items][title-items]
+
+## Local surfaces
+
+| Surface | Result |
+| --- | --- |
+| macOS CLI | Observed at 0.174.0. See the results above. |
+| Linux CLI | Pending a Linux host. Run the verifier checks directly in production as specified. |
+| Native Windows CLI | Pending a native Windows host. Run the verifier checks directly in production as specified. |
+| ChatGPT desktop app on macOS | Pending a desktop build for a local Codex session. |
+| ChatGPT desktop app on Windows | Pending a desktop build for a local Codex session on native Windows. |
+| Codex IDE extension | Documented unavailable for plugins. [Codex plugin availability](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface) |
+
+[config-schema]: https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/core/config.schema.json
+[footer-items]:
+    https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/tui/src/bottom_pane/status_line_setup.rs
+[title-items]: https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/tui/src/bottom_pane/title_setup.rs
