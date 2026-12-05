@@ -52,10 +52,12 @@ This feeds section 4 of the output and the Phase 4 filter.
 
 ## Phase 3 — findings
 
-Read this workflow's `{{command:audit}}` and dispatch its subagents — the same axes, lenses, conditional
-lenses, intent reading and admission gate — **in parallel, in one message**, all with the same target:
-`git diff $MERGE_BASE...HEAD`. `--only <axis>` restricts the run. Consolidation and verification are
-Phases 4 and 5 below, not `{{command:audit}}`'s.
+The user requests investigation subagents by invoking this command. Read this workflow's
+`{{command:audit}}` and dispatch one read-only subagent per axis, using the same lenses, conditional
+lenses, intent reading and admission gate. Dispatch them **in parallel, in one message**, with
+`git diff $MERGE_BASE...HEAD` as their target. `--only <axis>` restricts the run. Follow the audit
+command's instructions for harness concurrency limits. Consolidate and deduplicate the investigators'
+findings before applying the filters below.
 
 ## Phase 4 — time filter
 
@@ -68,8 +70,12 @@ already handled is time lost.
    covers the finding, discard it as *fixed in `<sha>` (PR #N)*.
 2. **Already being handled in an open PR** — from Phase 2's crossing: if an open PR attacks the same
    point, discard it as *being handled in #M*.
-3. **It is real** — each Critical, High and Medium finding that passed the first two tests goes to its
-   own `{{agent:adversarial-verifier}}`, all in parallel in one message. What it refutes is discarded.
+3. **It is real** — validate every finding that passed the first two tests yourself in this session,
+   including Low. Read the cited code and the rules that govern it, and check the concrete scenario
+   against the PR diff. Use read-only checks on the target and a private copy for any check that writes
+   files. Do not dispatch subagents during validation. Discard refuted findings. When the evidence is
+   insufficient, report what is missing and omit those findings from the confirmed totals. Confirmed Low
+   findings appear only as a count.
 
 ## Phase 5 — output
 

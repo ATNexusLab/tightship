@@ -102,3 +102,25 @@ Codex launcher and the built Antigravity CLI launcher, release and claim worked 
 on one fixture vault. Each claim returned the same scoped record and removed it locally and from the
 fixture remote after sync. The unrelated scope and the vault state during the disabled-option check
 were preserved.
+
+## Tightship package acceptance for #182
+
+The installed Tightship 1.4.1 package exposed `$tightship:adversarial-verifier` on macOS arm64 with
+Codex CLI 0.174.0. A recording provider received the skill and its argument. The same installation's
+launcher returned verdicts for two concurrent live invocations. Each invocation read the dirty
+tracked file and the untracked file, wrote a marker in its own copy, and reported the other marker
+absent. The original status and file hashes matched their initial values.
+
+The scenario 5 recording exercised the native patch path and the production MCP shell. The native
+patch was rejected by the read-only sandbox. The MCP shell read both fixture files, created a file
+in the copy, and received `Operation not permitted` for writes to both the original checkout and
+shared temporary storage. The original status and file hashes still matched. Starting the launcher
+inside an existing macOS sandbox failed the preflight and returned `unverifiable`. The skill uses
+the host's normal approval flow if the parent cannot start a sandbox.
+
+An installed `audit --only perf` used one investigator. The full audit started three investigators,
+then dispatched the fourth when a slot became available. In an installed `pr-review --only perf`
+run on a fixture PR, the performance investigator reported one Medium finding. The main session
+confirmed it with its own instrumented run before reporting it.
+
+Linux and native Windows still require the same checks on their production hosts.

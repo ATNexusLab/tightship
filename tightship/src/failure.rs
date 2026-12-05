@@ -26,6 +26,7 @@ Usage: tightship vault path
        tightship hook contract-part <file>
        tightship hook map
        tightship hook clean
+       tightship verifier < claim
        tightship update";
 
 /// A failure of a command, grouped by the area it comes from.
@@ -87,6 +88,7 @@ pub enum Failure {
     OptionsFileValueInvalid(PathBuf, String),
     OptionsNotBoolean(String),
     OptionsIo(String),
+    Verifier(io::Error),
     ManifestInvalid(PathBuf),
     LocalInstall(String),
     UpdateToolMissing(&'static str),
@@ -323,6 +325,7 @@ impl fmt::Display for Failure {
                 write!(formatter, "{name} must be true or false")
             }
             Self::OptionsIo(message) => write!(formatter, "{message}"),
+            Self::Verifier(error) => write!(formatter, "verifier: {error}"),
             Self::ManifestInvalid(path) => write!(
                 formatter,
                 "{} is not a plugin manifest with a name, a version, and a repository",

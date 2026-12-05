@@ -14,6 +14,7 @@ use crate::build::render::contract::Part;
 const LAUNCHER: &str = "Use the absolute path to `../../bin/tightship` on macOS or Linux, or \
      `../../bin/tightship.cmd` on Windows, relative to this skill file. Quote the launcher path and \
      keep the command's working directory.";
+const VERIFIER: &str = "adversarial-verifier";
 
 /// Renders a Codex plugin into staging and returns its path and file count.
 ///
@@ -60,6 +61,13 @@ pub fn render(
     if !parts.is_empty() {
         extra.push(("skills/contract/SKILL.md".to_owned(), contract_skill(parts)));
     }
+    if content
+        .pieces
+        .iter()
+        .any(|piece| piece.kind == Kind::Agent && piece.name == VERIFIER)
+    {
+        extra.push((format!("skills/{VERIFIER}/SKILL.md"), verifier_skill()));
+    }
     let layout = render::Layout {
         manifest,
         commands_as_files: false,
@@ -71,6 +79,22 @@ pub fn render(
 
 fn document(piece: &Piece, harness: &Harness) -> io::Result<String> {
     let mut document = render::document(piece, harness, &[])?;
+    if piece.kind == Kind::Agent
+        && piece.name == VERIFIER
+        && let Some((before, rest)) = document.split_once("## Working copy\n")
+    {
+        let (_, after) = rest
+            .split_once("## Axes of attack")
+            .ok_or_else(|| io::Error::other("verifier has no axes of attack"))?;
+        document = format!(
+            "{before}## Working copy\n\n\
+             Tightship has already prepared the private copy in your working directory and will \
+             remove it after the run. Use only the `tightship_shell.run` MCP tool for commands that \
+             write files, with paths relative to the copy. Use native read-only tools or the MCP \
+             shell to gather evidence. Work in this copy and never use `git stash`.\n\n\
+             ## Axes of attack{after}"
+        );
+    }
     if piece.kind != Kind::Agent && piece.body.contains("`tightship ") {
         document.push_str(&format!(
             "\nWhen running a `tightship` command from these instructions, resolve the installed launcher.\n{LAUNCHER}\n"
@@ -85,6 +109,19 @@ fn document(piece: &Piece, harness: &Harness) -> io::Result<String> {
         );
     }
     Ok(document)
+}
+
+fn verifier_skill() -> String {
+    format!(
+        "---\nname: {VERIFIER}\n\
+         description: Dispatch an independent, isolated verifier for one explicit claim.\n---\n\n\
+         Run `tightship verifier` with the text supplied after this skill invocation as UTF-8 on \
+         standard input. Pass the claim as data, with shell-safe quoting. {LAUNCHER}\n\n\
+         The launcher creates its own native sandbox. If the current sandbox refuses to start it, \
+         use the host session's normal approval flow for this launcher invocation. The verifier \
+         session and its shell enforce their own permissions. Return the structured verdict, \
+         including an `unverifiable` result when the sandbox cannot start.\n"
+    )
 }
 
 fn contract_skill(parts: &[Part]) -> String {

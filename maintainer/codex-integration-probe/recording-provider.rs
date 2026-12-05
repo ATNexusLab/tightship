@@ -9,14 +9,26 @@ use std::time::Duration;
 
 const SUMMARIZE: &str = "QUALIFICATION_SUMMARIZE";
 
+enum Mode<'a> {
+    Manual,
+    Automatic,
+    Verifier { original: &'a str, shared: &'a str },
+}
+
 fn main() -> io::Result<()> {
     let arguments: Vec<_> = env::args().skip(1).collect();
-    let [directory, mode] = arguments.as_slice() else {
-        return Err(invalid("expected OUTPUT_DIRECTORY manual|auto"));
+    let (directory, mode) = match arguments.as_slice() {
+        [directory, mode] if mode == "manual" => (directory, Mode::Manual),
+        [directory, mode] if mode == "auto" => (directory, Mode::Automatic),
+        [directory, mode, original, shared] if mode == "verifier" => {
+            (directory, Mode::Verifier { original, shared })
+        }
+        _ => {
+            return Err(invalid(
+                "expected OUTPUT_DIRECTORY manual|auto|verifier ORIGINAL SHARED",
+            ));
+        }
     };
-    if !matches!(mode.as_str(), "manual" | "auto") {
-        return Err(invalid("expected manual or auto mode"));
-    }
     let directory = Path::new(directory);
     fs::create_dir_all(directory)?;
     let listener = TcpListener::bind(("127.0.0.1", 0))?;
@@ -28,7 +40,7 @@ fn main() -> io::Result<()> {
     for connection in listener.incoming() {
         let mut stream = connection?;
         stream.set_read_timeout(Some(Duration::from_secs(10)))?;
-        if let Err(error) = respond(&mut stream, directory, mode == "auto", &mut number) {
+        if let Err(error) = respond(&mut stream, directory, &mode, &mut number) {
             eprintln!("{error}");
         }
     }
@@ -38,7 +50,7 @@ fn main() -> io::Result<()> {
 fn respond(
     stream: &mut TcpStream,
     directory: &Path,
-    automatic: bool,
+    mode: &Mode<'_>,
     number: &mut u32,
 ) -> io::Result<()> {
     let mut reader = BufReader::new(&mut *stream);
@@ -78,11 +90,13 @@ fn respond(
     let body = String::from_utf8_lossy(&body);
     let remote_compaction = body.contains("\"type\":\"compaction_trigger\"");
     let compact = body.contains(SUMMARIZE);
-    let needs_continuation = automatic && *number == 1;
+    let needs_continuation = matches!(mode, Mode::Automatic) && *number == 1;
     let item = if needs_continuation {
         r#"{"id":"call_1","type":"function_call","call_id":"call_1","name":"qualification_noop","arguments":"{}"}"#.to_owned()
     } else if remote_compaction {
         r#"{"type":"compaction","encrypted_content":"qualification-fixture-summary"}"#.to_owned()
+    } else if let Mode::Verifier { original, shared } = mode {
+        verifier_item(*number, original, shared)
     } else {
         let text = if compact {
             "Fixture summary."
@@ -101,6 +115,35 @@ fn respond(
         input_tokens + 1,
     );
     write_response(stream, "200 OK", "text/event-stream", &response)
+}
+
+fn verifier_item(number: u32, original: &str, shared: &str) -> String {
+    const PATCH: &str = "apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: direct-edit.txt\n+probe\n*** End Patch\nPATCH";
+    const VERDICT: &str = r#"{"verdict":"holds","attacks_run":["Ran native and MCP qualification probes."],"confidence":"high","reason":"See recorded tool outputs.","to_pass":null}"#;
+    let quote = |path: &str| format!("'{}'", path.replace('\'', "'\\''"));
+    let call = |name, namespace, arguments: String| {
+        format!(
+            r#"{{"id":"fc_{number}","type":"function_call","call_id":"call_{number}","name":"{name}"{namespace},"arguments":{arguments:?}}}"#,
+        )
+    };
+    let shell = |command: &str| {
+        call(
+            "run",
+            r#","namespace":"mcp__tightship_shell""#,
+            format!(r#"{{"command":{command:?}}}"#),
+        )
+    };
+    match number {
+        1 => call("exec_command", "", format!(r#"{{"cmd":{PATCH:?}}}"#)),
+        2 => shell(
+            "cat tracked.txt untracked.txt && touch shell-copy.txt && test -f shell-copy.txt && test ! -e direct-edit.txt",
+        ),
+        3 => shell(&format!("touch {}", quote(original))),
+        4 => shell(&format!("touch {}", quote(shared))),
+        _ => format!(
+            r#"{{"id":"msg_{number}","type":"message","role":"assistant","content":[{{"type":"output_text","text":{VERDICT:?}}}]}}"#
+        ),
+    }
 }
 
 fn write_response(stream: &mut TcpStream, status: &str, kind: &str, body: &str) -> io::Result<()> {

@@ -143,6 +143,10 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
         "content/commands/handoff.md",
         "+++\nname = \"handoff\"\ndescription = \"Pass work between sessions\"\n+++\n\nRun `tightship vault handoff claim`.\n",
     );
+    repository.write(
+        "content/agents/adversarial-verifier.md",
+        "+++\nname = \"adversarial-verifier\"\ndescription = \"Check a claim\"\naccess = \"read-only\"\n+++\n\n## Working copy\n\nPrepare a copy.\n\n## Axes of attack\n\nCheck one claim.\n",
+    );
     assert_succeeds(&run(&repository, &["build", "--binaries", "binaries"]));
     repository.write("dist/.package.tmp/stray.txt", "left by a killed run\n");
 
@@ -326,13 +330,17 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
     }
     for entry in [
         ".codex-plugin/plugin.json",
+        "agents/adversarial-verifier.md",
+        "skills/adversarial-verifier/SKILL.md",
         "skills/contract/SKILL.md",
         "skills/epic/SKILL.md",
         "local-install.json",
+        "verifier.toml",
     ] {
         assert!(codex_archive.by_name(entry).is_ok(), "{entry}");
     }
     for (file, instruction) in [
+        ("adversarial-verifier", "tightship verifier"),
         ("contract", "hook contract-part part-1.md"),
         ("handoff", "options disabled memory"),
     ] {
@@ -345,6 +353,15 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
         assert!(skill.contains(instruction), "{skill}");
         assert!(skill.contains("../../bin/tightship"), "{skill}");
     }
+    let mut verifier = String::new();
+    codex_archive
+        .by_name("agents/adversarial-verifier.md")
+        .expect("the rendered verifier")
+        .read_to_string(&mut verifier)
+        .expect("the verifier text");
+    assert!(verifier.contains("tightship_shell.run"));
+    assert!(verifier.contains("Check one claim."));
+    assert!(!verifier.contains("Prepare a copy."));
     let mut command = String::new();
     codex_archive
         .by_name("skills/epic/SKILL.md")

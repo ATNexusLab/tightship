@@ -25,6 +25,7 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | `tightship hook marketplace-auto-update` | Claude Code's hook, at `startup` | Writes `autoUpdate` on the plugin's entry in `extraKnownMarketplaces`, following the `auto_update` option |
 | `tightship options set\|list\|reset\|disabled` | The adopter | Edits `${TIGHTSHIP_DATA}/options.json`; `disabled` exits 0 when the option is `false`, and rejects `vault_folder`, which is no on/off option (#99) |
 | `tightship docs check\|affected` | The agent, through the commands `closeout` and `sprint close`; CI | `check` reports where `docs/` and `client-docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160) |
+| `tightship verifier` | The Codex skill `$tightship:adversarial-verifier` | Reads one claim from stdin and returns a structured verdict from an independent, ephemeral session (M4, #182) |
 
 The binary reads `TIGHTSHIP_*` variables, which the hook lines or the launcher of each harness set from
 that harness's own, and falls back to `${TIGHTSHIP_DATA}/options.toml` when an option variable is unset
@@ -50,20 +51,21 @@ own when an install dropped it. On Windows, a binary that fails and then cannot 
 blocked by Windows, as Smart App Control blocks an unsigned one: both launchers then print where to read
 about it on stderr and exit 0, so a hook does not fail at every session.
 
-Inside, the code is split by domain, `vault/`, `hook/`, `status/` (M1, #7), and `update/`, with
+Inside, the code is split by domain, `vault/`, `hook/`, `status/` (M1, #7), `update/`, and
+`verifier/` (M4, #182), with
 `options.rs` (M3, #59), a pure core, and the I/O at the edges, `system/` holding the environment, file,
 and git helpers every domain shares, and it depends on `clap`, `jiff`,
-`serde_json`, `deunicode`, `unicode-width` (M1, #7), and `toml` (M3, #59)
+`serde_json`, `deunicode`, `unicode-width` (M1, #7), `toml` (M3, #59), and `tempfile` (M4, #182)
 ([ADR 0002](../../../decisions/0002-tightship-binary-modules-and-dependencies.md)). `update/` downloads,
 hashes, and extracts through `curl`, `sha256sum` or `shasum`, and `unzip` on macOS and Linux, and through
 `powershell` on Windows, run as processes the way `git` is
 ([ADR 0003](../../../decisions/0003-the-plugin-updates-itself-from-github-releases.md)).
 
-**It never** connects to any host other than the vault's git remote, from `vault sync`, and the GitHub
-Releases of the plugin's repository, from `update`, which a hook starts as a detached process and never waits
-on ([ADR 0003](../../../decisions/0003-the-plugin-updates-itself-from-github-releases.md)). It writes only
-where [security](../concepts/security.md) lists, and never exits with 2, the code with which a hook blocks a
-prompt. A failure never blocks the session ([NFR-REL-01](../../../product/requirements/non-functional/reliability.md#nfr-rel-01)).
+The binary delegates network access to Git for `vault sync`, to the release tools for `update`, and to
+Codex for an explicit verifier session. The verifier's separate MCP shell has networking disabled
+and can write only in the private copy. The binary writes where [security](../concepts/security.md)
+lists. Command failures leave the session running
+([NFR-REL-01](../../../product/requirements/non-functional/reliability.md#nfr-rel-01)).
 
 **To change it safely:** every rule, message, and exit code is in the specs of
 [epic #5](../../../work/specs/memory/keep-the-vault.md), [epic #6](../../../work/specs/handoff/hand-off-the-session.md),

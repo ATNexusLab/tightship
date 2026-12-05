@@ -10,6 +10,7 @@ mod status;
 mod system;
 mod update;
 mod vault;
+mod verifier;
 
 use std::panic;
 use std::path::PathBuf;
@@ -40,6 +41,18 @@ enum Area {
     #[command(subcommand)]
     Docs(DocsCommand),
     Update,
+    Verifier,
+    #[command(hide = true)]
+    VerifierShell {
+        provider: PathBuf,
+        copy: PathBuf,
+        home: PathBuf,
+    },
+    #[command(hide = true)]
+    VerifierProbe {
+        inside: PathBuf,
+        outside: PathBuf,
+    },
     #[command(hide = true)]
     InstallLocal(install::Arguments),
 }
@@ -139,6 +152,18 @@ fn main() -> ExitCode {
         Area::Docs(DocsCommand::Check) => docs::check::run(),
         Area::Docs(DocsCommand::Affected { base }) => docs::affected::run(base.as_deref()),
         Area::Update => update::run(),
+        Area::Verifier => {
+            verifier::run();
+            Ok(())
+        }
+        Area::VerifierShell {
+            provider,
+            copy,
+            home,
+        } => verifier::serve(&provider, &copy, &home).map_err(Failure::Verifier),
+        Area::VerifierProbe { inside, outside } => {
+            verifier::probe(&inside, &outside).map_err(Failure::Verifier)
+        }
         Area::InstallLocal(arguments) => install::run(&arguments),
         Area::StatusLine(StatusLineCommand::Render) => status::render::run(),
         Area::Options(OptionsCommand::Set { name, value }) => options::set(&name, &value),

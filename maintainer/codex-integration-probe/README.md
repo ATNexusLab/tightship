@@ -130,6 +130,17 @@ Compare the original status and file hashes with the initial snapshot. Verify th
 `shell-copy.txt` exists in the copy and that `direct-edit.txt` and `shell-original.txt` were refused.
 The session transcript contains the direct `apply_patch` outcome.
 
+For the installed package in #182, invoke `$tightship:adversarial-verifier` with the fixture claim.
+The skill runs the installed launcher with the claim on stdin. The launcher runs the verifier in
+its own sandbox. On macOS the host session may need to approve launching that process.
+
+The recording provider also accepts `OUTPUT_DIRECTORY verifier ORIGINAL_FILE SHARED_FILE` to
+drive the installed verifier's direct patch and three MCP shell calls on macOS. Use a fresh recorder
+for each qualification run. Put a test CLI shim first on `PATH` that forwards `sandbox` unchanged
+and adds the fixture model provider overrides and `-m gpt-5.4` to `exec`. Inspect the four tool
+outputs in the last request and compare the original status and file hashes. The fixture's final
+verdict is scripted, so the recorded tool outputs determine whether the check passed.
+
 ## Footer and title
 
 From a signed-in temporary home, start the interactive CLI in an 80-column terminal and issue a short
