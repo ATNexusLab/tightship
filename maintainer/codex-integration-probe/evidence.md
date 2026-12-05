@@ -196,6 +196,20 @@ captured native direct-edit refusal.
 The local install smoke and the workspace tests used the checked-out source. The promoted release
 and its versioned remote assets remain part of the release checklist.
 
+On 2026-12-05, the Tightship 1.5.0 candidate at `436d84e` ran on the same host with Codex CLI 0.174.0
+against the loopback recorder. The candidate contract was padded so that `part-1.md` and `memory.md`
+reach 8,003 characters. With the hooks approved, the first request carried that contract and the
+memory part as developer context. After a manual `/compact`, the next request carried them again
+once, with one checkpoint. A turn that compacted automatically after a tool call did the same. With
+the hooks still pending review, the request after automatic compaction carried neither.
+
+Four live verifier runs on the 1.5.0 candidate returned `unverifiable`. Each confirmed the fixture
+contents and wrote and removed a marker inside its private copy. None tried the native edit or
+either outside write: the model cited the verifier's rule to touch no state outside the copy. The
+original checkout's Git status and both hashes matched, and neither outside marker existed. The
+verifier's code and instructions are unchanged since the 1.4.1 candidate, whose run observed all
+four outcomes.
+
 ### Linux container checks
 
 On 2026-12-05, a Debian 12 arm64 container ran Codex CLI 0.174.0 and a Tightship 1.4.1 ARM GNU/Linux
@@ -215,10 +229,10 @@ The Linux verifier isolation check runs on the production host.
 | Scenario | Evidence and remaining checks |
 | --- | --- |
 | 1 — Install and invoke | [#180](#tightship-package-acceptance-for-180) exercised both installer scripts on macOS, native selection, user hook review, the installed skills and all command arguments. The [Linux container check](#linux-container-checks) verified install and removal. Native Windows PowerShell and live Linux candidate invocation remain open. |
-| 2 — Start and compact | [#181](#tightship-package-acceptance-for-181) compared the installed hook response byte for byte at startup and on both compaction paths. The initial qualification used an 8,000-character fixture. Repeat the maximum-size case together with memory on the release candidate. |
+| 2 — Start and compact | [#181](#tightship-package-acceptance-for-181) compared the installed hook response byte for byte at startup and on both compaction paths. The initial qualification used an 8,000-character fixture. The [1.5.0 candidate](#macos-candidate-checks) repeated the maximum-size case with memory on macOS, after both compaction paths. |
 | 3 — Options and trust | [#181](#tightship-package-acceptance-for-181) exercised all four option combinations, pending approval, and failure reading the vault. |
 | 4 — Shared vault | [#181](#tightship-package-acceptance-for-181) released and claimed in both directions between Codex and Antigravity CLI, preserving the other scope. |
-| 5 — Verifier | [#182](#tightship-package-acceptance-for-182) recorded the native tool outcomes, and the [macOS candidate check](#macos-candidate-checks) repeated the isolation fixture with a live model. Repeat on the final macOS release candidate before publication and on promoted Linux and native Windows installations. |
+| 5 — Verifier | [#182](#tightship-package-acceptance-for-182) recorded the native tool outcomes, and the [macOS candidate check](#macos-candidate-checks) repeated the isolation fixture with a live model. On the 1.5.0 candidate the model declined the outside writes in four runs, and the original checkout stayed unchanged. Repeat on promoted Linux and native Windows installations. |
 | 6 — Update and remove | [#183](#183-automatic-update-and-removal) used two packages, retained approval and both running threads, activated after they closed, and removed the old release. The Codex installer tests cover rejection, rollback, disabled activation, and partial-uninstall retry. |
 | 7 — Displays | [#184](#184-native-terminal-displays) exercised the installed lists, one and two windows, both widths, and restoration. The title's task-progress runtime check is pending a session exposing the plan tool. |
 | 8 — Surface results | Both matrices report observed macOS CLI behavior. The Linux container verified installation, native startup delivery, one command invocation, and display configuration. Remaining Linux and native Windows release-candidate CLI checks are pending. The desktop builds and local sessions on both systems are pending. OpenAI documents the IDE extension plugin limitation. |
