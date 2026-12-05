@@ -3,8 +3,5 @@
 Undecided items. Each one leaves this file for a link to the spec or decision that settled it. A
 question's number is never reused.
 
-| ID | Question | Affects | Settled by |
-| --- | --- | --- | --- |
-| <a id="oq-04"></a>OQ-04 | What is the minimum supported version of Codex? | [NFR-FLEX-04](non-functional/flexibility.md#nfr-flex-04) | Codex spec |
-| <a id="oq-06"></a>OQ-06 | How does the whole contract reach the session in Codex, given the limits it sets on always-on text? | [FR-CTR-01](functional/contract.md#fr-ctr-01) | Codex spec |
-| <a id="oq-08"></a>OQ-08 | Can Codex show a status line a plugin provides? | [FR-STL-01](functional/status-line.md#fr-stl-01) | Codex spec |
+No open questions. OQ-04, OQ-06, and OQ-08 were settled by the
+[Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md).

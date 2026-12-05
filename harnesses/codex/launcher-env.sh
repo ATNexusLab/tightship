@@ -1,0 +1,5 @@
+plugin_dir="$(cd "$(dirname "$0")/.." && pwd)"
+export TIGHTSHIP_ROOT="${TIGHTSHIP_ROOT:-$plugin_dir}"
+export TIGHTSHIP_DATA="${TIGHTSHIP_DATA:-${CODEX_HOME:-{{path:home}}}/tightship}"
+export TIGHTSHIP_MANIFEST="${TIGHTSHIP_MANIFEST:-$TIGHTSHIP_ROOT/.codex-plugin/plugin.json}"
+export TIGHTSHIP_HARNESS="${TIGHTSHIP_HARNESS:-codex}"

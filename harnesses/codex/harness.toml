@@ -1,0 +1,52 @@
+[plugin]
+name = "tightship"
+description = "Skills, a command per step of the development loop, and a read-only verifier"
+author = "ATNexusLab"
+repository = "https://github.com/ATNexusLab/tightship"
+license = "MIT"
+
+[dist]
+manifest = ".codex-plugin/plugin.json"
+try-it = "sh dist/install.sh --harness codex --from-dir dist/codex --yes"
+
+[install]
+label = "Codex"
+command = "codex"
+min-version = "0.174.0"
+
+[paths]
+home = ".codex"
+
+[references]
+skill = "${plugin}:{name}"
+command = "${plugin}:{name}"
+agent = "../../agents/{name}.md"
+option = "{name}"
+
+[access]
+read-only = "read-only"
+
+[contract]
+limit = 8000
+
+[capabilities]
+arguments = "the text supplied after this skill invocation"
+plan-mode = "Plan mode"
+plan-approval = "the proposed plan for approval"
+explore-agent = "an explorer subagent"
+general-agent = "a worker subagent"
+review-command = 'the native `/review` command'
+security-review-command = 'the `$tightship:security-audit` skill'
+harness-instructions-file = '`AGENTS.override.md`'
+area-instructions = 'Codex loads scoped instructions from `AGENTS.md` and `AGENTS.override.md`'
+skill-tool = "native skill loading, or by reading the named skill's `SKILL.md` in full"
+instruction-files-precedence = 'Codex reads `AGENTS.override.md` before `AGENTS.md` in each directory'
+instruction-files-search = '`rg --files --hidden -g AGENTS.md -g AGENTS.override.md`'
+instruction-files-migration = 'Merge project rules into the scoped `AGENTS.md` and keep personal overrides in `AGENTS.override.md`.'
+project-skills-folder = '`.agents/skills/`'
+project-skill-pointer = 'Codex discovers project skills in `.agents/skills/`.'
+
+[neutrality]
+names = ["Codex", "codex"]
+paths = [".codex/", ".codex-plugin/", "CODEX_HOME", "AGENTS.override.md"]
+tools = []

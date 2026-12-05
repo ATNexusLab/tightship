@@ -1,0 +1,2 @@
+status_line = ["five-hour-limit", "weekly-limit", "context-remaining", "model-with-reasoning"]
+terminal_title = ["spinner", "project", "task-progress"]

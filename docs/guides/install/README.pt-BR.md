@@ -45,6 +45,40 @@ acompanha.
 Superfícies web não têm suporte: claude.ai, claude.ai/code, os Cloud Agents do Cursor e os Remote Agents do
 Antigravity. O tightship trabalha num checkout na sua máquina.
 
+## Codex
+
+O [instalador do Codex](codex/README.pt-BR.md) registra o marketplace local e os hooks de usuário.
+Os resultados da CLI usam a versão **0.174.0**. As linhas do app desktop cobrem sessões locais
+do Codex.
+
+| Superfície | Instalação | Contrato | Skills | Comandos | Hooks | Vault | Rodapé da CLI | Título do terminal |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CLI no macOS | Instalador | Observado | Observado | Observado | Observado | Observado | Observado | Observado¹ |
+| CLI no Linux | Instalador observado² | Observado² | Handoff observado² | Handoff observado² | Início observado² | Observado² | Configurado² | Configurado² |
+| CLI no Windows nativo | Instalador PowerShell | Pendente² | Pendente² | Pendente² | Pendente² | Pendente² | Pendente² | Pendente² |
+| App desktop no macOS | Instalação local do Codex a verificar | Pendente³ | Pendente³ | Pendente³ | Pendente³ | Pendente³ | N/A⁴ | N/A⁴ |
+| App desktop no Windows | Instalação local do Codex a verificar | Pendente³ | Pendente³ | Pendente³ | Pendente³ | Pendente³ | N/A⁴ | N/A⁴ |
+| Extensão de IDE | Plugins nativos indisponíveis⁵ | Indisponível⁵ | Indisponível⁵ | Indisponível⁵ | Indisponível⁵ | Indisponível⁵ | N/A⁴ | N/A⁴ |
+
+1. A CLI no macOS mostrou o projeto e o indicador de atividade. A exibição do progresso ainda
+   precisa de uma sessão com a ferramenta de plano. Com duas janelas de uso e 80 colunas,
+   o rodapé coube em uma linha. Em 60 colunas, o nome do modelo passou para a segunda linha e
+   os dois saldos continuaram legíveis.
+   [Evidências da qualificação do Codex](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md)
+2. Um contêiner Debian arm64 confirmou a instalação e remoção no Linux, as duas configurações
+   nativas e uma sessão da CLI com um gravador em loopback. A sessão recebeu o contrato, o mapa
+   e o índice das notas fixadas do vault e resolveu a skill de comando do handoff com seu
+   argumento. Os demais comandos, a compactação e as duas exibições ainda precisam de testes
+   com o candidato a release. Os testes do Windows exigem um ambiente nativo. Verifique o
+   isolamento diretamente em produção nas duas plataformas.
+3. A qualificação exige uma build do app e uma sessão local ao vivo em cada sistema. Registre
+   a build do app separadamente da versão da CLI.
+4. O tightship configura duas chaves da interface de terminal da CLI do Codex. O app e a extensão
+   não exibem esse rodapé da CLI nem esse título de terminal.
+5. A OpenAI documenta que a extensão de IDE não oferece suporte a plugins. As células se referem
+   ao pacote do tightship, incluindo os hooks instalados e a integração com o vault.
+   [Disponibilidade dos plugins no Codex](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface)
+
 ## Windows e o Controle Inteligente de Aplicativos
 
 O `tightship.exe` ainda não tem assinatura de código, e o Controle Inteligente de Aplicativos do Windows 11
@@ -54,4 +88,4 @@ rodar o tightship, desligue o Controle Inteligente de Aplicativos em Segurança 
 aplicativos e do navegador → Configurações do Controle Inteligente de Aplicativos.
 
 Guias de instalação: [Claude Code](claude-code/README.pt-BR.md) · [Cursor](cursor/README.pt-BR.md) ·
-[Antigravity CLI](antigravity-cli/README.pt-BR.md).
+[Antigravity CLI](antigravity-cli/README.pt-BR.md) · [Codex](codex/README.pt-BR.md).

@@ -15,7 +15,7 @@ The system shall make the verifier available as a subagent the agent can dispatc
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | Skills and commands of the baseline dispatch it. |
+| Rationale | An explicit dispatch lets the adopter or agent request an independent verdict on a specific claim. |
 | Source | Maintainer, elicitation 2026-10-14 |
 | Priority | Must |
 | Status | approved |

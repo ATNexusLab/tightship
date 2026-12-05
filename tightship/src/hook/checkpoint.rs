@@ -1,6 +1,7 @@
 //! The checkpoint hook: asks the agent, before the context is compacted, whether anything belongs in the vault.
 
 use crate::failure::Failure;
+use crate::options::Options;
 
 const CHECKPOINT: &str = "\
 MEMORY CHECKPOINT — did anything this session become a durable fact?
@@ -35,11 +36,14 @@ Nothing durable? Ignore this and carry on.";
 /// When the options cannot be read or the text cannot be emitted.
 pub fn run() -> Result<(), Failure> {
     let options = crate::options::load()?;
-    if !options.memory {
-        return Ok(());
+    super::emit_checkpoint(text(&options))
+}
+
+/// Supplies checkpoint text when memory is enabled and a vault is configured.
+pub(super) fn text(options: &Options) -> &'static str {
+    if options.memory && options.vault_folder.is_some() {
+        CHECKPOINT
+    } else {
+        ""
     }
-    if options.vault_folder.is_some() {
-        super::emit_checkpoint(CHECKPOINT)?;
-    }
-    Ok(())
 }

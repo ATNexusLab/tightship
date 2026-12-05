@@ -5,8 +5,10 @@ covers:
   - tightship/src/update/**
   - content/options.toml
   - tightship/src/hook/**
+  - tightship/src/verifier/**
   - xtask/src/build/harnesses/**
   - harnesses/*/harness.toml
+  - harnesses/codex/plugin/verifier.toml
 ---
 
 # Security
@@ -29,7 +31,7 @@ printing the term, so a CI log cannot leak it.
 
 From [ADR 0001](../../../decisions/0001-rust-build-and-tokenized-canonical-content.md):
 
-- **Network:** only the git remote of the adopter's vault, when the vault is synced
+- **Network:** the git remote of the adopter's vault, when the vault is synced
   ([FR-MEM-11](../../../product/requirements/functional/memory.md#fr-mem-11), M1, #5), which also carries
   the handoff (M1, #6). A handoff claim runs `git fetch` in the project's repository, through the
   adopter's git. In Cursor and Antigravity CLI, while the `auto_update` option is on, the GitHub Releases
@@ -37,6 +39,8 @@ From [ADR 0001](../../../decisions/0001-rust-build-and-tokenized-canonical-conte
   ([FR-INS-10](../../../product/requirements/functional/install.md#fr-ins-10), [ADR
   0003](../../../decisions/0003-the-plugin-updates-itself-from-github-releases.md)). Only a release whose
   archive matches the sha256 it published, and whose version is greater, is put in place.
+  An explicit Codex verifier dispatch uses the adopter's authenticated model session. The dedicated
+  verifier shell has networking disabled.
 - **Disk:** the adopter's vault, and the `statusLine` key of the harness's user settings, while the adopter
   has the status line option on ([FR-STL-02](../../../product/requirements/functional/status-line.md#fr-stl-02),
   [status line](status-line.md), M1, #7). In the harness's own places, the plugin also writes, in the plugin's
@@ -50,6 +54,9 @@ From [ADR 0001](../../../decisions/0001-rust-build-and-tokenized-canonical-conte
   which nothing reads since M3 (#118) and which `tightship hook clean` removes (#140). The self-update writes
   the plugin's own folder in Cursor and Antigravity CLI, and in Claude Code the `autoUpdate` of the plugin's
   entry in `extraKnownMarketplaces` of the user settings (M3, FR-INS-10).
+  Each Codex verifier run owns temporary files for its configuration, verdict, and repository copy.
+  Tightship checks the native sandbox before dispatch. Direct edits in the model session are refused,
+  and shell writes are confined to the copy. Tightship removes the temporary files after the run.
 - **Removal:** `tightship hook clean` removes only what the harness's `[clean]` data lists, every path under
   the home folder: the companion plugins tightship replaced, their catalogs, caches, data folders, the files
   they wrote, and their entries in the harness's JSON files, plus the older version folders of tightship that

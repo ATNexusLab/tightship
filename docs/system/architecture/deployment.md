@@ -1,5 +1,6 @@
 ---
 covers:
+  - tightship/src/install/**
   - installer/**
   - harnesses/*/install.*
   - .github/workflows/**
@@ -84,3 +85,24 @@ the maintainer merges a new version of `Cargo.toml` into `main`; the
 [release pipeline](building-blocks/release-pipeline.md) publishes it as the latest release. The merge waits
 for the [release checklist](../../guides/release/checklist.md) to pass on `develop` on macOS, Linux, and
 Windows (M1, #8; M3, #59).
+
+## Codex deployment (M4, #142)
+
+The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
+a stable user-reviewed session hook, a versioned release store, and an independent sandboxed verifier.
+The release artifact and local CLI and desktop checks join the existing release flow.
+
+The unified installer accepts `--harness codex` or `-Harness codex` with Codex CLI 0.174.0 or later.
+It verifies `tightship-codex.zip` before registration. Its marketplace lives in the `tightship/`
+directory in the Codex home and installs through `codex plugin add tightship@tightship`. Codex
+discovers the commands as `$tightship:<command>` skills in the installed plugin. The installer
+registers user-level start and end hooks for the adopter to review with `/hooks`.
+
+During automatic upgrades, a background check verifies and stages the release. The first eligible
+session start switches the local marketplace and the Codex selection. The previous version stays
+available while sessions use it, since native installation prunes its Codex cache.
+
+For removal, close local Codex sessions and run `tightship uninstall-local PATH_TO_CODEX_HOME` from
+a copy of the Tightship binary outside the installed plugin and cache. The command can be retried
+after a partial failure. It uses Codex's native removal commands, removes Tightship's session hooks and
+owned files, and preserves the vault and unrelated settings.

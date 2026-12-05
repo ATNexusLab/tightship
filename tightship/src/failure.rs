@@ -26,6 +26,7 @@ Usage: tightship vault path
        tightship hook contract-part <file>
        tightship hook map
        tightship hook clean
+       tightship verifier < claim
        tightship update";
 
 /// A failure of a command, grouped by the area it comes from.
@@ -65,11 +66,13 @@ pub enum Failure {
     SyncGitFailed(PathBuf, &'static str, String),
     RulesBlockBroken,
     HookInputNoProject(String),
+    HookSessionInputInvalid(String),
     HookOutputUnreadable(PathBuf, io::Error),
     HookOutputInvalid(PathBuf),
     ContractPartNameInvalid(String),
     ContractPartMissing(PathBuf),
     ContractPartUnreadable(PathBuf, io::Error),
+    ContractIndexInvalid(PathBuf, serde_json::Error),
     StatusInputInvalid(String),
     SettingsUnreadable(PathBuf, io::Error),
     SettingsInvalid(PathBuf),
@@ -85,7 +88,9 @@ pub enum Failure {
     OptionsFileValueInvalid(PathBuf, String),
     OptionsNotBoolean(String),
     OptionsIo(String),
+    Verifier(io::Error),
     ManifestInvalid(PathBuf),
+    LocalInstall(String),
     UpdateToolMissing(&'static str),
     UpdateDownloadFailed(String, String),
     UpdateReleaseInvalid(String),
@@ -114,6 +119,9 @@ pub enum Failure {
 impl fmt::Display for Failure {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::LocalInstall(problem) => {
+                write!(formatter, "local plugin installation: {problem}")
+            }
             Self::Usage(problem) => write!(formatter, "{problem}\n\n{}", USAGE),
             Self::VariableNotSet(variable) => write!(
                 formatter,
@@ -232,6 +240,9 @@ impl fmt::Display for Failure {
                 formatter,
                 "the hook's input on stdin names no project folder at {pointer}"
             ),
+            Self::HookSessionInputInvalid(detail) => {
+                write!(formatter, "invalid session hook input: {detail}")
+            }
             Self::HookOutputUnreadable(path, error) => {
                 write!(formatter, "cannot read {}: {error}", path.display())
             }
@@ -251,6 +262,13 @@ impl fmt::Display for Failure {
                 "cannot read contract part {}: {error}",
                 path.display()
             ),
+            Self::ContractIndexInvalid(path, error) => {
+                write!(
+                    formatter,
+                    "cannot read the contract index in {}: {error}",
+                    path.display()
+                )
+            }
             Self::StatusInputInvalid(message) => write!(
                 formatter,
                 "the status line input is not a JSON object: {message}"
@@ -307,6 +325,7 @@ impl fmt::Display for Failure {
                 write!(formatter, "{name} must be true or false")
             }
             Self::OptionsIo(message) => write!(formatter, "{message}"),
+            Self::Verifier(error) => write!(formatter, "verifier: {error}"),
             Self::ManifestInvalid(path) => write!(
                 formatter,
                 "{} is not a plugin manifest with a name, a version, and a repository",

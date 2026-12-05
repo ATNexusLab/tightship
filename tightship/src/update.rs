@@ -26,6 +26,9 @@ pub fn run() -> Result<(), Failure> {
     }
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
     let root = crate::system::env::variable("TIGHTSHIP_ROOT")?;
+    if root.join("local-install.json").is_file() {
+        return crate::install::prepare_update(&data);
+    }
     let manifest_path = crate::system::env::variable("TIGHTSHIP_MANIFEST")?;
     let harness = crate::system::env::variable("TIGHTSHIP_HARNESS")?;
     let Some(_lock) = state::lock(&data)? else {
@@ -55,7 +58,8 @@ pub fn run() -> Result<(), Failure> {
     Ok(())
 }
 
-fn notice_for(
+/// Builds the shared success or integrity refusal notice for an update outcome.
+pub fn notice_for(
     outcome: &Result<Option<Version>, Failure>,
     previous: Option<&Notice>,
     manifest: &Manifest,
@@ -78,6 +82,26 @@ fn notice_for(
         }),
         _ => None,
     }
+}
+
+/// Downloads and extracts a verified candidate to a private work directory.
+///
+/// # Errors
+///
+/// When release metadata, the download, integrity checks, or extraction fails.
+pub fn stage_local(
+    work: &Path,
+    manifest: &Manifest,
+    harness: &str,
+) -> Result<Option<(Version, PathBuf)>, Failure> {
+    let Some(release) = newer_release(work, manifest, harness)? else {
+        return Ok(None);
+    };
+    let archive = download_verified(work, manifest, &release)?;
+    let staging = work.join("candidate");
+    commands::extract(&archive, &staging, &release.archive)?;
+    apply::check_plain(&staging, &release.archive)?;
+    Ok(Some((release.version, staging)))
 }
 
 fn check(

@@ -81,3 +81,14 @@ read state only from `$HOME/.cursor/tightship/options.json`, which `tightship op
 
 `tightship options list` prints the file as pretty-printed JSON, or `{}` when it does not exist.
 `tightship options reset` removes the file. Uninstall removes `$HOME/.cursor/tightship/` whole (M2, #72).
+
+## Codex (M4, #142)
+
+The installer writes the four boolean choices and the optional `vault_folder` to
+`${CODEX_HOME}/tightship/options.toml`. The default Codex home is `~/.codex`. Reinstalling preserves
+the saved values for options the adopter leaves unspecified.
+
+The user-level session hook and the installed skill launcher both read the durable options through
+the shared parser. The contract and memory options independently control the context sent to the
+session. The handoff skill checks the effective memory option before using the same configured vault
+as the hook.

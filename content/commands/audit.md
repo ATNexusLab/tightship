@@ -6,9 +6,15 @@ argument-hint = "[path, module, or 'diff' — defaults to the working diff] [--o
 
 Run a full audit on: {{capability:arguments}} (if empty, audit the current working diff via `git diff`).
 
-Dispatch one {{capability:general-agent}} per axis, **in parallel, in one message**, each with the same
-target and read-only (report findings, never edit). `--only <axis>` restricts the run to the named axes;
-without it, all four run. Each agent loads its lens skill first.
+The user requests investigation subagents by invoking this command. Dispatch one read-only
+investigator per selected axis **in parallel, in one message**, all on the same target. Use the agent
+type described as {{capability:general-agent}}. Each investigator loads its lens skill first and
+reports findings. `--only <axis>` restricts the run to the named axes. By default, all four run.
+
+If the harness limits concurrent subagents, collect the completed reports, close those investigators,
+and dispatch the remaining axes as slots free up. Start consolidation after each selected axis has
+returned its own investigator's report. If the harness prevents a dispatch, report the affected axis
+as blocked.
 
 | Axis | Lens |
 | --- | --- |
@@ -16,10 +22,6 @@ without it, all four run. Each agent loads its lens skill first.
 | **perf** | `{{skill:performance-analysis}}` — all three layers: frontend (critical path, interaction cost, what ships), backend (serial I/O, work inside the request, timeouts and retries), database (query count per row, plan at real volume, pool and lock waits). Evidence over speculation; no premature optimization. |
 | **arch** | `{{skill:architecture-reading}}` — the repo `AGENTS.md` Architecture section, read as the current shape, and its ADRs: each file that departs from it is a divergence, reported with the place it departs, for me to decide. A departure I decided is not a finding. |
 | **maint** | Organization and maintainability against the shape the code already has: duplication, mixed responsibility, god-objects, dead code, hidden behavior, speculative abstraction, type-safety escapes, opaque names. |
-
-`{{command:audit}}` targets an arbitrary path or diff. For the current branch alone,
-{{capability:security-review-command}} and {{capability:review-command}} cover sec and maint natively and
-run in this session instead.
 
 **Conditional lenses.** Four more skills load when the target calls for them:
 
@@ -63,18 +65,21 @@ scenario · why it matters in this project · concrete fix · rough effort · th
 
 ## Consolidate
 
-Merge the four reports into one ranked list, deduped (the same code often trips more than one axis —
+Merge the investigation reports into one ranked list, deduped (the same code often trips more than one axis —
 keep it once, tagged with every axis it hits). Rank by severity across axes, not per-axis.
 
-Then each Critical, High and Medium finding goes to its own `{{agent:adversarial-verifier}}`, all in
-parallel in one message. A finding it refutes leaves the list. Low is not verified and appears only as a
-count.
+Validate every remaining finding yourself in this session, including Low. Read the cited code and
+the rules that govern it, and check whether the concrete scenario follows from the evidence. Use
+read-only checks on the target and a private copy for any check that writes files. Do not dispatch
+subagents during validation. Discard refuted findings. When the evidence is insufficient, report
+what is missing and omit those findings from the confirmed totals. Confirmed Low findings appear
+only as a count.
 
 For each surviving finding, search the backlog via `gh` for an issue that already owns it.
 
 ## Debt markers
 
-While the agents run, list every `shortcut:` marker in the target yourself, with no agent:
+While the investigation subagents run, list every `shortcut:` marker in the target yourself:
 `git grep -n "shortcut:"` over it, or a search of the path when it is not tracked. Each one becomes a line
 `file:line — the limit — when to upgrade`, with `no trigger` in place of the last part when the marker
 names none. A marker is debt already written down, never a finding: it is neither verified nor counted with
