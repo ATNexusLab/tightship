@@ -1,5 +1,6 @@
 ---
 covers:
+  - tightship/src/install/**
   - installer/**
   - harnesses/*/install.*
   - .github/workflows/**
@@ -95,4 +96,13 @@ The unified installer accepts `--harness codex` or `-Harness codex` with Codex C
 It verifies `tightship-codex.zip` before registration. Its marketplace lives in the `tightship/`
 directory in the Codex home and installs through `codex plugin add tightship@tightship`. Codex
 discovers the commands as `$tightship:<command>` skills in the installed plugin. The installer
-registers a user-level session hook for the adopter to review with `/hooks`.
+registers user-level start and end hooks for the adopter to review with `/hooks`.
+
+During automatic upgrades, a background check verifies and stages the release. The first eligible
+session start switches the local marketplace and the Codex selection. The previous version stays
+available while sessions use it, since native installation prunes its Codex cache.
+
+For removal, close local Codex sessions and run `tightship uninstall-local PATH_TO_CODEX_HOME` from
+a copy of the Tightship binary outside the installed plugin and cache. The command can be retried
+after a partial failure. It uses Codex's native removal commands, removes Tightship's session hooks and
+owned files, and preserves the vault and unrelated settings.

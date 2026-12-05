@@ -40,6 +40,7 @@ pub fn render(
     }))?;
     let contract_parts: Vec<&str> = parts.iter().map(|part| part.file.as_str()).collect();
     let installation = render::pretty_json(&json!({
+        "harness": harness.name,
         "command": harness.install.command,
         "home_environment": "CODEX_HOME",
         "manifest": harness.dist.manifest,

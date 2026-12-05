@@ -23,7 +23,7 @@ related live desktop and IDE verification work for the existing harnesses.
 | OQ-08: status line | Approved: one tightship `status_line` opt-in configures both the native CLI footer (`tui.status_line`) and the terminal title (`tui.terminal_title`). Confirm the available item IDs on the minimum version and record which baseline segments have no native equivalent under FR-STL-01.1. |
 | Hook trust | Approved: the installer registers a stable user-level hook outside the plugin bundle. The adopter reviews it through Codex on first use. Routine upgrades must preserve hook execution without adopter action. Codex 0.174.0 checks the plugin bundle's fingerprint before running an approved plugin hook. A stable launcher inside a changing bundle cannot preserve that approval. Qualify an installation design with two successive releases. Renewed review for a routine upgrade fails release acceptance. |
 | Verifier isolation | Approved: an independent read-only Codex session receives the canonical verifier instructions and the claim. It gets a dedicated local MCP shell tool whose commands run in a native Codex sandbox with the private copy as the only writable root. Verify FR-VER-02 before release on macOS and directly in production on Linux and native Windows. |
-| Release ownership | Approved: use a Tightship-owned local marketplace and keep versioned release directories outside the Codex cache. The stable user hook reads the active release from durable Tightship state. The updater stages and verifies the candidate, installs it through Codex, and activates it only after confirming Codex resolved the expected version. Remove the prior release once no running session or process uses it. |
+| Release ownership | Approved: use a Tightship-owned local marketplace and keep versioned release directories outside the Codex cache. The stable user hook reads the active release from durable Tightship state. The updater stages and verifies the candidate. It installs through Codex on the first session start with no prior session or process using the old version, and activates only after confirming the expected selection. Codex CLI 0.174.0 removes the old native skill cache during installation. |
 
 Sources for the integration include [native packaging](https://developers.openai.com/plugins/build/plugins),
 [hook events and trust](https://learn.chatgpt.com/docs/hooks),
@@ -125,7 +125,10 @@ policy can prevent hook execution and delegated verification.
 5. **Install, update, and remove.** Reuse the unified installer, durable options, promoted GitHub
    releases, SHA-256 verification, and the shared update lock and notice. Stage the archive in a new
    version directory under Tightship's data root. Keep the marketplace identity and user-hook command
-   stable. Update the local marketplace source under the lock and use Codex's native install command.
+   stable. Activate at the first session start after prior sessions and processes release the active
+   version. Codex CLI 0.174.0 prunes the old native cache during installation, so staging leaves it
+   available to those sessions. Update the marketplace source under the lock and use Codex's native
+   install command.
    Verify the installed version before atomically replacing the active-version record. For example,
    an update from 1.0.0 to 1.1.0 leaves the releases in separate directories named `1.0.0` and `1.1.0`.
    Activation changes the record's value from `1.0.0` to `1.1.0`. On its next run, the stable hook
@@ -134,9 +137,9 @@ policy can prevent hook execution and delegated verification.
    source and, if Codex changed its installed selection, reinstall the prior version. With an invalid
    checksum or updates disabled, leave both release selections intact. Persist the once-only success
    notice after activation. Clean up the prior Tightship-owned release after successful activation
-   once no running session or process uses it. If the prior release is still in use, retry cleanup at
-   the next session start. Uninstall removes the Tightship marketplace entry, release store and user
-   hook while preserving unrelated settings and the vault. Codex owns hook approval.
+   at the next session start when no process uses it. Uninstall removes the Tightship marketplace
+   entry, release store and user hooks while preserving unrelated settings and the vault. Codex owns
+   hook approval.
 6. **Local surfaces.** Qualify the CLI on macOS, Linux, and native Windows and the ChatGPT desktop app's
    local Codex sessions on macOS and Windows. Record the IDE extension's documented lack of plugin
    support. Deliver the English and Brazilian Portuguese guides, support matrix, and release checks
@@ -230,11 +233,12 @@ tree is identical to its starting state.
 reports the version change once without user action. An invalid checksum or disabled update leaves the
 installed version in place, and uninstall preserves the vault and unrelated settings.
 
-**Given** the new release is active and a running session still uses the prior release
+**Given** a verified release is staged and a running session still uses the prior release
 
-**When** cleanup runs and the old session later ends
+**When** another session starts while the prior release is in use
 
-**Then** cleanup preserves the prior release while it is in use and removes it on the next session start.
+**Then** both sessions can still use the prior release. After those sessions end, the next session
+activates the candidate. A subsequent session start removes the prior release after its last process exits.
 
 ### Scenario 7 — Configure and restore the native footer and title
 

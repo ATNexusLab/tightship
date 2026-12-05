@@ -146,7 +146,7 @@ url=""
 dest=""
 while [ $# -gt 0 ]; do
     case "$1" in
-        -o) dest="$2"; shift 2 ;;
+        -o|--output) dest="$2"; shift 2 ;;
         -*) shift ;;
         *) url="$1"; shift ;;
     esac
@@ -517,6 +517,10 @@ fn assert_installer_fails_with(installer: Installer, output: &Output, message: &
 }
 
 fn release_zip(harness: &str) -> (Vec<u8>, String) {
+    release_zip_at(&repo_root().join("dist").join(harness))
+}
+
+fn release_zip_at(folder: &Path) -> (Vec<u8>, String) {
     fn walk(folder: &Path, prefix: &str, files: &mut Vec<String>) {
         for entry in fs::read_dir(folder).expect("a folder") {
             let entry = entry.expect("an entry");
@@ -529,8 +533,7 @@ fn release_zip(harness: &str) -> (Vec<u8>, String) {
         }
     }
     let mut files = Vec::new();
-    let folder = repo_root().join("dist").join(harness);
-    walk(&folder, "", &mut files);
+    walk(folder, "", &mut files);
     files.sort();
     let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
     for file in &files {

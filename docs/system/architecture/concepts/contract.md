@@ -54,10 +54,10 @@ wrapped in `{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}`. Becaus
 
 ## How it reaches a Codex session (M4, #142)
 
-The user-level `SessionStart` hook launches the active installed release. On startup and clear,
-Tightship assembles the enabled contract parts, the map, and the scoped vault context in that order.
-On compaction, it loads the enabled contract parts and adds one checkpoint when memory is on and a
-vault path is configured. Resume and fork rely on the context they inherit.
+The user-level `SessionStart` hook selects the installed release for the session. On startup and
+clear, Tightship assembles the enabled contract parts, the map, and the scoped vault context in that
+order. On compaction, it uses the session's release, loads the enabled contract parts, and adds one
+checkpoint when memory is on and a vault path is configured. Resume and fork rely on the context they inherit.
 
 The hook returns one `additionalContext` response. Its declaration sets `additionalContextLimit` to
 zero so Codex can pass the entire payload within Tightship's own limits. Codex owns approval. An

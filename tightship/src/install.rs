@@ -1,5 +1,11 @@
 //! Installs a versioned local marketplace plugin and dispatches its stable user hook.
 
+mod lifecycle;
+mod removal;
+
+pub use lifecycle::{prepare_update, session};
+pub use removal::uninstall;
+
 use std::env;
 use std::fs;
 use std::io;
@@ -55,19 +61,37 @@ struct Installation {
 
 impl Installation {
     fn load(arguments: &Arguments) -> Result<Self, Failure> {
-        let metadata = arguments.source.join("local-install.json");
-        let input = read_json(&metadata)?;
-        let provider = PathBuf::from(required_text(&input, "command")?);
-        let home_environment = required_text(&input, "home_environment")?.to_owned();
+        Self::from_release(&arguments.source, &arguments.home)
+    }
+
+    fn from_release(release: &Path, home: &Path) -> Result<Self, Failure> {
+        Self::from_metadata(&release.join("local-install.json"), home)
+    }
+
+    fn from_metadata(metadata: &Path, home: &Path) -> Result<Self, Failure> {
+        let input = read_json(metadata)?;
+        Self::from_input(&input, metadata, home)
+    }
+
+    fn from_input(input: &Value, metadata: &Path, home: &Path) -> Result<Self, Failure> {
+        let provider = PathBuf::from(required_text(input, "command")?);
+        let home_environment = required_text(input, "home_environment")?.to_owned();
         let marketplace = input["marketplace"].clone();
         let name = required_text(&marketplace, "name")?.to_owned();
         let plugin_name = required_text(&marketplace["plugins"][0], "name")?;
+        if [&*name, plugin_name].iter().any(|name| {
+            !name
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
+        }) {
+            return Err(at(metadata, "invalid marketplace or plugin name"));
+        }
         let selector = format!("{plugin_name}@{name}");
-        let home = path::absolute(&arguments.home).map_err(|error| at(&arguments.home, error))?;
+        let home = path::absolute(home).map_err(|error| at(home, error))?;
         let data = home.join("tightship");
-        let manifest = relative_path(&input, "manifest")?;
-        let marketplace_file = data.join(relative_path(&input, "marketplace_file")?);
-        let hooks_file = home.join(relative_path(&input, "hooks_file")?);
+        let manifest = relative_path(input, "manifest")?;
+        let marketplace_file = data.join(relative_path(input, "marketplace_file")?);
+        let hooks_file = home.join(relative_path(input, "hooks_file")?);
         let session_start = input["session_start"].clone();
         required_text(&session_start["hooks"][0], "type")?;
         Ok(Self {
@@ -146,11 +170,7 @@ impl Installation {
     }
 
     fn owns_registration(&self) -> Result<bool, Failure> {
-        let file = self.home.join("config.toml");
-        let Some(config) = read_if_present(&file).map_err(|error| at(&file, error))? else {
-            return Ok(false);
-        };
-        let config: toml::Table = toml::from_str(&config).map_err(|error| at(&file, error))?;
+        let config = self.config()?;
         let Some(marketplace) = config
             .get("marketplaces")
             .and_then(|entries| entries.get(&self.name))
@@ -169,6 +189,28 @@ impl Installation {
             self.name
         )))
     }
+
+    fn config(&self) -> Result<toml::Table, Failure> {
+        let file = self.home.join("config.toml");
+        read_if_present(&file)
+            .map_err(|error| at(&file, error))?
+            .map(|text| toml::from_str(crate::system::files::strip_byte_order_mark(&text)))
+            .transpose()
+            .map(|config| config.unwrap_or_default())
+            .map_err(|error| at(&file, error))
+    }
+
+    fn set_marketplace(&mut self, version: &str) {
+        self.marketplace["plugins"][0]["source"]["path"] = json!(format!("./{RELEASES}/{version}"));
+    }
+
+    fn cache_root(&self) -> PathBuf {
+        self.home.join("plugins/cache").join(&self.name).join(
+            self.marketplace["plugins"][0]["name"]
+                .as_str()
+                .unwrap_or_default(),
+        )
+    }
 }
 
 /// Stages and activates a local plugin with the requested options.
@@ -183,6 +225,8 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
     let data = &install.data;
     let _lock = state::lock(data)?
         .ok_or_else(|| problem("another Tightship installation or update is running"))?;
+    let _session_lock = lifecycle::lock(data)?;
+    let replace = lifecycle::check_reinstall(&install, &version)?;
     let registered = install.owns_registration()?;
     let active = data.join(ACTIVE);
     let previous_version = read_if_present(&active).map_err(|error| at(&active, error))?;
@@ -212,10 +256,20 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
     let options_file = data.join("options.toml");
     let options = options_text(&options_file, arguments)?;
     let mut hooks = read_json(&install.hooks_file)?;
+    let command = hook_command(&launcher)?;
     prepare_hook(
         &mut hooks,
+        "SessionStart",
         &mut install.session_start,
-        &launcher,
+        (&command, &launcher),
+        &install.hooks_file,
+    )?;
+    let mut session_end = json!({ "hooks": [{ "type": "command", "timeout": 3 }] });
+    prepare_hook(
+        &mut hooks,
+        "SessionEnd",
+        &mut session_end,
+        (&command, &launcher),
         &install.hooks_file,
     )?;
     let marketplace_before = read_if_present(&install.marketplace_file)
@@ -224,7 +278,7 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
         read_if_present(&install.hooks_file).map_err(|error| at(&install.hooks_file, error))?;
     let options_before =
         read_if_present(&options_file).map_err(|error| at(&options_file, error))?;
-    install.marketplace["plugins"][0]["source"]["path"] = json!(format!("./{RELEASES}/{version}"));
+    install.set_marketplace(&version);
 
     let mut marketplace_written = false;
     let mut registration_attempted = false;
@@ -245,8 +299,10 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
             registration_attempted = true;
             install.add_marketplace()?;
         }
-        selection_attempted = true;
-        install.select(&manifest)?;
+        if replace {
+            selection_attempted = true;
+            install.select(&manifest)?;
+        }
         if let Some(folder) = &arguments.init_vault
             && !folder.is_dir()
         {
@@ -342,17 +398,23 @@ pub fn dispatch() -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the release path or the session input is invalid, or options cannot be loaded.
-pub fn session() -> Result<(), Failure> {
-    let release = crate::system::env::variable("TIGHTSHIP_ROOT")?;
+pub fn context(notice: Option<&str>) -> Result<(), Failure> {
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
+    let release = installed_root(&data)?;
+    let input = crate::hook::session::Event::read(io::stdin().lock())?;
+    crate::hook::session::run(&release, &input, notice)
+}
+
+fn installed_root(data: &Path) -> Result<PathBuf, Failure> {
+    let release = crate::system::env::variable("TIGHTSHIP_ROOT")?;
     let version = release
         .file_name()
         .and_then(|name| name.to_str())
         .ok_or_else(|| at(&release, "missing release version"))?;
-    if release != release_root(&data, version)? {
+    if release != release_root(data, version)? {
         return Err(at(&release, "session handler is outside the release store"));
     }
-    crate::hook::session::run(&release)
+    Ok(release)
 }
 
 fn required_text<'a>(value: &'a Value, key: &str) -> Result<&'a str, Failure> {
@@ -440,12 +502,7 @@ fn options_text(file: &Path, arguments: &Arguments) -> Result<String, Failure> {
     toml::to_string(&options).map_err(|error| at(file, error))
 }
 
-fn prepare_hook(
-    document: &mut Value,
-    group: &mut Value,
-    launcher: &Path,
-    file: &Path,
-) -> Result<(), Failure> {
+fn hook_command(launcher: &Path) -> Result<String, Failure> {
     let path = launcher
         .to_str()
         .ok_or_else(|| at(launcher, "path is not UTF-8"))?;
@@ -458,6 +515,46 @@ fn prepare_hook(
     };
     #[cfg(not(windows))]
     let command = format!("'{}' hook dispatch-installed", path.replace('\'', "'\\''"));
+    Ok(command)
+}
+
+fn owns_handler(handler: &Value, command: &str, launcher: &Path) -> bool {
+    let Some(existing) = handler["command"]
+        .as_str()
+        .filter(|_| handler["type"] == "command")
+    else {
+        return false;
+    };
+    if existing == command {
+        return true;
+    }
+    let Some(quoted) = existing.strip_suffix(" hook dispatch-installed") else {
+        return false;
+    };
+    #[cfg(windows)]
+    let unquoted = quoted
+        .strip_prefix('"')
+        .and_then(|path| path.strip_suffix('"'))
+        .map(str::to_owned);
+    #[cfg(not(windows))]
+    let unquoted = quoted
+        .strip_prefix('\'')
+        .and_then(|path| path.strip_suffix('\''))
+        .map(|path| path.replace("'\\''", "'"));
+    let Some(path) = unquoted.filter(|path| Path::new(path).is_absolute()) else {
+        return false;
+    };
+    fs::canonicalize(launcher)
+        .is_ok_and(|expected| fs::canonicalize(path).is_ok_and(|path| path == expected))
+}
+
+fn prepare_hook(
+    document: &mut Value,
+    event: &str,
+    group: &mut Value,
+    (command, launcher): (&str, &Path),
+    file: &Path,
+) -> Result<(), Failure> {
     group["hooks"][0]["command"] = json!(command);
     let root = document
         .as_object_mut()
@@ -468,15 +565,15 @@ fn prepare_hook(
         .as_object_mut()
         .ok_or_else(|| at(file, "expected a hooks object"))?;
     let groups = events
-        .entry("SessionStart")
+        .entry(event)
         .or_insert_with(|| json!([]))
         .as_array_mut()
-        .ok_or_else(|| at(file, "expected a SessionStart array"))?;
+        .ok_or_else(|| at(file, format!("expected a {event} array")))?;
     if let Some(handler) = groups
         .iter_mut()
         .filter_map(|group| group["hooks"].as_array_mut())
         .flatten()
-        .find(|hook| hook["type"] == "command" && hook["command"] == command)
+        .find(|hook| owns_handler(hook, command, launcher))
     {
         if let Some(limit) = group["hooks"][0].get("additionalContextLimit") {
             handler["additionalContextLimit"] = limit.clone();

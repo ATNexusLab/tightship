@@ -1,5 +1,7 @@
 ---
 covers:
+  - tightship/src/hook/session.rs
+  - tightship/src/install/lifecycle.rs
   - tightship/src/update.rs
   - tightship/src/update/**
   - tightship/src/hook/update.rs
@@ -73,3 +75,14 @@ For Codex, the Tightship data directory is `tightship/` inside the Codex home. I
 `releases/<version>/`, the local marketplace descriptor, `options.toml`, and the stable session
 launcher. The `active-version` file stores the selected version followed by a newline. The launcher
 reads that file to locate the release each time Codex invokes the user hook.
+
+`lifecycle.json` records the staged version, an activation in progress, and the release in use by each
+session. A session record includes the host process ID and start time when available. `SessionEnd`
+releases that session's record. At startup, a missing process or a different start time clears a stale
+record. An unknown host keeps its record until the session ends.
+
+The updater verifies the archive before staging it. A startup can activate the staged version after
+prior sessions and processes have stopped using the active release. The activation record enables
+retry after an interruption. When `active-version` still points to the prior release, retry restores the
+prior marketplace source and native selection. When it points to the candidate, retry finishes writing
+the update notice. The next session start removes unused superseded releases.

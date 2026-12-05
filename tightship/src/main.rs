@@ -55,6 +55,9 @@ enum Area {
     },
     #[command(hide = true)]
     InstallLocal(install::Arguments),
+    UninstallLocal {
+        home: PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -72,13 +75,20 @@ enum HookCommand {
     Export,
     Checkpoint,
     StatusLine,
-    ContractPart { file: String },
+    ContractPart {
+        file: String,
+    },
     Map,
     Clean,
     Update,
     MarketplaceAutoUpdate,
     DispatchInstalled,
     InstalledSession,
+    #[command(hide = true)]
+    InstalledContext {
+        #[arg(long)]
+        notice: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -148,6 +158,7 @@ fn main() -> ExitCode {
         Area::Hook(HookCommand::Update) => hook::update::run(),
         Area::Hook(HookCommand::DispatchInstalled) => install::dispatch(),
         Area::Hook(HookCommand::InstalledSession) => install::session(),
+        Area::Hook(HookCommand::InstalledContext { notice }) => install::context(notice.as_deref()),
         Area::Hook(HookCommand::MarketplaceAutoUpdate) => hook::marketplace_auto_update::run(),
         Area::Docs(DocsCommand::Check) => docs::check::run(),
         Area::Docs(DocsCommand::Affected { base }) => docs::affected::run(base.as_deref()),
@@ -165,6 +176,7 @@ fn main() -> ExitCode {
             verifier::probe(&inside, &outside).map_err(Failure::Verifier)
         }
         Area::InstallLocal(arguments) => install::run(&arguments),
+        Area::UninstallLocal { home } => install::uninstall(&home),
         Area::StatusLine(StatusLineCommand::Render) => status::render::run(),
         Area::Options(OptionsCommand::Set { name, value }) => options::set(&name, &value),
         Area::Options(OptionsCommand::List) => options::list(),

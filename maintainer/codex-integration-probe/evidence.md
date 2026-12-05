@@ -124,3 +124,21 @@ run on a fixture PR, the performance investigator reported one Medium finding. T
 confirmed it with its own instrumented run before reporting it.
 
 Linux and native Windows still require the same checks on their production hosts.
+
+## #183 automatic update and removal
+
+Verified with Codex CLI 0.174.0 on macOS arm64, using two packaged releases in an isolated
+marketplace and the recording provider on loopback. Both Tightship user hooks were trusted
+before the upgrade. The first session downloaded and staged 1.4.2 while 1.4.1 stayed active.
+
+Two open threads in the same app server could invoke the 1.4.1 fixture skill, and its relative
+reference was still readable in the native cache. Archiving the first thread released only its
+record. After archiving the second, the next thread activated 1.4.2. Its first model request
+included the new contract marker, vault context, and update notice. The native hook trust and the
+updated fixture skill were available without another review.
+
+After terminating that app server, a fresh session cleared its stale session record, removed 1.4.1
+from the Tightship release store, and received no repeat notice. Native uninstall removed the
+plugin, marketplace, release store, and user hooks while preserving the vault and unrelated Codex
+settings. The installer regression test also exercises checksum refusal, disabled activation,
+selection rollback, and retry after partial uninstall.
