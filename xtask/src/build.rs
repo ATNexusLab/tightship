@@ -13,7 +13,7 @@ use crate::diagnostics::{Diagnostic, with_path};
 use crate::diagnostics::{Failure, stop_on_errors};
 use check::content::{Content, Kind};
 use check::{content, identity, neutrality, references, skill_body};
-use harnesses::{antigravity_cli, claude_code, cursor};
+use harnesses::{antigravity_cli, claude_code, codex, cursor};
 use render::{binary, contract, installer, staging};
 
 /// Builds every plugin and both installers, removing what a failed build left in `dist/`.
@@ -145,6 +145,7 @@ fn render_harness(
     match harness.name.as_str() {
         "claude-code" => claude_code::render(root, harness, content, parts, binaries),
         "antigravity-cli" => antigravity_cli::render(root, harness, content, parts, binaries),
+        "codex" => codex::render(root, harness, content, parts, binaries),
         "cursor" => cursor::render(root, harness, content, parts, binaries),
         unknown => Err(io::Error::other(format!("unknown harness \"{unknown}\""))),
     }

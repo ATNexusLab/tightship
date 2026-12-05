@@ -14,7 +14,8 @@ use crate::system::files::strip_byte_order_mark;
 pub struct Version(u64, u64, u64);
 
 impl Version {
-    fn parse(text: &str) -> Option<Self> {
+    /// Parses a three-part release version.
+    pub fn parse(text: &str) -> Option<Self> {
         let mut parts = text.split('.').map(|part| {
             let digits = Some(part).filter(|part| {
                 !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit())

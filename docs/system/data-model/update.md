@@ -68,3 +68,8 @@ changes.
 The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) adds versioned release directories
 and a durable active-version record. The record contains the version from the verified manifest and is
 replaced under the update lock after Codex selects the same installed version.
+
+For Codex, the Tightship data directory is `tightship/` inside the Codex home. It contains
+`releases/<version>/`, the local marketplace descriptor, `options.toml`, and the stable session
+launcher. The `active-version` file stores the selected version followed by a newline. The launcher
+reads that file to locate the release each time Codex invokes the user hook.

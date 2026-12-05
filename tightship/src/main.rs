@@ -3,6 +3,7 @@
 mod docs;
 mod failure;
 mod hook;
+mod install;
 mod options;
 mod project;
 mod status;
@@ -39,6 +40,8 @@ enum Area {
     #[command(subcommand)]
     Docs(DocsCommand),
     Update,
+    #[command(hide = true)]
+    InstallLocal(install::Arguments),
 }
 
 #[derive(Subcommand)]
@@ -61,6 +64,8 @@ enum HookCommand {
     Clean,
     Update,
     MarketplaceAutoUpdate,
+    DispatchInstalled,
+    InstalledSession,
 }
 
 #[derive(Subcommand)]
@@ -128,10 +133,13 @@ fn main() -> ExitCode {
         Area::Hook(HookCommand::Map) => hook::map::run(),
         Area::Hook(HookCommand::Clean) => hook::clean::run(),
         Area::Hook(HookCommand::Update) => hook::update::run(),
+        Area::Hook(HookCommand::DispatchInstalled) => install::dispatch(),
+        Area::Hook(HookCommand::InstalledSession) => install::session(),
         Area::Hook(HookCommand::MarketplaceAutoUpdate) => hook::marketplace_auto_update::run(),
         Area::Docs(DocsCommand::Check) => docs::check::run(),
         Area::Docs(DocsCommand::Affected { base }) => docs::affected::run(base.as_deref()),
         Area::Update => update::run(),
+        Area::InstallLocal(arguments) => install::run(&arguments),
         Area::StatusLine(StatusLineCommand::Render) => status::render::run(),
         Area::Options(OptionsCommand::Set { name, value }) => options::set(&name, &value),
         Area::Options(OptionsCommand::List) => options::list(),

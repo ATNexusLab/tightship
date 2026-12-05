@@ -90,3 +90,9 @@ Windows (M1, #8; M3, #59).
 The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
 a stable user-reviewed session hook, a versioned release store, and an independent sandboxed verifier.
 The release artifact and local CLI and desktop checks join the existing release flow.
+
+The unified installer accepts `--harness codex` or `-Harness codex` with Codex CLI 0.174.0 or later.
+It verifies `tightship-codex.zip` before registration. Its marketplace lives in the `tightship/`
+directory in the Codex home and installs through `codex plugin add tightship@tightship`. Codex
+discovers the commands as `$tightship:<command>` skills in the installed plugin. The installer
+registers a user-level session hook for the adopter to review with `/hooks`.

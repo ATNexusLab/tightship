@@ -17,6 +17,7 @@ use zip::{CompressionMethod, System, ZipWriter};
 mod antigravity_cli;
 mod checks;
 mod claude_code;
+mod codex;
 mod companions;
 mod cursor;
 mod interactive;
@@ -25,7 +26,7 @@ mod update;
 
 const RELEASE_TAG: &str = "v1.0.0";
 
-const REMOVED_VARIABLES: [&str; 8] = [
+const REMOVED_VARIABLES: [&str; 9] = [
     "TIGHTSHIP_ROOT",
     "TIGHTSHIP_DATA",
     "TIGHTSHIP_SETTINGS",
@@ -33,6 +34,7 @@ const REMOVED_VARIABLES: [&str; 8] = [
     "PLUGIN_DATA",
     "AGY_CONFIG_DIR",
     "CLAUDE_CONFIG_DIR",
+    "CODEX_HOME",
     "TIGHTSHIP_STATUS_LINE",
 ];
 
@@ -93,13 +95,19 @@ impl Installer {
         }
     }
 
-    fn release_lines(self) -> [&'static str; 3] {
+    fn release_lines(self) -> [&'static str; 4] {
         match self {
-            Installer::Sh => ["RELEASE_TAG=", "ANTIGRAVITY_CLI_SHA256=", "CURSOR_SHA256="],
+            Installer::Sh => [
+                "RELEASE_TAG=",
+                "ANTIGRAVITY_CLI_SHA256=",
+                "CURSOR_SHA256=",
+                "CODEX_SHA256=",
+            ],
             Installer::Pwsh => [
                 "$ReleaseTag = ",
                 "$AntigravityCliSha256 = ",
                 "$CursorSha256 = ",
+                "$CodexSha256 = ",
             ],
         }
     }

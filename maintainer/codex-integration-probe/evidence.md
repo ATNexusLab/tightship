@@ -61,3 +61,19 @@ The mappings use the versioned native item definitions.
 [footer-items]:
     https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/tui/src/bottom_pane/status_line_setup.rs
 [title-items]: https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/tui/src/bottom_pane/title_setup.rs
+
+## Tightship package acceptance for #180
+
+On macOS arm64, the POSIX and PowerShell installers both verified and installed the locally
+packaged Tightship 1.4.1 into separate Codex homes with spaces in their paths. The fixture used
+the real macOS binary and stand-ins for the other platform files. Codex CLI 0.174.0 listed
+`tightship@tightship` as enabled at 1.4.1 in both homes.
+
+In each home, the native review showed one user-level `SessionStart` hook. After approval,
+the app server reported the hook as trusted and emitted the start and completion events.
+It listed 26 enabled plugin skills. An explicit invocation of each of the 10 shipped commands
+in each home delivered its canonical instructions and a distinct argument to the loopback
+recording provider. The references matched installed skill names and verifier document paths.
+The CLI skill picker also resolved and submitted `$tightship:audit` with its argument.
+
+The native Windows PowerShell and hook acceptance remains pending a Windows host.

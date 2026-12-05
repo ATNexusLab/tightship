@@ -86,6 +86,7 @@ pub enum Failure {
     OptionsNotBoolean(String),
     OptionsIo(String),
     ManifestInvalid(PathBuf),
+    LocalInstall(String),
     UpdateToolMissing(&'static str),
     UpdateDownloadFailed(String, String),
     UpdateReleaseInvalid(String),
@@ -114,6 +115,9 @@ pub enum Failure {
 impl fmt::Display for Failure {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::LocalInstall(problem) => {
+                write!(formatter, "local plugin installation: {problem}")
+            }
             Self::Usage(problem) => write!(formatter, "{problem}\n\n{}", USAGE),
             Self::VariableNotSet(variable) => write!(
                 formatter,

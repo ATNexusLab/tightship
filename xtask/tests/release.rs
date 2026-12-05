@@ -2,6 +2,7 @@ mod common;
 
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::Read;
 use std::process::Output;
 
 use sha2::{Digest, Sha256};
@@ -19,9 +20,11 @@ const BINARIES: [&str; 4] = [
 fn release_repository(version: &str) -> Repository {
     let antigravity = harness_files("antigravity-cli");
     let cursor = harness_files("cursor");
+    let codex = harness_files("codex");
     let mut files: Vec<(&str, String)> = antigravity
         .iter()
         .chain(cursor.iter())
+        .chain(codex.iter())
         .map(|(path, text)| (path.as_str(), text.clone()))
         .collect();
     files.extend([
@@ -31,7 +34,7 @@ fn release_repository(version: &str) -> Repository {
         ),
         (
             "content/commands/epic.md",
-            "+++\nname = \"epic\"\ndescription = \"A piece\"\n+++\nOpen the epic.\n".to_owned(),
+            "+++\nname = \"epic\"\ndescription = \"A piece\"\n+++\nOpen the epic. Run `tightship docs check`.\n".to_owned(),
         ),
     ]);
     let repository = Repository::with(&files);
@@ -300,6 +303,50 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
             .is_none()
     );
 
+    let codex_bytes = fs::read(repository.path("dist/tightship-codex.zip")).expect("the codex zip");
+    let codex_sha256: String = Sha256::digest(&codex_bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    let mut codex_archive =
+        ZipArchive::new(std::io::Cursor::new(codex_bytes)).expect("a readable zip");
+    for entry in BINARIES {
+        let binary = codex_archive
+            .by_name(&format!("bin/{entry}"))
+            .expect("a platform binary");
+        assert_eq!(binary.unix_mode().expect("a unix mode") & 0o777, 0o755);
+    }
+    for entry in [
+        ".codex-plugin/plugin.json",
+        "skills/epic/SKILL.md",
+        "local-install.json",
+    ] {
+        assert!(codex_archive.by_name(entry).is_ok(), "{entry}");
+    }
+    let mut command = String::new();
+    codex_archive
+        .by_name("skills/epic/SKILL.md")
+        .expect("the command skill")
+        .read_to_string(&mut command)
+        .expect("skill body");
+    assert!(command.contains("Run `tightship docs check`"));
+    assert!(command.contains("`../../bin/tightship`"));
+    assert!(command.contains("`../../bin/tightship.cmd`"));
+    assert!(codex_archive.by_name("hooks/hooks.json").is_err());
+    assert!(
+        codex_archive
+            .by_name(".agents/plugins/marketplace.json")
+            .is_err()
+    );
+    for (installer, assignment) in [
+        ("install.sh", "CODEX_SHA256="),
+        ("install.ps1", "$CodexSha256 = "),
+    ] {
+        let contents =
+            fs::read_to_string(repository.path(&format!("dist/{installer}"))).expect("installer");
+        assert!(contents.contains(&format!("{assignment}\"{codex_sha256}\"")));
+    }
+
     let latest_text = fs::read_to_string(repository.path("dist/latest.json")).expect("latest.json");
     let latest: serde_json::Value = serde_json::from_str(&latest_text).expect("valid JSON");
     assert_eq!(
@@ -311,6 +358,7 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
                 "claude-code": { "archive": "tightship-claude-code.zip", "sha256": sha256 },
                 "antigravity-cli": { "archive": "tightship-antigravity-cli.zip", "sha256": agy_sha256 },
                 "cursor": { "archive": "tightship-cursor.zip", "sha256": cursor_sha256 },
+                "codex": { "archive": "tightship-codex.zip", "sha256": codex_sha256 },
             },
         })
     );
