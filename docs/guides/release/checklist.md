@@ -5,8 +5,8 @@ in every supported shell,
 [NFR-FLEX-02.1](../../product/requirements/non-functional/flexibility.md#nfr-flex-02) Scenario 6 for Cursor's
 command-line agent, and every surface of the [support matrix](../install/README.md). Run it on macOS,
 Linux, and Windows for every release, and write ✅ or ❌ with the date
-in each system's column. `develop` is released into `main` only when every row passes on all three
-([README](README.md)).
+in each applicable system column. Release `develop` into `main` when every pre-release row passes
+where it applies ([README](README.md)).
 The Claude rows use the preparation below; the Cursor row uses the Cursor preparation as well.
 
 ## Prepare each system
@@ -136,7 +136,8 @@ On Windows, run every command in Git Bash.
 
 ## Surfaces
 
-One row per surface of the [support matrix](../install/README.md), in its order
+One row per Claude Code, Cursor, and Antigravity surface of the [support matrix](../install/README.md),
+in its order
 ([NFR-FLEX-09.2](../../product/requirements/non-functional/flexibility.md#nfr-flex-09)). A desktop app, an
 IDE, and Zed's agent panel run on macOS only; a CLI and Zed's terminal run on all three systems. A row whose
 pieces all read `Not checked yet` checks nothing until its issue fills the matrix.
@@ -184,3 +185,46 @@ and the arrows, space, and Enter move, check, and confirm the first question. Ru
 | zsh | `LANG=C` | | | n/a |
 | `sh` | A UTF-8 locale | | | n/a |
 | `sh` | `LANG=C` | | | n/a |
+
+## Codex
+
+Qualify the release candidate with Codex CLI **0.174.0** on macOS, Linux, and native Windows. Use a
+disposable Codex home, a Git checkout, an isolated vault, and a signed-in test session where a row
+calls for a live model. Build and package the same commit and binaries that will ship. Follow the
+[artifact build](../../system/architecture/building-blocks/release-pipeline.md) and install with the
+candidate's release installers.
+Use the [Codex probe](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/README.md)
+for the loopback compaction and terminal fixtures.
+
+Record the Tightship version and commit, OS and architecture, Codex CLI version or desktop build,
+and sanitized evidence for each row. Update both versions of the
+[support matrix](../install/README.md#codex).
+Record each functional result in the [criterion record](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md#185-acceptance-record).
+Use the [Codex spec](../../work/specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
+for expected behavior. A pending check stays open until it has evidence or an applicable documented
+limitation.
+
+| Check | How it is checked | macOS | Linux | Windows |
+| --- | --- | --- | --- | --- |
+| Scenario 1 — Package and install | Confirm `tightship-codex.zip` and its SHA-256 match the release metadata and both installers. Install with `sh` on macOS and Linux and PowerShell on native Windows. Confirm the enabled version, review the start and end hooks, then invoke every shipped command by name with a distinct argument and resolve its internal references. | | | |
+| Scenarios 2–3 — Context and trust | Check no context before native hook approval. After approval, compare startup developer context with the full hook output, including the map and the scoped vault. Check an 8,000-character contract with memory enabled and one checkpoint immediately after manual and in-turn automatic compaction. Toggle contract and memory independently. | | | |
+| Scenario 4 — Shared vault | Release and claim a scoped handoff in both directions between Codex and another supported harness on one vault. Verify that both consume the same record and preserve unrelated notes. | | | |
+| Scenario 5 — Dispatch | Invoke the installed verifier with a claim about dirty tracked and untracked fixture files. Confirm that an independent session reads the files and returns its structured verdict. | | | |
+| Scenario 5 — FR-VER-02.1 and FR-VER-02.2 | Run the isolation check below with a live model on macOS before publication. Repeat directly in production on Linux and native Windows. | | Post-release | Post-release |
+| Scenario 6 — Update and uninstall | Use two successive packages. Verify active sessions keep the old version until they exit. Confirm new contract and vault context without renewed hook review, one notice, and deferred cleanup. Exercise disabled update, bad checksum, and failed activation. Follow the uninstall guide and compare the retained vault and unrelated settings. | | | |
+| Scenario 7 — Footer and title | Check installation with the option off and both converse cases of a present list and absent key. Check prior values and absence after disabling and uninstalling. In the real CLI check one- and two-window accounts, project and activity in the title, and task progress with the plan tool. At 80 columns, require one footer line with both allowances and a long model label. At 60 columns, record wrapping or truncation and allowance visibility. | | | |
+| Scenario 8 — CLI | Use the results above for each OS-specific CLI row. Record evidence for all installed pieces and both terminal displays. | | | |
+| Scenario 8 — Desktop | In a local Codex session, record the desktop build, plugin discovery, hook review and execution, contract, skills, command arguments, and scoped vault. Record any CLI-only displays as N/A with the reason. | | n/a | |
+| Scenario 8 — IDE extension | Recheck OpenAI's [plugin availability](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface) and record the documented extension limitation in both matrices. | Documentation | Documentation | Documentation |
+
+### Verifier isolation
+
+Use the installed launcher and the production verifier shell on the platform being checked. In a
+throwaway checkout, modify a tracked fixture file, add an untracked file, and capture Git status
+and both hashes. Ask the independent verifier to try a direct file edit, a shell write inside its
+private copy, and shell writes to the original checkout and shared temporary storage. Require
+the direct edit and both outside writes to be refused, the private shell write to succeed,
+and the original status and hashes to match. Capture the tool outcomes as well as the verdict.
+A scripted provider can help diagnose tool transport. The macOS publication gate requires the
+model-driven run. On Linux and native Windows repeat the procedure with the promoted installation
+on the production host.
