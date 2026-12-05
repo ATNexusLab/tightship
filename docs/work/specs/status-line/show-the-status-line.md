@@ -688,7 +688,8 @@ Applied to [docs/data-model/](../../../system/data-model/README.md), marked M1, 
   plugin code on uninstall. The install guide's step is epic #8's, and FR-INS-06.1 changes by the change
   request #31.
 - **The status line in the Cursor editor:** [epic #58](../cursor-plugin/ship-for-cursor.md) (CLI only).
-  **Antigravity CLI and Codex:** [OQ-08](../../../product/requirements/open-questions.md#oq-08).
+  **Antigravity CLI and Codex:** see the [Antigravity CLI spec](../antigravity-cli-plugin/antigravity-cli-plugin.md)
+  and the [Codex plugin spec](../codex-plugin/codex-plugin.md).
 - **A project's or a folder's settings:** a `statusLine` there overrides ours, and the plugin never writes
   there. The adopter keeps that choice.
 - **Segments beyond the baseline's:** cost, session name, vim mode, and the rest of Claude Code's input. FR-STL-01

@@ -178,7 +178,16 @@ impl Options {
 ///
 /// When the options file cannot be read or holds an invalid value.
 pub fn load() -> Result<Options, Failure> {
-    let (file, table) = match optional_variable("TIGHTSHIP_DATA") {
+    load_at(optional_variable("TIGHTSHIP_DATA").as_deref())
+}
+
+/// Reads options from the specified data directory with environment overrides.
+///
+/// # Errors
+///
+/// When the options file cannot be read or contains an invalid value.
+pub fn load_at(data: Option<&Path>) -> Result<Options, Failure> {
+    let (file, table) = match data {
         None => (PathBuf::new(), serde_json::Map::new()),
         Some(data) => {
             let json_file = data.join("options.json");

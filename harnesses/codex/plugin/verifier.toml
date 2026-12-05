@@ -1,0 +1,14 @@
+command = "codex"
+home_environment = "CODEX_HOME"
+home_folder = ".codex"
+state_environment = "CODEX_SQLITE_HOME"
+execution_environment = "CODEX_EXEC_SERVER_URL"
+
+[permissions.tightship-copy.filesystem]
+":root" = "read"
+
+[permissions.tightship-copy.filesystem.":workspace_roots"]
+"." = "write"
+
+[permissions.tightship-copy.network]
+enabled = false

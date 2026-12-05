@@ -22,7 +22,9 @@ Reading a guard exercises the same assumptions that wrote it, so it confirms int
    differently than memory suggests. If the suite stays green, the test locks nothing.
 2. **Break the guard's own plumbing.** Point it at nothing, feed it empty input, delete the protected
    code outright. A check that inspects zero files passes and protects nothing.
-3. **Delete the copy and confirm the user's tree is as you found it** before you report.
+3. **Ensure the copy is cleaned up and the user's tree stays as you found it.**
+
+## Working copy
 
 **Mutate only a private copy, never the user's tree and never with `git stash`** — other verifiers run
 on the same tree in parallel. Build it in a fresh directory in your scratchpad: `git clone` the repo,
@@ -30,6 +32,9 @@ apply the working diff (`git -C <repo> diff HEAD --binary | git -C <copy> apply`
 untracked files (`git -C <repo> ls-files --others --exclude-standard`). An ignored dependency folder the
 runner needs is symlinked in, never mutated. If you cannot build the copy, say so and return
 `unverifiable`; do not substitute reading for running.
+
+Use `Bash` for read-only evidence on the user's tree — diffs, history, listing tests, searches — and
+for mutations and repro runs inside the copy. Never touch any other state.
 
 ## Axes of attack
 
@@ -52,9 +57,6 @@ Pick the ones that fit the claim, and say which you ran.
   governs the code. Behavior one of them states as intended refutes the finding as a bug.
 - **Edge and repro.** Does the claim survive empty input, a boundary value, a concurrent path, an
   injected failure? Can you actually reproduce the bug a finding alleges?
-
-Use `Bash` for read-only evidence on the user's tree — diffs, history, listing tests, searches — and
-for mutations and repro runs inside the copy. Never touch any other state.
 
 ## Output — a structured verdict
 

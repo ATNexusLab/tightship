@@ -44,6 +44,37 @@ there comes from a session in use, and a cell not checked yet links the issue th
 Web surfaces are not supported: claude.ai, claude.ai/code, Cursor's Cloud Agents, and Antigravity's Remote
 Agents. tightship works on a checkout on your machine.
 
+## Codex
+
+The [Codex installer](codex/README.md) registers the local marketplace and the user hooks. The
+CLI results use Codex CLI **0.174.0**. Desktop rows are for local Codex sessions.
+
+| Surface | Install | Contract | Skills | Commands | Hooks | Vault | CLI footer | Terminal title |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CLI on macOS | Installer | Observed | Observed | Observed | Observed | Observed | Observed | Observed¹ |
+| CLI on Linux | Installer observed² | Observed² | Handoff observed² | Handoff observed² | Startup observed² | Observed² | Configured² | Configured² |
+| CLI on native Windows | PowerShell installer | Pending² | Pending² | Pending² | Pending² | Pending² | Pending² | Pending² |
+| Desktop app on macOS | Local Codex install pending verification | Pending³ | Pending³ | Pending³ | Pending³ | Pending³ | N/A⁴ | N/A⁴ |
+| Desktop app on Windows | Local Codex install pending verification | Pending³ | Pending³ | Pending³ | Pending³ | Pending³ | N/A⁴ | N/A⁴ |
+| IDE extension | Native plugins unavailable⁵ | Unavailable⁵ | Unavailable⁵ | Unavailable⁵ | Unavailable⁵ | Unavailable⁵ | N/A⁴ | N/A⁴ |
+
+1. The macOS CLI showed the project and activity spinner. Task-progress rendering still needs a
+   session that exposes the plan tool. With two allowance windows at 80 columns, the footer fit on
+   one line. At 60 columns, the model label wrapped and both allowances remained readable.
+   [Codex qualification evidence](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md)
+2. A Debian arm64 container verified Linux install and removal, both native settings, and a CLI
+   session using a loopback recorder. The session delivered the contract, map, and pinned vault
+   note index and resolved the handoff command skill with its argument. The other commands,
+   compaction, and both displays still need candidate checks. Windows needs a native host for
+   its candidate checks. Verify isolation directly in production on both platforms.
+3. Qualification needs a desktop build and a live local session on each OS. Record the build
+   separately from the CLI version.
+4. Tightship sets two terminal UI keys in the Codex CLI. The app and extension do not present
+   that CLI footer or terminal title.
+5. OpenAI documents that the IDE extension does not support plugins. The cells cover the
+   Tightship package, including its installed hooks and vault integration.
+   [Codex plugin availability](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface)
+
 ## Windows and Smart App Control
 
 `tightship.exe` has no code signature yet, and Smart App Control in Windows 11 blocks unsigned programs.
@@ -52,4 +83,4 @@ While it is on, the hooks and the status line do nothing: since 1.4.1 they end q
 Windows Security → App & browser control → Smart App Control settings.
 
 Install guides: [Claude Code](claude-code/README.md) · [Cursor](cursor/README.md) ·
-[Antigravity CLI](antigravity-cli/README.md).
+[Antigravity CLI](antigravity-cli/README.md) · [Codex](codex/README.md).

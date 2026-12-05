@@ -3,12 +3,14 @@
 mod docs;
 mod failure;
 mod hook;
+mod install;
 mod options;
 mod project;
 mod status;
 mod system;
 mod update;
 mod vault;
+mod verifier;
 
 use std::panic;
 use std::path::PathBuf;
@@ -39,6 +41,23 @@ enum Area {
     #[command(subcommand)]
     Docs(DocsCommand),
     Update,
+    Verifier,
+    #[command(hide = true)]
+    VerifierShell {
+        provider: PathBuf,
+        copy: PathBuf,
+        home: PathBuf,
+    },
+    #[command(hide = true)]
+    VerifierProbe {
+        inside: PathBuf,
+        outside: PathBuf,
+    },
+    #[command(hide = true)]
+    InstallLocal(install::Arguments),
+    UninstallLocal {
+        home: PathBuf,
+    },
 }
 
 #[derive(Subcommand)]
@@ -56,11 +75,20 @@ enum HookCommand {
     Export,
     Checkpoint,
     StatusLine,
-    ContractPart { file: String },
+    ContractPart {
+        file: String,
+    },
     Map,
     Clean,
     Update,
     MarketplaceAutoUpdate,
+    DispatchInstalled,
+    InstalledSession,
+    #[command(hide = true)]
+    InstalledContext {
+        #[arg(long)]
+        notice: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -128,10 +156,27 @@ fn main() -> ExitCode {
         Area::Hook(HookCommand::Map) => hook::map::run(),
         Area::Hook(HookCommand::Clean) => hook::clean::run(),
         Area::Hook(HookCommand::Update) => hook::update::run(),
+        Area::Hook(HookCommand::DispatchInstalled) => install::dispatch(),
+        Area::Hook(HookCommand::InstalledSession) => install::session(),
+        Area::Hook(HookCommand::InstalledContext { notice }) => install::context(notice.as_deref()),
         Area::Hook(HookCommand::MarketplaceAutoUpdate) => hook::marketplace_auto_update::run(),
         Area::Docs(DocsCommand::Check) => docs::check::run(),
         Area::Docs(DocsCommand::Affected { base }) => docs::affected::run(base.as_deref()),
         Area::Update => update::run(),
+        Area::Verifier => {
+            verifier::run();
+            Ok(())
+        }
+        Area::VerifierShell {
+            provider,
+            copy,
+            home,
+        } => verifier::serve(&provider, &copy, &home).map_err(Failure::Verifier),
+        Area::VerifierProbe { inside, outside } => {
+            verifier::probe(&inside, &outside).map_err(Failure::Verifier)
+        }
+        Area::InstallLocal(arguments) => install::run(&arguments),
+        Area::UninstallLocal { home } => install::uninstall(&home),
         Area::StatusLine(StatusLineCommand::Render) => status::render::run(),
         Area::Options(OptionsCommand::Set { name, value }) => options::set(&name, &value),
         Area::Options(OptionsCommand::List) => options::list(),

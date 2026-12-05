@@ -1,6 +1,7 @@
 //! The `tightship` binaries a plugin ships: compiled for this machine, or copied from a release build.
 
 use std::env;
+use std::fs::{self, File, OpenOptions};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -19,6 +20,7 @@ pub const PLATFORMS: [(&str, &str); 4] = [
 pub struct Binary {
     pub platform: &'static str,
     pub path: PathBuf,
+    _build_lock: Option<File>,
 }
 
 /// The platform folder of the machine running the build.
@@ -48,6 +50,15 @@ pub fn compile(platform: &'static str) -> io::Result<Binary> {
         .parent()
         .ok_or_else(|| io::Error::other("xtask/ has no parent folder"))?;
     let target = workspace.join("target").join("tightship");
+    fs::create_dir_all(&target)?;
+    let build_lock = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(target.join("tightship-build.lock"))?;
+    // Cargo can replace the executable after it releases its own lock.
+    build_lock.lock()?;
     let mut remaps = Vec::new();
     if let Some(home) = env::home_dir() {
         remaps.push(format!("--remap-path-prefix={}=~", home.display()));
@@ -68,6 +79,7 @@ pub fn compile(platform: &'static str) -> io::Result<Binary> {
     Ok(Binary {
         platform,
         path: target.join("release").join(file_name),
+        _build_lock: Some(build_lock),
     })
 }
 
@@ -90,6 +102,7 @@ pub fn prebuilt(folder: &Path) -> Vec<Binary> {
         .map(|(platform, file_name)| Binary {
             platform,
             path: folder.join(platform).join(file_name),
+            _build_lock: None,
         })
         .collect()
 }

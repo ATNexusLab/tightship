@@ -28,7 +28,7 @@ fn scenario_11_installer_rejects_unknown_harness() {
         assert_installer_fails_with(
             installer,
             &output,
-            "error: unknown harness unknown-harness; expected antigravity-cli, claude-code, cursor, or all",
+            "error: unknown harness unknown-harness; expected antigravity-cli, claude-code, codex, cursor, or all",
         );
     }
 }

@@ -533,7 +533,7 @@ N/A — the contract holds no data of the adopter, and the options it reads keep
 - **The contract in subagents:** a `SessionStart` hook reaches the main session only. The verifier works from
   its own instructions, and the baseline's subagent read nothing more than them.
 - **The contract in Cursor:** [epic #58](../cursor-plugin/ship-for-cursor.md). **Antigravity CLI and Codex:**
-  M3 to M4, each against its own limit ([OQ-06](../../../product/requirements/open-questions.md#oq-06)).
+  M3 to M4, each against its own limit ([Codex plugin spec](../codex-plugin/codex-plugin.md)).
 - **Changes to the baseline after `1f41699`:** the baseline is fixed by the SRS; a new rule goes through
   change control.
 

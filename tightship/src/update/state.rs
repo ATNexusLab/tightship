@@ -115,8 +115,14 @@ pub fn write(data: &Path, state: &State) -> Result<(), Failure> {
     let path = data.join(STATE);
     let text = pretty_json(&fields)
         .map_err(|error| Failure::UpdateStateUnwritable(path.clone(), error))?;
+    use std::io::Write as _;
     fs::create_dir_all(data)
-        .and_then(|()| fs::write(&path, text))
+        .and_then(|()| {
+            let mut temporary = tempfile::NamedTempFile::new_in(data)?;
+            temporary.write_all(text.as_bytes())?;
+            temporary.persist(&path).map_err(|error| error.error)?;
+            Ok(())
+        })
         .map_err(|error| Failure::UpdateStateUnwritable(path, error))
 }
 
@@ -136,12 +142,23 @@ impl Drop for Lock {
 ///
 /// When the lock file cannot be created or removed.
 pub fn lock(data: &Path) -> Result<Option<Lock>, Failure> {
+    fs::create_dir_all(data)
+        .map_err(|error| Failure::UpdateStateUnwritable(data.join(LOCK), error))?;
+    lock_existing(data)
+}
+
+/// Takes the update lock without creating a data directory that has been removed.
+///
+/// # Errors
+///
+/// When the lock cannot be created or recovered.
+pub fn lock_existing(data: &Path) -> Result<Option<Lock>, Failure> {
     let path = data.join(LOCK);
     let unwritable = |error| Failure::UpdateStateUnwritable(path.clone(), error);
-    fs::create_dir_all(data).map_err(unwritable)?;
     for _ in 0..2 {
         match OpenOptions::new().write(true).create_new(true).open(&path) {
             Ok(_) => return Ok(Some(Lock(path))),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
             Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
                 let abandoned = fs::metadata(&path)
                     .and_then(|metadata| metadata.modified())

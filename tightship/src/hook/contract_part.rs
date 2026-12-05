@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::failure::Failure;
+use crate::options::Options;
 
 /// Prints the contract file, unless the contract or the file's own option is off.
 ///
@@ -12,19 +13,30 @@ use crate::failure::Failure;
 /// When the name is not a plain file name, the file is missing or unreadable, or the options are invalid.
 pub fn run(file: &str) -> Result<(), Failure> {
     let options = crate::options::load()?;
+    let root = || crate::system::env::variable("TIGHTSHIP_ROOT");
+    super::emit(&text(&options, root, file)?)
+}
+
+/// Reads one enabled contract part for an assembled hook response.
+///
+/// # Errors
+///
+/// When the options, release root, or contract file are invalid.
+pub(super) fn text(
+    options: &Options,
+    root: impl FnOnce() -> Result<PathBuf, Failure>,
+    file: &str,
+) -> Result<String, Failure> {
     if !options.contract {
-        return Ok(());
+        return Ok(String::new());
     }
     if let Some(gate) = gate_for_file(file)
         && !options.is_enabled(&gate)?
     {
-        return Ok(());
+        return Ok(String::new());
     }
-    let root = crate::system::env::variable("TIGHTSHIP_ROOT")?;
-    let path = contract_file(&root, file)?;
-    let text =
-        fs::read_to_string(&path).map_err(|error| Failure::ContractPartUnreadable(path, error))?;
-    super::emit(&text)
+    let path = contract_file(&root()?, file)?;
+    fs::read_to_string(&path).map_err(|error| Failure::ContractPartUnreadable(path, error))
 }
 
 fn gate_for_file(file: &str) -> Option<String> {

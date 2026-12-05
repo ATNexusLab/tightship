@@ -76,11 +76,16 @@ pub fn run() -> Result<(), Failure> {
     let Ok(folder) = env::current_dir() else {
         return Ok(());
     };
-    let paths = match tracked(&folder) {
+    super::emit(&text(&folder))
+}
+
+/// Renders the codebase map of the given working folder.
+pub(super) fn text(folder: &Path) -> String {
+    let paths = match tracked(folder) {
         Some(paths) if !paths.is_empty() => paths,
         _ => {
             let mut paths = Vec::new();
-            walk(&folder, "", 0, &mut paths);
+            walk(folder, "", 0, &mut paths);
             paths
         }
     };
@@ -92,7 +97,7 @@ pub fn run() -> Result<(), Failure> {
             (!names.is_empty()).then_some((path, names))
         })
         .collect();
-    super::emit(&render(&files))
+    render(&files)
 }
 
 fn tracked(folder: &Path) -> Option<Vec<String>> {

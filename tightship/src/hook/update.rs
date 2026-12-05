@@ -1,6 +1,7 @@
 //! The update hook: shows the notice of the last update and starts the next check in the background.
 
 use std::env;
+use std::path::Path;
 use std::process::{Command, Stdio};
 
 use crate::failure::Failure;
@@ -22,9 +23,18 @@ pub fn run() -> Result<(), Failure> {
         return Ok(());
     }
     let binary = env::current_exe().map_err(Failure::UpdateStartFailed)?;
-    let mut command = Command::new(binary);
+    spawn(Command::new(binary), &data)
+}
+
+/// Starts an updater in the background with the shared data path.
+///
+/// # Errors
+///
+/// When the child process cannot start.
+pub fn spawn(mut command: Command, data: &Path) -> Result<(), Failure> {
     command
         .arg("update")
+        .env("TIGHTSHIP_DATA", data)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null());

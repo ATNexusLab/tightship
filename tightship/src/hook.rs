@@ -6,6 +6,7 @@ pub mod contract_part;
 pub mod export;
 pub mod map;
 pub mod marketplace_auto_update;
+pub mod session;
 pub mod settings;
 pub mod start;
 pub mod status_line;
