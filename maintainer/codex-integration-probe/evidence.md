@@ -77,3 +77,28 @@ recording provider. The references matched installed skill names and verifier do
 The CLI skill picker also resolved and submitted `$tightship:audit` with its argument.
 
 The native Windows PowerShell and hook acceptance remains pending a Windows host.
+
+## Tightship package acceptance for #181
+
+Verified with Codex CLI 0.174.0 on macOS 27.2.1 (arm64), using the installed package and the loopback
+recording provider. The startup developer message matched the 17,067-byte hook response byte for
+byte, including the full rendered contract, the project map, and its pinned notes. The first request
+after manual compaction and the immediate continuation after in-turn automatic compaction matched the
+9,385-byte response, including exactly one checkpoint. Both compaction paths passed with local
+compaction and Responses compaction v2.
+
+All four contract and memory combinations behaved as configured on startup and after manual and
+automatic compaction. Pending hook approval contributed no context. A vault with a file in place of
+its `notes/` directory left the contract and map intact and the turn completed.
+
+A reinstall reconciled the pre-context hook in place and preserved a neighboring user hook. Codex
+marked the Tightship handler modified when the context limit changed. After approval, reinstalling
+with the same declaration preserved its approval hash.
+
+An explicit invocation of each installed skill delivered its instructions to the recorder.
+The contract launcher printed each enabled part byte for byte, with no text for disabled parts.
+The handoff skill supplied the effective memory check and the release argument. Through the installed
+Codex launcher and the built Antigravity CLI launcher, release and claim worked in both directions
+on one fixture vault. Each claim returned the same scoped record and removed it locally and from the
+fixture remote after sync. The unrelated scope and the vault state during the disabled-option check
+were preserved.

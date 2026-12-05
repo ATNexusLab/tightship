@@ -11,6 +11,10 @@ use crate::build::render;
 use crate::build::render::binary::Binary;
 use crate::build::render::contract::Part;
 
+const LAUNCHER: &str = "Use the absolute path to `../../bin/tightship` on macOS or Linux, or \
+     `../../bin/tightship.cmd` on Windows, relative to this skill file. Quote the launcher path and \
+     keep the command's working directory.";
+
 /// Renders a Codex plugin into staging and returns its path and file count.
 ///
 /// # Errors
@@ -33,6 +37,7 @@ pub fn render(
         "license": plugin.license,
         "skills": "./skills/",
     }))?;
+    let contract_parts: Vec<&str> = parts.iter().map(|part| part.file.as_str()).collect();
     let installation = render::pretty_json(&json!({
         "command": harness.install.command,
         "home_environment": "CODEX_HOME",
@@ -47,14 +52,19 @@ pub fn render(
         },
         "hooks_file": "hooks.json",
         "session_start": {
-            "hooks": [{ "type": "command", "command": "" }],
+            "hooks": [{ "type": "command", "command": "", "additionalContextLimit": 0 }],
         },
+        "contract_parts": contract_parts,
     }))?;
+    let mut extra = vec![("local-install.json".to_owned(), installation)];
+    if !parts.is_empty() {
+        extra.push(("skills/contract/SKILL.md".to_owned(), contract_skill(parts)));
+    }
     let layout = render::Layout {
         manifest,
         commands_as_files: false,
         document,
-        extra: vec![("local-install.json".to_owned(), installation)],
+        extra,
     };
     render::assemble(root, harness, content, parts, binaries, layout)
 }
@@ -62,11 +72,29 @@ pub fn render(
 fn document(piece: &Piece, harness: &Harness) -> io::Result<String> {
     let mut document = render::document(piece, harness, &[])?;
     if piece.kind != Kind::Agent && piece.body.contains("`tightship ") {
+        document.push_str(&format!(
+            "\nWhen running a `tightship` command from these instructions, resolve the installed launcher.\n{LAUNCHER}\n"
+        ));
+    }
+    if piece.kind == Kind::Command && piece.name == "handoff" {
         document.push_str(
-            "\nWhen running a `tightship` command from these instructions, use the absolute path to \
-             `../../bin/tightship` on macOS or Linux, or `../../bin/tightship.cmd` on Windows, \
-             relative to this skill file. Quote the launcher path and keep the command's working directory.\n",
+            "\nBefore running any handoff or sync step, run `tightship options disabled memory` through \
+             the installed launcher. If it writes a diagnostic to stderr, show it and stop. Exit 0 means \
+             memory is off. Follow the memory-off instruction above. Exit 1 means memory is on. \
+             For any other exit code, report the failure and stop.\n",
         );
     }
     Ok(document)
+}
+
+fn contract_skill(parts: &[Part]) -> String {
+    let commands = parts
+        .iter()
+        .map(|part| format!("- `tightship hook contract-part {}`\n", part.file))
+        .collect::<String>();
+    format!(
+        "---\nname: contract\ndescription: Reload the enabled Tightship working contract on request.\n---\n\n\
+         Run these commands in order and follow the contract text they return. Empty output means the \
+         corresponding text is disabled.\n{LAUNCHER}\n\n{commands}"
+    )
 }

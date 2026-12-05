@@ -65,11 +65,13 @@ pub enum Failure {
     SyncGitFailed(PathBuf, &'static str, String),
     RulesBlockBroken,
     HookInputNoProject(String),
+    HookSessionInputInvalid(String),
     HookOutputUnreadable(PathBuf, io::Error),
     HookOutputInvalid(PathBuf),
     ContractPartNameInvalid(String),
     ContractPartMissing(PathBuf),
     ContractPartUnreadable(PathBuf, io::Error),
+    ContractIndexInvalid(PathBuf, serde_json::Error),
     StatusInputInvalid(String),
     SettingsUnreadable(PathBuf, io::Error),
     SettingsInvalid(PathBuf),
@@ -236,6 +238,9 @@ impl fmt::Display for Failure {
                 formatter,
                 "the hook's input on stdin names no project folder at {pointer}"
             ),
+            Self::HookSessionInputInvalid(detail) => {
+                write!(formatter, "invalid session hook input: {detail}")
+            }
             Self::HookOutputUnreadable(path, error) => {
                 write!(formatter, "cannot read {}: {error}", path.display())
             }
@@ -255,6 +260,13 @@ impl fmt::Display for Failure {
                 "cannot read contract part {}: {error}",
                 path.display()
             ),
+            Self::ContractIndexInvalid(path, error) => {
+                write!(
+                    formatter,
+                    "cannot read the contract index in {}: {error}",
+                    path.display()
+                )
+            }
             Self::StatusInputInvalid(message) => write!(
                 formatter,
                 "the status line input is not a JSON object: {message}"

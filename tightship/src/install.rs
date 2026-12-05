@@ -337,11 +337,11 @@ pub fn dispatch() -> Result<(), Failure> {
     Ok(())
 }
 
-/// Validates the launcher's release and data paths for the session handler.
+/// Validates the installed release and handles its session event.
 ///
 /// # Errors
 ///
-/// When a path is missing or the release is outside the installation store.
+/// When the release path or the session input is invalid, or options cannot be loaded.
 pub fn session() -> Result<(), Failure> {
     let release = crate::system::env::variable("TIGHTSHIP_ROOT")?;
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
@@ -352,7 +352,7 @@ pub fn session() -> Result<(), Failure> {
     if release != release_root(&data, version)? {
         return Err(at(&release, "session handler is outside the release store"));
     }
-    Ok(())
+    crate::hook::session::run(&release)
 }
 
 fn required_text<'a>(value: &'a Value, key: &str) -> Result<&'a str, Failure> {
@@ -472,14 +472,18 @@ fn prepare_hook(
         .or_insert_with(|| json!([]))
         .as_array_mut()
         .ok_or_else(|| at(file, "expected a SessionStart array"))?;
-    let already_registered = groups.iter().any(|group| {
-        group["hooks"]
-            .as_array()
-            .is_some_and(|hooks| hooks.iter().any(|hook| hook["command"] == command))
-    });
-    if !already_registered {
-        groups.push(group.clone());
+    if let Some(handler) = groups
+        .iter_mut()
+        .filter_map(|group| group["hooks"].as_array_mut())
+        .flatten()
+        .find(|hook| hook["type"] == "command" && hook["command"] == command)
+    {
+        if let Some(limit) = group["hooks"][0].get("additionalContextLimit") {
+            handler["additionalContextLimit"] = limit.clone();
+        }
+        return Ok(());
     }
+    groups.push(group.clone());
     Ok(())
 }
 

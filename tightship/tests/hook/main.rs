@@ -13,6 +13,7 @@ use common::{Sandbox, assert_succeeds, note, project, run, stderr_of, stdout_of,
 mod checkpoint;
 mod contract_part;
 mod map;
+mod session;
 mod start;
 
 fn hook(sandbox: &Sandbox, subcommand: &str, working_directory: &Path) -> Command {

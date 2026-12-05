@@ -135,6 +135,14 @@ fn a_missing_binary_fails_and_leaves_no_plugin() {
 #[test]
 fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
     let repository = release_repository("1.0.0");
+    repository.write(
+        "content/contract.md",
+        "# Global Working Contract\n\nKeep the working contract in context.\n",
+    );
+    repository.write(
+        "content/commands/handoff.md",
+        "+++\nname = \"handoff\"\ndescription = \"Pass work between sessions\"\n+++\n\nRun `tightship vault handoff claim`.\n",
+    );
     assert_succeeds(&run(&repository, &["build", "--binaries", "binaries"]));
     repository.write("dist/.package.tmp/stray.txt", "left by a killed run\n");
 
@@ -318,10 +326,24 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
     }
     for entry in [
         ".codex-plugin/plugin.json",
+        "skills/contract/SKILL.md",
         "skills/epic/SKILL.md",
         "local-install.json",
     ] {
         assert!(codex_archive.by_name(entry).is_ok(), "{entry}");
+    }
+    for (file, instruction) in [
+        ("contract", "hook contract-part part-1.md"),
+        ("handoff", "options disabled memory"),
+    ] {
+        let mut skill = String::new();
+        codex_archive
+            .by_name(&format!("skills/{file}/SKILL.md"))
+            .expect("the native skill")
+            .read_to_string(&mut skill)
+            .expect("the skill text");
+        assert!(skill.contains(instruction), "{skill}");
+        assert!(skill.contains("../../bin/tightship"), "{skill}");
     }
     let mut command = String::new();
     codex_archive

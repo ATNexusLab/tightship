@@ -2,6 +2,7 @@
 covers:
   - content/contract.md
   - tightship/src/hook/contract_part.rs
+  - tightship/src/hook/session.rs
   - xtask/src/build/harnesses/**
 ---
 
@@ -47,9 +48,21 @@ wrapped in `{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}`. Becaus
 
 | Contract | Memory | The context holds |
 | --- | --- | --- |
-| On | On | Every part and the memory section |
-| On | Off | Every part, none of which names the vault |
-| Off | Any | Nothing from the contract |
+| On | On | Every contract part and the memory section |
+| On | Off | Every ungated contract part |
+| Off | Any | No contract text |
+
+## How it reaches a Codex session (M4, #142)
+
+The user-level `SessionStart` hook launches the active installed release. On startup and clear,
+Tightship assembles the enabled contract parts, the map, and the scoped vault context in that order.
+On compaction, it loads the enabled contract parts and adds one checkpoint when memory is on and a
+vault path is configured. Resume and fork rely on the context they inherit.
+
+The hook returns one `additionalContext` response. Its declaration sets `additionalContextLimit` to
+zero so Codex can pass the entire payload within Tightship's own limits. Codex owns approval. An
+error reading the vault leaves any available contract and map in the response. For manual recovery,
+`$tightship:contract` reads the enabled contract parts through the installed launcher.
 
 Every rule and error message: the [epic #4 spec](../../../work/specs/contract/load-the-contract.md) and the
 [epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

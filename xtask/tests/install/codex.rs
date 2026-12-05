@@ -65,7 +65,7 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         assert_exit(installer, &env.run_script(installer, &released, &first), 0);
         let active = codex_home.join("tightship/active-version");
         let original_hooks = fs::read_to_string(&hooks_file).expect("hook file");
-        let hooks: serde_json::Value = serde_json::from_str(&original_hooks).expect("JSON");
+        let mut hooks: serde_json::Value = serde_json::from_str(&original_hooks).expect("JSON");
         let groups = hooks["hooks"]["SessionStart"]
             .as_array()
             .expect("hook groups");
@@ -77,8 +77,19 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         assert!(
             command.contains("home with spaces") && command.ends_with(" hook dispatch-installed")
         );
+        assert_eq!(groups[1]["hooks"][0]["additionalContextLimit"], 0);
         assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
 
+        hooks["hooks"]["SessionStart"][1]["hooks"][0]
+            .as_object_mut()
+            .expect("handler")
+            .remove("additionalContextLimit");
+        fs::write(&hooks_file, hooks.to_string()).expect("pre-context handler");
+        assert_exit(installer, &env.run_script(installer, &released, &flags), 0);
+        assert_eq!(
+            fs::read_to_string(&hooks_file).expect("migrated hook file"),
+            original_hooks
+        );
         assert_exit(installer, &env.run_script(installer, &released, &flags), 0);
         assert_eq!(
             fs::read_to_string(&hooks_file).expect("hook file"),
