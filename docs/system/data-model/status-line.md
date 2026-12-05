@@ -1,5 +1,7 @@
 ---
 covers:
+  - harnesses/codex/plugin/terminal-displays.toml
+  - tightship/src/install/status_line.rs
   - tightship/src/status.rs
   - tightship/src/status/**
   - tightship/src/hook/status_line.rs
@@ -87,3 +89,21 @@ The Cursor editor has no status line. The CLI alone reads `statusLine` from `~/.
 in `$HOME/.cursor/tightship/status-line.json`, with the same `state` and `previous` shape as
 `status-line.json` above. FR-STL-01 to FR-STL-03 apply in the CLI only; the editor is out of scope for those
 criteria ([epic #58 spec](../../work/specs/cursor-plugin/ship-for-cursor.md)).
+
+## Codex CLI
+
+**Milestone:** M4, epic #142 · **Spec:** [Codex plugin](../../work/specs/codex-plugin/codex-plugin.md)
+
+One option controls `tui.status_line` and `tui.terminal_title` in `${CODEX_HOME}/config.toml`.
+The installer writes both presets before the first session. On a fresh install with the option off,
+it leaves both keys as they are. Tightship uses `toml_edit` to preserve unrelated settings and
+comments when it changes the two keys.
+
+`${CODEX_HOME}/tightship/status-line.json` records the previous value of each key, the applied
+preset, and whether the `tui` table already existed. A missing key is recorded as null. An explicit
+empty list stays an empty list. The record is written before the configuration so an interrupted
+application can resume. It survives reinstallation and automatic updates.
+
+Disabling the option or uninstalling restores each key that still holds the preset and keeps any
+later manual change to either key. After restoring, Tightship deletes the record. It also removes
+an empty `tui` table that it created.

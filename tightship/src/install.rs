@@ -2,6 +2,7 @@
 
 mod lifecycle;
 mod removal;
+mod status_line;
 
 pub use lifecycle::{prepare_update, session};
 pub use removal::uninstall;
@@ -285,6 +286,7 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
     let mut selection_attempted = false;
     let mut hooks_written = false;
     let mut options_written = false;
+    let mut active_written = false;
     let result = (|| {
         if candidate_is_new {
             stage_release(&arguments.source, &release)?;
@@ -312,10 +314,15 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
         hooks_written = true;
         write_atomic(&options_file, options.as_bytes())?;
         options_written = true;
-        write_atomic(&active, format!("{version}\n").as_bytes())
+        write_atomic(&active, format!("{version}\n").as_bytes())?;
+        active_written = true;
+        status_line::sync(&install, arguments.status_line.then_some(release.as_path()))
     })();
     if let Err(error) = result {
         let mut rollback = Vec::new();
+        if active_written {
+            rollback.push(restore(&active, previous_version.as_deref()));
+        }
         if options_written {
             rollback.push(restore(&options_file, options_before.as_deref()));
         }

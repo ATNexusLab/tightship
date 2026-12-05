@@ -27,10 +27,10 @@ direct editing remained under the read-only session policy. This configuration i
 qualifying the production MCP shell under an approval policy of `never`.
 [Codex 0.174.0 config schema][config-schema]
 
-The one-window footer case is pending a live account response containing a single usage window.
 The pinned title source recognizes `task-progress` and displays progress from `update_plan`.
-Runtime rendering of that item is pending a session that exposes the plan tool. Installer
-configuration and restoration checks remain in #184. [Native title items][title-items]
+Runtime rendering of that item is pending a session that exposes the plan tool.
+The installed one-window footer and restoration are covered in [#184](#184-native-terminal-displays).
+[Native title items][title-items]
 
 ### Baseline coverage
 
@@ -142,3 +142,22 @@ from the Tightship release store, and received no repeat notice. Native uninstal
 plugin, marketplace, release store, and user hooks while preserving the vault and unrelated Codex
 settings. The installer regression test also exercises checksum refusal, disabled activation,
 selection rollback, and retry after partial uninstall.
+
+## #184 native terminal displays
+
+Verified the installed package on macOS with Codex CLI 0.174.0 and an isolated Codex home. The
+installer wrote both native lists before Codex started. The title showed the project and animated
+spinner. The controlled account endpoint reported these usage windows to the real TUI:
+
+| Window response | Terminal width | Footer |
+| --- | --- | --- |
+| Five-hour only | 80 columns | `5h 77% left`. The weekly item was absent. |
+| Five-hour and weekly | 80 columns | `5h 77% left` and `weekly 46% left` fit on one line with the context and `GPT-6.2-Astra ultra`. |
+| Same two windows after resize | 60 columns | Both allowances and context stayed on the first line. The model label continued on the second. |
+
+Editing the plugin's `options.toml` in either direction synced both native keys when the trusted
+startup hook ran. When the hook restored the prior settings, the running CLI kept the footer it
+loaded before the hook. Reopening it picked up the restored settings. The installer regression
+test also covers absent and explicitly empty lists, repeated installation, later manual edits,
+and retrying after partial uninstall. Native uninstall removed the presets and kept the screen
+reader setting that Codex had added to the same table.

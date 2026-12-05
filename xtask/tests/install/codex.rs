@@ -30,7 +30,7 @@ case "$*" in
         ;;
     "plugin marketplace remove tightship")
         [ ! -f ../reject-removal ] || exit 1
-        sed '/^\[marketplaces\.tightship\]$/,$d' ../config.toml > ../config-next.toml
+        awk '/^\[marketplaces\.tightship\]$/ { skip=1; next } /^\[/ { skip=0 } !skip' ../config.toml > ../config-next.toml
         mv ../config-next.toml ../config.toml
         ;;
     *) exit 1 ;;
@@ -82,6 +82,9 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         );
         assert_eq!(groups[1]["hooks"][0]["additionalContextLimit"], 0);
         assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+        let config = fs::read_to_string(codex_home.join("config.toml")).expect("native config");
+        assert!(config.contains("status_line = [\"five-hour-limit\", \"weekly-limit\""));
+        assert!(config.contains("terminal_title = [\"spinner\", \"project\", \"task-progress\"]"));
 
         hooks["hooks"]["SessionStart"][1]["hooks"][0]
             .as_object_mut()
@@ -151,6 +154,171 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         let output = env.run_script(installer, &released, &flags);
         assert_installer_fails_with(installer, &output, "tightship-codex.zip has sha256");
         assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn native_displays_follow_install_and_direct_option_edits_and_restore_owned_keys() {
+    use serde_json::json;
+
+    let source = repo_root().join("dist/codex");
+    let footer = [
+        "five-hour-limit",
+        "weekly-limit",
+        "context-remaining",
+        "model-with-reasoning",
+    ];
+    let title = ["spinner", "project", "task-progress"];
+    for (previous_footer, previous_title) in [
+        (Some(vec!["current-dir"]), None),
+        (None, Some(vec![])),
+        (None, None),
+        (Some(vec![]), Some(vec!["project"])),
+    ] {
+        let env = MockEnvironment::new();
+        let home = fs::canonicalize(&env.home_dir)
+            .expect("absolute home")
+            .join(".codex");
+        fs::create_dir_all(&home).expect("Codex home");
+        env.add_mock_script("codex", CODEX);
+        let config_file = home.join("config.toml");
+        let data = home.join("tightship");
+        let record = data.join("status-line.json");
+        let options_file = data.join("options.toml");
+        let mut user =
+            String::from("# Keep this comment\nmodel = 'keep-this'\n[tui]\ntheme = 'keep-this'\n");
+        if let Some(items) = &previous_footer {
+            user.push_str(&format!("status_line = {items:?}\n"));
+        }
+        if let Some(items) = &previous_title {
+            user.push_str(&format!("terminal_title = {items:?}\n"));
+        }
+        fs::write(&config_file, &user).expect("existing user config");
+
+        let install = |enabled| {
+            env.run(
+                Installer::Sh,
+                &[
+                    "--harness",
+                    "codex",
+                    "--from-dir",
+                    source.to_str().expect("source"),
+                    "--yes",
+                    "--memory",
+                    "false",
+                    "--auto-update",
+                    "false",
+                    "--status-line",
+                    enabled,
+                ],
+            )
+        };
+        let displays = |expected_footer: Option<&[&str]>, expected_title: Option<&[&str]>| {
+            let text = fs::read_to_string(&config_file).expect("config text");
+            assert!(text.contains("# Keep this comment\nmodel = 'keep-this'"));
+            assert!(text.contains("theme = 'keep-this'"));
+            let config = toml::from_str::<toml::Table>(&text).expect("Codex config");
+            let tui = config["tui"].as_table().expect("tui");
+            for (key, expected) in [
+                ("status_line", expected_footer),
+                ("terminal_title", expected_title),
+            ] {
+                let expected = expected.map(|values| {
+                    toml::Value::Array(
+                        values
+                            .iter()
+                            .map(|value| toml::Value::String((*value).to_owned()))
+                            .collect(),
+                    )
+                });
+                assert_eq!(tui.get(key), expected.as_ref(), "{key}");
+            }
+        };
+        let original = || displays(previous_footer.as_deref(), previous_title.as_deref());
+        let event = |name: &str| {
+            let mut child = env
+                .command(
+                    data.join("session-launcher").to_str().expect("launcher"),
+                    &home,
+                )
+                .args(["hook", "dispatch-installed"])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .expect("session launcher");
+            write!(
+                child.stdin.take().expect("stdin"),
+                "{}", json!({"hook_event_name": name, "cwd": home, "source": "startup", "session_id": "test"})
+            ).expect("send event");
+            assert_exit(
+                Installer::Sh,
+                &child.wait_with_output().expect("event result"),
+                0,
+            );
+        };
+        let edit = |before: &str, after: &str| {
+            let options = fs::read_to_string(&options_file).expect("options");
+            assert!(options.contains(before));
+            fs::write(&options_file, options.replace(before, after)).expect("edit option");
+            event("SessionStart");
+            event("SessionEnd");
+        };
+        let uninstall = || {
+            env.command(
+                source.join("bin/tightship").to_str().expect("launcher"),
+                &home,
+            )
+            .arg("uninstall-local")
+            .arg(&home)
+            .output()
+            .expect("uninstall")
+        };
+
+        assert_exit(Installer::Sh, &install("false"), 0);
+        original();
+        assert!(!record.exists());
+        assert_exit(Installer::Sh, &install("true"), 0);
+        displays(Some(&footer), Some(&title));
+        let saved = fs::read(&record).expect("restoration record");
+        assert_exit(Installer::Sh, &install("true"), 0);
+        assert_eq!(fs::read(&record).expect("reinstall record"), saved);
+
+        edit("status_line = true", "status_line = false");
+        original();
+        assert!(!record.exists());
+        edit("status_line = false", "status_line = true");
+        displays(Some(&footer), Some(&title));
+        assert_exit(Installer::Sh, &install("false"), 0);
+        original();
+        assert_exit(Installer::Sh, &install("true"), 0);
+
+        let text = fs::read_to_string(&config_file).expect("enabled config");
+        let manual = text
+            .lines()
+            .map(|line| {
+                if line.starts_with("status_line =") {
+                    "status_line = ['model']"
+                } else {
+                    line
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+            + "\n";
+        fs::write(&config_file, manual).expect("manual footer edit");
+        event("SessionStart");
+        event("SessionEnd");
+        displays(Some(&["model"]), Some(&title));
+
+        fs::write(home.join("reject-removal"), "").expect("fail after native removal");
+        assert_exit(Installer::Sh, &uninstall(), 1);
+        displays(Some(&["model"]), previous_title.as_deref());
+        fs::remove_file(home.join("reject-removal")).expect("retry native removal");
+        assert_exit(Installer::Sh, &uninstall(), 0);
+        displays(Some(&["model"]), previous_title.as_deref());
+        assert!(!record.exists());
     }
 }
 
@@ -231,7 +399,7 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
             "--memory",
             "false",
             "--status-line",
-            "false",
+            "true",
             "--vault-folder",
             vault.to_str().expect("vault"),
         ],
@@ -239,6 +407,7 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
     assert_exit(Installer::Sh, &install, 0);
     let options_file = data.join("options.toml");
     let options = fs::read_to_string(&options_file).expect("saved options");
+    let displays = fs::read(data.join("status-line.json")).expect("saved display choices");
     let active = || {
         fs::read_to_string(data.join("active-version"))
             .expect("active release")
@@ -358,6 +527,10 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
         );
     });
     assert!(!data.join("releases").join(&prior).exists());
+    assert_eq!(
+        fs::read(data.join("status-line.json")).expect("retained display choices"),
+        displays
+    );
     end("new");
     end("next-a");
     end("next-b");

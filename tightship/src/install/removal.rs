@@ -52,6 +52,7 @@ pub fn uninstall(home: &Path) -> Result<(), Failure> {
     external(&install.cache_root())?;
     lifecycle::check_idle(&install)?;
     write_json(&receipt, &saved)?;
+    status_line::sync(&install, None)?;
 
     let config = install.config()?;
     if registered

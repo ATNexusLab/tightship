@@ -159,3 +159,37 @@ plan, finish one item, and capture the title with the other in progress.
 
 Keep the Codex version, environment, and relevant sanitized output with the
 [qualification results](evidence.md).
+
+### Installed preset with controlled allowances
+
+Use a fresh, disposable Codex home for this check. Install with `--status-line true` and verify that
+both lists are already present in `config.toml`. Run the recorder with `footer-one` for the five-hour
+window alone or `footer-two` for both windows. See `usage.json` in its output directory for the
+response the CLI received from the local account endpoint.
+
+Seed the disposable home with fixture-only credentials and point both endpoints at the recorder.
+The fixture expects the account ID `fixture-account`.
+
+```sh
+"$probe/recording-provider" "$probe/requests" footer-one
+```
+
+```sh
+claims=$(printf '%s' \
+  '{"email":"fixture@example.invalid","https://api.openai.com/auth":{"chatgpt_account_id":"fixture-account","chatgpt_plan_type":"plus"}}' |
+  base64 | tr -d '=\n')
+jq -n --arg id "e30.$claims.fixture" --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  '{auth_mode:"chatgpt",tokens:{id_token:$id,access_token:"fixture-token",
+    refresh_token:"fixture-refresh",account_id:"fixture-account"},last_refresh:$now}' \
+  > "$CODEX_HOME/auth.json"
+addr=$(cat "$probe/requests/address")
+codex --no-daemon -C "$probe/workspace" -m gpt-6.2-astra \
+  -c 'cli_auth_credentials_store="file"' -c 'model_reasoning_effort="ultra"' \
+  -c "chatgpt_base_url=\"http://$addr/backend-api/\"" \
+  -c "openai_base_url=\"http://$addr/backend-api/codex\""
+```
+
+Use a separate recorder output directory for the two-window run. Start the CLI at 80 columns,
+then resize to 60 and check that both allowances remain readable. Run the same CLI with the
+trusted hook after changing `status_line` directly in the plugin's `options.toml`. Start a turn
+to exercise the hook, inspect `config.toml`, and reopen the CLI to check the updated TUI.

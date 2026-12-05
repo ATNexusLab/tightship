@@ -439,6 +439,12 @@ fn on_event(
     let options = crate::options::load()?;
     let mut install = installation(data, &release)?;
     let owner = owner(&processes, &install.provider);
+    if event.kind != Kind::Compact
+        && let Err(error) =
+            status_line::sync(&install, options.status_line.then_some(release.as_path()))
+    {
+        eprintln!("error: {error}");
+    }
     if event.kind != Kind::Compact {
         let free = record.sessions.is_empty()
             && !running_from(&processes, &release)

@@ -1,5 +1,7 @@
 ---
 covers:
+  - tightship/src/install/status_line.rs
+  - tightship/src/hook/session.rs
   - tightship/src/status.rs
   - tightship/src/status/**
   - tightship/src/hook/status_line.rs
@@ -42,6 +44,15 @@ hook status-line`) before uninstalling.
 
 Each plugin version installs in its own folder. While the option is on, every session start points our
 `statusLine` command at the current folder and keeps the adopter's other keys of `statusLine`.
+
+## Codex CLI
+
+The installer configures the native footer and terminal title together under `status_line`.
+Reinstalling with the option off or running `uninstall-local` restores the prior values that Tightship
+still owns. The user can also edit `${CODEX_HOME}/tightship/options.toml` directly. The trusted
+`SessionStart` hook syncs both settings when it runs. Codex 0.174.0 can keep the TUI configuration
+it loaded before the hook for that process. Reopening the CLI after the sync picks up the change.
+See the [restoration record](../../data-model/status-line.md#codex-cli) for ownership and retry behavior.
 
 ## Usage readings
 
