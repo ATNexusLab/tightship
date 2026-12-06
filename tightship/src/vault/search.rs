@@ -2,7 +2,8 @@
 
 use std::cmp::Reverse;
 
-use super::note::{self, Note};
+use super::note::Note;
+use super::note_store;
 use crate::failure::Failure;
 use crate::project;
 
@@ -11,7 +12,7 @@ use crate::project;
 /// # Errors
 ///
 /// When no term is given or the vault cannot be read.
-pub fn run(terms: &[String], everywhere: bool) -> Result<(), Failure> {
+pub(crate) fn run(terms: &[String], everywhere: bool) -> Result<(), Failure> {
     let terms: Vec<&str> = terms
         .iter()
         .map(|term| term.trim())
@@ -21,7 +22,7 @@ pub fn run(terms: &[String], everywhere: bool) -> Result<(), Failure> {
         return Err(Failure::SearchNoTerm);
     }
     let vault = super::folder()?;
-    let notes = note::read_all(&vault)?;
+    let notes = note_store::read_all(&vault)?;
     let scope = project::scope(&vault)?;
     let found = rank(&scope, &notes, &terms, everywhere);
     if found.is_empty() {

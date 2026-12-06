@@ -1,10 +1,13 @@
 //! The repository's docs: their files, the code each one covers, and the `tightship docs` commands.
 
-pub mod affected;
-pub mod check;
+mod affected;
+mod check;
 mod front_matter;
 mod glob;
 mod markdown;
+
+pub(crate) use affected::run as affected;
+pub(crate) use check::run as check;
 
 use std::env;
 use std::fs;
@@ -20,13 +23,13 @@ use crate::system::git;
 const FOLDERS: [&str; 2] = ["docs/", "client-docs/"];
 
 /// The repository a docs command runs in: its root and every file git does not ignore.
-pub struct Repository {
+struct Repository {
     pub root: PathBuf,
     pub files: Vec<String>,
 }
 
 /// A doc: its path from the root, its text, and the patterns of the code it covers.
-pub struct Doc {
+struct Doc {
     pub path: String,
     pub text: String,
     pub covers: Vec<front_matter::Cover>,
@@ -39,7 +42,7 @@ impl Repository {
     /// # Errors
     ///
     /// When the working folder is in no git repository, or git cannot list its files.
-    pub fn open() -> Result<Self, Failure> {
+    fn open() -> Result<Self, Failure> {
         let folder = env::current_dir().expect("the command's working directory");
         let root = project::repository_root(&folder)
             .ok_or(Failure::DocsNoRepository)?
@@ -64,7 +67,7 @@ impl Repository {
     /// # Errors
     ///
     /// When a doc cannot be read.
-    pub fn docs(&self) -> Result<Vec<Doc>, Failure> {
+    fn docs(&self) -> Result<Vec<Doc>, Failure> {
         self.files
             .iter()
             .filter(|file| {
@@ -88,7 +91,7 @@ impl Repository {
     /// # Errors
     ///
     /// When the file cannot be read.
-    pub fn read(&self, file: &str) -> Result<String, Failure> {
+    fn read(&self, file: &str) -> Result<String, Failure> {
         let path = self.root.join(file);
         fs::read(&path)
             .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
@@ -96,7 +99,7 @@ impl Repository {
     }
 
     /// The files of the repository the patterns match.
-    pub fn covered<'a>(&'a self, covers: &'a [front_matter::Cover]) -> Vec<&'a str> {
+    fn covered<'a>(&'a self, covers: &'a [front_matter::Cover]) -> Vec<&'a str> {
         self.files
             .iter()
             .map(String::as_str)
@@ -113,7 +116,7 @@ impl Repository {
     /// # Errors
     ///
     /// When git cannot run.
-    pub fn ignored(&self, paths: &[String]) -> Result<Vec<String>, Failure> {
+    fn ignored(&self, paths: &[String]) -> Result<Vec<String>, Failure> {
         if paths.is_empty() {
             return Ok(Vec::new());
         }

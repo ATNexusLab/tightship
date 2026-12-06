@@ -13,7 +13,7 @@ const CACHE: &str = "rate-limits.json";
 const WINDOWS: [&str; 2] = ["five_hour", "seven_day"];
 
 /// Fills the session's missing rate limits from the cache while they are current, and caches the ones it has.
-pub fn remember_from_cache(session: &mut Value) {
+pub(super) fn remember_from_cache(session: &mut Value) {
     let Some(folder) = optional_variable("TIGHTSHIP_DATA").filter(|folder| folder.is_dir()) else {
         return;
     };

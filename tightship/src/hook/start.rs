@@ -7,14 +7,14 @@ use std::path::{Path, PathBuf};
 use crate::failure::Failure;
 use crate::options::Options;
 use crate::project;
-use crate::vault::{self, context, note};
+use crate::vault;
 
 /// Prints the vault context of the project's scope, or a note on a vault that is not set up.
 ///
 /// # Errors
 ///
 /// When the options, the notes, or the hook input cannot be read, or the context cannot be emitted.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let options = crate::options::load()?;
     let (text, folder) = text(&options, None)?;
     if let Some(folder) = folder {
@@ -60,13 +60,13 @@ pub(super) fn text(
         }
         Err(failure) => return Err(failure),
     };
-    let notes = note::read_all(&folder)?;
-    let scope = match (project, env::var("TIGHTSHIP_PROJECT_POINTER")) {
-        (Some(project), _) => project::scope_of(&folder, project)?,
-        (None, Ok(pointer)) => project::scope_of(&folder, &named_in_input(&pointer)?)?,
-        (None, Err(_)) => project::scope(&folder)?,
-    };
-    let (memory_context, _) = context::render(&folder, &scope, &notes);
+    let memory_context = vault::load_context(&folder, || {
+        match (project, env::var("TIGHTSHIP_PROJECT_POINTER")) {
+            (Some(project), _) => project::scope_of(&folder, project),
+            (None, Ok(pointer)) => project::scope_of(&folder, &named_in_input(&pointer)?),
+            (None, Err(_)) => project::scope(&folder),
+        }
+    })?;
     Ok((memory_context, Some(folder)))
 }
 

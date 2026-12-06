@@ -11,7 +11,7 @@ use serde_json::{Map, Value};
 /// # Errors
 ///
 /// When the file exists and cannot be read as UTF-8 text.
-pub fn read_if_present(path: &Path) -> io::Result<Option<String>> {
+pub(crate) fn read_if_present(path: &Path) -> io::Result<Option<String>> {
     match fs::read_to_string(path) {
         Ok(text) => Ok(Some(text)),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
@@ -24,7 +24,7 @@ pub fn read_if_present(path: &Path) -> io::Result<Option<String>> {
 /// # Errors
 ///
 /// When the file exists and cannot be removed.
-pub fn remove_file_if_present(path: &Path) -> io::Result<()> {
+pub(crate) fn remove_file_if_present(path: &Path) -> io::Result<()> {
     match fs::remove_file(path) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
         _ => Ok(()),
@@ -36,7 +36,7 @@ pub fn remove_file_if_present(path: &Path) -> io::Result<()> {
 /// # Errors
 ///
 /// When the folder exists and cannot be removed.
-pub fn remove_folder_if_present(path: &Path) -> io::Result<()> {
+pub(crate) fn remove_folder_if_present(path: &Path) -> io::Result<()> {
     match fs::remove_dir_all(path) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
         _ => Ok(()),
@@ -48,11 +48,11 @@ pub fn remove_folder_if_present(path: &Path) -> io::Result<()> {
 /// # Errors
 ///
 /// When the object cannot be serialized.
-pub fn pretty_json(value: &Map<String, Value>) -> io::Result<String> {
+pub(crate) fn pretty_json(value: &Map<String, Value>) -> io::Result<String> {
     Ok(serde_json::to_string_pretty(value).map_err(io::Error::other)? + "\n")
 }
 
 /// The text without the byte order mark some Windows editors put at its start.
-pub fn strip_byte_order_mark(text: &str) -> &str {
+pub(crate) fn strip_byte_order_mark(text: &str) -> &str {
     text.trim_start_matches('\u{feff}')
 }

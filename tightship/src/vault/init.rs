@@ -12,7 +12,7 @@ use crate::system::git;
 /// # Errors
 ///
 /// When git is missing, the folder is not empty, or it cannot be written or initialized.
-pub fn run(folder: &Path) -> Result<(), Failure> {
+pub(crate) fn run(folder: &Path) -> Result<(), Failure> {
     let unwritable = |error: io::Error| Failure::InitUnwritable(folder.to_path_buf(), error);
     if !git::is_installed() {
         return Err(Failure::InitNoGit);

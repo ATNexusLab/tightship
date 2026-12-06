@@ -26,7 +26,7 @@ impl Segment {
 }
 
 /// The identity row and the usage row, each fitted to the width by shortening, then dropping, its least important parts.
-pub fn rows(session: &Value, branch: Option<&str>, width: Option<usize>) -> Vec<String> {
+pub(super) fn rows(session: &Value, branch: Option<&str>, width: Option<usize>) -> Vec<String> {
     let mut identity = identity_row(session, branch);
     if let (Some(branch), Some(width)) = (branch, width)
         && branch.chars().count() > 20
@@ -205,7 +205,7 @@ fn paint(code: &str, text: &str) -> String {
 }
 
 /// The string at the JSON pointer of the session, when there is one.
-pub fn text<'session>(session: &'session Value, pointer: &str) -> Option<&'session str> {
+pub(super) fn text<'session>(session: &'session Value, pointer: &str) -> Option<&'session str> {
     session.pointer(pointer).and_then(Value::as_str)
 }
 

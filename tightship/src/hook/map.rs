@@ -69,7 +69,7 @@ const PRIORITY_WORDS: [&str; 12] = [
 /// # Errors
 ///
 /// When the options are invalid or the map cannot be emitted.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     if !crate::options::load()?.contract {
         return Ok(());
     }

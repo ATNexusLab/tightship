@@ -1,10 +1,17 @@
 //! Applies and restores native terminal displays in the user's configuration.
 
 use serde::{Deserialize, Serialize};
-use std::io::Write;
+use std::{
+    fs,
+    io::{self, Write},
+    path::{Path, PathBuf},
+};
 use toml_edit::{Array, DocumentMut, TableLike, Value as TomlValue};
 
-use super::*;
+use super::configuration::write_json;
+use super::{Installation, at, problem};
+use crate::failure::Failure;
+use crate::system::files::{read_if_present, remove_file_if_present};
 
 const RECORD: &str = "status-line.json";
 

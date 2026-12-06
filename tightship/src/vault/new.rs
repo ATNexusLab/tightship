@@ -7,12 +7,13 @@ use jiff::Zoned;
 use jiff::civil::Date;
 
 use super::note::{self, NewNote};
+use super::note_store;
 use crate::failure::Failure;
 use crate::project;
 
 /// The fields of a new note, as the command line gives them.
 #[derive(Args)]
-pub struct Arguments {
+pub(crate) struct Arguments {
     #[arg(long)]
     scope: Option<String>,
     #[arg(long = "type")]
@@ -36,7 +37,7 @@ pub struct Arguments {
 /// # Errors
 ///
 /// When a field or the body is invalid, or the vault cannot be read or written.
-pub fn run(arguments: &Arguments) -> Result<(), Failure> {
+pub(crate) fn run(arguments: &Arguments) -> Result<(), Failure> {
     if let Some(scope) = &arguments.scope {
         validate_scope(scope)?;
     }
@@ -65,14 +66,14 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
         None => today.clone(),
         Some(text) => parse_created(text)?,
     };
-    let body = note::read_body()?;
+    let body = note_store::read_body()?;
 
     let vault = super::folder()?;
     let scope = match &arguments.scope {
         Some(scope) => project::normalize(scope),
         None => project::scope(&vault)?,
     };
-    let relative = note::write(
+    let relative = note_store::write(
         &vault,
         &NewNote {
             scope: &scope,

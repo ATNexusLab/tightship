@@ -12,7 +12,7 @@ use crate::update::state;
 /// # Errors
 ///
 /// When the options are invalid, the state cannot be written, or the update cannot start.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
     let mut pending = state::read(&data);
     if let Some(notice) = pending.notice.take() {
@@ -31,7 +31,7 @@ pub fn run() -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the child process cannot start.
-pub fn spawn(mut command: Command, data: &Path) -> Result<(), Failure> {
+pub(crate) fn spawn(mut command: Command, data: &Path) -> Result<(), Failure> {
     command
         .arg("update")
         .env("TIGHTSHIP_DATA", data)

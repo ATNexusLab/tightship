@@ -13,7 +13,7 @@ use crate::system::files::{pretty_json, read_if_present, remove_file_if_present}
 const RECORD: &str = "status-line.json";
 
 /// Whether the status line runs a `tightship` binary from a plugin's `bin/` folder.
-pub fn is_ours(status_line: &Value) -> bool {
+pub(super) fn is_ours(status_line: &Value) -> bool {
     let Some(command) = status_line.get("command").and_then(Value::as_str) else {
         return false;
     };
@@ -37,7 +37,7 @@ pub fn is_ours(status_line: &Value) -> bool {
 /// # Errors
 ///
 /// On Windows, when the launcher's path has characters `cmd` reads and no short form without them.
-pub fn command_for(root: &Path) -> Result<String, Failure> {
+pub(super) fn command_for(root: &Path) -> Result<String, Failure> {
     if let Some(command) = env::var("TIGHTSHIP_STATUS_LINE_COMMAND")
         .ok()
         .filter(|command| !command.is_empty())
@@ -93,7 +93,7 @@ fn readable_unquoted(path: &Path) -> Result<String, Failure> {
 /// # Errors
 ///
 /// When the file cannot be read or is not a JSON object.
-pub fn read_settings(path: &Path) -> Result<Map<String, Value>, Failure> {
+pub(super) fn read_settings(path: &Path) -> Result<Map<String, Value>, Failure> {
     let Some(text) = read_if_present(path)
         .map_err(|error| Failure::SettingsUnreadable(path.to_path_buf(), error))?
     else {
@@ -110,7 +110,7 @@ pub fn read_settings(path: &Path) -> Result<Map<String, Value>, Failure> {
 /// # Errors
 ///
 /// When the file or its folder cannot be written.
-pub fn write_settings(path: &Path, settings: &Map<String, Value>) -> Result<(), Failure> {
+pub(super) fn write_settings(path: &Path, settings: &Map<String, Value>) -> Result<(), Failure> {
     let unwritable = |error| Failure::SettingsUnwritable(path.to_path_buf(), error);
     let target = match fs::canonicalize(path) {
         Ok(target) => target,
@@ -152,7 +152,7 @@ pub fn write_settings(path: &Path, settings: &Map<String, Value>) -> Result<(), 
 }
 
 /// The file that records the status line tightship replaced.
-pub fn record_path(data: &Path) -> PathBuf {
+pub(super) fn record_path(data: &Path) -> PathBuf {
     data.join(RECORD)
 }
 
@@ -161,7 +161,7 @@ pub fn record_path(data: &Path) -> PathBuf {
 /// # Errors
 ///
 /// When the record cannot be read or is not in the shape `write_record` leaves.
-pub fn read_previous(data: &Path) -> Result<Option<Value>, Failure> {
+pub(super) fn read_previous(data: &Path) -> Result<Option<Value>, Failure> {
     let path = record_path(data);
     let invalid = || Failure::StatusRecordInvalid(path.clone());
     let text = match fs::read_to_string(&path) {
@@ -189,7 +189,7 @@ pub fn read_previous(data: &Path) -> Result<Option<Value>, Failure> {
 /// # Errors
 ///
 /// When the record cannot be written.
-pub fn write_record(data: &Path, previous: Option<&Value>) -> Result<(), Failure> {
+pub(super) fn write_record(data: &Path, previous: Option<&Value>) -> Result<(), Failure> {
     let path = record_path(data);
     let mut fields = Map::new();
     fields.insert("state".to_owned(), "on".into());
@@ -208,7 +208,7 @@ pub fn write_record(data: &Path, previous: Option<&Value>) -> Result<(), Failure
 /// # Errors
 ///
 /// When the record exists and cannot be removed.
-pub fn remove_record(data: &Path) -> Result<(), Failure> {
+pub(super) fn remove_record(data: &Path) -> Result<(), Failure> {
     let path = record_path(data);
     remove_file_if_present(&path).map_err(|error| Failure::StatusRecordUnwritable(path, error))
 }

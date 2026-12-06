@@ -1,16 +1,33 @@
 //! Coordinates verified candidates, release activation, and sessions using installed releases.
 
+mod activation;
+mod processes;
+
 use std::collections::BTreeMap;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 use std::process::Stdio;
 
 use serde::{Deserialize, Serialize};
-use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
+use sysinfo::{Pid, System};
 
-use super::*;
-use crate::hook::session::{self, Event, Kind};
-use crate::update::{self, release::Version};
+use self::activation::{activate, recover};
+use self::processes::{owner, process_table, running_from};
+use std::{
+    fs, io,
+    path::{Path, PathBuf},
+    process::Command,
+};
+
+use super::configuration::{read_json, write_atomic};
+use super::metadata::required_text;
+use super::{
+    ACTIVE, Installation, RELEASES, at, installed_root, platform_binary, release_root, status_line,
+};
+use crate::failure::Failure;
+use crate::hook::{self, Event, Kind};
+use crate::system::files::{read_if_present, remove_folder_if_present};
+use crate::update::{self, Manifest, Version, state};
 
 const LEDGER: &str = "lifecycle.json";
 
@@ -94,49 +111,6 @@ pub(super) fn lock(data: &Path) -> Result<File, Failure> {
     Ok(file)
 }
 
-fn process_table() -> System {
-    let mut processes = System::new();
-    processes.refresh_processes_specifics(
-        ProcessesToUpdate::All,
-        true,
-        ProcessRefreshKind::nothing().with_exe(UpdateKind::Always),
-    );
-    processes
-}
-
-fn owner(processes: &System, provider: &Path) -> Option<Owner> {
-    let host = provider.file_stem()?.to_str()?.to_ascii_lowercase();
-    let variants = format!("{host}-");
-    let mut pid = Pid::from_u32(std::process::id());
-    while let Some(process) = processes.process(pid) {
-        let name = process.name().to_string_lossy().to_ascii_lowercase();
-        let name = name.strip_suffix(".exe").unwrap_or(&name);
-        if (name == host || name.starts_with(&variants)) && process.start_time() != 0 {
-            return Some(Owner {
-                pid: pid.as_u32(),
-                started: process.start_time(),
-            });
-        }
-        let parent = process.parent()?;
-        if parent == pid {
-            return None;
-        }
-        pid = parent;
-    }
-    None
-}
-
-fn running_from(processes: &System, path: &Path) -> bool {
-    let root = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-    processes.processes().iter().any(|(pid, process)| {
-        pid.as_u32() != std::process::id()
-            && process.exe().is_some_and(|exe| {
-                exe.starts_with(path)
-                    || fs::canonicalize(exe).is_ok_and(|exe| exe.starts_with(&root))
-            })
-    })
-}
-
 fn active_release(data: &Path) -> Result<(String, PathBuf), Failure> {
     let file = data.join(ACTIVE);
     let version = fs::read_to_string(&file).map_err(|error| at(&file, error))?;
@@ -208,7 +182,7 @@ pub(super) fn check_reinstall(install: &Installation, version: &str) -> Result<b
 /// # Errors
 ///
 /// When the release, installation, or state cannot be verified or written.
-pub fn prepare_update(data: &Path) -> Result<(), Failure> {
+pub(crate) fn prepare_update(data: &Path) -> Result<(), Failure> {
     let Some(_update) = state::lock_existing(data)? else {
         return Ok(());
     };
@@ -295,88 +269,6 @@ pub fn prepare_update(data: &Path) -> Result<(), Failure> {
         );
     }
     Ok(())
-}
-
-fn recover(
-    record: &mut Lifecycle,
-    install: &mut Installation,
-    active: &str,
-) -> Result<(), Failure> {
-    let Some(transaction) = &record.activating else {
-        return Ok(());
-    };
-    let data = install.data.clone();
-    if active == transaction.to {
-        let prior =
-            Manifest::read(&release_root(&data, &transaction.from)?.join(&install.manifest))?;
-        let selected =
-            Version::parse(active).ok_or_else(|| at(&data, "invalid activated version"))?;
-        let mut checked = state::read(&data);
-        checked.notice = update::notice_for(&Ok(Some(selected)), checked.notice.as_ref(), &prior);
-        checked.error = None;
-        state::write(&data, &checked)?;
-        record.pending = None;
-    } else if active == transaction.from {
-        if !install.owns_registration()? {
-            return Err(at(
-                &data,
-                "marketplace registration is missing during rollback",
-            ));
-        }
-        let prior = Manifest::read(&release_root(&data, active)?.join(&install.manifest))?;
-        install.set_marketplace(active);
-        write_json(&install.marketplace_file, &install.marketplace)?;
-        install.select(&prior)?;
-    } else {
-        return Err(at(
-            &data,
-            "active release differs from the recorded activation",
-        ));
-    }
-    record.activating = None;
-    record.write(&data)
-}
-
-fn activate(
-    record: &mut Lifecycle,
-    install: &mut Installation,
-    active: &str,
-) -> Result<String, Failure> {
-    let Some(candidate) = record.pending.clone() else {
-        return Ok(active.to_owned());
-    };
-    let data = install.data.clone();
-    let manifest = Manifest::read(&release_root(&data, &candidate)?.join(&install.manifest))?;
-    if Version::parse(active).is_some_and(|current| manifest.version <= current) {
-        record.pending = None;
-        record.write(&data)?;
-        return Ok(active.to_owned());
-    }
-    if manifest.version.to_string() != candidate || !install.owns_registration()? {
-        return Err(at(
-            &data,
-            "candidate or marketplace registration changed before activation",
-        ));
-    }
-    record.activating = Some(Activation {
-        from: active.to_owned(),
-        to: candidate.clone(),
-    });
-    record.write(&data)?;
-    install.set_marketplace(&candidate);
-    let activation = (|| {
-        write_json(&install.marketplace_file, &install.marketplace)?;
-        install.select(&manifest)?;
-        write_atomic(&data.join(ACTIVE), format!("{candidate}\n").as_bytes())
-    })();
-    if let Err(error) = activation {
-        return match recover(record, install, active) {
-            Ok(()) => Err(error),
-            Err(rollback) => Err(problem(format!("{error}; rollback: {rollback}"))),
-        };
-    }
-    recover(record, install, &candidate)?;
-    Ok(candidate)
 }
 
 fn cleanup(
@@ -507,7 +399,7 @@ fn on_event(
         let root = release_root(data, &active)?;
         let mut command = Command::new(root.join(platform_binary()?));
         command.env("TIGHTSHIP_ROOT", &root);
-        if let Err(error) = crate::hook::update::spawn(command, data) {
+        if let Err(error) = crate::hook::spawn_update(command, data) {
             eprintln!("error: {error}");
         }
     }
@@ -519,7 +411,7 @@ fn on_event(
 /// # Errors
 ///
 /// When the input or context cannot be read, or the selected handler fails.
-pub fn session() -> Result<(), Failure> {
+pub(crate) fn session() -> Result<(), Failure> {
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
     let release = installed_root(&data)?;
     let mut input = Vec::new();
@@ -533,11 +425,11 @@ pub fn session() -> Result<(), Failure> {
         Ok(None) => return Ok(()),
         Err(error) => {
             eprintln!("error: {error}");
-            return session::run(&release, &event, None);
+            return hook::session_context(&release, &event, None);
         }
     };
     if release == selected {
-        return session::run(&release, &event, notice.as_deref());
+        return hook::session_context(&release, &event, notice.as_deref());
     }
     let binary = selected.join(platform_binary()?);
     let mut command = Command::new(&binary);

@@ -10,19 +10,19 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the variable is unset or empty.
-pub fn variable(name: &'static str) -> Result<PathBuf, Failure> {
+pub(crate) fn variable(name: &'static str) -> Result<PathBuf, Failure> {
     optional_variable(name).ok_or(Failure::VariableNotSet(name))
 }
 
 /// The value of a variable as a path, or `None` when it is unset or empty.
-pub fn optional_variable(name: &str) -> Option<PathBuf> {
+pub(crate) fn optional_variable(name: &str) -> Option<PathBuf> {
     env::var_os(name)
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
 }
 
 /// The path with a leading `~` replaced by the home folder, when there is one.
-pub fn expand_tilde(path: &Path) -> PathBuf {
+pub(crate) fn expand_tilde(path: &Path) -> PathBuf {
     let path_str = path.to_string_lossy();
     if path_str == "~"
         && let Some(home) = home_dir()
@@ -39,7 +39,7 @@ pub fn expand_tilde(path: &Path) -> PathBuf {
 }
 
 /// The user's home folder: `USERPROFILE` on Windows, then `HOME`.
-pub fn home_dir() -> Option<PathBuf> {
+pub(crate) fn home_dir() -> Option<PathBuf> {
     #[cfg(windows)]
     {
         if let Some(profile) = optional_variable("USERPROFILE") {

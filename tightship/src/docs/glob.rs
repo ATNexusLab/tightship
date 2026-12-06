@@ -1,7 +1,7 @@
 //! Matching a `covers` pattern against a path: `*` within one segment, `**` across any number of them.
 
 /// Whether the pattern matches the path; a pattern with no wildcard also matches everything under it.
-pub fn matches(pattern: &str, path: &str) -> bool {
+pub(super) fn matches(pattern: &str, path: &str) -> bool {
     let pattern = pattern.trim_start_matches("./");
     if !pattern.contains('*') {
         let folder = pattern.trim_end_matches('/');

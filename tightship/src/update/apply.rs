@@ -7,8 +7,10 @@ use std::path::{Path, PathBuf};
 
 use crate::failure::Failure;
 
+use super::commands;
+
 /// The folder under the plugin's root the release is extracted into.
-pub const STAGING: &str = ".update";
+pub(super) const STAGING: &str = ".update";
 const ASIDE: &str = ".tightship-old";
 
 /// Checks that the extracted release holds only plain files and folders.
@@ -16,7 +18,7 @@ const ASIDE: &str = ".tightship-old";
 /// # Errors
 ///
 /// When it holds a symlink or another special file, or cannot be read.
-pub fn check_plain(staging: &Path, archive: &str) -> Result<(), Failure> {
+pub(super) fn check_plain(staging: &Path, archive: &str) -> Result<(), Failure> {
     let mut folders = vec![staging.to_path_buf()];
     while let Some(folder) = folders.pop() {
         let unreadable =
@@ -43,7 +45,7 @@ pub fn check_plain(staging: &Path, archive: &str) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the file cannot be renamed or removed.
-pub fn place_windows_hooks(staging: &Path) -> Result<(), Failure> {
+fn place_windows_hooks(staging: &Path) -> Result<(), Failure> {
     let windows_hooks = staging.join("hooks.windows.json");
     if !windows_hooks.is_file() {
         return Ok(());
@@ -61,7 +63,7 @@ pub fn place_windows_hooks(staging: &Path) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When a file cannot be moved; the files already moved are put back first.
-pub fn swap(root: &Path, staging: &Path) -> Result<(), Failure> {
+fn swap(root: &Path, staging: &Path) -> Result<(), Failure> {
     remove_aside_and_empty(root);
     let incoming = files(staging, staging)?;
     let outgoing: Vec<PathBuf> = files(root, root)?
@@ -113,7 +115,6 @@ fn remove_aside_and_empty(folder: &Path) {
         };
         if kind.is_dir() && entry.file_name() != ".git" {
             remove_aside_and_empty(&path);
-            // A folder that still holds files is kept; only empty ones go.
             let _ = fs::remove_dir(&path);
         } else if kind.is_file() && entry.file_name().to_string_lossy().ends_with(ASIDE) {
             // An aside file left behind is cleared at the next update.
@@ -153,4 +154,19 @@ fn aside(file: &Path) -> PathBuf {
     let mut name = OsString::from(file.as_os_str());
     name.push(ASIDE);
     PathBuf::from(name)
+}
+
+pub(super) fn install(
+    root: &Path,
+    staging: &Path,
+    archive: &Path,
+    archive_name: &str,
+) -> Result<(), Failure> {
+    let applied = commands::extract(archive, staging, archive_name)
+        .and_then(|()| check_plain(staging, archive_name))
+        .and_then(|()| place_windows_hooks(staging))
+        .and_then(|()| swap(root, staging));
+    // A cleanup failure must not hide the original install result.
+    let _ = fs::remove_dir_all(staging);
+    applied
 }

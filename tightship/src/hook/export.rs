@@ -8,7 +8,7 @@ use crate::vault;
 /// # Errors
 ///
 /// When the options are invalid, the vault folder cannot be read, or the file cannot be written.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let options = crate::options::load()?;
     if !options.memory {
         return Ok(());

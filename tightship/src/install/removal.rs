@@ -1,6 +1,18 @@
 //! Removes the plugin's native registrations, hook handlers, and owned files.
 
-use super::*;
+use std::{
+    env, fs, io,
+    path::{self, Path},
+};
+
+use serde_json::{Value, json};
+
+use super::configuration::{read_json, write_json};
+use super::hooks::{hook_command, owns_handler};
+use super::{ACTIVE, Installation, LAUNCHER, RELEASES, at, lifecycle, release_root, status_line};
+use crate::failure::Failure;
+use crate::system::files::{remove_file_if_present, remove_folder_if_present};
+use crate::update::state;
 
 const REMOVAL: &str = "uninstall.json";
 
@@ -9,7 +21,7 @@ const REMOVAL: &str = "uninstall.json";
 /// # Errors
 ///
 /// When the installation is in use, ownership cannot be verified, or a removal step fails.
-pub fn uninstall(home: &Path) -> Result<(), Failure> {
+pub(crate) fn uninstall(home: &Path) -> Result<(), Failure> {
     let home = path::absolute(home).map_err(|error| at(home, error))?;
     let data = home.join("tightship");
     let receipt = data.join(REMOVAL);

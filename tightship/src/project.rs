@@ -12,7 +12,7 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the vault's `notes/` folder cannot be read.
-pub fn scope(vault: &Path) -> Result<String, Failure> {
+pub(crate) fn scope(vault: &Path) -> Result<String, Failure> {
     scope_of(
         vault,
         &env::current_dir().expect("the command's working directory"),
@@ -24,7 +24,7 @@ pub fn scope(vault: &Path) -> Result<String, Failure> {
 /// # Errors
 ///
 /// When the vault's `notes/` folder cannot be read.
-pub fn scope_of(vault: &Path, folder: &Path) -> Result<String, Failure> {
+pub(crate) fn scope_of(vault: &Path, folder: &Path) -> Result<String, Failure> {
     let top = repository_root(folder).unwrap_or(folder);
     let name = normalize(&top.file_name().unwrap_or_default().to_string_lossy());
     let scopes = scope_folders(vault)?;
@@ -43,14 +43,14 @@ pub fn scope_of(vault: &Path, folder: &Path) -> Result<String, Failure> {
 }
 
 /// The nearest folder, from this one up, that holds a `.git`.
-pub fn repository_root(folder: &Path) -> Option<&Path> {
+pub(crate) fn repository_root(folder: &Path) -> Option<&Path> {
     folder
         .ancestors()
         .find(|ancestor| ancestor.join(".git").exists())
 }
 
 /// The name as a scope: lowercase, without leading dots.
-pub fn normalize(name: &str) -> String {
+pub(crate) fn normalize(name: &str) -> String {
     name.to_lowercase().trim_start_matches('.').to_owned()
 }
 

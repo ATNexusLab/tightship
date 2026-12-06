@@ -5,7 +5,7 @@ use std::io;
 use std::path::PathBuf;
 
 /// The usage text printed for `--help` and named by a usage failure.
-pub const USAGE: &str = "\
+pub(crate) const USAGE: &str = "\
 Usage: tightship vault path
        tightship vault init <folder>
        tightship vault search [--everywhere] <term>...
@@ -30,7 +30,7 @@ Usage: tightship vault path
        tightship update";
 
 /// A failure of a command, grouped by the area it comes from.
-pub enum Failure {
+pub(crate) enum Failure {
     Usage(String),
     VariableNotSet(&'static str),
     EnvUnwritable(PathBuf, io::Error),
@@ -233,8 +233,8 @@ impl fmt::Display for Failure {
             Self::RulesBlockBroken => write!(
                 formatter,
                 "the vault's AGENTS.md must hold one {} line followed by one {} line; fix it by hand, then run `tightship vault sync` again",
-                crate::vault::rules::START,
-                crate::vault::rules::END
+                crate::vault::RULES_START,
+                crate::vault::RULES_END
             ),
             Self::HookInputNoProject(pointer) => write!(
                 formatter,

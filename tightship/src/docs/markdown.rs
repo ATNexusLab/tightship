@@ -3,14 +3,14 @@
 use std::collections::HashSet;
 
 /// A piece of a doc with the line it sits on, 1-based.
-pub struct Item {
+pub(super) struct Item {
     pub text: String,
     pub line: usize,
 }
 
 /// What the check reads from one doc; fenced code blocks hold none of it.
 #[derive(Default)]
-pub struct Parsed {
+pub(super) struct Parsed {
     pub links: Vec<Item>,
     pub spans: Vec<Item>,
     pub prose: Vec<Item>,
@@ -18,7 +18,7 @@ pub struct Parsed {
 }
 
 /// Parses the doc from line `body_start` on.
-pub fn parse(text: &str, body_start: usize) -> Parsed {
+pub(super) fn parse(text: &str, body_start: usize) -> Parsed {
     let mut parsed = Parsed::default();
     let mut fence: Option<(char, usize)> = None;
     let mut headings: Vec<String> = Vec::new();
@@ -168,7 +168,7 @@ fn heading(line: &str) -> Option<String> {
 }
 
 /// The anchor Python-Markdown's table of contents gives a heading.
-pub fn slug(title: &str) -> String {
+pub(super) fn slug(title: &str) -> String {
     let mut text = String::new();
     let mut rest = title;
     // A link in a heading renders as its text, so its target never reaches the anchor.

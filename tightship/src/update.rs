@@ -1,9 +1,12 @@
 //! `tightship update`: checks GitHub Releases for a newer plugin, verifies it, and swaps it in.
 
 mod apply;
+mod candidate;
 mod commands;
-pub mod release;
-pub mod state;
+mod release;
+
+pub(crate) use release::{Manifest, Version};
+pub(crate) mod state;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -12,7 +15,7 @@ use jiff::Timestamp;
 
 use crate::failure::Failure;
 use crate::system::files::remove_folder_if_present;
-use release::{Manifest, Release, Version};
+use candidate::{download_verified, newer_release};
 use state::Notice;
 
 /// Installs a newer release when there is one, recording the check and a notice for the next session.
@@ -20,7 +23,7 @@ use state::Notice;
 /// # Errors
 ///
 /// When the manifest is invalid, or a download, the checksum, the extraction, or the swap fails.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     if !crate::options::load()?.auto_update {
         return Ok(());
     }
@@ -59,7 +62,7 @@ pub fn run() -> Result<(), Failure> {
 }
 
 /// Builds the shared success or integrity refusal notice for an update outcome.
-pub fn notice_for(
+pub(crate) fn notice_for(
     outcome: &Result<Option<Version>, Failure>,
     previous: Option<&Notice>,
     manifest: &Manifest,
@@ -89,7 +92,7 @@ pub fn notice_for(
 /// # Errors
 ///
 /// When release metadata, the download, integrity checks, or extraction fails.
-pub fn stage_local(
+pub(crate) fn stage_local(
     work: &Path,
     manifest: &Manifest,
     harness: &str,
@@ -123,63 +126,9 @@ fn check(
     let staging = root.join(apply::STAGING);
     remove_folder_if_present(&staging)
         .map_err(|error| Failure::UpdateApplyFailed(staging.clone(), error))?;
-    let applied = install(root, &staging, &archive, &release.archive);
+    let applied = apply::install(root, &staging, &archive, &release.archive);
     // The work folder is scratch, emptied again at the start of the next check.
     let _ = fs::remove_dir_all(&work);
     applied?;
     Ok(Some(release.version))
-}
-
-fn newer_release(
-    work: &Path,
-    manifest: &Manifest,
-    harness: &str,
-) -> Result<Option<Release>, Failure> {
-    let latest_url = format!(
-        "{}/releases/latest/download/latest.json",
-        manifest.repository
-    );
-    let latest = work.join("latest.json");
-    commands::download(&latest_url, &latest)?;
-    let text = fs::read_to_string(&latest)
-        .map_err(|_| Failure::UpdateReleaseInvalid(latest_url.clone()))?;
-    let release = Release::parse(&text, &latest_url, harness)?;
-    Ok((release.version > manifest.version).then_some(release))
-}
-
-fn download_verified(
-    work: &Path,
-    manifest: &Manifest,
-    release: &Release,
-) -> Result<PathBuf, Failure> {
-    let archive = work.join(&release.archive);
-    commands::download(
-        &format!(
-            "{}/releases/download/{}/{}",
-            manifest.repository, release.tag, release.archive
-        ),
-        &archive,
-    )?;
-    let actual = commands::sha256(&archive, &release.archive)?;
-    if actual != release.sha256 {
-        // The integrity failure is what matters; the work folder is emptied at the next check.
-        let _ = fs::remove_dir_all(work);
-        return Err(Failure::UpdateIntegrity {
-            archive: release.archive.clone(),
-            actual,
-            tag: release.tag.clone(),
-            expected: release.sha256.clone(),
-        });
-    }
-    Ok(archive)
-}
-
-fn install(root: &Path, staging: &Path, archive: &Path, archive_name: &str) -> Result<(), Failure> {
-    let applied = commands::extract(archive, staging, archive_name)
-        .and_then(|()| apply::check_plain(staging, archive_name))
-        .and_then(|()| apply::place_windows_hooks(staging))
-        .and_then(|()| apply::swap(root, staging));
-    // The staging folder is removed again before the next install.
-    let _ = fs::remove_dir_all(staging);
-    applied
 }

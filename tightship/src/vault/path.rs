@@ -7,7 +7,7 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the vault folder is not set up.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     println!("{}", super::folder()?.display());
     Ok(())
 }

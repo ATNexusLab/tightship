@@ -1,7 +1,7 @@
 //! The `covers` key of a doc's YAML front matter, read without a YAML parser.
 
 /// One pattern of `covers`, with the line it sits on.
-pub struct Cover {
+pub(super) struct Cover {
     pub pattern: String,
     pub line: usize,
 }
@@ -9,7 +9,7 @@ pub struct Cover {
 /// The `covers` patterns of a doc, and the first line of its body, 1-based.
 ///
 /// A doc with no front matter, or one that never closes, covers nothing and its body starts at line 1.
-pub fn covers(text: &str) -> (Vec<Cover>, usize) {
+pub(super) fn covers(text: &str) -> (Vec<Cover>, usize) {
     let lines: Vec<&str> = text.lines().collect();
     if lines.first().map(|line| line.trim_end()) != Some("---") {
         return (Vec::new(), 1);

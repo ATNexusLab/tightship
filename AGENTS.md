@@ -37,11 +37,12 @@ The map: [docs/system/architecture/](docs/system/architecture/README.md).
 
 - Prose in `docs/` wraps at about 105 columns; the lint stops a line past 110, outside tables.
 - `<a>` is the only HTML allowed in Markdown: the anchors of requirement IDs.
-- The Rust code carries short comments, and this rule overrides the global contract's:
-  - every module opens with a one-line `//!` saying what it holds;
-  - every function and type seen outside its file has a one-line `///` saying what it does, and one that
-    returns `Result` adds an `# Errors` section saying when it fails;
-  - a `//` line comment explains only why a decision was taken, never what the code does.
+- Rust comments follow these conventions in place of the global contract's comment rule.
+  - Start each module with a one-line `//!` that describes its responsibility.
+  - Use `///` for entry points and interfaces shared across domains. For documented functions that
+    return `Result`, describe the conditions that cause failure under `# Errors`.
+  - Document an internal helper when it has a guarantee that matters to its callers. Use `//` to
+    explain a decision whose reason is missing from the code.
 
 ## Branches
 

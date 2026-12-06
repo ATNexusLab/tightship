@@ -1,7 +1,9 @@
 ---
 covers:
   - tightship/src/hook/session.rs
+  - tightship/src/hook/session/event.rs
   - tightship/src/install/lifecycle.rs
+  - tightship/src/install/lifecycle/activation.rs
   - tightship/src/update.rs
   - tightship/src/update/**
   - tightship/src/hook/update.rs

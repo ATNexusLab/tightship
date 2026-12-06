@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use jiff::Zoned;
 
 use super::note::{self, Note};
+use super::note_store;
 use super::{expire, rules};
 use crate::failure::Failure;
 use crate::system::git;
@@ -15,7 +16,7 @@ use crate::system::git;
 /// # Errors
 ///
 /// When a rebase is under way, there is no upstream, or a git step fails.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let vault = super::folder()?;
     if is_under_way(&vault)? {
         return Err(Failure::SyncUnfinished(vault));
@@ -46,8 +47,8 @@ pub fn run() -> Result<(), Failure> {
     step(&vault, "fetch", &["fetch", "--quiet"])?;
     println!("> Rebasing local commits on the remote");
     let (pulled, local) = rebase(&vault)?;
-    let notes = note::read_all(&vault)?;
-    let renames = colliding(&notes, &local, note::highest_id(&vault, &notes)?);
+    let notes = note_store::read_all(&vault)?;
+    let renames = colliding(&notes, &local, note_store::highest_id(&vault, &notes)?);
     if !renames.is_empty() {
         println!("> Renumbering colliding ids");
         renumber(&vault, &renames)?;
@@ -188,7 +189,7 @@ fn renumber(vault: &Path, renames: &[(&Note, String)]) -> Result<(), Failure> {
         links.push((old_stem.clone(), new_stem));
         renamed.push((new_path, old_id, new_id.as_str()));
     }
-    note::rewrite_all(vault, |file, text| {
+    note_store::rewrite_all(vault, |file, text| {
         let mut rewritten = match renamed.iter().find(|(new_path, _, _)| new_path == file) {
             Some((_, old_id, new_id)) => with_id(text, old_id, new_id),
             None => text.to_owned(),

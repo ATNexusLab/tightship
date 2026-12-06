@@ -1,24 +1,33 @@
 //! Installs a versioned local marketplace plugin and dispatches its stable user hook.
 
+mod configuration;
+mod hooks;
 mod lifecycle;
+mod metadata;
 mod removal;
+mod staging;
 mod status_line;
 
-pub use lifecycle::{prepare_update, session};
-pub use removal::uninstall;
+pub(crate) use lifecycle::{prepare_update, session};
+pub(crate) use removal::uninstall;
 
 use std::env;
 use std::fs;
 use std::io;
-use std::path::{self, Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use self::configuration::{read_json, restore, write_atomic, write_json};
+use self::hooks::{hook_command, prepare_hook};
+use self::metadata::Installation;
+use self::staging::{stage_launcher, stage_release};
+
 use clap::{ArgAction, Args};
-use serde_json::{Value, json};
+use serde_json::json;
 
 use crate::failure::Failure;
 use crate::system::files::{read_if_present, remove_file_if_present, remove_folder_if_present};
-use crate::update::{release::Manifest, state};
+use crate::update::{Manifest, state};
 
 const ACTIVE: &str = "active-version";
 const RELEASES: &str = "releases";
@@ -29,7 +38,7 @@ const LAUNCHER: &str = "session-launcher";
 
 /// The staged plugin and options passed by either installer.
 #[derive(Args)]
-pub struct Arguments {
+pub(crate) struct Arguments {
     source: PathBuf,
     home: PathBuf,
     #[arg(long, action = ArgAction::Set)]
@@ -46,181 +55,13 @@ pub struct Arguments {
     init_vault: Option<PathBuf>,
 }
 
-struct Installation {
-    home: PathBuf,
-    data: PathBuf,
-    provider: PathBuf,
-    home_environment: String,
-    manifest: PathBuf,
-    marketplace_file: PathBuf,
-    marketplace: Value,
-    name: String,
-    selector: String,
-    hooks_file: PathBuf,
-    session_start: Value,
-}
-
-impl Installation {
-    fn load(arguments: &Arguments) -> Result<Self, Failure> {
-        Self::from_release(&arguments.source, &arguments.home)
-    }
-
-    fn from_release(release: &Path, home: &Path) -> Result<Self, Failure> {
-        Self::from_metadata(&release.join("local-install.json"), home)
-    }
-
-    fn from_metadata(metadata: &Path, home: &Path) -> Result<Self, Failure> {
-        let input = read_json(metadata)?;
-        Self::from_input(&input, metadata, home)
-    }
-
-    fn from_input(input: &Value, metadata: &Path, home: &Path) -> Result<Self, Failure> {
-        let provider = PathBuf::from(required_text(input, "command")?);
-        let home_environment = required_text(input, "home_environment")?.to_owned();
-        let marketplace = input["marketplace"].clone();
-        let name = required_text(&marketplace, "name")?.to_owned();
-        let plugin_name = required_text(&marketplace["plugins"][0], "name")?;
-        if [&*name, plugin_name].iter().any(|name| {
-            !name
-                .bytes()
-                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
-        }) {
-            return Err(at(metadata, "invalid marketplace or plugin name"));
-        }
-        let selector = format!("{plugin_name}@{name}");
-        let home = path::absolute(home).map_err(|error| at(home, error))?;
-        let data = home.join("tightship");
-        let manifest = relative_path(input, "manifest")?;
-        let marketplace_file = data.join(relative_path(input, "marketplace_file")?);
-        let hooks_file = home.join(relative_path(input, "hooks_file")?);
-        let session_start = input["session_start"].clone();
-        required_text(&session_start["hooks"][0], "type")?;
-        Ok(Self {
-            home,
-            data,
-            provider,
-            home_environment,
-            manifest,
-            marketplace_file,
-            marketplace,
-            name,
-            selector,
-            hooks_file,
-            session_start,
-        })
-    }
-
-    fn command(&self, arguments: &[&str]) -> Result<Vec<u8>, Failure> {
-        let output = provider_command(&self.provider)
-            .args(arguments)
-            .env(&self.home_environment, &self.home)
-            .current_dir(&self.data)
-            .output()
-            .map_err(|error| at(&self.provider, error))?;
-        if !output.status.success() {
-            let detail = String::from_utf8_lossy(&output.stderr);
-            let stdout = String::from_utf8_lossy(&output.stdout);
-            return Err(problem(format!(
-                "{} {} failed ({}): {}{}",
-                self.provider.display(),
-                arguments.join(" "),
-                output.status,
-                detail.trim(),
-                if detail.trim().is_empty() {
-                    stdout.trim()
-                } else {
-                    ""
-                },
-            )));
-        }
-        Ok(output.stdout)
-    }
-
-    fn add_marketplace(&self) -> Result<(), Failure> {
-        let root = self
-            .data
-            .to_str()
-            .ok_or_else(|| at(&self.data, "path is not UTF-8"))?;
-        self.command(&["plugin", "marketplace", "add", root])?;
-        Ok(())
-    }
-
-    fn select(&self, manifest: &Manifest) -> Result<(), Failure> {
-        let output = self.command(&["plugin", "add", "--json", &self.selector])?;
-        let result: Value = serde_json::from_slice(&output)
-            .map_err(|error| problem(format!("invalid plugin installation result: {error}")))?;
-        let version = manifest.version.to_string();
-        if result["pluginId"] != self.selector || result["version"] != version {
-            return Err(problem(format!(
-                "expected {} at version {version}",
-                self.selector
-            )));
-        }
-        let installed = Path::new(required_text(&result, "installedPath")?);
-        let installed = Manifest::read(&installed.join(&self.manifest))?;
-        if installed.name != manifest.name
-            || installed.version != manifest.version
-            || installed.repository != manifest.repository
-        {
-            return Err(problem(format!(
-                "installed manifest differs from {}",
-                self.selector
-            )));
-        }
-        Ok(())
-    }
-
-    fn owns_registration(&self) -> Result<bool, Failure> {
-        let config = self.config()?;
-        let Some(marketplace) = config
-            .get("marketplaces")
-            .and_then(|entries| entries.get(&self.name))
-        else {
-            return Ok(false);
-        };
-        let registered = marketplace.get("source").and_then(toml::Value::as_str);
-        let own_root = fs::canonicalize(&self.data).map_err(|error| at(&self.data, error))?;
-        if marketplace.get("source_type").and_then(toml::Value::as_str) == Some("local")
-            && registered.and_then(|root| fs::canonicalize(root).ok()) == Some(own_root)
-        {
-            return Ok(true);
-        }
-        Err(problem(format!(
-            "marketplace {} is already registered to another source",
-            self.name
-        )))
-    }
-
-    fn config(&self) -> Result<toml::Table, Failure> {
-        let file = self.home.join("config.toml");
-        read_if_present(&file)
-            .map_err(|error| at(&file, error))?
-            .map(|text| toml::from_str(crate::system::files::strip_byte_order_mark(&text)))
-            .transpose()
-            .map(|config| config.unwrap_or_default())
-            .map_err(|error| at(&file, error))
-    }
-
-    fn set_marketplace(&mut self, version: &str) {
-        self.marketplace["plugins"][0]["source"]["path"] = json!(format!("./{RELEASES}/{version}"));
-    }
-
-    fn cache_root(&self) -> PathBuf {
-        self.home.join("plugins/cache").join(&self.name).join(
-            self.marketplace["plugins"][0]["name"]
-                .as_str()
-                .unwrap_or_default(),
-        )
-    }
-}
-
 /// Stages and activates a local plugin with the requested options.
 ///
 /// # Errors
 ///
 /// When the release, provider result, or user configuration is invalid, or a file or process fails.
-pub fn run(arguments: &Arguments) -> Result<(), Failure> {
-    let mut install = Installation::load(arguments)?;
+pub(crate) fn run(arguments: &Arguments) -> Result<(), Failure> {
+    let mut install = Installation::from_release(&arguments.source, &arguments.home)?;
     let manifest = Manifest::read(&arguments.source.join(&install.manifest))?;
     let version = manifest.version.to_string();
     let data = &install.data;
@@ -308,7 +149,7 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
         if let Some(folder) = &arguments.init_vault
             && !folder.is_dir()
         {
-            crate::vault::init::run(folder)?;
+            crate::vault::init(folder)?;
         }
         write_json(&install.hooks_file, &hooks)?;
         hooks_written = true;
@@ -379,7 +220,7 @@ pub fn run(arguments: &Arguments) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the active release is unreadable or its session handler fails.
-pub fn dispatch() -> Result<(), Failure> {
+pub(crate) fn dispatch() -> Result<(), Failure> {
     let launcher = env::current_exe().map_err(|error| at(Path::new(LAUNCHER), error))?;
     let data = launcher
         .parent()
@@ -405,11 +246,11 @@ pub fn dispatch() -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the release path or the session input is invalid, or options cannot be loaded.
-pub fn context(notice: Option<&str>) -> Result<(), Failure> {
+pub(crate) fn context(notice: Option<&str>) -> Result<(), Failure> {
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
     let release = installed_root(&data)?;
-    let input = crate::hook::session::Event::read(io::stdin().lock())?;
-    crate::hook::session::run(&release, &input, notice)
+    let input = crate::hook::Event::read(io::stdin().lock())?;
+    crate::hook::session_context(&release, &input, notice)
 }
 
 fn installed_root(data: &Path) -> Result<PathBuf, Failure> {
@@ -424,47 +265,9 @@ fn installed_root(data: &Path) -> Result<PathBuf, Failure> {
     Ok(release)
 }
 
-fn required_text<'a>(value: &'a Value, key: &str) -> Result<&'a str, Failure> {
-    value[key]
-        .as_str()
-        .filter(|text| !text.is_empty())
-        .ok_or_else(|| problem(format!("local plugin metadata is missing {key}")))
-}
-
-fn relative_path(input: &Value, key: &str) -> Result<PathBuf, Failure> {
-    let path = PathBuf::from(required_text(input, key)?);
-    if !path
-        .components()
-        .all(|component| matches!(component, Component::Normal(_)))
-    {
-        return Err(at(
-            &path,
-            "expected a relative path inside the installation",
-        ));
-    }
-    Ok(path)
-}
-
-fn provider_command(provider: &Path) -> Command {
-    #[cfg(windows)]
-    if let Some(paths) = env::var_os("PATH") {
-        for path in env::split_paths(&paths) {
-            for extension in ["exe", "cmd"] {
-                let program = path.join(provider).with_extension(extension);
-                if program.is_file() {
-                    return Command::new(program);
-                }
-            }
-        }
-    }
-    Command::new(provider)
-}
-
 fn release_root(data: &Path, version: &str) -> Result<PathBuf, Failure> {
     let version = version.trim();
-    if !crate::update::release::Version::parse(version)
-        .is_some_and(|parsed| parsed.to_string() == version)
-    {
+    if !crate::update::Version::parse(version).is_some_and(|parsed| parsed.to_string() == version) {
         return Err(at(&data.join(ACTIVE), "invalid release version"));
     }
     Ok(data.join(RELEASES).join(version))
@@ -507,158 +310,6 @@ fn options_text(file: &Path, arguments: &Arguments) -> Result<String, Failure> {
         );
     }
     toml::to_string(&options).map_err(|error| at(file, error))
-}
-
-fn hook_command(launcher: &Path) -> Result<String, Failure> {
-    let path = launcher
-        .to_str()
-        .ok_or_else(|| at(launcher, "path is not UTF-8"))?;
-    #[cfg(windows)]
-    let command = {
-        if path.contains(['%', '"', '\r', '\n']) {
-            return Err(at(launcher, "path cannot be quoted for the session hook"));
-        }
-        format!("\"{path}\" hook dispatch-installed")
-    };
-    #[cfg(not(windows))]
-    let command = format!("'{}' hook dispatch-installed", path.replace('\'', "'\\''"));
-    Ok(command)
-}
-
-fn owns_handler(handler: &Value, command: &str, launcher: &Path) -> bool {
-    let Some(existing) = handler["command"]
-        .as_str()
-        .filter(|_| handler["type"] == "command")
-    else {
-        return false;
-    };
-    if existing == command {
-        return true;
-    }
-    let Some(quoted) = existing.strip_suffix(" hook dispatch-installed") else {
-        return false;
-    };
-    #[cfg(windows)]
-    let unquoted = quoted
-        .strip_prefix('"')
-        .and_then(|path| path.strip_suffix('"'))
-        .map(str::to_owned);
-    #[cfg(not(windows))]
-    let unquoted = quoted
-        .strip_prefix('\'')
-        .and_then(|path| path.strip_suffix('\''))
-        .map(|path| path.replace("'\\''", "'"));
-    let Some(path) = unquoted.filter(|path| Path::new(path).is_absolute()) else {
-        return false;
-    };
-    fs::canonicalize(launcher)
-        .is_ok_and(|expected| fs::canonicalize(path).is_ok_and(|path| path == expected))
-}
-
-fn prepare_hook(
-    document: &mut Value,
-    event: &str,
-    group: &mut Value,
-    (command, launcher): (&str, &Path),
-    file: &Path,
-) -> Result<(), Failure> {
-    group["hooks"][0]["command"] = json!(command);
-    let root = document
-        .as_object_mut()
-        .ok_or_else(|| at(file, "expected a JSON object"))?;
-    let events = root
-        .entry("hooks")
-        .or_insert_with(|| json!({}))
-        .as_object_mut()
-        .ok_or_else(|| at(file, "expected a hooks object"))?;
-    let groups = events
-        .entry(event)
-        .or_insert_with(|| json!([]))
-        .as_array_mut()
-        .ok_or_else(|| at(file, format!("expected a {event} array")))?;
-    if let Some(handler) = groups
-        .iter_mut()
-        .filter_map(|group| group["hooks"].as_array_mut())
-        .flatten()
-        .find(|hook| owns_handler(hook, command, launcher))
-    {
-        if let Some(limit) = group["hooks"][0].get("additionalContextLimit") {
-            handler["additionalContextLimit"] = limit.clone();
-        }
-        return Ok(());
-    }
-    groups.push(group.clone());
-    Ok(())
-}
-
-fn read_json(file: &Path) -> Result<Value, Failure> {
-    let text = read_if_present(file).map_err(|error| at(file, error))?;
-    text.map_or_else(
-        || Ok(json!({})),
-        |text| {
-            serde_json::from_str(crate::system::files::strip_byte_order_mark(&text))
-                .map_err(|error| at(file, error))
-        },
-    )
-}
-
-fn write_json(file: &Path, value: &Value) -> Result<(), Failure> {
-    let mut bytes = serde_json::to_vec_pretty(value).map_err(|error| at(file, error))?;
-    bytes.push(b'\n');
-    write_atomic(file, &bytes)
-}
-
-fn write_atomic(file: &Path, bytes: &[u8]) -> Result<(), Failure> {
-    if let Some(parent) = file.parent() {
-        fs::create_dir_all(parent).map_err(|error| at(file, error))?;
-    }
-    let staging = file.with_extension("tightship.tmp");
-    fs::write(&staging, bytes).map_err(|error| at(&staging, error))?;
-    fs::rename(&staging, file).map_err(|error| at(file, error))
-}
-
-fn restore(file: &Path, before: Option<&str>) -> Result<(), Failure> {
-    match before {
-        Some(backup) => write_atomic(file, backup.as_bytes()),
-        None => remove_file_if_present(file).map_err(|error| at(file, error)),
-    }
-}
-
-fn stage_launcher(source: &Path, launcher: &Path) -> Result<(), Failure> {
-    let staging = launcher.with_extension("tightship.tmp");
-    fs::copy(source, &staging).map_err(|error| at(&staging, error))?;
-    fs::rename(staging, launcher).map_err(|error| at(launcher, error))
-}
-
-fn stage_release(source: &Path, release: &Path) -> Result<(), Failure> {
-    let staging = release.with_file_name(".installing");
-    remove_folder_if_present(&staging).map_err(|error| at(&staging, error))?;
-    let result = copy_tree(source, &staging).and_then(|()| fs::rename(&staging, release));
-    if let Err(error) = result {
-        let _ = remove_folder_if_present(&staging);
-        return Err(at(release, error));
-    }
-    Ok(())
-}
-
-fn copy_tree(from: &Path, to: &Path) -> io::Result<()> {
-    fs::create_dir_all(to)?;
-    for entry in fs::read_dir(from)? {
-        let entry = entry?;
-        let kind = entry.file_type()?;
-        let target = to.join(entry.file_name());
-        if kind.is_dir() {
-            copy_tree(&entry.path(), &target)?;
-        } else if kind.is_file() {
-            fs::copy(entry.path(), target)?;
-        } else {
-            return Err(io::Error::other(format!(
-                "unsupported entry {}",
-                entry.path().display()
-            )));
-        }
-    }
-    Ok(())
 }
 
 fn at(path: &Path, detail: impl std::fmt::Display) -> Failure {

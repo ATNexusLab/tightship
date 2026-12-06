@@ -13,7 +13,7 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the options, the settings, or the record are invalid, or the settings cannot be written.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let options = crate::options::load()?;
     let settings_path = crate::system::env::variable("TIGHTSHIP_SETTINGS")?;
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;

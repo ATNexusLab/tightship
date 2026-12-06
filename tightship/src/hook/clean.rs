@@ -46,7 +46,7 @@ impl Outcome {
 /// # Errors
 ///
 /// When the report cannot be emitted; a leftover that cannot be removed is reported, not failed.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let Some(leftovers) = optional_variable("TIGHTSHIP_CLEAN")
         .and_then(|file| fs::read_to_string(file).ok())
         .and_then(|text| parse(&text))

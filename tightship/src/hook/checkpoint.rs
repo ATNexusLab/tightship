@@ -34,7 +34,7 @@ Nothing durable? Ignore this and carry on.";
 /// # Errors
 ///
 /// When the options cannot be read or the text cannot be emitted.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let options = crate::options::load()?;
     super::emit_checkpoint(text(&options))
 }

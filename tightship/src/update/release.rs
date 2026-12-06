@@ -11,11 +11,11 @@ use crate::system::files::strip_byte_order_mark;
 
 /// A plain `major.minor.patch` version, ordered by its numbers.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub struct Version(u64, u64, u64);
+pub(crate) struct Version(u64, u64, u64);
 
 impl Version {
     /// Parses a three-part release version.
-    pub fn parse(text: &str) -> Option<Self> {
+    pub(crate) fn parse(text: &str) -> Option<Self> {
         let mut parts = text.split('.').map(|part| {
             let digits = Some(part).filter(|part| {
                 !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit())
@@ -34,7 +34,7 @@ impl fmt::Display for Version {
 }
 
 /// What the installed plugin's manifest says about it.
-pub struct Manifest {
+pub(crate) struct Manifest {
     pub name: String,
     pub version: Version,
     pub repository: String,
@@ -46,7 +46,7 @@ impl Manifest {
     /// # Errors
     ///
     /// When the file cannot be read or one of them is missing or invalid.
-    pub fn read(path: &Path) -> Result<Self, Failure> {
+    pub(crate) fn read(path: &Path) -> Result<Self, Failure> {
         let invalid = || Failure::ManifestInvalid(path.to_path_buf());
         let text = fs::read_to_string(path).map_err(|_| invalid())?;
         let value: Value =
@@ -69,7 +69,7 @@ impl Manifest {
 }
 
 /// The latest release, with the archive and checksum of one harness.
-pub struct Release {
+pub(super) struct Release {
     pub version: Version,
     pub tag: String,
     pub archive: String,
@@ -82,7 +82,7 @@ impl Release {
     /// # Errors
     ///
     /// When the text is invalid, or the release has no archive for the harness.
-    pub fn parse(text: &str, url: &str, harness: &str) -> Result<Self, Failure> {
+    pub(super) fn parse(text: &str, url: &str, harness: &str) -> Result<Self, Failure> {
         let invalid = || Failure::UpdateReleaseInvalid(url.to_owned());
         let value: Value =
             serde_json::from_str(strip_byte_order_mark(text)).map_err(|_| invalid())?;
@@ -134,6 +134,6 @@ fn is_plain_name(name: &str) -> bool {
 }
 
 /// Whether the text is a SHA-256 in hexadecimal.
-pub fn is_sha256(text: &str) -> bool {
+pub(super) fn is_sha256(text: &str) -> bool {
     text.len() == 64 && text.bytes().all(|byte| byte.is_ascii_hexdigit())
 }

@@ -4,7 +4,7 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use crate::failure::Failure;
 use crate::system::env::{expand_tilde, optional_variable};
@@ -27,7 +27,7 @@ fn options_json() -> Result<PathBuf, Failure> {
 /// # Errors
 ///
 /// When the name is unknown or names the vault folder, or the options are invalid.
-pub fn disabled(name: &str) -> Result<bool, Failure> {
+pub(crate) fn disabled(name: &str) -> Result<bool, Failure> {
     validate_name(name)?;
     if name == "vault_folder" {
         return Err(Failure::Usage(
@@ -50,7 +50,7 @@ fn validate_name(name: &str) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the name is unknown, an on/off value is not `true` or `false`, or the file cannot be read or written.
-pub fn set(name: &str, value: &str) -> Result<(), Failure> {
+pub(crate) fn set(name: &str, value: &str) -> Result<(), Failure> {
     validate_name(name)?;
     let path = options_json()?;
     let mut table = read_table(&path)?;
@@ -74,7 +74,7 @@ pub fn set(name: &str, value: &str) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the file cannot be read or is invalid.
-pub fn list() -> Result<(), Failure> {
+pub(crate) fn list() -> Result<(), Failure> {
     let table = read_table(&options_json()?)?;
     let text = pretty_json(&table).map_err(|error| Failure::OptionsIo(error.to_string()))?;
     print!("{text}");
@@ -86,7 +86,7 @@ pub fn list() -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the file exists and cannot be removed.
-pub fn reset() -> Result<(), Failure> {
+pub(crate) fn reset() -> Result<(), Failure> {
     let path = options_json()?;
     if path.is_file() {
         fs::remove_file(&path).map_err(|error| Failure::OptionsIo(error.to_string()))?;
@@ -103,11 +103,11 @@ fn parse_boolean_value(name: &str, value: &str) -> Result<bool, Failure> {
     }
 }
 
-fn read_table(path: &Path) -> Result<serde_json::Map<String, Value>, Failure> {
+fn read_table(path: &Path) -> Result<Map<String, Value>, Failure> {
     Ok(read_file(path)?.unwrap_or_default())
 }
 
-fn read_file(path: &Path) -> Result<Option<serde_json::Map<String, Value>>, Failure> {
+fn read_file(path: &Path) -> Result<Option<Map<String, Value>>, Failure> {
     let Some(text) = read_if_present(path)
         .map_err(|error| Failure::OptionsUnreadable(path.to_path_buf(), error))?
     else {
@@ -130,7 +130,7 @@ fn read_file(path: &Path) -> Result<Option<serde_json::Map<String, Value>>, Fail
     }
 }
 
-fn write_table(path: &Path, table: &serde_json::Map<String, Value>) -> Result<(), Failure> {
+fn write_table(path: &Path, table: &Map<String, Value>) -> Result<(), Failure> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|error| Failure::OptionsIo(error.to_string()))?;
     }
@@ -140,14 +140,14 @@ fn write_table(path: &Path, table: &serde_json::Map<String, Value>) -> Result<()
 }
 
 /// The options a command runs with.
-pub struct Options {
+pub(crate) struct Options {
     pub contract: bool,
     pub memory: bool,
     pub status_line: bool,
     pub auto_update: bool,
     pub vault_folder: Option<PathBuf>,
     file: PathBuf,
-    table: serde_json::Map<String, Value>,
+    table: Map<String, Value>,
 }
 
 impl Options {
@@ -156,7 +156,7 @@ impl Options {
     /// # Errors
     ///
     /// When the file holds a value that is not a boolean.
-    pub fn is_enabled(&self, name: &str) -> Result<bool, Failure> {
+    pub(crate) fn is_enabled(&self, name: &str) -> Result<bool, Failure> {
         let variable = format!("TIGHTSHIP_{}", name.to_ascii_uppercase().replace('-', "_"));
         if let Some(value) = env::var_os(variable).filter(|value| !value.is_empty()) {
             return Ok(value != "false");
@@ -177,7 +177,7 @@ impl Options {
 /// # Errors
 ///
 /// When the options file cannot be read or holds an invalid value.
-pub fn load() -> Result<Options, Failure> {
+pub(crate) fn load() -> Result<Options, Failure> {
     load_at(optional_variable("TIGHTSHIP_DATA").as_deref())
 }
 
@@ -186,9 +186,9 @@ pub fn load() -> Result<Options, Failure> {
 /// # Errors
 ///
 /// When the options file cannot be read or contains an invalid value.
-pub fn load_at(data: Option<&Path>) -> Result<Options, Failure> {
+pub(crate) fn load_at(data: Option<&Path>) -> Result<Options, Failure> {
     let (file, table) = match data {
-        None => (PathBuf::new(), serde_json::Map::new()),
+        None => (PathBuf::new(), Map::new()),
         Some(data) => {
             let json_file = data.join("options.json");
             let toml_file = data.join("options.toml");

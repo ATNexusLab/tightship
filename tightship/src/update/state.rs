@@ -18,14 +18,14 @@ const ABANDONED_LOCK: Duration = Duration::from_secs(3_600);
 
 /// When the last check ran, the notice it left for the next session, and the error it hit.
 #[derive(Default)]
-pub struct State {
+pub(crate) struct State {
     pub checked_at: Option<Timestamp>,
     pub notice: Option<Notice>,
     pub error: Option<String>,
 }
 
 /// An update installed, or one refused for its checksum, to tell the user once.
-pub struct Notice {
+pub(crate) struct Notice {
     pub refused: bool,
     pub from: String,
     pub to: String,
@@ -33,7 +33,7 @@ pub struct Notice {
 
 impl Notice {
     /// The notice the session start shows the agent.
-    pub fn text(&self) -> String {
+    pub(crate) fn text(&self) -> String {
         let Self { from, to, .. } = self;
         if self.refused {
             format!(
@@ -49,7 +49,7 @@ impl Notice {
 
 impl State {
     /// Whether a day has passed since the last check, or none ran.
-    pub fn is_check_due(&self) -> bool {
+    pub(crate) fn is_check_due(&self) -> bool {
         self.checked_at.is_none_or(|checked_at| {
             Timestamp::now().duration_since(checked_at).as_secs() > CHECK_INTERVAL_SECONDS
         })
@@ -57,7 +57,7 @@ impl State {
 }
 
 /// The state in the data folder, empty when there is none or it is invalid.
-pub fn read(data: &Path) -> State {
+pub(crate) fn read(data: &Path) -> State {
     // A missing or broken state only makes the next check run sooner; it never stops a session.
     fs::read_to_string(data.join(STATE))
         .ok()
@@ -97,7 +97,7 @@ fn parse(value: &Value) -> Option<State> {
 /// # Errors
 ///
 /// When the file or its folder cannot be written.
-pub fn write(data: &Path, state: &State) -> Result<(), Failure> {
+pub(crate) fn write(data: &Path, state: &State) -> Result<(), Failure> {
     let mut fields = Map::new();
     if let Some(checked_at) = state.checked_at {
         fields.insert("checked_at".to_owned(), checked_at.to_string().into());
@@ -127,7 +127,7 @@ pub fn write(data: &Path, state: &State) -> Result<(), Failure> {
 }
 
 /// The lock of a running check, removed when dropped.
-pub struct Lock(PathBuf);
+pub(crate) struct Lock(PathBuf);
 
 impl Drop for Lock {
     fn drop(&mut self) {
@@ -141,7 +141,7 @@ impl Drop for Lock {
 /// # Errors
 ///
 /// When the lock file cannot be created or removed.
-pub fn lock(data: &Path) -> Result<Option<Lock>, Failure> {
+pub(crate) fn lock(data: &Path) -> Result<Option<Lock>, Failure> {
     fs::create_dir_all(data)
         .map_err(|error| Failure::UpdateStateUnwritable(data.join(LOCK), error))?;
     lock_existing(data)
@@ -152,7 +152,7 @@ pub fn lock(data: &Path) -> Result<Option<Lock>, Failure> {
 /// # Errors
 ///
 /// When the lock cannot be created or recovered.
-pub fn lock_existing(data: &Path) -> Result<Option<Lock>, Failure> {
+pub(crate) fn lock_existing(data: &Path) -> Result<Option<Lock>, Failure> {
     let path = data.join(LOCK);
     let unwritable = |error| Failure::UpdateStateUnwritable(path.clone(), error);
     for _ in 0..2 {

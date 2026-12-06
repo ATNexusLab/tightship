@@ -4,6 +4,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 use super::context;
 use super::note::{self, Note};
+use super::note_store;
 use crate::failure::Failure;
 
 /// Prints each note's problems and each scope whose pinned notes do not fit the session start.
@@ -11,15 +12,15 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the vault cannot be read, or `LintFailed` when anything was reported.
-pub fn run() -> Result<(), Failure> {
+pub(crate) fn run() -> Result<(), Failure> {
     let vault = super::folder()?;
-    let notes = note::read_all(&vault)?;
-    let stems: HashSet<String> = note::markdown_files(&vault, &vault)?
+    let notes = note_store::read_all(&vault)?;
+    let stems: HashSet<String> = note_store::markdown_files(&vault, &vault)?
         .iter()
         .filter_map(|file| file.file_stem())
         .map(|stem| stem.to_string_lossy().into_owned())
         .collect();
-    let unclosed = note::unclosed(&vault)?;
+    let unclosed = note_store::unclosed(&vault)?;
     for file in &unclosed {
         println!(
             "{}\n  - front matter does not close with ---",

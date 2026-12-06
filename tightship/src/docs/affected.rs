@@ -14,7 +14,7 @@ use crate::system::git;
 /// # Errors
 ///
 /// When the repository or a doc cannot be read, or git cannot diff against `base`.
-pub fn run(base: Option<&str>) -> Result<(), Failure> {
+pub(crate) fn run(base: Option<&str>) -> Result<(), Failure> {
     let repository = Repository::open()?;
     let base = base.unwrap_or("HEAD");
     let diff = git::run(&repository.root, &["diff", "--name-only", base, "--"])

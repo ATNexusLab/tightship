@@ -3,7 +3,8 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use super::note::Note;
+use super::{note::Note, note_store};
+use crate::failure::Failure;
 
 const CAP: usize = 9000;
 const BRACKETS_RESERVE: usize = 200;
@@ -40,8 +41,22 @@ fn length(text: &str) -> usize {
     text.encode_utf16().count()
 }
 
-/// The context of the scope, and how many pinned notes the cap cut.
-pub fn render(vault: &Path, scope: &str, notes: &[Note]) -> (String, usize) {
+/// Loads the notes and renders the context for the resolved project scope.
+///
+/// # Errors
+///
+/// When the notes cannot be read or the project scope cannot be resolved.
+pub(crate) fn load(
+    vault: &Path,
+    resolve_scope: impl FnOnce() -> Result<String, Failure>,
+) -> Result<String, Failure> {
+    let notes = note_store::read_all(vault)?;
+    let scope = resolve_scope()?;
+    Ok(render(vault, &scope, &notes).0)
+}
+
+/// Renders the context and reports how many pinned notes exceeded its budget.
+pub(super) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (String, usize) {
     let vault = vault.display();
     let mut text = format!(
         "# Vault — curated cross-harness memory\n\n\

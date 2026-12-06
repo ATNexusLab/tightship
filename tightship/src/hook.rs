@@ -1,16 +1,27 @@
 //! The hooks a harness runs, and how their text reaches it: plain or inside the harness's JSON shape.
 
-pub mod checkpoint;
-pub mod clean;
-pub mod contract_part;
-pub mod export;
-pub mod map;
-pub mod marketplace_auto_update;
-pub mod session;
-pub mod settings;
-pub mod start;
-pub mod status_line;
-pub mod update;
+mod checkpoint;
+mod clean;
+mod contract_part;
+mod export;
+mod map;
+mod marketplace_auto_update;
+mod session;
+mod settings;
+mod start;
+mod status_line;
+mod update;
+
+pub(crate) use checkpoint::run as checkpoint;
+pub(crate) use clean::run as clean;
+pub(crate) use contract_part::run as contract_part;
+pub(crate) use export::run as export;
+pub(crate) use map::run as map;
+pub(crate) use marketplace_auto_update::run as marketplace_auto_update;
+pub(crate) use session::{Event, Kind, run as session_context};
+pub(crate) use start::run as start;
+pub(crate) use status_line::run as status_line;
+pub(crate) use update::{run as update, spawn as spawn_update};
 
 use std::fs::{self, OpenOptions};
 use std::io::Write;
@@ -25,8 +36,8 @@ use crate::system::env::optional_variable;
 /// # Errors
 ///
 /// When the shape file cannot be read or has no `{text}` slot.
-pub fn emit(text: &str) -> Result<(), Failure> {
-    emit_shaped(text, template("TIGHTSHIP_HOOK_OUTPUT"))
+fn emit(text: &str) -> Result<(), Failure> {
+    emit_shaped(text, optional_variable("TIGHTSHIP_HOOK_OUTPUT"))
 }
 
 /// Prints the memory checkpoint, in the shape `TIGHTSHIP_CHECKPOINT_OUTPUT` names, or else as `emit` does.
@@ -34,14 +45,10 @@ pub fn emit(text: &str) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When the shape file cannot be read or has no `{text}` slot.
-pub fn emit_checkpoint(text: &str) -> Result<(), Failure> {
-    let shape =
-        template("TIGHTSHIP_CHECKPOINT_OUTPUT").or_else(|| template("TIGHTSHIP_HOOK_OUTPUT"));
+fn emit_checkpoint(text: &str) -> Result<(), Failure> {
+    let shape = optional_variable("TIGHTSHIP_CHECKPOINT_OUTPUT")
+        .or_else(|| optional_variable("TIGHTSHIP_HOOK_OUTPUT"));
     emit_shaped(text, shape)
-}
-
-fn template(variable: &str) -> Option<PathBuf> {
-    optional_variable(variable)
 }
 
 fn emit_shaped(text: &str, template: Option<PathBuf>) -> Result<(), Failure> {

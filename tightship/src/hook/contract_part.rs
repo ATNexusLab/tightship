@@ -11,7 +11,7 @@ use crate::options::Options;
 /// # Errors
 ///
 /// When the name is not a plain file name, the file is missing or unreadable, or the options are invalid.
-pub fn run(file: &str) -> Result<(), Failure> {
+pub(crate) fn run(file: &str) -> Result<(), Failure> {
     let options = crate::options::load()?;
     let root = || crate::system::env::variable("TIGHTSHIP_ROOT");
     super::emit(&text(&options, root, file)?)

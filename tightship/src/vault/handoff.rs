@@ -8,12 +8,13 @@ use clap::Subcommand;
 use jiff::Zoned;
 
 use super::note::{self, NewNote, Note};
+use super::note_store;
 use crate::failure::Failure;
 use crate::project;
 
 /// The handoff subcommands.
 #[derive(Subcommand)]
-pub enum Command {
+pub(crate) enum Command {
     Release {
         #[arg(long)]
         title: String,
@@ -26,7 +27,7 @@ pub enum Command {
 /// # Errors
 ///
 /// When the title or body is invalid, or the vault cannot be read or written.
-pub fn run(command: &Command) -> Result<(), Failure> {
+pub(crate) fn run(command: &Command) -> Result<(), Failure> {
     match command {
         Command::Release { title } => release(title),
         Command::Claim => claim(),
@@ -34,7 +35,7 @@ pub fn run(command: &Command) -> Result<(), Failure> {
 }
 
 /// The handoffs of the scope, the most recently updated first.
-pub fn in_scope<'notes>(notes: &'notes [Note], scope: &str) -> Vec<&'notes Note> {
+pub(super) fn in_scope<'notes>(notes: &'notes [Note], scope: &str) -> Vec<&'notes Note> {
     let mut handoffs: Vec<&Note> = notes
         .iter()
         .filter(|note| note.field("type") == note::HANDOFF_TYPE && note.field("project") == scope)
@@ -47,7 +48,7 @@ pub fn in_scope<'notes>(notes: &'notes [Note], scope: &str) -> Vec<&'notes Note>
 }
 
 /// The heading a handoff is shown under.
-pub fn heading(handoff: &Note, scope: &str) -> String {
+pub(super) fn heading(handoff: &Note, scope: &str) -> String {
     format!(
         "Handoff — {scope} · {} · {}",
         handoff.field("id"),
@@ -56,7 +57,7 @@ pub fn heading(handoff: &Note, scope: &str) -> String {
 }
 
 /// The labels a handoff body needs and does not start a line with.
-pub fn missing_labels(body: &str) -> Vec<&'static str> {
+pub(super) fn missing_labels(body: &str) -> Vec<&'static str> {
     [
         "**Goal:**",
         "**Done:**",
@@ -71,7 +72,7 @@ pub fn missing_labels(body: &str) -> Vec<&'static str> {
 
 fn release(title: &str) -> Result<(), Failure> {
     let title = note::title(title)?;
-    let body = note::read_body()?;
+    let body = note_store::read_body()?;
     let missing = missing_labels(&body);
     if !missing.is_empty() {
         return Err(Failure::HandoffBodyIncomplete(missing));
@@ -79,14 +80,14 @@ fn release(title: &str) -> Result<(), Failure> {
 
     let vault = super::folder()?;
     let scope = project::scope(&vault)?;
-    let notes = note::read_all(&vault)?;
+    let notes = note_store::read_all(&vault)?;
     let mut earlier: Vec<&Path> = in_scope(&notes, &scope)
         .into_iter()
         .map(|handoff| handoff.path.as_path())
         .collect();
     earlier.sort();
     let today = Zoned::now().date().to_string();
-    let written = note::write(
+    let written = note_store::write(
         &vault,
         &NewNote {
             scope: &scope,
@@ -112,7 +113,7 @@ fn release(title: &str) -> Result<(), Failure> {
 fn claim() -> Result<(), Failure> {
     let vault = super::folder()?;
     let scope = project::scope(&vault)?;
-    let notes = note::read_all(&vault)?;
+    let notes = note_store::read_all(&vault)?;
     let mut claimed = 0;
     for handoff in in_scope(&notes, &scope) {
         let path = vault.join(&handoff.path);

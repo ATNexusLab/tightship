@@ -12,7 +12,7 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When the URL has another scheme, the tool is missing, or the download fails.
-pub fn download(url: &str, file: &Path) -> Result<(), Failure> {
+pub(super) fn download(url: &str, file: &Path) -> Result<(), Failure> {
     let failed = |message| Failure::UpdateDownloadFailed(url.to_owned(), message);
     if !url.starts_with("https://") && !url.starts_with("file://") {
         return Err(failed("only https and file URLs are allowed".to_owned()));
@@ -53,7 +53,7 @@ pub fn download(url: &str, file: &Path) -> Result<(), Failure> {
 /// # Errors
 ///
 /// When no tool can hash the file or it prints something else than a hash.
-pub fn sha256(file: &Path, archive: &str) -> Result<String, Failure> {
+pub(super) fn sha256(file: &Path, archive: &str) -> Result<String, Failure> {
     let failed = |message| Failure::UpdateChecksumFailed(archive.to_owned(), message);
     #[cfg(windows)]
     let printed = {
@@ -85,7 +85,7 @@ pub fn sha256(file: &Path, archive: &str) -> Result<String, Failure> {
 /// # Errors
 ///
 /// When the tool is missing or the extraction fails.
-pub fn extract(file: &Path, folder: &Path, archive: &str) -> Result<(), Failure> {
+pub(super) fn extract(file: &Path, folder: &Path, archive: &str) -> Result<(), Failure> {
     let failed = |message| Failure::UpdateExtractFailed(archive.to_owned(), message);
     #[cfg(windows)]
     let (mut command, tool) = {

@@ -6,7 +6,8 @@ use std::path::Path;
 use jiff::ToSpan;
 use jiff::civil::Date;
 
-use super::note::{self, Note};
+use super::note::Note;
+use super::note_store;
 use crate::failure::Failure;
 
 /// Removes the expired notes, unlinks them from the others, and returns how many it removed.
@@ -14,8 +15,8 @@ use crate::failure::Failure;
 /// # Errors
 ///
 /// When a note cannot be read, removed, or rewritten.
-pub fn run(vault: &Path, today: Date) -> Result<usize, Failure> {
-    let notes = note::read_all(vault)?;
+pub(super) fn run(vault: &Path, today: Date) -> Result<usize, Failure> {
+    let notes = note_store::read_all(vault)?;
     let expired: Vec<&Note> = notes
         .iter()
         .filter(|note| is_expired(note, today))
@@ -35,7 +36,7 @@ pub fn run(vault: &Path, today: Date) -> Result<usize, Failure> {
         );
         titles.push((note.stem(), note.title()));
     }
-    note::rewrite_all(vault, |_, text| {
+    note_store::rewrite_all(vault, |_, text| {
         titles.iter().fold(text.to_owned(), |text, (stem, title)| {
             unlink(&text, stem, title)
         })
