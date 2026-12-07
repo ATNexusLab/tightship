@@ -1,7 +1,7 @@
 //! The harness's settings file and the record of the status line tightship replaced in it.
 
 use std::env;
-use std::fs::{self, OpenOptions};
+use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
@@ -111,43 +111,38 @@ pub(crate) fn read_settings(path: &Path) -> Result<Map<String, Value>, Error> {
 ///
 /// When the file or its folder cannot be written.
 pub(crate) fn write_settings(path: &Path, settings: &Map<String, Value>) -> Result<(), Error> {
-    let unwritable = |error| Error::SettingsUnwritable(path.to_path_buf(), error);
+    replace_json(path, settings)
+        .map_err(|error| Error::SettingsUnwritable(path.to_path_buf(), error))
+}
+
+fn replace_json(path: &Path, fields: &Map<String, Value>) -> io::Result<()> {
+    let text = pretty_json(fields)?;
     let target = match fs::canonicalize(path) {
         Ok(target) => target,
-        Err(error) if error.kind() == io::ErrorKind::NotFound => path.to_path_buf(),
-        Err(error) => return Err(unwritable(error)),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => match fs::symlink_metadata(path) {
+            Err(missing) if missing.kind() == io::ErrorKind::NotFound => path.to_path_buf(),
+            Err(error) => return Err(error),
+            Ok(_) => return Err(error),
+        },
+        Err(error) => return Err(error),
     };
-    let mut temporary = target.clone().into_os_string();
-    temporary.push(".tightship.tmp");
-    let temporary = PathBuf::from(temporary);
-    let text = pretty_json(settings).map_err(unwritable)?;
     let permissions = match fs::metadata(&target) {
         Ok(metadata) => Some(metadata.permissions()),
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
-        Err(error) => return Err(unwritable(error)),
+        Err(error) => return Err(error),
     };
-    let folder = target.parent().unwrap_or(Path::new("."));
-    let mut options = OpenOptions::new();
-    options.write(true).create(true).truncate(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
+    let folder = target
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    fs::create_dir_all(folder)?;
+
+    let mut temporary = tempfile::NamedTempFile::new_in(folder)?;
+    temporary.write_all(text.as_bytes())?;
+    if let Some(permissions) = permissions {
+        temporary.as_file().set_permissions(permissions)?;
     }
-    let written = fs::create_dir_all(folder)
-        .and_then(|()| options.open(&temporary))
-        .and_then(|mut file| file.write_all(text.as_bytes()))
-        .and_then(|()| match permissions {
-            Some(permissions) => fs::set_permissions(&temporary, permissions),
-            None => Ok(()),
-        })
-        .and_then(|()| fs::rename(&temporary, &target));
-    if let Err(error) = written {
-        if temporary.exists() {
-            fs::remove_file(&temporary).map_err(unwritable)?;
-        }
-        return Err(unwritable(error));
-    }
+    temporary.persist(&target).map_err(|error| error.error)?;
     Ok(())
 }
 
@@ -164,10 +159,8 @@ pub(crate) fn record_path(data: &Path) -> PathBuf {
 pub(crate) fn read_previous(data: &Path) -> Result<Option<Value>, Error> {
     let path = record_path(data);
     let invalid = || Error::StatusRecordInvalid(path.clone());
-    let text = match fs::read_to_string(&path) {
-        Ok(text) => text,
-        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
-        Err(_) => return Err(invalid()),
+    let Some(text) = read_if_present(&path).map_err(|_| invalid())? else {
+        return Ok(None);
     };
     let Ok(Value::Object(mut fields)) = serde_json::from_str(&text) else {
         return Err(invalid());
@@ -196,11 +189,7 @@ pub(crate) fn write_record(data: &Path, previous: Option<&Value>) -> Result<(), 
     if let Some(previous) = previous {
         fields.insert("previous".to_owned(), previous.clone());
     }
-    let unwritable = |error| Error::StatusRecordUnwritable(path.clone(), error);
-    let text = pretty_json(&fields).map_err(unwritable)?;
-    fs::create_dir_all(data)
-        .and_then(|()| fs::write(&path, text))
-        .map_err(unwritable)
+    replace_json(&path, &fields).map_err(|error| Error::StatusRecordUnwritable(path, error))
 }
 
 /// Removes the record, doing nothing when there is none.

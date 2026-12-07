@@ -15,8 +15,7 @@ pub(crate) fn run() -> Result<(), Error> {
     let options = crate::options::load()?;
     let manifest = Manifest::read(&crate::system::env::variable("TIGHTSHIP_MANIFEST")?)?;
     let settings_path = crate::system::env::variable("TIGHTSHIP_SETTINGS")?;
-    let read = settings::read_settings(&settings_path)?;
-    let mut user_settings = read.clone();
+    let mut user_settings = settings::read_settings(&settings_path)?;
     let invalid = || Error::SettingsInvalid(settings_path.clone());
     let entry = user_settings
         .entry("extraKnownMarketplaces")
@@ -27,10 +26,11 @@ pub(crate) fn run() -> Result<(), Error> {
         .or_insert_with(|| json!({ "source": source_of(&manifest.repository) }))
         .as_object_mut()
         .ok_or_else(invalid)?;
-    entry.insert("autoUpdate".to_owned(), Value::Bool(options.auto_update));
-    if user_settings == read {
+    let auto_update = Value::Bool(options.auto_update);
+    if entry.get("autoUpdate") == Some(&auto_update) {
         return Ok(());
     }
+    entry.insert("autoUpdate".to_owned(), auto_update);
     settings::write_settings(&settings_path, &user_settings)
 }
 

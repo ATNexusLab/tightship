@@ -19,19 +19,24 @@ pub(crate) fn run() -> Result<(), Error> {
     let data = crate::system::env::variable("TIGHTSHIP_DATA")?;
     let root = crate::system::env::variable("TIGHTSHIP_ROOT")?;
     let previous = settings::read_previous(&data)?;
-    let user_settings = settings::read_settings(&settings_path)?;
-    let ours = user_settings
-        .get("statusLine")
-        .is_some_and(settings::is_ours);
+    let mut user_settings = settings::read_settings(&settings_path)?;
+    let installed = user_settings
+        .get_mut("statusLine")
+        .filter(|status_line| settings::is_ours(status_line))
+        .and_then(Value::as_object_mut);
     if !options.status_line {
+        let ours = installed.is_some();
         return turn_off(&settings_path, &data, user_settings, previous, ours);
     }
     let command = Value::String(settings::command_for(&root)?);
     let refresh_interval = env::var("TIGHTSHIP_STATUS_LINE_REFRESH")
         .ok()
         .and_then(|seconds| seconds.parse::<u64>().ok());
-    if ours {
-        return refresh(&settings_path, user_settings, command, refresh_interval);
+    if let Some(installed) = installed {
+        if refresh(installed, command, refresh_interval) {
+            settings::write_settings(&settings_path, &user_settings)?;
+        }
+        return Ok(());
     }
     take_over(
         &settings_path,
@@ -64,28 +69,20 @@ fn turn_off(
 }
 
 fn refresh(
-    settings_path: &Path,
-    mut user_settings: Map<String, Value>,
+    status_line: &mut Map<String, Value>,
     command: Value,
     refresh_interval: Option<u64>,
-) -> Result<(), Error> {
-    let status_line = user_settings
-        .get_mut("statusLine")
-        .and_then(Value::as_object_mut);
-    if let Some(status_line) = status_line {
-        let stale = status_line.get("command") != Some(&command);
-        let unpaced = refresh_interval.filter(|_| !status_line.contains_key("refreshInterval"));
-        if stale {
-            status_line.insert("command".to_owned(), command);
-        }
-        if let Some(seconds) = unpaced {
-            status_line.insert("refreshInterval".to_owned(), seconds.into());
-        }
-        if stale || unpaced.is_some() {
-            settings::write_settings(settings_path, &user_settings)?;
-        }
+) -> bool {
+    let command_changed = status_line.get("command") != Some(&command);
+    if command_changed {
+        status_line.insert("command".to_owned(), command);
     }
-    Ok(())
+    let missing_interval =
+        refresh_interval.filter(|_| !status_line.contains_key("refreshInterval"));
+    if let Some(seconds) = missing_interval {
+        status_line.insert("refreshInterval".to_owned(), seconds.into());
+    }
+    command_changed || missing_interval.is_some()
 }
 
 fn take_over(
