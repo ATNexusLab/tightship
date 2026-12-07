@@ -1,17 +1,22 @@
 //! Applies a pending release and recovers interrupted activation.
 
-use crate::failure::Failure;
-use crate::update::{self, Manifest, Version, state};
+use crate::install::Error;
+use crate::update::{Manifest, Version, state};
 
 use super::super::configuration::{write_atomic, write_json};
-use super::super::{ACTIVE, Installation, at, problem, release_root};
+use super::super::{
+    at,
+    metadata::Installation,
+    problem,
+    store::{ACTIVE, release_root},
+};
 use super::{Activation, Lifecycle};
 
 pub(super) fn recover(
     record: &mut Lifecycle,
     install: &mut Installation,
     active: &str,
-) -> Result<(), Failure> {
+) -> Result<(), Error> {
     let Some(transaction) = &record.activating else {
         return Ok(());
     };
@@ -22,7 +27,11 @@ pub(super) fn recover(
         let selected =
             Version::parse(active).ok_or_else(|| at(&data, "invalid activated version"))?;
         let mut checked = state::read(&data);
-        checked.notice = update::notice_for(&Ok(Some(selected)), checked.notice.as_ref(), &prior);
+        checked.notice = Some(state::Notice::updated(
+            selected,
+            checked.notice.as_ref(),
+            &prior,
+        ));
         checked.error = None;
         state::write(&data, &checked)?;
         record.pending = None;
@@ -51,7 +60,7 @@ pub(super) fn activate(
     record: &mut Lifecycle,
     install: &mut Installation,
     active: &str,
-) -> Result<String, Failure> {
+) -> Result<String, Error> {
     let Some(candidate) = record.pending.clone() else {
         return Ok(active.to_owned());
     };

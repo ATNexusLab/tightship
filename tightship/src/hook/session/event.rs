@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
-use crate::failure::Failure;
+use crate::hook::Error;
 
 /// The session identity and lifecycle operation supplied by the native hook.
 pub(crate) struct Event {
@@ -29,10 +29,10 @@ impl Event {
     /// # Errors
     ///
     /// When the JSON, session identity, event, or project path is invalid.
-    pub(crate) fn read(input: impl Read) -> Result<Self, Failure> {
+    pub(crate) fn read(input: impl Read) -> Result<Self, Error> {
         let input: Value = serde_json::from_reader(input)
-            .map_err(|error| Failure::HookSessionInputInvalid(error.to_string()))?;
-        let invalid = |reason: &str| Failure::HookSessionInputInvalid(reason.to_owned());
+            .map_err(|error| Error::SessionInputInvalid(error.to_string()))?;
+        let invalid = |reason: &str| Error::SessionInputInvalid(reason.to_owned());
         let id = input["session_id"]
             .as_str()
             .filter(|id| !id.trim().is_empty())

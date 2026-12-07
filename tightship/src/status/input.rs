@@ -1,62 +1,93 @@
-//! Collects the session data and terminal settings used by the status line.
+//! Reads the harness payload and produces the typed fields used by the status line.
 
-use std::{
-    env, fs, io,
-    path::{Path, PathBuf},
+use super::{
+    InputError,
+    rate_limits::{self, Windows},
 };
-
+use crate::system::git::read_branch;
 use serde_json::Value;
+use std::{env, io, path::Path};
 
-use crate::failure::Failure;
-use crate::project::repository_root;
-
-use super::{layout::text, rate_limits::remember_from_cache};
-
-pub(super) struct Input {
-    pub(super) session: Value,
-    pub(super) branch: Option<String>,
+pub(super) struct Session {
+    pub(super) identity: Identity,
+    pub(super) usage: Usage,
     pub(super) width: Option<usize>,
 }
 
-pub(super) fn read() -> Result<Input, Failure> {
-    let input = io::read_to_string(io::stdin())
-        .map_err(|error| Failure::StatusInputInvalid(error.to_string()))?;
-    let mut session: Value = serde_json::from_str(&input)
-        .map_err(|error| Failure::StatusInputInvalid(error.to_string()))?;
+pub(super) struct Identity {
+    pub(super) folder: Option<String>,
+    pub(super) repository: Option<(String, String)>,
+    pub(super) branch: Option<String>,
+    pub(super) pull_request: Option<(u64, String)>,
+    pub(super) worktree: Option<String>,
+    pub(super) agent: Option<String>,
+    pub(super) model: Option<String>,
+    pub(super) effort: Option<String>,
+}
+
+pub(super) struct Usage {
+    pub(super) context: Option<Context>,
+    pub(super) limits: Windows,
+}
+
+pub(super) struct Context {
+    pub(super) percentage: f64,
+    pub(super) tokens: Option<(u64, u64)>,
+}
+
+pub(super) fn read() -> Result<Session, InputError> {
+    let input = io::read_to_string(io::stdin()).map_err(|error| InputError(error.to_string()))?;
+    let session: Value =
+        serde_json::from_str(&input).map_err(|error| InputError(error.to_string()))?;
     if !session.is_object() {
-        return Err(Failure::StatusInputInvalid("expected an object".to_owned()));
+        return Err(InputError("expected an object".to_owned()));
     }
+
+    let field = |pointer| session.pointer(pointer).and_then(Value::as_str);
+    let count = |pointer| session.pointer(pointer).and_then(Value::as_u64);
+    let folder = field("/workspace/current_dir");
     let prefix = env::var("TIGHTSHIP_MODEL_PREFIX").unwrap_or_default();
-    if let Some(Value::String(model)) = session.pointer_mut("/model/display_name")
-        && let Some(short) = model.strip_prefix(prefix.as_str())
-    {
-        *model = short.to_owned();
-    }
-    remember_from_cache(&mut session);
-    let branch =
-        text(&session, "/workspace/current_dir").and_then(|folder| read_branch(Path::new(folder)));
+    let identity = Identity {
+        folder: folder.map(str::to_owned),
+        repository: field("/workspace/repo/owner")
+            .zip(field("/workspace/repo/name"))
+            .map(|(owner, name)| (owner.to_owned(), name.to_owned())),
+        branch: folder.and_then(|value| read_branch(Path::new(value))),
+        pull_request: count("/pr/number").map(|number| {
+            (
+                number,
+                field("/pr/review_state").unwrap_or("open").to_owned(),
+            )
+        }),
+        worktree: field("/worktree/name").map(str::to_owned),
+        agent: field("/agent/name").map(str::to_owned),
+        model: field("/model/display_name").map(|model| {
+            model
+                .strip_prefix(prefix.as_str())
+                .unwrap_or(model)
+                .to_owned()
+        }),
+        effort: field("/effort/level").map(str::to_owned),
+    };
+    let usage = Usage {
+        context: session
+            .pointer("/context_window/used_percentage")
+            .and_then(Value::as_f64)
+            .map(|percentage| Context {
+                percentage,
+                tokens: count("/context_window/total_input_tokens")
+                    .zip(count("/context_window/context_window_size")),
+            }),
+        limits: rate_limits::readings(session.get("rate_limits")),
+    };
     let width = env::var("COLUMNS")
         .ok()
         .and_then(|columns| columns.parse::<usize>().ok())
         .filter(|columns| *columns > 0)
         .map(|columns| columns.saturating_sub(4));
-    Ok(Input {
-        session,
-        branch,
+    Ok(Session {
+        identity,
+        usage,
         width,
     })
-}
-
-fn read_branch(folder: &Path) -> Option<String> {
-    let repository = repository_root(folder)?;
-    let mut git_folder: PathBuf = repository.join(".git");
-    if git_folder.is_file() {
-        let pointer = fs::read_to_string(&git_folder).ok()?;
-        let target = pointer.trim();
-        git_folder = repository.join(target.strip_prefix("gitdir: ").unwrap_or(target));
-    }
-    let head = fs::read_to_string(git_folder.join("HEAD")).ok()?;
-    head.trim()
-        .strip_prefix("ref: refs/heads/")
-        .map(str::to_owned)
 }

@@ -3,15 +3,13 @@
 use std::env;
 use std::path::{Path, PathBuf};
 
-use crate::failure::Failure;
-
 /// The value of a variable the command needs, as a path.
 ///
 /// # Errors
 ///
 /// When the variable is unset or empty.
-pub(crate) fn variable(name: &'static str) -> Result<PathBuf, Failure> {
-    optional_variable(name).ok_or(Failure::VariableNotSet(name))
+pub(crate) fn variable(name: &'static str) -> Result<PathBuf, MissingVariable> {
+    optional_variable(name).ok_or(MissingVariable(name))
 }
 
 /// The value of a variable as a path, or `None` when it is unset or empty.
@@ -48,3 +46,19 @@ pub(crate) fn home_dir() -> Option<PathBuf> {
     }
     optional_variable("HOME")
 }
+
+/// A required launcher variable was not set.
+#[derive(Debug)]
+pub(crate) struct MissingVariable(&'static str);
+
+impl std::fmt::Display for MissingVariable {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            formatter,
+            "{} is not set; run tightship through the plugin's bin/tightship",
+            self.0
+        )
+    }
+}
+
+impl std::error::Error for MissingVariable {}

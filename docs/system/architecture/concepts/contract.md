@@ -1,8 +1,9 @@
 ---
 covers:
   - content/contract.md
-  - tightship/src/hook/contract_part.rs
-  - tightship/src/hook/session.rs
+  - tightship/src/hook/session/contract_part.rs
+  - tightship/src/hook/session/context.rs
+  - tightship/src/hook/output.rs
   - xtask/src/build/harnesses/**
 ---
 

@@ -2,11 +2,10 @@
 
 use std::collections::HashMap;
 
-use crate::failure::Failure;
-
 use super::super::{
-    Doc, Repository,
+    Error,
     markdown::{self, Parsed},
+    repository::{Doc, Repository},
 };
 
 /// The problem with a link, if its file or its anchor does not exist.
@@ -16,7 +15,7 @@ pub(super) fn check_link(
     target: &str,
     parsed: &HashMap<&str, Parsed>,
     outside: &mut HashMap<String, Parsed>,
-) -> Result<Option<String>, Failure> {
+) -> Result<Option<String>, Error> {
     if target.contains("://") || target.starts_with("mailto:") {
         return Ok(None);
     }

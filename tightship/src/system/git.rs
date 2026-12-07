@@ -1,8 +1,8 @@
 //! Running `git`, never prompting and printing paths as they are.
 
-use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::{fs, io};
 
 /// Whether a `git` executable is on the `PATH`.
 pub(crate) fn is_installed() -> bool {
@@ -35,4 +35,26 @@ pub(crate) fn run(folder: &Path, arguments: &[&str]) -> Result<String, String> {
         return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned());
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+}
+
+/// The nearest folder, from this one up, that holds a `.git`.
+pub(crate) fn repository_root(folder: &Path) -> Option<&Path> {
+    folder
+        .ancestors()
+        .find(|ancestor| ancestor.join(".git").exists())
+}
+
+/// The current branch, including worktrees that point at a separate Git directory.
+pub(crate) fn read_branch(folder: &Path) -> Option<String> {
+    let repository = repository_root(folder)?;
+    let mut git_folder: PathBuf = repository.join(".git");
+    if git_folder.is_file() {
+        let pointer = fs::read_to_string(&git_folder).ok()?;
+        let target = pointer.trim();
+        git_folder = repository.join(target.strip_prefix("gitdir: ").unwrap_or(target));
+    }
+    let head = fs::read_to_string(git_folder.join("HEAD")).ok()?;
+    head.trim()
+        .strip_prefix("ref: refs/heads/")
+        .map(str::to_owned)
 }

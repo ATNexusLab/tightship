@@ -51,11 +51,12 @@ own when an install dropped it. On Windows, a binary that fails and then cannot 
 blocked by Windows, as Smart App Control blocks an unsigned one: both launchers then print where to read
 about it on stderr and exit 0, so a hook does not fail at every session.
 
-In `tightship/src/`, `main.rs` passes control to `cli.rs`, which parses arguments and maps command
-results to exit codes. The domain modules expose the operations the CLI and other domains call.
-Private modules hold the implementations. For example, `install/lifecycle/` separates release
-activation from process lookup, and `vault/` keeps the note format apart from file operations.
-`system/` holds the shared environment, file, and Git operations
+In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
+maps their results to exit codes. Each domain exposes its operations through its `mod.rs` and
+owns the errors those operations produce. `install/setup/` handles installation and rollback,
+and `install/lifecycle/` tracks sessions and activates pending releases. In `vault/`, note storage,
+session context, and maintenance have their own modules. `system/` holds shared environment,
+file, and Git operations
 ([ADR 0002](../../../decisions/0002-tightship-binary-modules-and-dependencies.md)). `update/` downloads,
 hashes, and extracts through `curl`, `sha256sum` or `shasum`, and `unzip` on macOS and Linux, and through
 `powershell` on Windows, run as processes the way `git` is

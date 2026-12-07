@@ -2,11 +2,9 @@
 
 mod cli;
 mod docs;
-mod failure;
 mod hook;
 mod install;
 mod options;
-mod project;
 mod status;
 mod system;
 mod update;

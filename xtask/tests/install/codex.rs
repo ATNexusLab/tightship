@@ -150,6 +150,41 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         );
         assert!(!codex_home.join("tightship/releases/9.9.9").exists());
 
+        fs::remove_file(codex_home.join("reject-version")).expect("allow selection");
+        let record = codex_home.join("tightship/status-line.json");
+        let original_record = fs::read(&record).expect("restoration record");
+        fs::write(&record, "damaged").expect("invalid restoration record");
+        let attempt = env.run(
+            installer,
+            &[
+                "--harness",
+                "codex",
+                "--yes",
+                "--memory",
+                "true",
+                "--from-dir",
+                alternate.to_str().expect("path"),
+            ],
+        );
+        assert_installer_fails_with(installer, &attempt, "status-line.json");
+        assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+        assert_eq!(
+            fs::read_to_string(codex_home.join("selected"))
+                .expect("selection")
+                .trim(),
+            version
+        );
+        assert_eq!(
+            fs::read_to_string(&hooks_file).expect("hooks"),
+            original_hooks
+        );
+        assert_eq!(
+            fs::read_to_string(&options).expect("options"),
+            original_options
+        );
+        assert!(!codex_home.join("tightship/releases/9.9.9").exists());
+        fs::write(&record, original_record).expect("restore fixture");
+
         let released = env.released(installer, &["", "", &"0".repeat(64)]);
         let output = env.run_script(installer, &released, &flags);
         assert_installer_fails_with(installer, &output, "tightship-codex.zip has sha256");

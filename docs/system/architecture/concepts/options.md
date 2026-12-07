@@ -1,7 +1,7 @@
 ---
 covers:
   - content/options.toml
-  - tightship/src/options.rs
+  - tightship/src/options/**
   - xtask/src/build/harnesses/**
 ---
 

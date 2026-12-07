@@ -1,6 +1,5 @@
 ---
 covers:
-  - tightship/src/vault.rs
   - tightship/src/vault/**
 ---
 

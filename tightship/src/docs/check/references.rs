@@ -2,9 +2,11 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::failure::Failure;
-
-use super::super::{Doc, Repository, glob, markdown::Parsed};
+use super::super::{
+    Error,
+    markdown::Parsed,
+    repository::{Doc, Repository},
+};
 use super::links::resolve;
 use super::{Finding, found};
 
@@ -27,10 +29,10 @@ pub(super) struct Context<'a> {
 }
 
 /// The text of every file outside the docs, which a path a doc names must still appear in or be.
-pub(super) fn corpus(repository: &Repository) -> Result<String, Failure> {
+pub(super) fn corpus(repository: &Repository) -> Result<String, Error> {
     let mut corpus = String::new();
     for file in &repository.files {
-        if super::super::FOLDERS
+        if super::super::repository::FOLDERS
             .iter()
             .any(|folder| file.starts_with(folder))
         {
@@ -55,7 +57,7 @@ pub(super) fn references(
     known: &mut HashMap<String, Known>,
     findings: &mut Vec<Finding>,
     paths: &mut Vec<PathReference>,
-) -> Result<(), Failure> {
+) -> Result<(), Error> {
     let repository = context.repository;
     let anchors: HashSet<&str> = doc
         .covers
@@ -114,7 +116,7 @@ pub(super) fn references(
     Ok(())
 }
 
-fn read_known(repository: &Repository, file: &str) -> Result<Known, Failure> {
+fn read_known(repository: &Repository, file: &str) -> Result<Known, Error> {
     let text = repository.read(file)?;
     let identifiers = text
         .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
@@ -176,7 +178,7 @@ fn path_holds(repository: &Repository, doc: &Doc, path: &str, corpus: &str) -> b
     let inside = format!("/{trimmed}/");
     let from_doc = resolve(&doc.path, trimmed);
     repository.files.iter().any(|file| {
-        (trimmed.contains('*') && glob::matches(trimmed, file))
+        (trimmed.contains('*') && super::super::coverage::glob::matches(trimmed, file))
             || file == trimmed
             || file.ends_with(&suffix)
             || file.starts_with(&folder)
@@ -254,10 +256,7 @@ mod tests {
         assert!(is_path(".env"));
         assert!(!is_path("1.2.3"));
         assert!(!is_path("${TIGHTSHIP_DATA}/options.toml"));
-        assert_eq!(
-            identifier("Failure::DocsCheckFailed"),
-            Some("DocsCheckFailed")
-        );
+        assert_eq!(identifier("Error::GitFailed"), Some("GitFailed"));
         assert_eq!(identifier("repository_root()"), Some("repository_root"));
         assert_eq!(identifier("injectSteps"), Some("injectSteps"));
         assert_eq!(identifier("vault"), None);

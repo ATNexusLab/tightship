@@ -29,20 +29,11 @@ The forces:
 adopter. Neither depends on the other, and no third crate is shared between them. The scan's check for vault
 notes reads front matter in its own ten lines, since it only needs to know whether a file is a note.
 
-**The binary is split by domain.** `vault/` holds one file per subcommand plus the note format, `hook/`
-holds one file per hook, and epics #6 and #7 add `handoff/` and `status/` next to them:
-
-```text
-tightship/src/
-  main.rs       parses the arguments, runs one subcommand, maps a failure to exit 1 and its message
-  failure.rs    one enum with the spec's error codes; each failure is reported once, by main
-  project.rs    the project's scope, from the git repository's top folder
-  git.rs        runs git in a folder
-  vault.rs      finds the vault in TIGHTSHIP_VAULT
-  vault/        note, path, init, search, new, lint, sync, context
-  hook.rs
-  hook/         start, export, checkpoint, prompt
-```
+**The binary is split by domain.** `main.rs` delegates argument parsing, command dispatch, and
+exit reporting to `cli/`. Each area owns its operations and their errors. Directory-backed modules
+keep their entry point in `mod.rs`, so opening a domain folder shows its interface alongside the
+implementation. Shared filesystem, Git, and environment operations live in `system/`. See the
+[binary building block](../system/architecture/building-blocks/tightship-binary.md) for the map.
 
 A subcommand reads what it needs at the start (files, git, the environment, stdin), passes it to pure
 functions, and writes once at the end. No trait stands for the file system, git, or the clock, because
@@ -64,7 +55,7 @@ each has one implementation. Tests run the built binary over real folders.
 `serde_json` runs with its `preserve_order` feature (M1, #7), so rewriting the adopter's settings for the
 status line keeps their keys in order.
 
-`clap` runs through `try_parse`, never `parse`, since clap exits with 2 on a usage error. `main` turns each
+`clap` runs through `try_parse`, never `parse`, since clap exits with 2 on a usage error. `cli/` turns each
 usage error into the spec's message and exit 1. Front matter is read and written by hand: it is flat
 `key: value` lines, and ADR 0001 already turned down the archived YAML crate. git runs as a process, never
 through `git2` or `gix`, so the binary uses the adopter's own git, credentials, and configuration. So do the
@@ -76,12 +67,12 @@ on macOS and Linux, and `powershell` on Windows.
 plugin, `xtask/src/scan/` holds gitleaks and the vault-note check, and `git.rs` and `diagnostics.rs` stay at
 the root because both commands use them.
 
-Module files follow the Rust 2018 layout, `build.rs` beside `build/`, not `mod.rs`.
+The build uses the sibling module layout, with `build.rs` beside `build/`.
 
 ## Consequences
 
-- A new function of the binary is a new folder and one more match arm in `main`. It needs no new crate,
-  launcher, or release target.
+- A new command joins its domain and adds a dispatch arm in the CLI. The existing crate, launcher, and
+  release targets carry it.
 - The core cannot be unit-tested against a fake file system. Every rule is tested through the binary, the
   way the spec's scenarios state it.
 - The adopter's binary carries six dependencies and their own dependencies, and each one is bumped on purpose.

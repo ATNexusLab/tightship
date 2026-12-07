@@ -1,48 +1,34 @@
-//! `tightship docs affected`: names the docs whose `covers` match the files a diff changes.
+//! Matches changed paths against the documentation's coverage.
 
-use std::collections::BTreeSet;
+use super::{Error, coverage, repository::Repository};
 
-use super::{Repository, glob};
-use crate::failure::Failure;
-use crate::system::git;
+/// A document and the changed paths that it covers.
+pub(crate) struct Affected {
+    pub(crate) path: String,
+    pub(crate) changed: Vec<String>,
+}
 
-/// Prints each doc a changed file falls under, with the files that matched it.
-///
-/// The diff is the working tree, staged changes included, against `base` (`HEAD` when unset), plus the
-/// files git does not track yet.
+/// Lists the documents affected by the working tree against the given revision.
 ///
 /// # Errors
 ///
-/// When the repository or a doc cannot be read, or git cannot diff against `base`.
-pub(crate) fn run(base: Option<&str>) -> Result<(), Failure> {
+/// When the repository or a doc cannot be read, or Git cannot diff against the revision.
+pub(crate) fn run(base: Option<&str>) -> Result<Vec<Affected>, Error> {
     let repository = Repository::open()?;
-    let base = base.unwrap_or("HEAD");
-    let diff = git::run(&repository.root, &["diff", "--name-only", base, "--"])
-        .map_err(Failure::DocsGitFailed)?;
-    let untracked = git::run(
-        &repository.root,
-        &["ls-files", "--others", "--exclude-standard"],
-    )
-    .map_err(Failure::DocsGitFailed)?;
-    let changed: BTreeSet<&str> = diff.lines().chain(untracked.lines()).collect();
-    let mut any = false;
-    for doc in repository.docs()? {
-        let matched: Vec<&str> = changed
-            .iter()
-            .copied()
-            .filter(|file| {
-                doc.covers
-                    .iter()
-                    .any(|cover| glob::matches(&cover.pattern, file))
+    let changed = repository.changed(base)?;
+    Ok(repository
+        .docs()?
+        .into_iter()
+        .filter_map(|doc| {
+            let changed: Vec<_> = changed
+                .iter()
+                .filter(|file| coverage::covers_path(&doc.covers, file))
+                .cloned()
+                .collect();
+            (!changed.is_empty()).then_some(Affected {
+                path: doc.path,
+                changed,
             })
-            .collect();
-        if !matched.is_empty() {
-            any = true;
-            println!("{} ← {}", doc.path, matched.join(", "));
-        }
-    }
-    if !any {
-        println!("no doc covers the changed files");
-    }
-    Ok(())
+        })
+        .collect())
 }
