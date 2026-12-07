@@ -65,7 +65,7 @@ fn hooks(parts: &[Part], options: Option<&OptionsFile>, clean: bool) -> io::Resu
 
 fn contract_hooks(parts: &[Part], has_contract_option: bool) -> Option<serde_json::Value> {
     let contract_option = has_contract_option.then_some("contract");
-    let mut commands: Vec<serde_json::Value> = parts
+    let commands: Vec<serde_json::Value> = parts
         .iter()
         .map(|part| {
             let tests: String = contract_option
@@ -84,12 +84,6 @@ fn contract_hooks(parts: &[Part], has_contract_option: bool) -> Option<serde_jso
             })
         })
         .collect();
-    if !parts.is_empty() && has_contract_option {
-        commands.push(serde_json::json!({
-            "type": "command",
-            "command": format!("[ \"$CLAUDE_PLUGIN_OPTION_CONTRACT\" = false ] || {LAUNCHER} hook map"),
-        }));
-    }
     (!commands.is_empty()).then(|| {
         serde_json::json!({
             "matcher": "startup|clear|compact",

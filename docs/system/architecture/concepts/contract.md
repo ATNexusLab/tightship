@@ -56,13 +56,13 @@ wrapped in `{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}`. Becaus
 ## How it reaches a Codex session (M4, #142)
 
 The user-level `SessionStart` hook selects the installed release for the session. On startup and
-clear, Tightship assembles the enabled contract parts, the map, and the scoped vault context in that
-order. On compaction, it uses the session's release, loads the enabled contract parts, and adds one
-checkpoint when memory is on and a vault path is configured. Resume and fork rely on the context they inherit.
+clear, Tightship loads the enabled contract parts and appends the scoped vault context. On compaction,
+it uses the session's release, loads the enabled contract parts, and adds one checkpoint when memory
+is on and a vault path is configured. Resume and fork rely on the context they inherit.
 
 The hook returns one `additionalContext` response. Its declaration sets `additionalContextLimit` to
 zero so Codex can pass the entire payload within Tightship's own limits. Codex owns approval. An
-error reading the vault leaves any available contract and map in the response. For manual recovery,
+error reading the vault leaves the available contract in the response. For manual recovery,
 `$tightship:contract` reads the enabled contract parts through the installed launcher.
 
 Every rule and error message: the [epic #4 spec](../../../work/specs/contract/load-the-contract.md) and the

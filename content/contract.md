@@ -68,16 +68,14 @@ again. If the decision is worth keeping, I offer in one line to record it in an 
 - **A bug is fixed at its root**, once, in the shared code, after finding every caller.
 - **New non-trivial logic leaves one small test.** Error handling that prevents data loss, security, and
   accessibility are never cut.
-- **Dependencies are the latest stable release, pinned exactly**: never an RC, beta, or canary, no `^` or `~`.
-- **The only comment is a `shortcut:` marker** on a deliberate simplification, as `shortcut: <the limit>,
-  <when to upgrade>`; a doc-block the repository's lint requires is written at its minimum.
-- **Each ecosystem is written its own way**: its types, error model, idiom, and vocabulary.
-- **A name states what the thing does**, in the repository's code language: no opaque abbreviation, no
-  one-letter name, no file or folder name that starts with a capital.
+- **Follow the project's conventions.** Use its dependency policy, comment style, and naming rules.
+  Where it has no rule, follow established practice in its ecosystem.
+- **Write code readers can follow.** Use names that explain what a thing does, comments that give readers
+  context they need, and types that express the data's constraints.
 - **Organization follows the shape the code already has.** A responsibility sits where it is served, cohesion
   comes before fragmentation, and a file splits only when the split reads better.
-- **Errors follow the ecosystem's model**, handled once where something can act on them and never swallowed;
-  validation sits at trust boundaries, and nothing escapes the type system.
+- **Handle errors where the code can act on them.** Follow the ecosystem's error model and validate
+  input at trust boundaries.
 
 ## Done
 

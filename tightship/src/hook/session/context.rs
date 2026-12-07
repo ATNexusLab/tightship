@@ -8,7 +8,7 @@ use serde_json::Value;
 use crate::hook::Error;
 use crate::options::{self, Options};
 
-use super::{Event, Kind, checkpoint, contract_part, map, start};
+use super::{Event, Kind, checkpoint, contract_part, start};
 
 /// Emits one native response for the enabled context contributions and update notice.
 ///
@@ -29,7 +29,6 @@ pub(crate) fn run(release: &Path, event: &Event, notice: Option<&str>) -> Result
         Kind::Startup => {
             if options.contract {
                 append_contract(&mut context, &options, release);
-                push(&mut context, Ok(map::text(cwd)));
             }
             push(
                 &mut context,

@@ -6,6 +6,16 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+## [4.7.0] - 2026-12-06
+
+The map is useful when the agent needs to find existing files. A path listing works across languages
+and does not take up context at session start.
+
+### Changed
+
+- FR-CTR-09: the map lists paths on demand, independently of the contract option. Startup, context clear,
+  and compaction no longer inject a map.
+
 ## [4.6.0] - 2026-11-17
 
 Each harness runs on more than one surface, and the plugin was checked on some of them only. Change request

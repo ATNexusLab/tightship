@@ -32,8 +32,7 @@ state, since turning the option off is what puts the adopter's status line back.
 ([status line](../concepts/status-line.md), M1, #7).
 
 The status line hook's command runs `tightship hook clean` first, which removes what the companion plugins
-and older versions of tightship left, from `clean.json` (#140). Another `SessionStart` hook, on
-`startup|clear|compact`, runs `tightship hook map` unless the contract option is off (#140).
+and older versions of tightship left, from `clean.json` (#140).
 
 Another `startup` hook runs `tightship hook marketplace-auto-update`, which sets `autoUpdate` on the
 plugin's marketplace entry in the user settings from the `auto_update` option, so Claude Code installs each

@@ -105,7 +105,7 @@ fn session_routes_context_by_source_and_options() {
             contract
         );
         assert_eq!(startup.contains("Memory contract"), contract && memory);
-        assert_eq!(startup.contains("relevant_function"), contract);
+        assert!(!startup.contains("# Codebase map"));
         assert_eq!(startup.contains("mem-0001-a-note"), memory);
         assert!(!startup.contains("mem-0002-a-note"));
         assert!(!startup.contains("MEMORY CHECKPOINT"));
@@ -117,7 +117,7 @@ fn session_routes_context_by_source_and_options() {
             compact.matches("MEMORY CHECKPOINT").count(),
             usize::from(memory)
         );
-        assert!(!compact.contains("relevant_function"));
+        assert!(!compact.contains("# Codebase map"));
         assert!(!compact.contains("mem-0001-a-note"));
         assert_eq!(startup.is_empty(), !contract && !memory);
         assert_eq!(compact.is_empty(), !contract && !memory);
@@ -127,7 +127,7 @@ fn session_routes_context_by_source_and_options() {
 }
 
 #[test]
-fn a_vault_failure_preserves_contract_and_map() {
+fn a_vault_failure_preserves_contract() {
     let session = Session::new();
     session
         .sandbox
@@ -135,13 +135,13 @@ fn a_vault_failure_preserves_contract_and_map() {
     session.options(true, true, &session.sandbox.path("broken-vault"));
     let output = session.run("startup");
     let text = context(&output);
-    assert!(text.contains("Main contract") && text.contains("relevant_function"));
+    assert!(text.contains("Main contract"));
     assert!(!text.contains("mem-0001-a-note"));
     assert!(stderr_of(&output).contains("broken-vault"));
 
     session.options(true, true, &session.sandbox.path("missing-vault"));
     let text = context(&session.run("startup"));
-    assert!(text.contains("Main contract") && text.contains("relevant_function"));
+    assert!(text.contains("Main contract"));
     assert!(text.contains("does not exist"));
 }
 
