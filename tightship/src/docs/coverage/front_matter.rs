@@ -10,22 +10,17 @@ pub(in crate::docs) struct Cover {
 ///
 /// A doc with no front matter, or one that never closes, covers nothing and its body starts at line 1.
 pub(in crate::docs) fn covers(text: &str) -> (Vec<Cover>, usize) {
-    let lines: Vec<&str> = text.lines().collect();
-    if lines.first().map(|line| line.trim_end()) != Some("---") {
+    let mut lines = text.lines().enumerate();
+    if !matches!(lines.next(), Some((_, line)) if line.trim_end() == "---") {
         return (Vec::new(), 1);
     }
-    let Some(close) = lines
-        .iter()
-        .skip(1)
-        .position(|line| line.trim_end() == "---")
-        .map(|index| index + 1)
-    else {
-        return (Vec::new(), 1);
-    };
     let mut found = Vec::new();
     let mut in_list = false;
-    for (index, line) in lines.iter().enumerate().take(close).skip(1) {
+    for (index, line) in lines {
         let number = index + 1;
+        if line.trim_end() == "---" {
+            return (found, number + 1);
+        }
         if let Some(value) = line.strip_prefix("covers:") {
             let value = value.trim();
             in_list = value.is_empty();
@@ -55,7 +50,7 @@ pub(in crate::docs) fn covers(text: &str) -> (Vec<Cover>, usize) {
             in_list = false;
         }
     }
-    (found, close + 2)
+    (Vec::new(), 1)
 }
 
 fn unquote(value: &str) -> String {

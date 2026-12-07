@@ -3,14 +3,14 @@
 mod links;
 mod references;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap};
 
-use self::links::check_link;
-use self::references::{Context, Known, corpus, references};
+use self::links::LinkCheck;
+use self::references::ReferenceCheck;
 
 use super::markdown::{self, Parsed};
 use super::{
-    Error, coverage,
+    Error,
     repository::{Doc, Repository},
 };
 
@@ -46,20 +46,14 @@ pub(crate) fn run() -> Result<Report, Error> {
             )
         })
         .collect();
-    let mut outside: HashMap<String, Parsed> = HashMap::new();
-    let mut known: HashMap<String, Known> = HashMap::new();
+    let mut links = LinkCheck::new(&repository, &parsed);
+    let mut references = ReferenceCheck::new(&repository, &docs)?;
     let mut findings = Vec::new();
     let mut paths = Vec::new();
-    let corpus = if docs.iter().any(|doc| !doc.covers.is_empty()) {
-        corpus(&repository)?
-    } else {
-        String::new()
-    };
     for doc in &docs {
         let own = &parsed[doc.path.as_str()];
         for link in &own.links {
-            if let Some(problem) = check_link(&repository, doc, &link.text, &parsed, &mut outside)?
-            {
+            if let Some(problem) = links.check(doc, &link.text)? {
                 findings.push(found(doc, link.line, problem));
             }
         }
@@ -67,20 +61,18 @@ pub(crate) fn run() -> Result<Report, Error> {
             continue;
         }
         markers(doc, own, &mut findings);
-        coverage(&repository, doc, &mut findings);
+        let covered = check_coverage(&repository, doc, &mut findings);
         if !doc.covers.is_empty() {
-            let context = Context {
-                repository: &repository,
-                corpus: &corpus,
-            };
-            references(&context, doc, own, &mut known, &mut findings, &mut paths)?;
+            let result = references.check(doc, own, &covered)?;
+            findings.extend(result.findings);
+            paths.extend(result.paths);
         }
     }
-    let candidates: Vec<String> = paths
+    let candidates: Vec<&str> = paths
         .iter()
-        .map(|reference| reference.path.clone())
+        .map(|reference| reference.path.as_str())
         .collect();
-    let ignored: HashSet<String> = repository.ignored(&candidates)?.into_iter().collect();
+    let ignored = repository.ignored(&candidates)?;
     findings.extend(
         paths
             .into_iter()
@@ -116,19 +108,27 @@ fn markers(doc: &Doc, parsed: &Parsed, findings: &mut Vec<Finding>) {
     }
 }
 
-fn coverage(repository: &Repository, doc: &Doc, findings: &mut Vec<Finding>) {
+fn check_coverage<'a>(
+    repository: &'a Repository,
+    doc: &Doc,
+    findings: &mut Vec<Finding>,
+) -> Vec<&'a str> {
+    let mut covered = BTreeSet::new();
     for cover in &doc.covers {
-        if !repository
+        let mut matching = repository
             .files
             .iter()
-            .any(|file| coverage::matches(cover, file))
-        {
+            .map(String::as_str)
+            .filter(|path| cover.matches(path))
+            .peekable();
+        if matching.peek().is_none() {
             findings.push(found(
                 doc,
                 cover.line,
                 format!("covers `{}`, which matches no file", cover.pattern),
             ));
         }
+        covered.extend(matching);
     }
     let is_index = doc.path.ends_with("/README.md");
     if doc.covers.is_empty() && doc.path.starts_with("docs/system/") && !is_index {
@@ -139,4 +139,5 @@ fn coverage(repository: &Repository, doc: &Doc, findings: &mut Vec<Finding>) {
                 .to_owned(),
         ));
     }
+    covered.into_iter().collect()
 }

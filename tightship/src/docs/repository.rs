@@ -3,9 +3,8 @@
 use std::collections::BTreeSet;
 use std::env;
 use std::fs;
-use std::io::Write;
+use std::io::{Seek, Write};
 use std::path::PathBuf;
-use std::process::Stdio;
 
 use super::{
     Error,
@@ -43,11 +42,16 @@ impl Repository {
             .to_path_buf();
         let listed = git::run(
             &root,
-            &["ls-files", "--cached", "--others", "--exclude-standard"],
+            &[
+                "ls-files",
+                "-z",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+            ],
         )
         .map_err(Error::GitFailed)?;
-        let mut files: Vec<String> = listed
-            .lines()
+        let mut files: Vec<String> = git_paths(&listed)
             .filter(|file| root.join(file).is_file())
             .map(str::to_owned)
             .collect();
@@ -92,15 +96,6 @@ impl Repository {
             .map_err(|error| Error::Unreadable(path, error))
     }
 
-    /// The files of the repository the patterns match.
-    pub(super) fn covered<'a>(&'a self, covers: &[Cover]) -> Vec<&'a str> {
-        self.files
-            .iter()
-            .map(String::as_str)
-            .filter(|file| coverage::covers_path(covers, file))
-            .collect()
-    }
-
     /// Lists the changes against the revision, including files Git has yet to track.
     ///
     /// # Errors
@@ -109,14 +104,16 @@ impl Repository {
     pub(super) fn changed(&self, base: Option<&str>) -> Result<BTreeSet<String>, Error> {
         let diff = git::run(
             &self.root,
-            &["diff", "--name-only", base.unwrap_or("HEAD"), "--"],
+            &["diff", "--name-only", "-z", base.unwrap_or("HEAD"), "--"],
         )
         .map_err(Error::GitFailed)?;
-        let untracked = git::run(&self.root, &["ls-files", "--others", "--exclude-standard"])
-            .map_err(Error::GitFailed)?;
-        Ok(diff
-            .lines()
-            .chain(untracked.lines())
+        let untracked = git::run(
+            &self.root,
+            &["ls-files", "-z", "--others", "--exclude-standard"],
+        )
+        .map_err(Error::GitFailed)?;
+        Ok(git_paths(&diff)
+            .chain(git_paths(&untracked))
             .map(str::to_owned)
             .collect())
     }
@@ -126,26 +123,22 @@ impl Repository {
     /// # Errors
     ///
     /// When git cannot run.
-    pub(super) fn ignored(&self, paths: &[String]) -> Result<Vec<String>, Error> {
+    pub(super) fn ignored(&self, paths: &[&str]) -> Result<BTreeSet<String>, Error> {
         if paths.is_empty() {
-            return Ok(Vec::new());
+            return Ok(BTreeSet::new());
         }
-        let mut child = git::command(&self.root)
-            .args(["check-ignore", "--no-index", "--stdin"])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
+        // A file lets Git read candidates while its output is being collected.
+        let mut input =
+            tempfile::tempfile().map_err(|error| Error::GitFailed(error.to_string()))?;
+        let candidates = paths.join("\0") + "\0";
+        input
+            .write_all(candidates.as_bytes())
+            .and_then(|()| input.rewind())
             .map_err(|error| Error::GitFailed(error.to_string()))?;
-        let input = paths.join("\n") + "\n";
-        child
-            .stdin
-            .take()
-            .expect("a piped stdin")
-            .write_all(input.as_bytes())
-            .map_err(|error| Error::GitFailed(error.to_string()))?;
-        let output = child
-            .wait_with_output()
+        let output = git::command(&self.root)
+            .args(["check-ignore", "--no-index", "-z", "--stdin"])
+            .stdin(input)
+            .output()
             .map_err(|error| Error::GitFailed(error.to_string()))?;
         // check-ignore exits 1 when no path is ignored, which is no failure.
         if !matches!(output.status.code(), Some(0 | 1)) {
@@ -153,9 +146,12 @@ impl Repository {
                 String::from_utf8_lossy(&output.stderr).trim().to_owned(),
             ));
         }
-        Ok(String::from_utf8_lossy(&output.stdout)
-            .lines()
+        Ok(git_paths(&String::from_utf8_lossy(&output.stdout))
             .map(str::to_owned)
             .collect())
     }
+}
+
+fn git_paths(output: &str) -> impl Iterator<Item = &str> {
+    output.split_terminator('\0')
 }

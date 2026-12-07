@@ -5,7 +5,9 @@ pub(in crate::docs) fn matches(pattern: &str, path: &str) -> bool {
     let pattern = pattern.trim_start_matches("./");
     if !pattern.contains('*') {
         let folder = pattern.trim_end_matches('/');
-        return path == folder || path.starts_with(&format!("{folder}/"));
+        return path
+            .strip_prefix(folder)
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with('/'));
     }
     let wanted: Vec<&str> = pattern.split('/').collect();
     let parts: Vec<&str> = path.split('/').collect();

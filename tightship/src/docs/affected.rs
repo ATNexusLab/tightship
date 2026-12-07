@@ -1,6 +1,6 @@
 //! Matches changed paths against the documentation's coverage.
 
-use super::{Error, coverage, repository::Repository};
+use super::{Error, repository::Repository};
 
 /// A document and the changed paths that it covers.
 pub(crate) struct Affected {
@@ -22,7 +22,7 @@ pub(crate) fn run(base: Option<&str>) -> Result<Vec<Affected>, Error> {
         .filter_map(|doc| {
             let changed: Vec<_> = changed
                 .iter()
-                .filter(|file| coverage::covers_path(&doc.covers, file))
+                .filter(|file| doc.covers.iter().any(|cover| cover.matches(file)))
                 .cloned()
                 .collect();
             (!changed.is_empty()).then_some(Affected {

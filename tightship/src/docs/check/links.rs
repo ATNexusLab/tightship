@@ -1,6 +1,6 @@
 //! Checks Markdown link destinations and caches anchors in linked documents.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet, hash_map::Entry};
 
 use super::super::{
     Error,
@@ -8,55 +8,69 @@ use super::super::{
     repository::{Doc, Repository},
 };
 
-/// The problem with a link, if its file or its anchor does not exist.
-pub(super) fn check_link(
-    repository: &Repository,
-    doc: &Doc,
-    target: &str,
-    parsed: &HashMap<&str, Parsed>,
-    outside: &mut HashMap<String, Parsed>,
-) -> Result<Option<String>, Error> {
-    if target.contains("://") || target.starts_with("mailto:") {
-        return Ok(None);
-    }
-    let (path, anchor) = target.split_once('#').unwrap_or((target, ""));
-    let path = path.replace("%20", " ");
-    let resolved = if path.is_empty() {
-        doc.path.clone()
-    } else {
-        let Some(resolved) = resolve(&doc.path, &path) else {
-            return Ok(Some(format!("link to {target} leaves the repository")));
-        };
-        resolved
-    };
-    if !exists(repository, &resolved) {
-        return Ok(Some(format!("link to {target}: no such file")));
-    }
-    if anchor.is_empty() || !resolved.ends_with(".md") {
-        return Ok(None);
-    }
-    let anchors = match parsed.get(resolved.as_str()) {
-        Some(parsed) => &parsed.anchors,
-        None => {
-            if !outside.contains_key(&resolved) {
-                let text = repository.read(&resolved)?;
-                outside.insert(resolved.clone(), markdown::parse(&text, 1));
-            }
-            &outside[&resolved].anchors
+/// Reuses anchors from checked docs and loads linked Markdown files on demand.
+pub(super) struct LinkCheck<'a> {
+    repository: &'a Repository,
+    docs: &'a HashMap<&'a str, Parsed>,
+    linked_anchors: HashMap<String, HashSet<String>>,
+}
+
+impl<'a> LinkCheck<'a> {
+    pub(super) fn new(repository: &'a Repository, docs: &'a HashMap<&'a str, Parsed>) -> Self {
+        Self {
+            repository,
+            docs,
+            linked_anchors: HashMap::new(),
         }
-    };
-    Ok((!anchors.contains(anchor)).then(|| format!("link to {target}: no anchor #{anchor}")))
+    }
+
+    /// The problem with a link, if its file or its anchor does not exist.
+    ///
+    /// # Errors
+    ///
+    /// When a linked Markdown file cannot be read.
+    pub(super) fn check(&mut self, doc: &Doc, target: &str) -> Result<Option<String>, Error> {
+        if target.contains("://") || target.starts_with("mailto:") {
+            return Ok(None);
+        }
+        let (path, anchor) = target.split_once('#').unwrap_or((target, ""));
+        let path = path.replace("%20", " ");
+        let resolved = if path.is_empty() {
+            doc.path.clone()
+        } else {
+            let Some(resolved) = resolve(&doc.path, &path) else {
+                return Ok(Some(format!("link to {target} leaves the repository")));
+            };
+            resolved
+        };
+        if !exists(self.repository, &resolved) {
+            return Ok(Some(format!("link to {target}: no such file")));
+        }
+        if anchor.is_empty() || !resolved.ends_with(".md") {
+            return Ok(None);
+        }
+        let anchors = match self.docs.get(resolved.as_str()) {
+            Some(parsed) => &parsed.anchors,
+            None => match self.linked_anchors.entry(resolved) {
+                Entry::Occupied(entry) => entry.into_mut(),
+                Entry::Vacant(entry) => {
+                    let text = self.repository.read(entry.key())?;
+                    entry.insert(markdown::parse(&text, 1).anchors)
+                }
+            },
+        };
+        Ok((!anchors.contains(anchor)).then(|| format!("link to {target}: no anchor #{anchor}")))
+    }
 }
 
 /// The path from the root that a link written in `doc` points at, or `None` when it leaves the root.
 pub(super) fn resolve(doc: &str, link: &str) -> Option<String> {
-    let mut parts: Vec<&str> = match link.strip_prefix('/') {
-        Some(_) => Vec::new(),
-        None => doc.split('/').collect(),
+    let mut parts: Vec<&str> = if link.starts_with('/') {
+        Vec::new()
+    } else {
+        doc.rsplit_once('/')
+            .map_or_else(Vec::new, |(folder, _)| folder.split('/').collect())
     };
-    if !link.starts_with('/') {
-        parts.pop();
-    }
     for part in link.trim_start_matches('/').split('/') {
         match part {
             "" | "." => {}

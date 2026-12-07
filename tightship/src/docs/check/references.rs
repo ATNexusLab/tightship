@@ -1,17 +1,17 @@
 //! Checks documentation paths, command names, and references to code symbols.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, hash_map::Entry};
 
 use super::super::{
     Error,
     markdown::Parsed,
-    repository::{Doc, Repository},
+    repository::{Doc, FOLDERS, Repository},
 };
 use super::links::resolve;
 use super::{Finding, found};
 
 /// What a file of code names, read once and shared by every doc that reads it.
-pub(super) struct Known {
+struct Known {
     identifiers: HashSet<String>,
     words: HashSet<String>,
 }
@@ -22,20 +22,117 @@ pub(super) struct PathReference {
     pub(super) path: String,
 }
 
-/// What every doc's references are checked against: the repository and the text of its code.
-pub(super) struct Context<'a> {
-    pub(super) repository: &'a Repository,
-    pub(super) corpus: &'a str,
+/// Findings ready to report and paths to check against the repository's ignore rules.
+#[derive(Default)]
+pub(super) struct ReferenceFindings {
+    pub(super) findings: Vec<Finding>,
+    pub(super) paths: Vec<PathReference>,
 }
 
-/// The text of every file outside the docs, which a path a doc names must still appear in or be.
-pub(super) fn corpus(repository: &Repository) -> Result<String, Error> {
+/// Shares the file contents and indexed names used to check references across documents.
+pub(super) struct ReferenceCheck<'a> {
+    repository: &'a Repository,
+    corpus: String,
+    known: HashMap<&'a str, Known>,
+}
+
+impl<'a> ReferenceCheck<'a> {
+    /// Loads the repository text when any doc declares coverage.
+    ///
+    /// # Errors
+    ///
+    /// When a repository file cannot be read.
+    pub(super) fn new(repository: &'a Repository, docs: &[Doc]) -> Result<Self, Error> {
+        let corpus = if docs.iter().any(|doc| !doc.covers.is_empty()) {
+            read_corpus(repository)?
+        } else {
+            String::new()
+        };
+        Ok(Self {
+            repository,
+            corpus,
+            known: HashMap::new(),
+        })
+    }
+
+    /// Checks paths against the repository, commands against their program, and symbols against
+    /// the code the doc covers.
+    ///
+    /// # Errors
+    ///
+    /// When a covered file or a program source cannot be read.
+    pub(super) fn check(
+        &mut self,
+        doc: &Doc,
+        parsed: &Parsed,
+        covered: &[&'a str],
+    ) -> Result<ReferenceFindings, Error> {
+        let programs: HashSet<&str> = doc
+            .covers
+            .iter()
+            .filter_map(|cover| cover.pattern.split('/').next())
+            .collect();
+        let program_files: Vec<&str> = self
+            .repository
+            .files
+            .iter()
+            .map(String::as_str)
+            .filter(|file| {
+                file.split_once('/')
+                    .is_some_and(|(top, _)| programs.contains(top))
+            })
+            .collect();
+        for &file in covered.iter().chain(&program_files) {
+            if let Entry::Vacant(entry) = self.known.entry(file) {
+                entry.insert(read_known(self.repository, file)?);
+            }
+        }
+        let sources: Vec<&Known> = covered.iter().map(|file| &self.known[file]).collect();
+        let mut result = ReferenceFindings::default();
+        for span in &parsed.spans {
+            let text = span.text.trim();
+            if is_path(text) {
+                if !path_holds(self.repository, doc, text, &self.corpus) {
+                    result.paths.push(PathReference {
+                        finding: found(
+                            doc,
+                            span.line,
+                            format!("`{text}` names no file in the repository"),
+                        ),
+                        path: text.trim_end_matches('/').to_owned(),
+                    });
+                }
+            } else if text.contains(char::is_whitespace) {
+                if let Some((program, word)) =
+                    missing_command_word(text, &programs, &program_files, &self.known)
+                {
+                    result.findings.push(found(
+                        doc,
+                        span.line,
+                        format!("`{text}`: `{word}` is in none of the code under `{program}/`"),
+                    ));
+                }
+            } else if let Some(name) = identifier(text)
+                && !sources
+                    .iter()
+                    .any(|source| source.identifiers.contains(name))
+            {
+                result.findings.push(found(
+                    doc,
+                    span.line,
+                    format!("`{text}` is in none of the code the doc covers"),
+                ));
+            }
+        }
+        Ok(result)
+    }
+}
+
+/// Text outside the docs that can name paths generated at build time.
+fn read_corpus(repository: &Repository) -> Result<String, Error> {
     let mut corpus = String::new();
     for file in &repository.files {
-        if super::super::repository::FOLDERS
-            .iter()
-            .any(|folder| file.starts_with(folder))
-        {
+        if FOLDERS.iter().any(|folder| file.starts_with(folder)) {
             continue;
         }
         let text = repository.read(file)?;
@@ -46,74 +143,6 @@ pub(super) fn corpus(repository: &Repository) -> Result<String, Error> {
         }
     }
     Ok(corpus)
-}
-
-/// Checks each code span of a doc: a path against the repository, a command against the code of the
-/// program it runs, and a symbol against the code the doc covers.
-pub(super) fn references(
-    context: &Context<'_>,
-    doc: &Doc,
-    parsed: &Parsed,
-    known: &mut HashMap<String, Known>,
-    findings: &mut Vec<Finding>,
-    paths: &mut Vec<PathReference>,
-) -> Result<(), Error> {
-    let repository = context.repository;
-    let anchors: HashSet<&str> = doc
-        .covers
-        .iter()
-        .filter_map(|cover| cover.pattern.split('/').next())
-        .collect();
-    let covered = repository.covered(&doc.covers);
-    let programs: Vec<&str> = repository
-        .files
-        .iter()
-        .map(String::as_str)
-        .filter(|file| {
-            file.split_once('/')
-                .is_some_and(|(top, _)| anchors.contains(top))
-        })
-        .collect();
-    for file in covered.iter().chain(&programs) {
-        if !known.contains_key(*file) {
-            known.insert((*file).to_owned(), read_known(repository, file)?);
-        }
-    }
-    let sources: Vec<&Known> = covered.iter().map(|file| &known[*file]).collect();
-    for span in &parsed.spans {
-        let text = span.text.trim();
-        if is_path(text) {
-            if !path_holds(repository, doc, text, context.corpus) {
-                paths.push(PathReference {
-                    finding: found(
-                        doc,
-                        span.line,
-                        format!("`{text}` names no file in the repository"),
-                    ),
-                    path: text.trim_end_matches('/').to_owned(),
-                });
-            }
-        } else if text.contains(char::is_whitespace) {
-            if let Some((program, word)) = missing_command_word(text, &anchors, &programs, known) {
-                findings.push(found(
-                    doc,
-                    span.line,
-                    format!("`{text}`: `{word}` is in none of the code under `{program}/`"),
-                ));
-            }
-        } else if let Some(name) = identifier(text)
-            && !sources
-                .iter()
-                .any(|source| source.identifiers.contains(name))
-        {
-            findings.push(found(
-                doc,
-                span.line,
-                format!("`{text}` is in none of the code the doc covers"),
-            ));
-        }
-    }
-    Ok(())
 }
 
 fn read_known(repository: &Repository, file: &str) -> Result<Known, Error> {
@@ -191,18 +220,18 @@ fn path_holds(repository: &Repository, doc: &Doc, path: &str, corpus: &str) -> b
 /// after it that none of that program's code names.
 fn missing_command_word<'a>(
     text: &'a str,
-    anchors: &HashSet<&str>,
-    programs: &[&str],
-    known: &HashMap<String, Known>,
+    programs: &HashSet<&str>,
+    program_files: &[&str],
+    known: &HashMap<&str, Known>,
 ) -> Option<(&'a str, String)> {
     let tokens: Vec<&str> = text.split_whitespace().collect();
     let start = tokens
         .iter()
         .take(2)
-        .position(|token| anchors.contains(token))?;
+        .position(|token| programs.contains(token))?;
     let program = tokens[start];
     let folder = format!("{program}/");
-    let sources: Vec<&Known> = programs
+    let sources: Vec<&Known> = program_files
         .iter()
         .filter(|file| file.starts_with(&folder))
         .map(|file| &known[*file])
