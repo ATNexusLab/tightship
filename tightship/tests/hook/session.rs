@@ -146,6 +146,21 @@ fn a_vault_failure_preserves_contract() {
 }
 
 #[test]
+fn a_bad_contract_index_preserves_memory() {
+    let session = Session::new();
+    session.options(true, true, &session.sandbox.path("vault"));
+    session.sandbox.write(
+        &format!("{RELEASE}/local-install.json"),
+        r#"[["part-1.md"]]"#,
+    );
+    let output = session.run("startup");
+    let text = context(&output);
+    assert!(text.contains("mem-0001-a-note"));
+    assert!(!text.contains("Main contract"));
+    assert!(stderr_of(&output).contains("local-install.json"));
+}
+
+#[test]
 fn invalid_input_emits_no_context_and_an_unconfigured_vault_gets_no_checkpoint() {
     let session = Session::new();
     for output in [session.input("{"), session.run("unknown")] {

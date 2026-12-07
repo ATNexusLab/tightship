@@ -171,11 +171,15 @@ fn contract_part_prints_through_the_hook_output_and_respects_the_options() {
     fs::write(&part, "Rule one.\n").expect("the part");
     let data = data_dir(&sandbox, "data");
     fs::write(data.join("options.json"), r#"{"contract":false}"#).expect("options");
+    let shape = sandbox.write(
+        "hook-output.json",
+        r#"{"additional_context":"{text}","steps":[{"content":"{text}"},"{text}"]}"#,
+    );
     let mut command = sandbox.tightship(&["hook", "contract-part", "part-1.md"]);
     command
         .env("TIGHTSHIP_ROOT", &plugin)
         .env("TIGHTSHIP_DATA", &data)
-        .env("TIGHTSHIP_HOOK_OUTPUT", context_output(&sandbox));
+        .env("TIGHTSHIP_HOOK_OUTPUT", shape);
     let off = run(&mut command);
     assert_succeeds(&off);
     assert_eq!(stdout_of(&off), "");
@@ -188,7 +192,13 @@ fn contract_part_prints_through_the_hook_output_and_respects_the_options() {
     assert_succeeds(&output);
     let value: serde_json::Value =
         serde_json::from_str(stdout_of(&output).trim()).expect("one JSON line");
-    assert_eq!(value["additional_context"], "Rule one.\n");
+    assert_eq!(
+        value,
+        serde_json::json!({
+            "additional_context": "Rule one.\n",
+            "steps": [{ "content": "Rule one.\n" }, "Rule one.\n"],
+        })
+    );
 }
 
 #[test]

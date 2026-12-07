@@ -1,8 +1,9 @@
 //! Emits the text or JSON payload expected by each harness.
 
 use std::fs;
-use std::ops::BitOr;
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 use crate::hook::Error;
 use crate::system::env::optional_variable;
@@ -41,7 +42,7 @@ fn emit_shaped(text: &str, template: Option<PathBuf>) -> Result<(), Error> {
     };
     let shape = fs::read_to_string(&template)
         .map_err(|error| Error::OutputUnreadable(template.clone(), error))?;
-    let mut payload: serde_json::Value =
+    let mut payload: Value =
         serde_json::from_str(&shape).map_err(|_| Error::OutputInvalid(template.clone()))?;
     if !fill(&mut payload, text) {
         return Err(Error::OutputInvalid(template));
@@ -50,22 +51,26 @@ fn emit_shaped(text: &str, template: Option<PathBuf>) -> Result<(), Error> {
     Ok(())
 }
 
-fn fill(value: &mut serde_json::Value, text: &str) -> bool {
+fn fill(value: &mut Value, text: &str) -> bool {
     match value {
-        serde_json::Value::String(slot) if slot == "{text}" => {
+        Value::String(slot) if slot == "{text}" => {
             *slot = text.to_owned();
             true
         }
-        serde_json::Value::Array(items) => items
-            .iter_mut()
-            .map(|item| fill(item, text))
-            .fold(false, BitOr::bitor),
-        serde_json::Value::Object(fields) => fields
-            .values_mut()
-            .map(|field| fill(field, text))
-            .fold(false, BitOr::bitor),
+        Value::Array(items) => fill_children(items, text),
+        Value::Object(fields) => fill_children(fields.values_mut(), text),
         _ => false,
     }
+}
+
+fn fill_children<'a>(children: impl IntoIterator<Item = &'a mut Value>, text: &str) -> bool {
+    let mut filled = false;
+    for child in children {
+        if fill(child, text) {
+            filled = true;
+        }
+    }
+    filled
 }
 
 /// Emits a native response after the context contributions have been collected.
