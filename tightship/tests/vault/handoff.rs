@@ -386,7 +386,7 @@ fn no_vault_and_a_wrong_subcommand_fail_with_exit_1() {
     let wrong = run(&mut handoff_command(&sandbox, &project, &["fly"]));
     assert_fails_with(&wrong, "error: unknown subcommand fly");
     assert!(
-        stderr_of(&wrong).contains("fly\n\nUsage: tightship vault path\n"),
+        stderr_of(&wrong).contains("fly\n\nUsage: tightship "),
         "{}",
         stderr_of(&wrong)
     );

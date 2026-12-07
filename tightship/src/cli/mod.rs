@@ -5,10 +5,9 @@ mod error;
 
 use crate::{docs, hook, install, options, status, update, vault, verifier};
 use arguments::{
-    Area, Arguments, DocsCommand, HookCommand, OptionsCommand, StatusLineCommand, USAGE,
-    VaultCommand,
+    Arguments, Command, DocsCommand, HookCommand, OptionsCommand, StatusLineCommand, VaultCommand,
 };
-use clap::{Parser, error::ErrorKind};
+use clap::Parser;
 use error::{finish, report};
 use std::{
     panic,
@@ -22,41 +21,36 @@ pub(crate) fn run() -> ExitCode {
         eprintln!("error: tightship stopped on an internal fault: {message}");
         process::exit(1);
     }));
-    let arguments = match Arguments::try_parse() {
-        Ok(arguments) => arguments,
-        Err(error) if error.kind() == ErrorKind::DisplayHelp => {
-            println!("{}", USAGE);
-            return ExitCode::SUCCESS;
-        }
-        Err(error) => return error::usage(error::usage_problem(&error)),
-    };
-    dispatch(arguments.area)
+    match Arguments::try_parse() {
+        Ok(arguments) => dispatch(arguments.command),
+        Err(error) => error::report_parse_error(&error),
+    }
 }
 
-fn dispatch(area: Area) -> ExitCode {
-    match area {
-        Area::Vault(command) => run_vault(command),
-        Area::Hook(command) => run_hook(command),
-        Area::Docs(command) => run_docs(command),
-        Area::Update => finish(run_update()),
-        Area::Verifier => {
+fn dispatch(command: Command) -> ExitCode {
+    match command {
+        Command::Vault(command) => run_vault(command),
+        Command::Hook(command) => run_hook(command),
+        Command::Docs(command) => run_docs(command),
+        Command::StatusLine(StatusLineCommand::Render) => finish(status::render()),
+        Command::Options(command) => run_options(command),
+        Command::Update => finish(run_update()),
+        Command::Verifier => {
             verifier::run();
             ExitCode::SUCCESS
         }
-        Area::VerifierShell {
+        Command::VerifierShell {
             provider,
             copy,
             home,
         } => finish(
             verifier::serve(&provider, &copy, &home).map_err(|error| format!("verifier: {error}")),
         ),
-        Area::VerifierProbe { inside, outside } => {
+        Command::VerifierProbe { inside, outside } => {
             finish(verifier::probe(&inside, &outside).map_err(|error| format!("verifier: {error}")))
         }
-        Area::InstallLocal(arguments) => finish(install::run(&arguments)),
-        Area::UninstallLocal { home } => finish(install::uninstall(&home)),
-        Area::StatusLine(StatusLineCommand::Render) => finish(status::render()),
-        Area::Options(command) => run_options(command),
+        Command::InstallLocal(arguments) => finish(install::run(&arguments)),
+        Command::UninstallLocal { home } => finish(install::uninstall(&home)),
     }
 }
 
@@ -127,35 +121,37 @@ fn run_update() -> Result<(), Box<dyn std::error::Error>> {
 
 fn run_docs(command: DocsCommand) -> ExitCode {
     match command {
-        DocsCommand::Check => match docs::check() {
-            Ok(report) => {
-                for finding in &report.findings {
-                    println!("{}:{} — {}", finding.path, finding.line, finding.problem);
-                }
-                println!(
-                    "{} docs, {} findings",
-                    report.document_count,
-                    report.findings.len()
-                );
-                if report.findings.is_empty() {
-                    ExitCode::SUCCESS
-                } else {
-                    ExitCode::FAILURE
-                }
+        DocsCommand::Check => {
+            let results = match docs::check() {
+                Ok(results) => results,
+                Err(error) => return report(&error),
+            };
+            for finding in &results.findings {
+                println!("{}:{} — {}", finding.path, finding.line, finding.problem);
             }
-            Err(error) => report(&error),
-        },
-        DocsCommand::Affected { base } => match docs::affected(base.as_deref()) {
-            Ok(pages) => {
-                if pages.is_empty() {
-                    println!("no doc covers the changed files");
-                }
-                for page in pages {
-                    println!("{} ← {}", page.path, page.changed.join(", "));
-                }
+            println!(
+                "{} docs, {} findings",
+                results.document_count,
+                results.findings.len()
+            );
+            if results.findings.is_empty() {
                 ExitCode::SUCCESS
+            } else {
+                ExitCode::FAILURE
             }
-            Err(error) => report(&error),
-        },
+        }
+        DocsCommand::Affected { base } => {
+            let pages = match docs::affected(base.as_deref()) {
+                Ok(pages) => pages,
+                Err(error) => return report(&error),
+            };
+            if pages.is_empty() {
+                println!("no doc covers the changed files");
+            }
+            for page in pages {
+                println!("{} ← {}", page.path, page.changed.join(", "));
+            }
+            ExitCode::SUCCESS
+        }
     }
 }

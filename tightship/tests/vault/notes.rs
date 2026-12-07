@@ -132,13 +132,13 @@ fn an_unusable_vault_folder_fails() {
 #[test]
 fn a_usage_error_exits_1_with_the_usage_and_help_exits_0() {
     let sandbox = Sandbox::new();
-    let usage = "Usage: tightship vault path";
+    let usage = "Usage: tightship ";
 
     let output = run(&mut sandbox.tightship(&["vault", "fly"]));
     assert_fails_with(&output, "error: unknown subcommand fly");
     let stderr = stderr_of(&output);
     assert!(
-        stderr.contains(&format!("error: unknown subcommand fly\n\n{usage}\n")),
+        stderr.starts_with(&format!("error: unknown subcommand fly\n\n{usage}")),
         "{stderr}"
     );
 
@@ -166,7 +166,22 @@ fn a_usage_error_exits_1_with_the_usage_and_help_exits_0() {
 
     let help = run(&mut sandbox.tightship(&["--help"]));
     assert_succeeds(&help);
-    assert!(stdout_of(&help).starts_with(usage));
+    let help_text = stdout_of(&help);
+    assert!(help_text.contains(usage), "{help_text}");
+    assert!(help_text.contains("Commands:"), "{help_text}");
+    assert!(!help_text.contains("verifier-shell"), "{help_text}");
+    assert!(stderr_of(&help).is_empty());
+
+    let help = run(&mut sandbox.tightship(&["vault", "new", "--help"]));
+    assert_succeeds(&help);
+    let help_text = stdout_of(&help);
+    assert!(
+        help_text.contains("Usage: tightship vault new "),
+        "{help_text}"
+    );
+    assert!(help_text.contains("--title"), "{help_text}");
+    assert!(help_text.contains("stdin"), "{help_text}");
+    assert!(stderr_of(&help).is_empty());
 }
 
 const NOTE_BODY: &str = "A plugin's SessionStart hook can export variables for the Bash tool.\n";

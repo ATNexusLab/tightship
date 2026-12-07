@@ -1,54 +1,31 @@
-//! Defines the arguments and help text for the Tightship commands.
+//! Declares the command line and its help.
 
 use crate::{install, vault};
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
-/// The usage text printed for `--help` and named by a usage failure.
-pub(crate) const USAGE: &str = "\
-Usage: tightship vault path
-       tightship vault init <folder>
-       tightship vault search [--everywhere] <term>...
-       tightship vault new [--scope <scope|all>] --type <preference|decision|gotcha|project>
-                           --title <title> --why <line> --source <user|session|repo>
-                           [--tags <a,b>] [--pin] [--created <YYYY-MM-DD>] < body
-       tightship vault lint
-       tightship vault sync
-       tightship vault handoff release --title <title> < body
-       tightship vault handoff claim
-       tightship status-line render
-       tightship options set <name> <value>
-       tightship options list
-       tightship options reset
-       tightship options disabled <name>
-       tightship docs check
-       tightship docs affected [--base <revision>]
-       tightship hook contract-part <file>
-       tightship hook map
-       tightship hook clean
-       tightship verifier < claim
-       tightship update";
-
 #[derive(Parser)]
 #[command(name = "tightship")]
 pub(super) struct Arguments {
     #[command(subcommand)]
-    pub(super) area: Area,
+    pub(super) command: Command,
 }
 
 #[derive(Subcommand)]
-pub(super) enum Area {
-    #[command(subcommand)]
+pub(super) enum Command {
+    #[command(subcommand, about = "Manage the memory vault")]
     Vault(VaultCommand),
-    #[command(subcommand)]
+    #[command(subcommand, about = "Run plugin hooks")]
     Hook(HookCommand),
-    #[command(subcommand)]
-    StatusLine(StatusLineCommand),
-    #[command(subcommand)]
-    Options(OptionsCommand),
-    #[command(subcommand)]
+    #[command(subcommand, about = "Check docs or find pages affected by changes")]
     Docs(DocsCommand),
+    #[command(subcommand, about = "Render the session status line")]
+    StatusLine(StatusLineCommand),
+    #[command(subcommand, about = "View or change plugin options")]
+    Options(OptionsCommand),
+    #[command(about = "Check for and apply a plugin update")]
     Update,
+    #[command(about = "Verify a claim read from stdin")]
     Verifier,
     #[command(hide = true)]
     VerifierShell {
@@ -57,20 +34,18 @@ pub(super) enum Area {
         home: PathBuf,
     },
     #[command(hide = true)]
-    VerifierProbe {
-        inside: PathBuf,
-        outside: PathBuf,
-    },
+    VerifierProbe { inside: PathBuf, outside: PathBuf },
     #[command(hide = true)]
     InstallLocal(install::Arguments),
-    UninstallLocal {
-        home: PathBuf,
-    },
+    #[command(about = "Remove a local installation")]
+    UninstallLocal { home: PathBuf },
 }
 
 #[derive(Subcommand)]
 pub(super) enum DocsCommand {
+    #[command(about = "Check documentation links and coverage")]
     Check,
+    #[command(about = "List the pages that cover changed files")]
     Affected {
         #[arg(long, value_name = "revision")]
         base: Option<String>,
@@ -79,18 +54,27 @@ pub(super) enum DocsCommand {
 
 #[derive(Subcommand)]
 pub(super) enum HookCommand {
+    #[command(hide = true)]
     Start,
+    #[command(hide = true)]
     Export,
+    #[command(hide = true)]
     Checkpoint,
+    #[command(hide = true)]
     StatusLine,
-    ContractPart {
-        file: String,
-    },
+    #[command(about = "Print a section of the plugin contract")]
+    ContractPart { file: String },
+    #[command(about = "Print a map of the working directory")]
     Map,
+    #[command(about = "Remove stale plugin files")]
     Clean,
+    #[command(hide = true)]
     Update,
+    #[command(hide = true)]
     MarketplaceAutoUpdate,
+    #[command(hide = true)]
     DispatchInstalled,
+    #[command(hide = true)]
     InstalledSession,
     #[command(hide = true)]
     InstalledContext {
@@ -114,20 +98,34 @@ pub(super) enum OptionsCommand {
 
 #[derive(Subcommand)]
 pub(super) enum VaultCommand {
+    #[command(about = "Print the path to the vault")]
     Path,
+    #[command(about = "Initialize a vault in a folder")]
     Init {
         #[arg(value_name = "folder")]
         folder: PathBuf,
     },
+    #[command(about = "Search notes in the vault")]
     Search {
         #[arg(long)]
         everywhere: bool,
         #[arg(value_name = "term", required = true)]
         terms: Vec<String>,
     },
+    #[command(
+        about = "Write a note with its body from stdin",
+        after_help = "Note types: preference, decision, gotcha, project\n\
+                      Sources: user, session, repo\n\
+                      Use comma-separated tags and YYYY-MM-DD for --created."
+    )]
     New(vault::NewNoteArguments),
+    #[command(about = "Report notes that break vault rules")]
     Lint,
+    #[command(about = "Synchronize the vault with its Git remote")]
     Sync,
-    #[command(subcommand)]
+    #[command(
+        subcommand,
+        about = "Claim a handoff or release one with its body from stdin"
+    )]
     Handoff(vault::HandoffCommand),
 }

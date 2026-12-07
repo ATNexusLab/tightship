@@ -1,43 +1,54 @@
 //! Presents command errors and maps outcomes to CLI exit statuses.
 
-use super::arguments::USAGE;
+use super::arguments::Arguments;
+use clap::CommandFactory;
 use clap::error::{ContextKind, ContextValue, ErrorKind};
 use std::{fmt::Display, process::ExitCode};
 
+/// Prints requested help or reports a parsing failure.
+pub(super) fn report_parse_error(error: &clap::Error) -> ExitCode {
+    if error.kind() == ErrorKind::DisplayHelp {
+        return finish(error.print());
+    }
+    usage(usage_problem(error))
+}
+
 /// Prints an invocation error with the help text.
 pub(super) fn usage(problem: impl Display) -> ExitCode {
-    eprintln!("error: {problem}\n\n{USAGE}");
+    let help = Arguments::command().render_help();
+    eprint!("error: {problem}\n\n{help}");
     ExitCode::FAILURE
 }
 
-pub(super) fn usage_problem(error: &clap::Error) -> String {
-    let context = |kind| {
-        let texts = match error.get(kind) {
-            Some(ContextValue::String(text)) => vec![text.as_str()],
-            Some(ContextValue::Strings(texts)) => texts.iter().map(String::as_str).collect(),
-            _ => Vec::new(),
-        };
-        let names: Vec<&str> = texts
+fn usage_problem(error: &clap::Error) -> String {
+    let names = |kind| match error.get(kind) {
+        Some(ContextValue::String(text)) => text
+            .split_whitespace()
+            .next()
+            .unwrap_or_default()
+            .to_owned(),
+        Some(ContextValue::Strings(texts)) => texts
             .iter()
             .filter_map(|text| text.split_whitespace().next())
-            .collect();
-        names.join(", ")
+            .collect::<Vec<_>>()
+            .join(", "),
+        _ => String::new(),
     };
     match error.kind() {
         ErrorKind::InvalidSubcommand => {
             format!(
                 "unknown subcommand {}",
-                context(ContextKind::InvalidSubcommand)
+                names(ContextKind::InvalidSubcommand)
             )
         }
         ErrorKind::UnknownArgument => {
-            format!("unknown argument {}", context(ContextKind::InvalidArg))
+            format!("unknown argument {}", names(ContextKind::InvalidArg))
         }
         ErrorKind::InvalidValue => {
-            format!("{} needs a value", context(ContextKind::InvalidArg))
+            format!("{} needs a value", names(ContextKind::InvalidArg))
         }
         ErrorKind::MissingRequiredArgument => {
-            format!("missing {}", context(ContextKind::InvalidArg))
+            format!("missing {}", names(ContextKind::InvalidArg))
         }
         ErrorKind::MissingSubcommand | ErrorKind::DisplayHelpOnMissingArgumentOrSubcommand => {
             "missing subcommand".to_owned()

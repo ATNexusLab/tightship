@@ -52,7 +52,10 @@ blocked by Windows, as Smart App Control blocks an unsigned one: both launchers 
 about it on stderr and exit 0, so a hook does not fail at every session.
 
 In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
-maps their results to exit codes. Each domain exposes its operations through its `mod.rs` and
+maps their results to exit codes. The command declarations generate help for each level of the CLI.
+For example, `tightship vault new --help` shows the flags for creating a note. An invocation error
+prints the Tightship diagnostic and the root help on stderr, then exits with code 1.
+Each domain exposes its operations through its `mod.rs` and
 owns the errors those operations produce. `install/setup/` handles installation and rollback,
 and `install/lifecycle/` tracks sessions and activates pending releases. In `vault/`, note storage,
 session context, and maintenance have their own modules. `system/` holds shared environment,
@@ -68,7 +71,7 @@ and can write only in the private copy. The binary writes where [security](../co
 lists. Command failures leave the session running
 ([NFR-REL-01](../../../product/requirements/non-functional/reliability.md#nfr-rel-01)).
 
-**To change it safely:** every rule, message, and exit code is in the specs of
+**To change it safely:** the original rules, messages, and exit codes are in the specs of
 [epic #5](../../../work/specs/memory/keep-the-vault.md), [epic #6](../../../work/specs/handoff/hand-off-the-session.md),
 [epic #7](../../../work/specs/status-line/show-the-status-line.md),
 [epic #59](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
