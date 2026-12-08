@@ -34,6 +34,8 @@ fn map_lists_tracked_paths_relative_to_the_working_folder_with_contract_off() {
             ("Makefile", "all:"),
             ("src/árvore com espaço.ex", "defmodule Example do end"),
             ("src/migrations/schema.sql", "CREATE TABLE sample (id INT);"),
+            #[cfg(unix)]
+            ("src/notes\nfrom-git.txt", "notes"),
             ("src/tests/sample.rs", "pub fn hidden_from_output() {}"),
         ],
     );
@@ -47,10 +49,18 @@ fn map_lists_tracked_paths_relative_to_the_working_folder_with_contract_off() {
     let output = run(&mut command);
 
     assert_succeeds(&output);
-    assert_eq!(
-        stdout_of(&output),
-        "# Codebase map\n\nmigrations/schema.sql\ntests/sample.rs\nárvore com espaço.ex\n"
-    );
+    let expected = [
+        "# Codebase map",
+        "",
+        "migrations/schema.sql",
+        #[cfg(unix)]
+        r"notes\nfrom-git.txt",
+        "tests/sample.rs",
+        "árvore com espaço.ex",
+        "",
+    ]
+    .join("\n");
+    assert_eq!(stdout_of(&output), expected);
     let root = map_in(&sandbox, &folder);
     assert_succeeds(&root);
     assert!(stdout_of(&root).contains("\nMakefile\n"));

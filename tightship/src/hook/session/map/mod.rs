@@ -5,7 +5,7 @@ use std::fmt::Write as _;
 use std::fs;
 use std::io::{self, Read, Write};
 use std::path::Path;
-use std::process::Stdio;
+use std::process::{Child, Stdio};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -48,6 +48,24 @@ pub(crate) fn run() -> io::Result<()> {
 }
 
 fn tracked(folder: &Path, deadline: Instant) -> Option<Listing> {
+    let mut output = git_output(folder, deadline)?;
+    let truncated = output.len() > MAXIMUM_GIT_BYTES;
+    output.truncate(MAXIMUM_GIT_BYTES);
+    let mut records = output
+        .split_inclusive(|byte| *byte == 0)
+        .filter_map(|path| path.strip_suffix(&[0]));
+    let paths = records
+        .by_ref()
+        .take(MAXIMUM_ENTRIES)
+        .map(|path| String::from_utf8_lossy(path).into_owned())
+        .collect();
+    Some(Listing {
+        paths,
+        partial: truncated || records.next().is_some(),
+    })
+}
+
+fn git_output(folder: &Path, deadline: Instant) -> Option<Vec<u8>> {
     let mut child = git::command(folder)
         .args(["ls-files", "-z", "--cached", "--", "."])
         .stdin(Stdio::null())
@@ -55,54 +73,50 @@ fn tracked(folder: &Path, deadline: Instant) -> Option<Listing> {
         .stderr(Stdio::null())
         .spawn()
         .ok()?;
-    let stdout = child.stdout.take()?;
-    let (sender, receiver) = mpsc::channel();
-    thread::spawn(move || {
-        let mut bytes = Vec::new();
-        let result = stdout
-            .take((MAXIMUM_GIT_BYTES + 1) as u64)
-            .read_to_end(&mut bytes)
-            .map(|_| bytes);
-        let _ = sender.send(result);
+    let output = child.stdout.take().and_then(|stdout| {
+        let (sender, receiver) = mpsc::channel();
+        thread::Builder::new()
+            .spawn(move || {
+                let mut bytes = Vec::new();
+                let result = stdout
+                    .take((MAXIMUM_GIT_BYTES + 1) as u64)
+                    .read_to_end(&mut bytes)
+                    .map(|_| bytes);
+                let _ = sender.send(result);
+            })
+            .ok()?;
+        receiver
+            .recv_timeout(deadline.saturating_duration_since(Instant::now()))
+            .ok()?
+            .ok()
     });
-    let Ok(Ok(mut output)) =
-        receiver.recv_timeout(deadline.saturating_duration_since(Instant::now()))
-    else {
-        let _ = child.kill();
-        let _ = child.wait();
-        return None;
-    };
-    let mut partial = output.len() > MAXIMUM_GIT_BYTES;
-    if partial {
-        output.truncate(MAXIMUM_GIT_BYTES);
-        let _ = child.kill();
-        let _ = child.wait();
-    } else {
-        // Closing stdout does not guarantee the process has exited.
-        loop {
-            match child.try_wait() {
-                Ok(Some(status)) if status.success() => break,
-                Ok(Some(_)) => return None,
-                Ok(None) if Instant::now() < deadline => thread::sleep(Duration::from_millis(5)),
-                Ok(None) | Err(_) => {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return None;
-                }
-            }
+
+    let truncated = output
+        .as_ref()
+        .is_some_and(|bytes| bytes.len() > MAXIMUM_GIT_BYTES);
+    // Closing stdout does not guarantee the process has exited.
+    if output.is_some()
+        && !truncated
+        && let Some(success) = wait_for_git(&mut child, deadline)
+    {
+        return output.filter(|_| success);
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    output.filter(|_| truncated)
+}
+
+fn wait_for_git(child: &mut Child, deadline: Instant) -> Option<bool> {
+    loop {
+        if let Some(status) = child.try_wait().ok()? {
+            return Some(status.success());
         }
+        let remaining = deadline.saturating_duration_since(Instant::now());
+        if remaining.is_zero() {
+            return None;
+        }
+        thread::sleep(remaining.min(Duration::from_millis(5)));
     }
-    let mut paths: Vec<_> = output
-        .split_inclusive(|byte| *byte == 0)
-        .filter_map(|path| path.strip_suffix(&[0]))
-        .take(MAXIMUM_ENTRIES + 1)
-        .map(|path| String::from_utf8_lossy(path).into_owned())
-        .collect();
-    if paths.len() > MAXIMUM_ENTRIES {
-        partial = true;
-        paths.truncate(MAXIMUM_ENTRIES);
-    }
-    Some(Listing { paths, partial })
 }
 
 fn walk(
