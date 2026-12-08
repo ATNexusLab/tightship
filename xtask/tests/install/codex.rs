@@ -628,11 +628,17 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
             .output()
             .expect("uninstall")
     };
+    let receipt = data.join("uninstall.json");
     fs::write(home.join("reject-removal"), "").expect("fail after native removal");
     assert_exit(Installer::Sh, &uninstall(), 1);
     assert!(!home.join("selected").exists());
+    let saved: Value =
+        serde_json::from_slice(&fs::read(&receipt).expect("uninstall receipt")).expect("JSON");
+    assert_eq!(saved["installation"], metadata);
+    assert_eq!(saved["vault"], json!(vault));
     fs::remove_file(home.join("reject-removal")).expect("retry native removal");
     assert_exit(Installer::Sh, &uninstall(), 0);
+    assert!(!receipt.exists());
     assert_exit(Installer::Sh, &uninstall(), 0);
     assert!(!data.join("releases").exists());
     assert_eq!(

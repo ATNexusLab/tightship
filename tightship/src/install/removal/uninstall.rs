@@ -37,40 +37,61 @@ pub(crate) fn uninstall(home: &Path) -> Result<(), Error> {
         return Ok(());
     }
     let executable = env::current_exe().map_err(|error| at(&data, error))?;
-    let external = |root: &Path| -> Result<(), Error> {
-        if fs::canonicalize(root).is_ok_and(|root| executable.starts_with(root)) {
-            return Err(at(
-                &executable,
-                "run uninstall-local from outside the installation",
-            ));
-        }
-        Ok(())
-    };
-    external(&data)?;
-    let _update = state::lock_existing(&data)?
+    ensure_external(&executable, &data)?;
+    let update_guard = state::lock_existing(&data)?
         .ok_or_else(|| at(&data, "another Tightship installation or update is running"))?;
-    let _lifecycle = lifecycle::lock(&data)?;
-    let saved = if receipt.is_file() {
-        read_json(&receipt)?
-    } else {
-        let active = data.join(ACTIVE);
-        let version = fs::read_to_string(&active).map_err(|error| at(&active, error))?;
-        let release = release_root(&data, &version)?;
-        let metadata = read_json(&release.join("local-install.json"))?;
-        let vault = crate::options::load_at(Some(&data))?
-            .vault_folder
-            .map(|path| fs::canonicalize(&path).or_else(|_| path::absolute(path)))
-            .transpose()
-            .map_err(|error| at(&data, error))?;
-        json!({ "installation": metadata, "vault": vault })
-    };
+    let lifecycle_guard = lifecycle::lock(&data)?;
+
+    let saved = load_receipt(&receipt, &data)?;
     let install = Installation::from_input(&saved["installation"], &receipt, &home)?;
     let registered = install.owns_registration()?;
-    external(&install.cache_root())?;
+    ensure_external(&executable, &install.cache_root())?;
     lifecycle::check_idle(&install)?;
     write_json(&receipt, &saved)?;
-    status_line::sync(&install, None)?;
 
+    status_line::sync(&install, None)?;
+    remove_registration(&install, registered)?;
+    remove_handlers(&install.hooks_file, &data.join(LAUNCHER))?;
+    remove_marketplace_file(&install)?;
+    let vault = saved["vault"].as_str().map(Path::new);
+    let canonical_data = fs::canonicalize(&data).map_err(|error| at(&data, error))?;
+    remove_contents(&canonical_data, vault, &canonical_data)?;
+
+    drop(lifecycle_guard);
+    let lifecycle_lock = data.join("lifecycle.lock");
+    remove_file_if_present(&lifecycle_lock).map_err(|error| at(&lifecycle_lock, error))?;
+    remove_file_if_present(&receipt).map_err(|error| at(&receipt, error))?;
+    drop(update_guard);
+    remove_empty(&data)
+}
+
+fn ensure_external(executable: &Path, root: &Path) -> Result<(), Error> {
+    if fs::canonicalize(root).is_ok_and(|root| executable.starts_with(root)) {
+        return Err(at(
+            executable,
+            "run uninstall-local from outside the installation",
+        ));
+    }
+    Ok(())
+}
+
+fn load_receipt(receipt: &Path, data: &Path) -> Result<Value, Error> {
+    if receipt.is_file() {
+        return read_json(receipt);
+    }
+    let active = data.join(ACTIVE);
+    let version = fs::read_to_string(&active).map_err(|error| at(&active, error))?;
+    let release = release_root(data, &version)?;
+    let metadata = read_json(&release.join("local-install.json"))?;
+    let vault = crate::options::load_at(Some(data))?
+        .vault_folder
+        .map(|path| fs::canonicalize(&path).or_else(|_| path::absolute(path)))
+        .transpose()
+        .map_err(|error| at(data, error))?;
+    Ok(json!({ "installation": metadata, "vault": vault }))
+}
+
+fn remove_registration(install: &Installation, registered: bool) -> Result<(), Error> {
     let config = install.config()?;
     if registered
         || install.cache_root().exists()
@@ -84,7 +105,10 @@ pub(crate) fn uninstall(home: &Path) -> Result<(), Error> {
     if registered {
         install.command(&["plugin", "marketplace", "remove", &install.name])?;
     }
-    remove_handlers(&install.hooks_file, &data.join(LAUNCHER))?;
+    Ok(())
+}
+
+fn remove_marketplace_file(install: &Installation) -> Result<(), Error> {
     remove_file_if_present(&install.marketplace_file)
         .map_err(|error| at(&install.marketplace_file, error))?;
     for directory in install
@@ -93,21 +117,13 @@ pub(crate) fn uninstall(home: &Path) -> Result<(), Error> {
         .into_iter()
         .flat_map(Path::ancestors)
     {
-        if directory == data {
+        if directory == install.data {
             break;
         }
         remove_empty(directory)?;
     }
 
-    let vault = saved["vault"].as_str().map(Path::new);
-    let canonical_data = fs::canonicalize(&data).map_err(|error| at(&data, error))?;
-    remove_contents(&canonical_data, vault, &canonical_data)?;
-    drop(_lifecycle);
-    let lifecycle_lock = data.join("lifecycle.lock");
-    remove_file_if_present(&lifecycle_lock).map_err(|error| at(&lifecycle_lock, error))?;
-    remove_file_if_present(&receipt).map_err(|error| at(&receipt, error))?;
-    drop(_update);
-    remove_empty(&data)
+    Ok(())
 }
 
 fn remove_empty(folder: &Path) -> Result<(), Error> {
