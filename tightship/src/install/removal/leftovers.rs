@@ -18,10 +18,20 @@ const COMMAND_LIMIT: Duration = Duration::from_secs(30);
 struct Leftovers {
     names: Vec<String>,
     previous_versions: bool,
-    commands: Vec<(String, String)>,
+    commands: Vec<CleanupCommand>,
     paths: Vec<String>,
-    json: Vec<(String, String)>,
+    json: Vec<JsonRemoval>,
     status_lines: Vec<String>,
+}
+
+struct CleanupCommand {
+    when: String,
+    run: String,
+}
+
+struct JsonRemoval {
+    file: String,
+    pointer: String,
 }
 
 #[derive(Default)]
@@ -50,9 +60,9 @@ pub(crate) fn clean() -> String {
         return String::new();
     };
     let mut outcome = Outcome::default();
-    for (when, line) in &leftovers.commands {
-        if expand(when).is_some_and(|path| path.exists()) {
-            outcome.record(when, run_line(line));
+    for command in &leftovers.commands {
+        if expand(&command.when).is_some_and(|path| path.exists()) {
+            outcome.record(&command.when, run_line(&command.run));
         }
     }
     for entry in &leftovers.paths {
@@ -60,9 +70,9 @@ pub(crate) fn clean() -> String {
             outcome.record(entry, remove_path(&path));
         }
     }
-    for (entry, pointer) in &leftovers.json {
-        if let Some(file) = expand(entry) {
-            outcome.record(entry, edit_json(&file, pointer));
+    for removal in &leftovers.json {
+        if let Some(file) = expand(&removal.file) {
+            outcome.record(&removal.file, edit_json(&file, &removal.pointer));
         }
     }
     for contains in &leftovers.status_lines {
@@ -84,42 +94,42 @@ pub(crate) fn clean() -> String {
 
 fn parse(text: &str) -> Option<Leftovers> {
     let data: Value = serde_json::from_str(text).ok()?;
-    let strings = |key: &str| -> Option<Vec<String>> {
-        data.get(key)
-            .map_or(Some(&Vec::new()), Value::as_array)?
-            .iter()
-            .map(|item| item.as_str().map(str::to_owned))
-            .collect()
-    };
-    let field = |key: &str, name: &str| -> Option<Vec<String>> {
-        data.get(key)
-            .map_or(Some(&Vec::new()), Value::as_array)?
-            .iter()
-            .map(|item| item.get(name)?.as_str().map(str::to_owned))
-            .collect()
-    };
-    let pairs = |key: &str, first: &str, second: &str| -> Option<Vec<(String, String)>> {
-        data.get(key)
-            .map_or(Some(&Vec::new()), Value::as_array)?
-            .iter()
-            .map(|item| {
-                Some((
-                    item.get(first)?.as_str()?.to_owned(),
-                    item.get(second)?.as_str()?.to_owned(),
-                ))
-            })
-            .collect()
-    };
     Some(Leftovers {
-        names: strings("names")?,
+        names: parse_list(data.get("names"), owned_string)?,
         previous_versions: data
             .get("previous-versions")
             .map_or(Some(false), Value::as_bool)?,
-        commands: pairs("commands", "when", "run")?,
-        paths: field("paths", "path")?,
-        json: pairs("json", "file", "remove")?,
-        status_lines: field("status-line", "contains")?,
+        commands: parse_list(data.get("commands"), |item| {
+            Some(CleanupCommand {
+                when: owned_string(item.get("when")?)?,
+                run: owned_string(item.get("run")?)?,
+            })
+        })?,
+        paths: parse_list(data.get("paths"), |item| owned_string(item.get("path")?))?,
+        json: parse_list(data.get("json"), |item| {
+            Some(JsonRemoval {
+                file: owned_string(item.get("file")?)?,
+                pointer: owned_string(item.get("remove")?)?,
+            })
+        })?,
+        status_lines: parse_list(data.get("status-line"), |item| {
+            owned_string(item.get("contains")?)
+        })?,
     })
+}
+
+fn parse_list<T>(
+    value: Option<&Value>,
+    parse_item: impl FnMut(&Value) -> Option<T>,
+) -> Option<Vec<T>> {
+    let Some(value) = value else {
+        return Some(Vec::new());
+    };
+    value.as_array()?.iter().map(parse_item).collect()
+}
+
+fn owned_string(value: &Value) -> Option<String> {
+    value.as_str().map(str::to_owned)
 }
 
 fn expand(entry: &str) -> Option<PathBuf> {

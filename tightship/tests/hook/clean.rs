@@ -131,13 +131,20 @@ fn no_clean_data_does_nothing() {
     assert_eq!(stdout_of(&output), "");
 
     sandbox.write("home/.ponytail-active", "full");
-    let output = clean(
-        &sandbox,
-        &serde_json::json!({ "names": "not a list", "paths": [{ "path": "~/.ponytail-active" }] }),
-    );
-    assert_succeeds(&output);
-    assert_eq!(stdout_of(&output), "");
-    assert!(sandbox.path("home/.ponytail-active").exists());
+    for mut data in [
+        serde_json::json!({ "names": "not a list" }),
+        serde_json::json!({ "commands": [["~/.ponytail-active", "echo ran > uninstalled"]] }),
+        serde_json::json!({ "json": [{ "file": "~/settings.json" }] }),
+    ] {
+        data["paths"] = serde_json::json!([{ "path": "~/.ponytail-active" }]);
+
+        let output = clean(&sandbox, &data);
+
+        assert_succeeds(&output);
+        assert_eq!(stdout_of(&output), "", "{data}");
+        assert!(sandbox.path("home/.ponytail-active").exists(), "{data}");
+        assert!(!sandbox.path("uninstalled").exists(), "{data}");
+    }
 }
 
 #[test]
