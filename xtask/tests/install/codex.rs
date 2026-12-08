@@ -568,6 +568,28 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
     );
     let selection_log = fs::read_to_string(home.join("selection-log")).expect("selection log");
     assert!(selection_log.ends_with(&format!("{prior}\n{next}\n")));
+
+    let mut committed: Value =
+        serde_json::from_slice(&fs::read(&ledger).expect("lifecycle ledger")).expect("JSON");
+    committed["pending"] = json!(next);
+    committed["activating"] = interrupted["activating"].clone();
+    fs::write(&ledger, committed.to_string()).expect("interruption after switching active version");
+
+    let recovered = start("recovered");
+    assert!(
+        recovered.contains("New release contract marker"),
+        "{recovered}"
+    );
+    assert!(
+        recovered.contains(&format!("tightship was updated from {prior} to {next}.")),
+        "{recovered}"
+    );
+    assert_eq!(active(), next);
+    assert_eq!(
+        fs::read_to_string(home.join("selection-log")).expect("selection log"),
+        selection_log
+    );
+
     fs::write(
         &options_file,
         options.replace("auto_update = true", "auto_update = false"),
@@ -595,6 +617,7 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
         displays
     );
     end("new");
+    end("recovered");
     end("next-a");
     end("next-b");
 

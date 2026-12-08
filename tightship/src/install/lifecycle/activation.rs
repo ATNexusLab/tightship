@@ -20,40 +20,55 @@ pub(super) fn recover(
     let Some(transaction) = &record.activating else {
         return Ok(());
     };
-    let data = install.data.clone();
     if active == transaction.to {
-        let prior =
-            Manifest::read(&release_root(&data, &transaction.from)?.join(&install.manifest))?;
-        let selected =
-            Version::parse(active).ok_or_else(|| at(&data, "invalid activated version"))?;
-        let mut checked = state::read(&data);
-        checked.notice = Some(state::Notice::updated(
-            selected,
-            checked.notice.as_ref(),
-            &prior,
-        ));
-        checked.error = None;
-        state::write(&data, &checked)?;
+        finish_activation(install, transaction)?;
         record.pending = None;
     } else if active == transaction.from {
-        if !install.owns_registration()? {
-            return Err(at(
-                &data,
-                "marketplace registration is missing during rollback",
-            ));
-        }
-        let prior = Manifest::read(&release_root(&data, active)?.join(&install.manifest))?;
-        install.set_marketplace(active);
-        write_json(&install.marketplace_file, &install.marketplace)?;
-        install.select(&prior)?;
+        restore_selection(install, &transaction.from)?;
     } else {
         return Err(at(
-            &data,
+            &install.data,
             "active release differs from the recorded activation",
         ));
     }
     record.activating = None;
-    record.write(&data)
+    record.write(&install.data)
+}
+
+fn finish_activation(install: &Installation, transaction: &Activation) -> Result<(), Error> {
+    let data = &install.data;
+    let prior = Manifest::read(&release_root(data, &transaction.from)?.join(&install.manifest))?;
+    let selected =
+        Version::parse(&transaction.to).ok_or_else(|| at(data, "invalid activated version"))?;
+    let mut checked = state::read(data);
+    checked.notice = Some(state::Notice::updated(
+        selected,
+        checked.notice.as_ref(),
+        &prior,
+    ));
+    checked.error = None;
+    state::write(data, &checked).map_err(Error::from)
+}
+
+fn restore_selection(install: &mut Installation, version: &str) -> Result<(), Error> {
+    if !install.owns_registration()? {
+        return Err(at(
+            &install.data,
+            "marketplace registration is missing during rollback",
+        ));
+    }
+    let prior = Manifest::read(&release_root(&install.data, version)?.join(&install.manifest))?;
+    select_release(install, version, &prior)
+}
+
+fn select_release(
+    install: &mut Installation,
+    version: &str,
+    manifest: &Manifest,
+) -> Result<(), Error> {
+    install.set_marketplace(version);
+    write_json(&install.marketplace_file, &install.marketplace)?;
+    install.select(manifest)
 }
 
 pub(super) fn activate(
@@ -64,16 +79,16 @@ pub(super) fn activate(
     let Some(candidate) = record.pending.clone() else {
         return Ok(active.to_owned());
     };
-    let data = install.data.clone();
-    let manifest = Manifest::read(&release_root(&data, &candidate)?.join(&install.manifest))?;
+    let manifest =
+        Manifest::read(&release_root(&install.data, &candidate)?.join(&install.manifest))?;
     if Version::parse(active).is_some_and(|current| manifest.version <= current) {
         record.pending = None;
-        record.write(&data)?;
+        record.write(&install.data)?;
         return Ok(active.to_owned());
     }
     if manifest.version.to_string() != candidate || !install.owns_registration()? {
         return Err(at(
-            &data,
+            &install.data,
             "candidate or marketplace registration changed before activation",
         ));
     }
@@ -81,13 +96,13 @@ pub(super) fn activate(
         from: active.to_owned(),
         to: candidate.clone(),
     });
-    record.write(&data)?;
-    install.set_marketplace(&candidate);
-    let activation = (|| {
-        write_json(&install.marketplace_file, &install.marketplace)?;
-        install.select(&manifest)?;
-        write_atomic(&data.join(ACTIVE), format!("{candidate}\n").as_bytes())
-    })();
+    record.write(&install.data)?;
+    let activation = select_release(install, &candidate, &manifest).and_then(|()| {
+        write_atomic(
+            &install.data.join(ACTIVE),
+            format!("{candidate}\n").as_bytes(),
+        )
+    });
     if let Err(error) = activation {
         return match recover(record, install, active) {
             Ok(()) => Err(error),
