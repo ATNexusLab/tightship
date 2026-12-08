@@ -10,9 +10,13 @@ use crate::system::files::{read_if_present, remove_file_if_present, strip_byte_o
 
 pub(super) fn read_json(file: &Path) -> Result<Value, Error> {
     let text = read_if_present(file).map_err(|error| at(file, error))?;
+    parse_json(file, text.as_deref())
+}
+
+pub(super) fn parse_json(file: &Path, text: Option<&str>) -> Result<Value, Error> {
     text.map_or_else(
         || Ok(json!({})),
-        |text| serde_json::from_str(strip_byte_order_mark(&text)).map_err(|error| at(file, error)),
+        |text| serde_json::from_str(strip_byte_order_mark(text)).map_err(|error| at(file, error)),
     )
 }
 

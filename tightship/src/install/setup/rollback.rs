@@ -4,7 +4,7 @@ use super::super::{at, configuration::restore, metadata::Installation, problem};
 use super::Prepared;
 use crate::{
     install::Error,
-    system::files::{remove_file_if_present, remove_folder_if_present},
+    system::files::{read_if_present, remove_file_if_present, remove_folder_if_present},
     update::Manifest,
 };
 use std::path::PathBuf;
@@ -15,8 +15,13 @@ pub(super) struct Snapshot {
 }
 
 impl Snapshot {
-    pub(super) fn new(file: PathBuf, before: Option<String>) -> Self {
-        Self { file, before }
+    pub(super) fn read(file: PathBuf) -> Result<Self, Error> {
+        let before = read_if_present(&file).map_err(|error| at(&file, error))?;
+        Ok(Self { file, before })
+    }
+
+    pub(super) fn text(&self) -> Option<&str> {
+        self.before.as_deref()
     }
 
     fn restore(&self) -> Result<(), Error> {
@@ -25,34 +30,15 @@ impl Snapshot {
 }
 
 pub(super) enum Action<'a> {
-    Active(&'a Snapshot),
-    Options(&'a Snapshot),
-    Hooks(&'a Snapshot),
+    RestoreFile(&'a Snapshot),
     RemoveSelection,
     Registration,
-    Marketplace(&'a Snapshot),
-    PreviousSelection(&'a Manifest),
 }
 
 impl Action<'_> {
-    fn order(&self) -> u8 {
-        match self {
-            Self::Active(_) => 0,
-            Self::Options(_) => 1,
-            Self::Hooks(_) => 2,
-            Self::RemoveSelection => 3,
-            Self::Registration => 4,
-            Self::Marketplace(_) => 5,
-            Self::PreviousSelection(_) => 6,
-        }
-    }
-
     fn undo(self, install: &Installation) -> Result<(), Error> {
         match self {
-            Self::Active(file)
-            | Self::Options(file)
-            | Self::Hooks(file)
-            | Self::Marketplace(file) => file.restore(),
+            Self::RestoreFile(file) => file.restore(),
             Self::RemoveSelection => install
                 .command(&["plugin", "remove", &install.selector])
                 .map(drop),
@@ -62,7 +48,6 @@ impl Action<'_> {
                 }
                 Ok(())
             }
-            Self::PreviousSelection(previous) => install.select(previous),
         }
     }
 }
@@ -70,6 +55,7 @@ impl Action<'_> {
 #[derive(Default)]
 pub(super) struct Rollback<'a> {
     actions: Vec<Action<'a>>,
+    previous_selection: Option<&'a Manifest>,
 }
 
 impl<'a> Rollback<'a> {
@@ -77,20 +63,27 @@ impl<'a> Rollback<'a> {
         self.actions.push(action);
     }
 
-    pub(super) fn undo(
-        mut self,
-        install: &Installation,
-        prepared: &Prepared,
-        cause: Error,
-    ) -> Error {
-        // Reselecting an earlier release needs its marketplace descriptor restored first.
-        self.actions.sort_by_key(Action::order);
-        let failures: Vec<String> = self
+    pub(super) fn record_selection(&mut self, previous: Option<&'a Manifest>) {
+        match previous {
+            Some(previous) => self.previous_selection = Some(previous),
+            None => self.record(Action::RemoveSelection),
+        }
+    }
+
+    pub(super) fn undo(self, install: &Installation, prepared: &Prepared, cause: Error) -> Error {
+        let mut failures: Vec<String> = self
             .actions
             .into_iter()
+            .rev()
             .filter_map(|action| action.undo(install).err())
             .map(|error| error.to_string())
             .collect();
+        // Reselecting an earlier release needs its marketplace descriptor restored first.
+        if let Some(previous) = self.previous_selection
+            && let Err(error) = install.select(previous)
+        {
+            failures.push(error.to_string());
+        }
         if !failures.is_empty() {
             return problem(format!("{cause}; rollback: {}", failures.join("; ")));
         }

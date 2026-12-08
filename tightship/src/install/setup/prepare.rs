@@ -2,16 +2,16 @@
 
 use super::super::{
     at,
-    configuration::read_json,
+    configuration::parse_json,
     lifecycle,
     metadata::Installation,
     provider::hooks::{hook_command, prepare_hook},
     store::{ACTIVE, LAUNCHER, RELEASES, release_root},
 };
 use super::{Arguments, rollback::Snapshot};
-use crate::{install::Error, system::files::read_if_present, update::Manifest};
+use crate::{install::Error, update::Manifest};
 use serde_json::{Value, json};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 pub(super) struct Prepared {
     pub(super) replace: bool,
@@ -38,17 +38,17 @@ pub(super) fn prepare(
     let data = &install.data;
     let replace = lifecycle::check_reinstall(install, version)?;
     let registered = install.owns_registration()?;
-    let active = data.join(ACTIVE);
-    let previous_version = read_if_present(&active).map_err(|error| at(&active, error))?;
-    let previous = previous_version
-        .as_deref()
+    let active = Snapshot::read(data.join(ACTIVE))?;
+    let previous = active
+        .text()
         .map(|version| {
             let release = release_root(data, version)?;
             Manifest::read(&release.join(&install.manifest)).map_err(Error::from)
         })
         .transpose()?;
     let release = data.join(RELEASES).join(version);
-    if release.exists() {
+    let candidate_is_new = !release.exists();
+    if !candidate_is_new {
         let existing = Manifest::read(&release.join(&install.manifest))?;
         if existing.version != manifest.version
             || existing.name != manifest.name
@@ -60,19 +60,19 @@ pub(super) fn prepare(
             ));
         }
     }
-    let candidate_is_new = !release.exists();
     let launcher = data.join(LAUNCHER);
     let launcher_is_new = !launcher.exists();
-    let options_file = data.join("options.toml");
+    let options_file = Snapshot::read(data.join("options.toml"))?;
     let options = options_text(&options_file, arguments)?;
-    let mut hooks = read_json(&install.hooks_file)?;
+    let hooks_file = Snapshot::read(install.hooks_file.clone())?;
+    let mut hooks = parse_json(&hooks_file.file, hooks_file.text())?;
     let command = hook_command(&launcher)?;
     prepare_hook(
         &mut hooks,
         "SessionStart",
         &mut install.session_start,
         (&command, &launcher),
-        &install.hooks_file,
+        &hooks_file.file,
     )?;
     let mut session_end = json!({ "hooks": [{ "type": "command", "timeout": 3 }] });
     prepare_hook(
@@ -80,14 +80,9 @@ pub(super) fn prepare(
         "SessionEnd",
         &mut session_end,
         (&command, &launcher),
-        &install.hooks_file,
+        &hooks_file.file,
     )?;
-    let marketplace_before = read_if_present(&install.marketplace_file)
-        .map_err(|error| at(&install.marketplace_file, error))?;
-    let hooks_before =
-        read_if_present(&install.hooks_file).map_err(|error| at(&install.hooks_file, error))?;
-    let options_before =
-        read_if_present(&options_file).map_err(|error| at(&options_file, error))?;
+    let marketplace = Snapshot::read(install.marketplace_file.clone())?;
     install.set_marketplace(version);
 
     Ok(Prepared {
@@ -100,19 +95,19 @@ pub(super) fn prepare(
         launcher_is_new,
         options,
         hooks,
-        active: Snapshot::new(active, previous_version),
-        options_file: Snapshot::new(options_file, options_before),
-        hooks_file: Snapshot::new(install.hooks_file.clone(), hooks_before),
-        marketplace: Snapshot::new(install.marketplace_file.clone(), marketplace_before),
+        active,
+        options_file,
+        hooks_file,
+        marketplace,
     })
 }
 
-fn options_text(file: &Path, arguments: &Arguments) -> Result<String, Error> {
-    let mut options = read_if_present(file)
-        .map_err(|error| at(file, error))?
-        .map(|text| toml::from_str::<toml::Table>(&text))
+fn options_text(snapshot: &Snapshot, arguments: &Arguments) -> Result<String, Error> {
+    let mut options = snapshot
+        .text()
+        .map(toml::from_str::<toml::Table>)
         .transpose()
-        .map_err(|error| at(file, error))?
+        .map_err(|error| at(&snapshot.file, error))?
         .unwrap_or_default();
     for (key, value) in [
         ("contract", arguments.contract),
@@ -128,5 +123,5 @@ fn options_text(file: &Path, arguments: &Arguments) -> Result<String, Error> {
             toml::Value::String(arguments.vault_folder.clone()),
         );
     }
-    toml::to_string(&options).map_err(|error| at(file, error))
+    toml::to_string(&options).map_err(|error| at(&snapshot.file, error))
 }

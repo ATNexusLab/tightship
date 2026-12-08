@@ -84,17 +84,14 @@ fn apply<'a>(
         stage_launcher(&executable, &prepared.launcher)?;
     }
     write_json(&prepared.marketplace.file, &install.marketplace)?;
-    rollback.record(Action::Marketplace(&prepared.marketplace));
+    rollback.record(Action::RestoreFile(&prepared.marketplace));
     if !prepared.registered {
         rollback.record(Action::Registration);
         install.add_marketplace()?;
     }
     if prepared.replace {
         // The provider can change its selection before it reports an error.
-        rollback.record(match &prepared.previous {
-            Some(previous) => Action::PreviousSelection(previous),
-            None => Action::RemoveSelection,
-        });
+        rollback.record_selection(prepared.previous.as_ref());
         install.select(manifest)?;
     }
     if let Some(folder) = &arguments.init_vault
@@ -103,11 +100,11 @@ fn apply<'a>(
         crate::vault::init(folder)?;
     }
     write_json(&prepared.hooks_file.file, &prepared.hooks)?;
-    rollback.record(Action::Hooks(&prepared.hooks_file));
+    rollback.record(Action::RestoreFile(&prepared.hooks_file));
     write_atomic(&prepared.options_file.file, prepared.options.as_bytes())?;
-    rollback.record(Action::Options(&prepared.options_file));
+    rollback.record(Action::RestoreFile(&prepared.options_file));
     write_atomic(&prepared.active.file, format!("{version}\n").as_bytes())?;
-    rollback.record(Action::Active(&prepared.active));
+    rollback.record(Action::RestoreFile(&prepared.active));
     status_line::sync(
         install,
         arguments.status_line.then_some(prepared.release.as_path()),

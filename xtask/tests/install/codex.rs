@@ -151,6 +151,8 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         assert!(!codex_home.join("tightship/releases/9.9.9").exists());
 
         fs::remove_file(codex_home.join("reject-version")).expect("allow selection");
+        let hooks_before_failure = format!("\u{feff}{}\r\n", original_hooks.trim_end());
+        fs::write(&hooks_file, &hooks_before_failure).expect("hooks with a BOM and CRLF");
         let record = codex_home.join("tightship/status-line.json");
         let original_record = fs::read(&record).expect("restoration record");
         fs::write(&record, "damaged").expect("invalid restoration record");
@@ -175,8 +177,8 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
             version
         );
         assert_eq!(
-            fs::read_to_string(&hooks_file).expect("hooks"),
-            original_hooks
+            fs::read(&hooks_file).expect("restored hooks"),
+            hooks_before_failure.as_bytes()
         );
         assert_eq!(
             fs::read_to_string(&options).expect("options"),
