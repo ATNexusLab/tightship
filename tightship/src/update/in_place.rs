@@ -1,5 +1,6 @@
 //! Putting an extracted release in place of the plugin's files, and back on failure.
 
+use std::collections::HashSet;
 use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -37,11 +38,12 @@ fn place_windows_hooks(staging: &Path) -> Result<(), Error> {
 /// When a file cannot be moved; the files already moved are put back first.
 fn swap(root: &Path, staging: &Path) -> Result<(), Error> {
     remove_aside_and_empty(root);
-    let incoming = files(staging, staging)?;
-    let outgoing: Vec<PathBuf> = files(root, root)?
-        .into_iter()
-        .filter(|file| !in_dot_folder(file) || incoming.contains(file))
-        .collect();
+    let mut incoming = Vec::new();
+    collect_files(staging, staging, &mut incoming)?;
+    let incoming_paths: HashSet<&Path> = incoming.iter().map(PathBuf::as_path).collect();
+    let mut outgoing = Vec::new();
+    collect_files(root, root, &mut outgoing)?;
+    outgoing.retain(|file| !in_dot_folder(file) || incoming_paths.contains(file.as_path()));
     let mut renamed: Vec<(PathBuf, PathBuf)> = Vec::new();
     let moves = outgoing
         .iter()
@@ -95,9 +97,8 @@ fn remove_aside_and_empty(folder: &Path) {
     }
 }
 
-fn files(folder: &Path, root: &Path) -> Result<Vec<PathBuf>, Error> {
+fn collect_files(folder: &Path, root: &Path, found: &mut Vec<PathBuf>) -> Result<(), Error> {
     let unreadable = |error| Error::ApplyFailed(folder.to_path_buf(), error);
-    let mut found = Vec::new();
     for entry in fs::read_dir(folder).map_err(unreadable)? {
         let entry = entry.map_err(unreadable)?;
         let path = entry.path();
@@ -107,12 +108,12 @@ fn files(folder: &Path, root: &Path) -> Result<Vec<PathBuf>, Error> {
             continue;
         }
         if kind.is_dir() {
-            found.extend(files(&path, root)?);
+            collect_files(&path, root, found)?;
         } else if !entry.file_name().to_string_lossy().ends_with(ASIDE) {
             found.push(relative);
         }
     }
-    Ok(found)
+    Ok(())
 }
 
 fn in_dot_folder(file: &Path) -> bool {

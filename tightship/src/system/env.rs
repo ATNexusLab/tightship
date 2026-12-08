@@ -21,19 +21,15 @@ pub(crate) fn optional_variable(name: &str) -> Option<PathBuf> {
 
 /// The path with a leading `~` replaced by the home folder, when there is one.
 pub(crate) fn expand_tilde(path: &Path) -> PathBuf {
-    let path_str = path.to_string_lossy();
-    if path_str == "~"
-        && let Some(home) = home_dir()
-    {
-        return home;
-    } else if let Some(rest) = path_str
-        .strip_prefix("~/")
-        .or_else(|| path_str.strip_prefix(r"~\"))
-        && let Some(home) = home_dir()
-    {
-        return home.join(rest);
-    }
-    path.to_path_buf()
+    let text = path.to_string_lossy();
+    let expanded = if text == "~" {
+        home_dir()
+    } else {
+        text.strip_prefix("~/")
+            .or_else(|| text.strip_prefix(r"~\"))
+            .and_then(|rest| home_dir().map(|home| home.join(rest)))
+    };
+    expanded.unwrap_or_else(|| path.to_path_buf())
 }
 
 /// The user's home folder: `USERPROFILE` on Windows, then `HOME`.

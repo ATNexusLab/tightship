@@ -35,19 +35,16 @@ pub(super) fn readings(reported: Option<&Value>) -> Windows {
     let mut available = Map::new();
     let now = Timestamp::now().as_second();
     for window in WINDOWS {
-        if let Some(reading) = reported
+        let fresh = reported
             .and_then(|limits| limits.get(window))
-            .filter(|reading| reading.is_object())
-        {
-            available.insert(window.to_owned(), reading.clone());
-        } else if reported.is_none_or(Value::is_object)
-            && let Some(reading) = cached.get(window)
-            && reading
-                .get("resets_at")
-                .and_then(Value::as_i64)
-                .is_some_and(|reset| reset > now)
-            && reading.get("used_percentage").is_some_and(Value::is_number)
-        {
+            .filter(|reading| reading.is_object());
+        let reading = fresh.or_else(|| {
+            if reported.is_some_and(|limits| !limits.is_object()) {
+                return None;
+            }
+            cached.get(window).filter(|reading| current(reading, now))
+        });
+        if let Some(reading) = reading {
             available.insert(window.to_owned(), reading.clone());
         }
     }
@@ -68,6 +65,14 @@ pub(super) fn readings(reported: Option<&Value>) -> Windows {
         five_hour: reading("five_hour"),
         seven_day: reading("seven_day"),
     }
+}
+
+fn current(reading: &Value, now: i64) -> bool {
+    reading
+        .get("resets_at")
+        .and_then(Value::as_i64)
+        .is_some_and(|reset| reset > now)
+        && reading.get("used_percentage").is_some_and(Value::is_number)
 }
 
 fn write_cache(file: &Path, remembered: &Map<String, Value>) -> io::Result<()> {

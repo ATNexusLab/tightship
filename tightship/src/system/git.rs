@@ -1,6 +1,6 @@
 //! Running `git`, never prompting and printing paths as they are.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
 use std::{fs, io};
 
@@ -47,12 +47,14 @@ pub(crate) fn repository_root(folder: &Path) -> Option<&Path> {
 /// The current branch, including worktrees that point at a separate Git directory.
 pub(crate) fn read_branch(folder: &Path) -> Option<String> {
     let repository = repository_root(folder)?;
-    let mut git_folder: PathBuf = repository.join(".git");
-    if git_folder.is_file() {
-        let pointer = fs::read_to_string(&git_folder).ok()?;
+    let dot_git = repository.join(".git");
+    let git_folder = if dot_git.is_file() {
+        let pointer = fs::read_to_string(&dot_git).ok()?;
         let target = pointer.trim();
-        git_folder = repository.join(target.strip_prefix("gitdir: ").unwrap_or(target));
-    }
+        repository.join(target.strip_prefix("gitdir: ").unwrap_or(target))
+    } else {
+        dot_git
+    };
     let head = fs::read_to_string(git_folder.join("HEAD")).ok()?;
     head.trim()
         .strip_prefix("ref: refs/heads/")

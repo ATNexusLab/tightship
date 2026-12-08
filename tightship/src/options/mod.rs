@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
-use self::storage::{read_table, write_table};
+use self::storage::{read_json, write_table};
 use crate::system::env::{expand_tilde, optional_variable};
 use crate::system::files::pretty_json;
 
@@ -53,7 +53,7 @@ fn validate_name(name: &str) -> Result<(), Error> {
 pub(crate) fn set(name: &str, value: &str) -> Result<String, Error> {
     validate_name(name)?;
     let path = options_json()?;
-    let mut table = read_table(&path)?;
+    let mut table = read_json(&path)?.unwrap_or_default();
     let display = if name == "vault_folder" {
         let expanded = expand_tilde(Path::new(value.trim()));
         let stored = expanded.to_string_lossy().into_owned();
@@ -74,7 +74,7 @@ pub(crate) fn set(name: &str, value: &str) -> Result<String, Error> {
 ///
 /// When the file cannot be read or is invalid.
 pub(crate) fn list() -> Result<String, Error> {
-    let table = read_table(&options_json()?)?;
+    let table = read_json(&options_json()?)?.unwrap_or_default();
     pretty_json(&table).map_err(|error| Error::Io(error.to_string()))
 }
 
@@ -109,17 +109,24 @@ pub(crate) struct Options {
 }
 
 impl Options {
-    /// Whether an on/off option is on: its `TIGHTSHIP_<NAME>` variable first, then the file, then on.
+    /// Returns a resolved boolean or looks up an additional option by name.
     ///
     /// # Errors
     ///
-    /// When the file holds a value that is not a boolean.
+    /// When an additional option has a non-boolean value in the file and no environment override.
     pub(crate) fn is_enabled(&self, name: &str) -> Result<bool, Error> {
-        enabled(&self.file, &self.table, name)
+        let value = match name {
+            "contract" => self.contract,
+            "memory" => self.memory,
+            "status_line" => self.status_line,
+            "auto_update" => self.auto_update,
+            _ => return resolve_boolean(&self.file, &self.table, name),
+        };
+        Ok(value)
     }
 }
 
-fn enabled(file: &Path, table: &Map<String, Value>, name: &str) -> Result<bool, Error> {
+fn resolve_boolean(file: &Path, table: &Map<String, Value>, name: &str) -> Result<bool, Error> {
     let variable = format!("TIGHTSHIP_{}", name.to_ascii_uppercase().replace('-', "_"));
     if let Some(value) = env::var_os(variable).filter(|value| !value.is_empty()) {
         return Ok(value != "false");
@@ -161,10 +168,10 @@ pub(crate) fn load_at(data: Option<&Path>) -> Result<Options, Error> {
         .or(file_vault_folder);
 
     Ok(Options {
-        contract: enabled(&file, &table, "contract")?,
-        memory: enabled(&file, &table, "memory")?,
-        status_line: enabled(&file, &table, "status_line")?,
-        auto_update: enabled(&file, &table, "auto_update")?,
+        contract: resolve_boolean(&file, &table, "contract")?,
+        memory: resolve_boolean(&file, &table, "memory")?,
+        status_line: resolve_boolean(&file, &table, "status_line")?,
+        auto_update: resolve_boolean(&file, &table, "auto_update")?,
         vault_folder,
         file,
         table,

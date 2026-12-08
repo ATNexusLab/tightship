@@ -37,12 +37,20 @@ pub(super) struct Context {
 
 pub(super) fn read() -> Result<Session, InputError> {
     let input = io::read_to_string(io::stdin()).map_err(|error| InputError(error.to_string()))?;
-    let session: Value =
-        serde_json::from_str(&input).map_err(|error| InputError(error.to_string()))?;
-    if !session.is_object() {
+    let payload = parse_payload(&input)?;
+    Ok(session_from(&payload))
+}
+
+fn parse_payload(input: &str) -> Result<Value, InputError> {
+    let payload: Value =
+        serde_json::from_str(input).map_err(|error| InputError(error.to_string()))?;
+    if !payload.is_object() {
         return Err(InputError("expected an object".to_owned()));
     }
+    Ok(payload)
+}
 
+fn session_from(session: &Value) -> Session {
     let field = |pointer| session.pointer(pointer).and_then(Value::as_str);
     let count = |pointer| session.pointer(pointer).and_then(Value::as_u64);
     let folder = field("/workspace/current_dir");
@@ -85,9 +93,9 @@ pub(super) fn read() -> Result<Session, InputError> {
         .and_then(|columns| columns.parse::<usize>().ok())
         .filter(|columns| *columns > 0)
         .map(|columns| columns.saturating_sub(4));
-    Ok(Session {
+    Session {
         identity,
         usage,
         width,
-    })
+    }
 }

@@ -24,9 +24,7 @@ impl Notice {
             )
         }
     }
-}
 
-impl Notice {
     /// Keeps the previous starting version when the adopter has yet to see that notice.
     pub(crate) fn updated(version: Version, previous: Option<&Self>, manifest: &Manifest) -> Self {
         let from = match previous {

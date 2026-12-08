@@ -8,28 +8,31 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub(super) fn read_table(path: &Path) -> Result<Map<String, Value>, Error> {
-    Ok(read_file(path)?.unwrap_or_default())
+pub(super) fn read_json(path: &Path) -> Result<Option<Map<String, Value>>, Error> {
+    read_table(path, |text| {
+        serde_json::from_str(text).map_err(|_| Error::JsonInvalid(path.to_path_buf()))
+    })
 }
 
-pub(super) fn read_file(path: &Path) -> Result<Option<Map<String, Value>>, Error> {
+fn read_toml(path: &Path) -> Result<Option<Map<String, Value>>, Error> {
+    read_table(path, |text| {
+        let table = text
+            .parse::<toml::Table>()
+            .map_err(|_| Error::TomlInvalid(path.to_path_buf()))?;
+        serde_json::to_value(table).map_err(|_| Error::TomlInvalid(path.to_path_buf()))
+    })
+}
+
+fn read_table(
+    path: &Path,
+    parse: impl FnOnce(&str) -> Result<Value, Error>,
+) -> Result<Option<Map<String, Value>>, Error> {
     let Some(text) =
         read_if_present(path).map_err(|error| Error::Unreadable(path.to_path_buf(), error))?
     else {
         return Ok(None);
     };
-    let text = strip_byte_order_mark(&text);
-    let value = if path
-        .extension()
-        .is_some_and(|extension| extension == "toml")
-    {
-        let invalid = |_| Error::TomlInvalid(path.to_path_buf());
-        let table = text.parse::<toml::Table>().map_err(invalid)?;
-        serde_json::to_value(table).map_err(|_| Error::TomlInvalid(path.to_path_buf()))?
-    } else {
-        serde_json::from_str(text).map_err(|_| Error::JsonInvalid(path.to_path_buf()))?
-    };
-    match value {
+    match parse(strip_byte_order_mark(&text))? {
         Value::Object(table) => Ok(Some(table)),
         _ => Err(Error::JsonInvalid(path.to_path_buf())),
     }
@@ -50,11 +53,11 @@ pub(super) fn load(data: Option<&Path>) -> Result<(PathBuf, Map<String, Value>),
         return Ok((PathBuf::new(), Map::new()));
     };
     let json_file = data.join("options.json");
-    if let Some(table) = read_file(&json_file)? {
+    if let Some(table) = read_json(&json_file)? {
         return Ok((json_file, table));
     }
     let toml_file = data.join("options.toml");
-    let table = read_table(&toml_file)?;
+    let table = read_toml(&toml_file)?.unwrap_or_default();
     Ok((toml_file, table))
 }
 
