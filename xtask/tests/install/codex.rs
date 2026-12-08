@@ -65,7 +65,14 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         let flags = ["--harness", "codex", "--yes"];
         let mut first = flags.to_vec();
         first.extend(["--memory", "false"]);
+        let existing_file = codex_home.join("tightship/session-launcher.tightship.tmp");
+        fs::create_dir_all(existing_file.parent().expect("the data folder")).expect("plugin data");
+        fs::write(&existing_file, "existing file").expect("the old temporary path");
         assert_exit(installer, &env.run_script(installer, &released, &first), 0);
+        assert_eq!(
+            fs::read_to_string(&existing_file).expect("the existing file"),
+            "existing file"
+        );
         let active = codex_home.join("tightship/active-version");
         let original_hooks = fs::read_to_string(&hooks_file).expect("hook file");
         let mut hooks: serde_json::Value = serde_json::from_str(&original_hooks).expect("JSON");
@@ -117,17 +124,32 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
             alternate_manifest.to_string(),
         )
         .expect("alternate manifest");
+        let alternate_path = alternate.to_str().expect("path");
+        let install_alternate = ["--harness", "codex", "--yes", "--from-dir", alternate_path];
+        #[cfg(unix)]
+        {
+            let invalid_entry = alternate.join("linked-release-entry");
+            std::os::unix::fs::symlink("local-install.json", &invalid_entry)
+                .expect("unsupported entry in the fixture");
+            let releases = codex_home.join("tightship/releases");
+            let existing_directory = releases.join(".installing");
+            fs::create_dir(&existing_directory).expect("the old temporary path");
+            let existing_file = existing_directory.join("keep");
+            fs::write(&existing_file, "existing file").expect("an existing file");
+            let before = fs::read_dir(&releases).expect("releases").count();
+            let attempt = env.run(installer, &install_alternate);
+            assert_installer_fails_with(installer, &attempt, "unsupported entry");
+            assert!(!releases.join("9.9.9").exists());
+            assert_eq!(fs::read_dir(&releases).expect("releases").count(), before);
+            assert_eq!(
+                fs::read_to_string(&existing_file).expect("the existing release file"),
+                "existing file"
+            );
+            assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+            fs::remove_file(invalid_entry).expect("allow copying the release");
+        }
         fs::write(codex_home.join("reject-version"), "9.9.9").expect("failed selection fixture");
-        let attempt = env.run(
-            installer,
-            &[
-                "--harness",
-                "codex",
-                "--yes",
-                "--from-dir",
-                alternate.to_str().expect("path"),
-            ],
-        );
+        let attempt = env.run(installer, &install_alternate);
         assert_installer_fails_with(
             installer,
             &attempt,
@@ -165,7 +187,7 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
                 "--memory",
                 "true",
                 "--from-dir",
-                alternate.to_str().expect("path"),
+                alternate_path,
             ],
         );
         assert_installer_fails_with(installer, &attempt, "status-line.json");
@@ -191,6 +213,10 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         let output = env.run_script(installer, &released, &flags);
         assert_installer_fails_with(installer, &output, "tightship-codex.zip has sha256");
         assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+
+        let retry = env.run(installer, &install_alternate);
+        assert_exit(installer, &retry, 0);
+        assert_eq!(fs::read_to_string(&active).expect("active").trim(), "9.9.9");
     }
 }
 

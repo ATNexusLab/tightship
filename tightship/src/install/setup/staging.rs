@@ -4,23 +4,34 @@ use std::{fs, io, path::Path};
 
 use super::super::at;
 use crate::install::Error;
-use crate::system::files::remove_folder_if_present;
 
 pub(super) fn stage_launcher(source: &Path, launcher: &Path) -> Result<(), Error> {
-    let staging = launcher.with_extension("tightship.tmp");
-    fs::copy(source, &staging).map_err(|error| at(&staging, error))?;
-    fs::rename(staging, launcher).map_err(|error| at(launcher, error))
+    let folder = staging_parent(launcher)?;
+    let staging = tempfile::tempdir_in(folder).map_err(|error| at(folder, error))?;
+    let executable = staging.path().join("launcher");
+    fs::copy(source, &executable).map_err(|error| at(launcher, error))?;
+    fs::rename(executable, launcher).map_err(|error| at(launcher, error))
 }
 
 pub(super) fn stage_release(source: &Path, release: &Path) -> Result<(), Error> {
-    let staging = release.with_file_name(".installing");
-    remove_folder_if_present(&staging).map_err(|error| at(&staging, error))?;
-    let result = copy_tree(source, &staging).and_then(|()| fs::rename(&staging, release));
-    if let Err(error) = result {
-        let _ = remove_folder_if_present(&staging);
-        return Err(at(release, error));
+    let source = fs::canonicalize(source).map_err(|error| at(source, error))?;
+    let folder = staging_parent(release)?;
+    let folder = fs::canonicalize(folder).map_err(|error| at(folder, error))?;
+    if folder.starts_with(&source) {
+        return Err(at(release, "the release store is inside the source folder"));
     }
-    Ok(())
+    let staging = tempfile::tempdir_in(&folder).map_err(|error| at(&folder, error))?;
+    let candidate = staging.path().join("release");
+    copy_tree(&source, &candidate).map_err(|error| at(release, error))?;
+    fs::rename(candidate, release).map_err(|error| at(release, error))
+}
+
+fn staging_parent(destination: &Path) -> Result<&Path, Error> {
+    let folder = destination
+        .parent()
+        .ok_or_else(|| at(destination, "the destination has no parent folder"))?;
+    fs::create_dir_all(folder).map_err(|error| at(folder, error))?;
+    Ok(folder)
 }
 
 fn copy_tree(from: &Path, to: &Path) -> io::Result<()> {
