@@ -154,6 +154,13 @@ fn a_package_holds_the_plugin_with_fixed_modes_and_its_catalog() {
     assert_succeeds(&output);
     assert!(!repository.path("dist/stray.txt").exists());
     let bytes = fs::read(repository.path("dist/tightship-claude-code.zip")).expect("the zip");
+    let repeated = run(&repository, &["package", "v1.0.0"]);
+    assert_succeeds(&repeated);
+    assert_eq!(repeated.stdout, output.stdout);
+    assert_eq!(
+        fs::read(repository.path("dist/tightship-claude-code.zip")).expect("the repacked zip"),
+        bytes
+    );
     let sha256: String = Sha256::digest(&bytes)
         .iter()
         .map(|byte| format!("{byte:02x}"))

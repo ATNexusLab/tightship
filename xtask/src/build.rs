@@ -22,6 +22,7 @@ use render::{binary, contract, installer, staging};
 ///
 /// When a check fails, or when a file cannot be read, compiled, or written.
 pub fn run(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure> {
+    let _lock = crate::files::lock_dist(root)?;
     let built = build_plugin(root, prebuilt);
     if built.is_err()
         && let Ok(folders) = harness::folders(root)
@@ -121,17 +122,15 @@ fn read_inputs(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<Inp
     neutrality::check(&content, &harnesses, diagnostics);
     neutrality::check_binary_sources(root, &harnesses, diagnostics)?;
 
-    let mut contract_parts = Vec::new();
-    for harness in &harnesses {
-        let parts = match &content.contract {
-            Some(contract) => {
+    let contract_parts = harnesses
+        .iter()
+        .map(|harness| {
+            content.contract.as_ref().map_or_else(Vec::new, |contract| {
                 println!("> Packing the contract for {}", harness.name);
                 contract::pack(contract, harness, diagnostics)
-            }
-            None => Vec::new(),
-        };
-        contract_parts.push(parts);
-    }
+            })
+        })
+        .collect();
     Ok((content, harnesses, contract_parts))
 }
 

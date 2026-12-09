@@ -30,6 +30,13 @@ pub fn check(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<usize
         }
         result => result.map_err(with_path(Path::new("gitleaks")))?,
     };
+    if !version.status.success() {
+        diagnostics.push(Diagnostic::general(format!(
+            "gitleaks version failed: {}",
+            version.status
+        )));
+        return Ok(commits);
+    }
     let found = String::from_utf8_lossy(&version.stdout);
     let found = found.trim().trim_start_matches('v');
     if found != GITLEAKS_VERSION {

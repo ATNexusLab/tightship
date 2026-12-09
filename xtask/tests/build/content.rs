@@ -49,9 +49,14 @@ fn every_error_is_reported_in_one_run_sorted_by_path_and_line() {
             "content/skills/grilling/SKILL.md",
             &on_line(8, "Use {{skill:missing}}."),
         ),
-        piece(
+        (
             "content/commands/spec.md",
-            &on_line(9, "Then ExitPlanMode in Claude Code."),
+            piece(
+                "content/commands/spec.md",
+                &on_line(9, "Then ExitPlanMode in Claude Code."),
+            )
+            .1
+            .replace('\n', "\r\n"),
         ),
     ]);
 

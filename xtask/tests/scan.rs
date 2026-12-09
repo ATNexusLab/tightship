@@ -98,6 +98,26 @@ fn another_gitleaks_version_fails() {
     assert_fails_with(&output, "error: gitleaks 8.29.1 found; 8.30.1 is required");
 }
 
+#[cfg(unix)]
+#[test]
+fn a_failing_version_command_rejects_the_reported_version() {
+    use std::fs;
+    use std::os::unix::fs::PermissionsExt;
+
+    let repository = committed(&[]);
+    let tools = tools_with_git_only();
+    let fake = tools.path().join("gitleaks");
+    fs::write(&fake, "#!/bin/sh\necho 8.30.1\nexit 2\n").expect("the fake gitleaks");
+    fs::set_permissions(&fake, fs::Permissions::from_mode(0o755)).expect("an executable");
+
+    let output = repository
+        .xtask("scan")
+        .env("PATH", tools.path())
+        .output()
+        .expect("xtask runs");
+    assert_fails_with(&output, "error: gitleaks version failed: exit status: 2");
+}
+
 #[test]
 fn a_tracked_vault_note_fails() {
     let repository = committed(&[(

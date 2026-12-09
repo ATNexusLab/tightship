@@ -6,6 +6,24 @@ use std::path::{Path, PathBuf};
 
 use crate::diagnostics::with_path;
 
+/// Serializes build and package while they use the workspace's shared `dist/`.
+/// # Errors
+/// When the distribution directory or lock cannot be created, or locking fails.
+pub fn lock_dist(root: &Path) -> io::Result<fs::File> {
+    let dist = root.join("dist");
+    fs::create_dir_all(&dist).map_err(with_path(&dist))?;
+    let path = dist.join(".xtask.lock");
+    let lock = fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(&path)
+        .map_err(with_path(&path))?;
+    lock.lock().map_err(with_path(&path))?;
+    Ok(lock)
+}
+
 /// Every file under a folder, sorted.
 ///
 /// # Errors
@@ -51,5 +69,6 @@ pub fn remove_if_present(folder: &Path) -> io::Result<()> {
 
 /// A path with `/` between its parts on every platform.
 pub fn slash_path(path: &Path) -> String {
-    path.to_string_lossy().replace('\\', "/")
+    path.to_string_lossy()
+        .replace(std::path::MAIN_SEPARATOR, "/")
 }

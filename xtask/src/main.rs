@@ -35,18 +35,13 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let root = match workspace::root() {
-        Ok(root) => root,
-        Err(error) => {
-            eprintln!("error: {error}");
-            return ExitCode::FAILURE;
-        }
-    };
-    let outcome = match command {
-        Command::Build(prebuilt) => build::run(&root, prebuilt),
-        Command::Package(tag) => package::run(&root, tag),
-        Command::Scan => scan::run(&root),
-    };
+    let outcome = workspace::root()
+        .map_err(Failure::from)
+        .and_then(|root| match command {
+            Command::Build(prebuilt) => build::run(&root, prebuilt),
+            Command::Package(tag) => package::run(&root, tag),
+            Command::Scan => scan::run(&root),
+        });
     match outcome {
         Ok(result) => {
             println!("{result}");

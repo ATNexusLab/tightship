@@ -25,10 +25,25 @@ pub fn assemble(root: &Path, harnesses: &[Harness]) -> io::Result<Vec<(&'static 
         .first()
         .map(|harness| harness.plugin.repository.as_str())
         .unwrap_or_default();
+    let harness_choices = choices(harnesses);
     let mut installers = Vec::new();
     for (file, shell, registry) in FILES {
         let core_path = root.join("installer").join(file);
         let core = fs::read_to_string(&core_path).map_err(with_path(&core_path))?;
+        let unresolved = || io::Error::other(format!("installer/{file}: unresolved tokens"));
+        let (before, after) = core.split_once("{{fragments}}").ok_or_else(unresolved)?;
+        let registry = registry(harnesses);
+        let fill_core = |part: &str| {
+            let filled = part
+                .replace("{{repository}}", repository)
+                .replace("{{harness-choices}}", &harness_choices)
+                .replace("{{harnesses}}", &registry);
+            if filled.contains("{{") {
+                Err(unresolved())
+            } else {
+                Ok(filled)
+            }
+        };
         let mut fragments = Vec::new();
         for harness in harnesses {
             let path = root.join("harnesses").join(&harness.name).join(file);
@@ -36,22 +51,10 @@ pub fn assemble(root: &Path, harnesses: &[Harness]) -> io::Result<Vec<(&'static 
             let source = format!("harnesses/{}/{file}", harness.name);
             fragments.push(scripts::fill_template(&text, &source, harness, shell)?);
         }
-        let unresolved = || io::Error::other(format!("installer/{file}: unresolved tokens"));
-        let mut parts = Vec::new();
-        for part in core.split("{{fragments}}") {
-            let filled = part
-                .replace("{{repository}}", repository)
-                .replace("{{harness-choices}}", &choices(harnesses))
-                .replace("{{harnesses}}", &registry(harnesses));
-            if filled.contains("{{") {
-                return Err(unresolved());
-            }
-            parts.push(filled);
-        }
-        if parts.len() != 2 {
-            return Err(unresolved());
-        }
-        installers.push((file, parts.join(&fragments.join("\n"))));
+        installers.push((
+            file,
+            fill_core(before)? + &fragments.join("\n") + &fill_core(after)?,
+        ));
     }
     Ok(installers)
 }
