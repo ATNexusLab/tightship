@@ -31,8 +31,6 @@ limit = 8000
 
 [capabilities]
 arguments = "the text supplied after this skill invocation"
-plan-mode = "Plan mode"
-plan-approval = "the proposed plan for approval"
 explore-agent = "an explorer subagent"
 general-agent = "a worker subagent"
 review-command = 'the native `/review` command'

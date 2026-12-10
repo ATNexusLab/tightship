@@ -6,15 +6,21 @@ argument-hint = "[path, module, or 'diff' — defaults to the working diff] [--o
 
 Run a full audit on: {{capability:arguments}} (if empty, audit the current working diff via `git diff`).
 
-The user requests investigation subagents by invoking this command. Dispatch one read-only
-investigator per selected axis **in parallel, in one message**, all on the same target. Use the agent
-type described as {{capability:general-agent}}. Each investigator loads its lens skill first and
-reports findings. `--only <axis>` restricts the run to the named axes. By default, all four run.
+Audit the target in this session, one selected axis at a time, each with its lens skill loaded first.
+`--only <axis>` restricts the run to the named axes. By default, all four run.
+
+Delegating pays only on a target large enough that investigators working in parallel save more than they
+spend, since each one rereads the target and the docs that govern it. On such a target, propose it before
+starting: a table with one row per investigator, giving its axis, the agent type described as
+{{capability:general-agent}}, the model, the effort, and the estimated tokens, input and output. Wait for
+my word, and without it audit in this session. With it, dispatch the approved read-only investigators
+**in parallel, in one message**, all on the same target: my word is the request that starts them. Each
+investigator loads its lens skill first and reports findings.
 
 If the harness limits concurrent subagents, collect the completed reports, close those investigators,
-and dispatch the remaining axes as slots free up. Start consolidation after each selected axis has
-returned its own investigator's report. If the harness prevents a dispatch, report the affected axis
-as blocked.
+and dispatch the remaining axes as slots free up. Start consolidation after each delegated axis has
+returned its own investigator's report. If the harness prevents a dispatch, audit that axis in this
+session.
 
 | Axis | Lens |
 | --- | --- |
@@ -45,7 +51,7 @@ admission gate as everything else.
 
 ## Read the intent first
 
-Before judging anything, each agent reads what governs the target: the root and area `AGENTS.md`,
+Before judging anything, read what governs the target: the root and area `AGENTS.md`,
 `docs/product/requirements/`, `docs/decisions/`, the spec of the feature the target belongs to, and the
 issue it is linked to. Behavior one of them states as intended is **not a finding**. If the decision
 itself looks risky, it is reported as a **decision to review**, citing its source, never as a bug.
@@ -60,26 +66,25 @@ A finding exists only with:
 A risk that cannot be written as a scenario is not a finding. A term like IDOR or TOCTOU never stands
 in for the scenario. **Zero findings on an axis is a valid result**, reported as such.
 
-Every agent returns each finding as: severity (**Critical / High / Medium / Low**) · `path:line` ·
+Each finding is written as: severity (**Critical / High / Medium / Low**) · `path:line` ·
 scenario · why it matters in this project · concrete fix · rough effort · the decision doc it checked.
 
 ## Consolidate
 
-Merge the investigation reports into one ranked list, deduped (the same code often trips more than one axis —
-keep it once, tagged with every axis it hits). Rank by severity across axes, not per-axis.
+Merge the findings of every axis into one ranked list, deduped (the same code often trips more than one
+axis — keep it once, tagged with every axis it hits). Rank by severity across axes, not per-axis.
 
-Validate every remaining finding yourself in this session, including Low. Read the cited code and
+Validate in this session every finding an investigator returned, except Low ones. Read the cited code and
 the rules that govern it, and check whether the concrete scenario follows from the evidence. Use
 read-only checks on the target and a private copy for any check that writes files. Do not dispatch
 subagents during validation. Discard refuted findings. When the evidence is insufficient, report
-what is missing and omit those findings from the confirmed totals. Confirmed Low findings appear
-only as a count.
+what is missing and omit those findings from the confirmed totals. Low findings appear only as a count.
 
 For each surviving finding, search the backlog via `gh` for an issue that already owns it.
 
 ## Debt markers
 
-While the investigation subagents run, list every `shortcut:` marker in the target yourself:
+List every `shortcut:` marker in the target yourself, while any investigators run:
 `git grep -n "shortcut:"` over it, or a search of the path when it is not tracked. Each one becomes a line
 `file:line — the limit — when to upgrade`, with `no trigger` in place of the last part when the marker
 names none. A marker is debt already written down, never a finding: it is neither verified nor counted with

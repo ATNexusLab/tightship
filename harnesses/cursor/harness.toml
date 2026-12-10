@@ -35,8 +35,6 @@ limit = 10000
 
 [capabilities]
 arguments = "$ARGUMENTS"
-plan-mode = "Plan mode"
-plan-approval = "`SwitchMode` to Agent"
 explore-agent = "the **explore** subagent"
 general-agent = "`generalPurpose` subagent"
 review-command = "`code-reviewer` subagent"

@@ -17,7 +17,7 @@ and the build replaces it per harness from that harness's definition.
 | `{{skill:spec-writing}}` | `tightship:spec-writing` |
 | `{{command:spec}}` | `/tightship:spec` |
 | `{{agent:adversarial-verifier}}` | `tightship:adversarial-verifier` |
-| `{{capability:plan-mode}}` | `plan mode` |
+| `{{capability:skill-tool}}` | `the Skill tool` |
 | `{{option:memory}}` (M1, #6) | `${user_config.memory}`, which Claude Code fills in with the option's value |
 
 A token that names no piece, a capability a harness does not define, or an option that is not a boolean of

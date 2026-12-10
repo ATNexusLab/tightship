@@ -30,8 +30,6 @@ limit = 10000
 
 [capabilities]
 arguments = "$ARGUMENTS"
-plan-mode = "plan mode"
-plan-approval = "`ExitPlanMode`"
 explore-agent = "the **Explore** agent"
 general-agent = "`general-purpose` subagent"
 review-command = "`/code-review`"
