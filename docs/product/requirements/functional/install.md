@@ -63,13 +63,13 @@ Retired in version 4.0.0, with [BR-04](../business-rules.md#br-04): the plugin i
 > As an adopter, I want to choose which options to turn on when I install, so that I get only the parts I
 > use.
 
-The system shall let the adopter enable or disable the contract, the memory layer, and the status line
-at installation.
+The system shall let the adopter enable or disable the contract, the memory layer, and the status line,
+and say whether they pay for the model by subscription, at installation.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | The three are optional by the maintainer's decision. |
-| Source | Maintainer, elicitation 2026-10-14 |
+| Rationale | The three are optional by the maintainer's decision. A subagent's cost estimate shows tokens on a subscription and adds dollars on API billing ([#189](https://github.com/ATNexusLab/tightship/issues/189)). |
+| Source | Maintainer, elicitation 2026-10-14; billing, 2026-12-09 |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |

@@ -56,6 +56,9 @@ pergunta de sim ou não, uma seta troca a resposta. Nada é gravado antes de voc
 *  Keep tightship updated automatically?
 |  Yes
 |
+*  Do you pay for the model by subscription?
+|  Yes
+|
 |  Vault
 *  Where is your vault?
 |  ~/ai-memory
@@ -70,6 +73,7 @@ pergunta de sim ou não, uma seta troca a resposta. Nada é gravado antes de voc
 |  Vault           ~/ai-memory, created now
 |  Status line     on
 |  Auto-update     on
+|  Subscription    on
 |
 ?  Install with these choices?
 |  (*) Install / ( ) Cancel
@@ -115,6 +119,7 @@ contract = true
 memory = true
 status_line = true
 auto_update = true
+subscription_billing = true
 vault_folder = "~/ai-memory"
 ```
 

@@ -30,7 +30,8 @@ part plus its memory section:
    contract's title and its number, such as `(1/3)`, because hooks run in parallel and their text arrives in
    the order they finish.
 2. A section the front matter's `[gated]` table names goes to a file of its own option instead, such as
-   `contract/memory.md`. That file is never split: over the limit, the build fails.
+   `contract/memory.md` or `contract/subscription_billing.md`. That file is never split: over the limit,
+   the build fails.
 3. Each file becomes one hook: an `sh` line that prints it unless the contract option, or the file's own
    option, is exactly `false`.
 
@@ -39,18 +40,18 @@ already holds the copy placed before. A hook that fails costs only its own part;
 
 ## How it reaches an Antigravity CLI session (M3, #59)
 
-Antigravity CLI truncates each `rules/*.md` file at 24,000 bytes and loads `rules/` unconditionally. Instead,
-`hooks.json` runs `tightship hook contract-part` at `SessionStart` for `part-1.md` and `memory.md` (with
-`[contract] limit = 100000`), which reads `${TIGHTSHIP_DATA}/options.toml` and prints each enabled file
-wrapped in `{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}`. Because
-`SessionStart` in Antigravity CLI fires only once at conversation start, the build also writes
-`skills/contract/SKILL.md` and prepends a line to `contract/part-1.md` instructing the agent to load the
-`contract` skill after `/compact`.
+Antigravity CLI truncates each `rules/*.md` file at 24,000 bytes and loads `rules/` unconditionally.
+Instead, `hooks.json` runs `tightship hook contract-part` at `SessionStart` for `part-1.md`, `memory.md`,
+and `subscription_billing.md` (with `[contract] limit = 100000`), which reads
+`${TIGHTSHIP_DATA}/options.toml` and prints each enabled file wrapped in
+`{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}`. Because `SessionStart` in Antigravity CLI
+fires only once at conversation start, the build also writes `skills/contract/SKILL.md` and prepends a
+line to `contract/part-1.md` instructing the agent to load the `contract` skill after `/compact`.
 
 | Contract | Memory | The context holds |
 | --- | --- | --- |
 | On | On | Every contract part and the memory section |
-| On | Off | Every ungated contract part |
+| On | Off | Every contract part but the memory section |
 | Off | Any | No contract text |
 
 ## How it reaches a Codex session (M4, #142)

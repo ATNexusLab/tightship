@@ -1,90 +1,81 @@
 +++
 name = "grilling"
-description = "Use before planning anything non-trivial or ambiguous, or on any 'grill' trigger — state the assumptions the plan rests on so the user corrects the ones that change the work."
+description = "Use before planning anything non-trivial or ambiguous, or on any 'grill' trigger — ask the user each decision that shapes the work, one at a time, with its options, their costs, and a recommendation."
 +++
 
 # Grilling
 
-Decide everything that can be decided, then show where you might be wrong.
+Every decision that shapes the work belongs to the user. This skill finds those decisions and asks them one
+at a time, so the plan that follows holds nothing the user has not chosen. A choice the user first meets in
+the plan costs a rejected plan and a second round; a choice the agent made alone costs a correction after
+the work.
 
-**This is not an interview.** The output is a short list of assumptions the user corrects in one pass.
-A question is what happens *after* a correction leaves a fork you genuinely cannot settle.
+## What is a decision
 
-## Triage — three buckets, and only one of them is a question
+Anything that changes what gets built, its size, or its structure: a tool, a library, a service, a standard
+or a format, where data lives, a limit or a retention, an architectural boundary, what a user sees, the
+scope, and the stages. What the repository already answers is a decision too: the stack, the tooling, the
+branches, and the languages are shown as detected and confirmed, never recorded as settled.
 
-| Bucket | What to do |
-| --- | --- |
-| **A fact** | Look it up — the repo, the history, the tools. Never ask what the environment can answer. The clone is compared with its remote first (`git fetch`, then `git status -sb`); a clone behind it answers with stale facts. |
-| **A routine call** | Decide it, list it as an assumption, move on. Reversible, cheap, or with an obvious default. |
-| **Changes the shape of the work** | This, and only this, goes on the list. |
+The agent decides alone only names and wording.
 
-## What earns a place on the list
+## Before the first question
 
-One test: **would a different answer change what gets built** — the work itself, its size, or its
-structure? If two answers lead to the same code, it does not go on the list.
-
-**A preference is not a shape.** "Which wording do you prefer" and "which colour" change nothing about
-the work; decide them and move on. "Does this export the current page or the whole result set" changes
-whether a background job exists — that is a shape.
-
-**Size is a shape.** Before the list, count the files the work touches, consumers of anything it deletes
-or moves included. A count too large to read in one sitting goes on the list with its stages in the
-consequence line; it is never folded into an assumption about scope.
-
-## Before the list
-
+- **Look up every fact** the repository, its history, or the tools can give. The clone is compared with its
+  remote first (`git fetch`, then `git status -sb`); a clone behind it answers with stale facts.
 - **A sub-issue of an epic in progress:** read every doc the epic's earlier commits changed
   (`git diff --stat <integration-branch>...HEAD -- docs`). A decision taken while implementing lands in
   the domain doc, not back in the spec.
-- **A frontend fork:** say what role the piece plays — who makes the call, who caches it, who links the
-  two — and show the market-standard answer next to the recommendation. A fork offered by library name
-  alone gets answered blind.
+- **Count the files the work touches**, consumers of anything it deletes or moves included. A count too
+  large to read in one sitting makes the stages a decision of their own.
+- **Order the decisions** so that an answer able to remove others comes first.
 
-## The list
+## One question per turn
 
-Three to seven items. Each one is a **statement, not a question**, and carries a line saying what
-changes if it is wrong:
+The question is written in the chat as plain text, and the turn ends on it, with no question dialog: a
+dialog hides the chat above it and squeezes the options into previews too narrow to read. It carries:
 
-```text
-1. Export is CSV, not a spreadsheet format.
-   If wrong: a library, cell formatting, and a different test surface.
-2. Exports the current page, not the whole result set.
-   If wrong: needs a background job and a delivery path — different size of work.
-3. Columns are fixed, not user-configurable.
-4. Permission is the same one that grants seeing the list.
-```
+- what is being decided and why it matters to this work, in words; a requirement or a decision record is
+  named by what it says, never by its ID alone;
+- the real options, each with what it gives and what it costs: the size of the work, what it locks in,
+  and what it rules out;
+- the recommendation and its reason;
+- every number or term a reader might not know, explained;
+- how many decisions remain after this one.
 
-The consequence line is what makes the list correctable in ten seconds. Without it the user has to
-reconstruct your reasoning before they can disagree with it.
+A detected fact is asked the same way: "Detected: \<fact\>. Confirm, or say what changes."
 
-**The list is written where the user reads it, and never in a dialog.** Grilling runs before
-{{capability:plan-mode}}: print the list as a normal chat message and end the turn on it, with no
-question dialog after it; the user answers in free text. A dialog either hides the chat text above it or
-squeezes the list into previews too narrow to read. A session already in {{capability:plan-mode}} writes
-the list at the top of the plan file, under a heading that says it awaits confirmation, and ends the turn
-with {{capability:plan-approval}}: the approval screen renders the whole file, and a correction comes
-back as the rejection's feedback.
+**Routine values** that leave the shape of the work as it is, such as lengths, lifetimes, quotas, and error
+codes, come in one table instead, each with its value and its reason, to confirm or correct in one pass. A
+value the user contests becomes a question of its own.
 
-## After the list
+**A standard, a format, or a tool** is researched before it is asked: the options come with their sources
+and, when the format is not obvious, a concrete example of each. The order of preference is the de facto
+global standard, then ISO, then the ecosystem's convention, and only then one of our own.
 
-- **Only what the user contests becomes a question.** One at a time, and only when the correction
-  leaves a fork you cannot settle yourself.
-- **A second round happens only if a correction opened a new shape-changing unknown.** Two rounds is
-  the normal ceiling. When nothing remaining can change the shape, the grilling is over — say so and
-  move to the plan.
+**A frontend choice** says what role the piece plays, who makes the call, who caches it, and who links the
+two, and shows the market-standard answer next to the recommendation. A choice offered by library name
+alone gets answered blind.
 
-## The output
+## After each answer
 
-The confirmed list becomes the header of the plan or the spec — written down, not left in the
-conversation. It survives compaction, and nothing on it gets asked twice. A plan is written in
-{{capability:plan-mode}}: enter it before writing the first line.
+- The answer is recorded and the next question follows. A correction that opens a new decision joins the
+  queue.
+- An answer that leaves room for two readings gets one follow-up question, never an assumption.
+
+## The plan
+
+When no decision remains, the plan is one chat message: the decisions taken, then what changes, by file or
+by area, the stages, and how each one closes. It holds no decision the user has not made: anything found
+while writing it is asked first, and the plan waits. The user answers "ok" or corrects it in free text, and
+work starts at the ok. The decisions open the plan, or the spec when the grilling serves one, so they are
+written down and none is asked twice.
 
 ## Never do
 
-- Ask what you could have looked up.
-- Ask a question you would answer the same way regardless of the reply, or invent an option just to
-  have something to ask about: it costs a decision the user then has to live with.
-- Put a preference on the list, or let the list run past ~7 items.
-- Keep going after the shape stopped moving.
-- Walk a decision tree branch by branch — that extracts a decision per branch, including branches the
-  work would never reach.
+- Record a decision as an assumption, or fill one in to complete a file.
+- Ask two decisions in one turn, outside the table of routine values.
+- Ask what the repository can answer without showing what it answered.
+- Invent an option to have something to ask; when only one option is real, say so and ask for the
+  confirmation.
+- Walk a decision tree branch by branch: ask the decision that removes the most branches first.

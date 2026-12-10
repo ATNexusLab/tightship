@@ -6,6 +6,15 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+## [4.8.0] - 2026-12-09
+
+A subagent's cost estimate means tokens to an adopter on a subscription and dollars to one billed by API.
+Change request [#189](https://github.com/ATNexusLab/tightship/issues/189) has the installer ask which.
+
+### Changed
+
+- FR-INS-03: the installer also asks whether the adopter pays for the model by subscription, on by default.
+
 ## [4.7.0] - 2026-12-06
 
 The map is useful when the agent needs to find existing files. A path listing works across languages

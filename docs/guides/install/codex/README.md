@@ -44,8 +44,9 @@ You can also rerun the installer to change options. It keeps saved values for un
 | `vault_folder` | Points to your Git vault. The installer offers `~/ai-memory` when memory is enabled. |
 | `status_line` | Configures the native CLI footer and terminal title together. |
 | `auto_update` | Checks for promoted releases and stages verified updates. |
+| `subscription_billing` | Says you pay by subscription, so a subagent's cost estimate shows tokens; off, for API billing, it adds dollars. |
 
-The four boolean options default to `true`. A vault path is required for memory to read or write
+The five boolean options default to `true`. A vault path is required for memory to read or write
 notes. The installer can initialize a vault, or you can point it at your existing vault from another
 harness. With the contract off, you can still invoke workflow commands and skills. With it on,
 `$tightship:contract` reloads the enabled contract text on demand.

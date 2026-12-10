@@ -78,7 +78,7 @@ fn cursor_manifest_lists_variables_from_options() {
         (
             "memory",
             "boolean",
-            "Keep notes out of {{capability:plan-mode}}",
+            "Keep notes out of {{capability:skill-tool}}",
         ),
         ("vault_folder", "directory", "Your vault"),
     ]);
@@ -101,7 +101,7 @@ fn cursor_manifest_lists_variables_from_options() {
         serde_json::json!({
             "type": "boolean",
             "title": "An option",
-            "description": "Keep notes out of Plan mode",
+            "description": "Keep notes out of the skill",
             "default": true,
         })
     );

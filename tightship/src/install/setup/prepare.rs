@@ -114,6 +114,7 @@ fn options_text(snapshot: &Snapshot, arguments: &Arguments) -> Result<String, Er
         ("memory", arguments.memory),
         ("status_line", arguments.status_line),
         ("auto_update", arguments.auto_update),
+        ("subscription_billing", arguments.subscription_billing),
     ] {
         options.insert(key.to_owned(), toml::Value::Boolean(value));
     }

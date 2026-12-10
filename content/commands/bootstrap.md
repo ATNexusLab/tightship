@@ -51,42 +51,46 @@ Two things usually asked that the environment answers: **branches** (`git branch
 via `gh api`) and the **project's languages** — docs, code, commits (the README, the code, the commit
 subjects).
 
-For the architecture itself, read it with `{{skill:architecture-reading}}` — its passes, in its order. If the
-codebase is large or unfamiliar, dispatch {{capability:explore-agent}} with that same lens.
+For the architecture itself, read it with `{{skill:architecture-reading}}` — its passes, in its order. On
+a codebase large enough that a parallel reading repays its cost, propose {{capability:explore-agent}}
+with that same lens, with its model, effort, and estimated tokens, input and output, and wait for my
+word.
 
 ## 2. Agree before writing
 
-**Evolution and detection** — run a `{{skill:grilling}}` session: the code answers the facts, so decide what it
-settles and state the assumptions this `AGENTS.md` rests on — the ones that change the file if they are
-wrong. Only what I contest becomes a question. Typically shape-changing here: the intended architecture
-when the code does not reveal it, a protected branch that is convention rather than configuration, and
-the languages when the repo is mixed.
+Run a `{{skill:grilling}}` session, one decision at a time, over what this `AGENTS.md` rests on.
 
-**Decision** — no assumptions list. List the decisions the file needs (stack, repo shape, architecture,
-branches, language), then take them **one at a time**: the options that fit the requirements, each
-with its trade-off, and I choose. A decision I have not made stays open and goes to `Open` in the
-output — it is never filled in to complete the file.
+**Evolution and detection** — the code answers the facts, and each one comes to me to confirm: the stack,
+the architecture as the code shows it, the branches, and the languages. Typically harder to settle here:
+the intended architecture when the code does not reveal it, a protected branch that is convention rather
+than configuration, and the languages when the repo is mixed.
+
+**Decision** — List the decisions the file needs (stack, repo shape, architecture, branches, language),
+then take them one at a time: the options that fit the requirements, each with its trade-off, and I
+choose. A decision I have not made stays open and goes to `Open` in the output — it is never filled in
+to complete the file.
 
 **In every mode**, the same step also settles the setup in §4–§6: the branch model (an integration
 branch plus `main`, or `main` alone), the sprint length, the label set, the editors and their setup
 contents, the docs the project gets, and the design tool the team documents screens with, when the
 project has an interface.
-These are decisions or assumptions like any other — nothing in §4–§6 runs before they close.
+These are decisions like any other — nothing in §4–§6 runs before they close.
 
-The editors are one assumption, said word for word: "Editors: \<editors\> — writes \<folders\>."
-`\<editors\>` is `VS Code`, `Zed`, or `VS Code and Zed`, and `\<folders\>` the matching `.vscode/`,
-`.zed/`, or `.vscode/ and .zed/`. The set starts from the folders the repo has: `.vscode/` puts VS Code in
-it, `.zed/` puts Zed in it, and with neither it is both. My correction replaces the set, and its only
-domain is those two editors. In evolution, the folder of an editor I removed from the set goes on the
-change list for deletion, and stays until I approve the list.
+The editors are one decision, asked word for word: "Editors: \<editors\> — writes \<folders\>. Confirm,
+or say what changes." `\<editors\>` is `VS Code`, `Zed`, or `VS Code and Zed`, and `\<folders\>` the
+matching `.vscode/`, `.zed/`, or `.vscode/ and .zed/`. The set starts from the folders the repo has:
+`.vscode/` puts VS Code in it, `.zed/` puts Zed in it, and with neither it is both. My correction
+replaces the set, and its only domain is those two editors. In evolution, the folder of an editor I
+removed from the set goes on the change list for deletion, and stays until I approve the list.
 
-The docs are one assumption, said word for word: "Docs: \<sets\> — writes \<folders\>." `\<sets\>` is
-`project`, `client`, or `project and client`, and `\<folders\>` the matching `docs/`, `client-docs/`, or
-`docs/ and client-docs/`. The set starts from what the repo has: `docs/system/` or `docs/product/design/`
-puts project in it, `client-docs/` puts client in it, and with neither it is project. With client in the
-set, a second assumption follows it, word for word: "Client docs in \<language\>.", starting from the
-language of the repo's docs. In evolution, the folders of a set I removed go on the change list for
-deletion, and stay until I approve the list.
+The docs are one decision, asked word for word: "Docs: \<sets\> — writes \<folders\>. Confirm, or say
+what changes." `\<sets\>` is `project`, `client`, or `project and client`, and `\<folders\>` the matching
+`docs/`, `client-docs/`, or `docs/ and client-docs/`. The set starts from what the repo has:
+`docs/system/` or `docs/product/design/` puts project in it, `client-docs/` puts client in it, and with
+neither it is project. With client in the set, a second decision follows it, word for word: "Client docs
+in \<language\>. Confirm, or say what changes.", starting from the language of the repo's docs. In
+evolution, the folders of a set I removed go on the change list for deletion, and stay until I approve
+the list.
 
 **Nothing is written until this step closes**, in every mode.
 

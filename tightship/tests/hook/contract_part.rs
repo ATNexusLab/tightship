@@ -222,3 +222,34 @@ fn contract_part_skips_gated_memory_when_memory_is_off() {
     assert_succeeds(&output);
     assert_eq!(stdout_of(&output), "");
 }
+
+#[test]
+fn contract_part_gates_billing_on_subscription_billing() {
+    let sandbox = Sandbox::new();
+    let plugin = sandbox.path("plugin");
+    let billing = plugin.join("contract/subscription_billing.md");
+    fs::create_dir_all(billing.parent().expect("contract folder")).expect("folders");
+    fs::write(&billing, "Estimates show tokens.\n").expect("the part");
+    for (name, options, shown) in [
+        ("data-billing-default", r#"{"contract":true}"#, true),
+        (
+            "data-billing-api",
+            r#"{"contract":true,"subscription_billing":false}"#,
+            false,
+        ),
+    ] {
+        let data = data_dir(&sandbox, name);
+        fs::write(data.join("options.json"), options).expect("options");
+        let mut command = sandbox.tightship(&["hook", "contract-part", "subscription_billing.md"]);
+        command
+            .env("TIGHTSHIP_ROOT", &plugin)
+            .env("TIGHTSHIP_DATA", &data);
+        let output = run(&mut command);
+        assert_succeeds(&output);
+        assert_eq!(
+            stdout_of(&output).contains("Estimates show tokens."),
+            shown,
+            "{options}"
+        );
+    }
+}

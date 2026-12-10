@@ -17,6 +17,7 @@ const OPTION_NAMES: &[&str] = &[
     "memory",
     "status_line",
     "auto_update",
+    "subscription_billing",
     "vault_folder",
 ];
 

@@ -69,6 +69,7 @@ exit 0
                 "memory": "true",
                 "status_line": "true",
                 "auto_update": "true",
+                "subscription_billing": "true",
                 "vault_folder": r#"C:\Users\me "work""#,
             }),
             "{installer:?}"

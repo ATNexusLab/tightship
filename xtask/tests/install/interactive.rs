@@ -40,6 +40,7 @@ exit 0
                 ("Turn on the memory layer?", "\r"),
                 ("Show tightship's status line?", "\r"),
                 ("Keep tightship updated automatically?", "\r"),
+                ("Do you pay for the model by subscription?", "\r"),
                 ("Where is your vault?", "\r"),
                 ("does not exist. Create it now?", "\r"),
                 ("Install with these choices?", "\r"),
@@ -82,7 +83,13 @@ exit 0
         )
         .expect("read options.toml");
         let toml_options: toml::Table = toml_text.parse().expect("valid options.toml");
-        for option in ["contract", "memory", "status_line", "auto_update"] {
+        for option in [
+            "contract",
+            "memory",
+            "status_line",
+            "auto_update",
+            "subscription_billing",
+        ] {
             assert_eq!(
                 toml_options[option].as_bool(),
                 Some(true),
@@ -98,7 +105,13 @@ exit 0
             .expect("read options.json");
         let json_options: serde_json::Value =
             serde_json::from_str(&json_text).expect("valid options.json");
-        for option in ["contract", "memory", "status_line", "auto_update"] {
+        for option in [
+            "contract",
+            "memory",
+            "status_line",
+            "auto_update",
+            "subscription_billing",
+        ] {
             assert_eq!(json_options[option], true, "{installer:?}: {json_text}");
         }
         assert_eq!(
@@ -200,6 +213,8 @@ fn a_dash_on_the_vault_question_leaves_the_vault_unset() {
                 "--status-line",
                 "true",
                 "--auto-update",
+                "true",
+                "--subscription-billing",
                 "true",
                 "--from-dir",
                 &from_dir,

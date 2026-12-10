@@ -34,20 +34,21 @@ Find the facts yourself; spend my attention only on decisions.
   a new one when the codebase already has the concept.
 - Any draft of this spec already on disk.
 
-State the profile you picked (**UI** or **API**, per `templates.md`) and why, in one line.
+Propose the profile (**UI** or **API**, per `templates.md`) and why, in one line, as the first decision
+of §2.
 
 ## 2. Grill me — this is the default, not an option
 
-Run a `{{skill:grilling}}` session over the whole feature before writing anything: state the assumptions the spec
-rests on, let me correct them in one pass, and turn only what I contest into a question.
+Run a `{{skill:grilling}}` session over the whole feature before writing anything: every decision the
+spec rests on comes to me one at a time.
 
 **A spec grilling ends later than a plain one.** The standalone method stops when nothing left can change
 the shape of the work; a spec has to be *closed*, so it continues until every line of the chosen template
-has an answer and the closed-spec gate would pass. Once the assumption list is settled, decide every
-routine value — lengths, lifetimes, quotas, error codes — write the whole draft, and hand back one table
-of the proposed values to confirm in a single pass. A term taken from the SRS is explained the first time
-it appears, with the requirement it comes from. Only a value that changes the shape of the work is asked,
-one at a time. Do not stop while any of these is open:
+has an answer and the closed-spec gate would pass. Once the decisions that shape the work are settled,
+propose every routine value — lengths, lifetimes, quotas, error codes — in one table, each with its value
+and its reason, for me to confirm or correct in a single pass; a value I contest becomes a question of its
+own, and none reaches the draft before I confirm it. A term taken from the SRS is explained the first
+time it appears, with the requirement it comes from. Do not stop while any of these is open:
 
 - Who can do this, and which permission gates it.
 - What each field is: type, obligatoriness, domain, ordering, limit, where its data comes from.

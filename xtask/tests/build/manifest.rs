@@ -32,7 +32,7 @@ fn the_manifest_lists_the_options_and_depends_on_no_other_plugin() {
             (
                 "memory",
                 "boolean",
-                "Keep notes out of {{capability:plan-mode}}",
+                "Keep notes out of {{capability:skill-tool}}",
             ),
             ("vault_folder", "directory", "Your vault"),
         ]),
@@ -50,7 +50,7 @@ fn the_manifest_lists_the_options_and_depends_on_no_other_plugin() {
         serde_json::json!({
             "type": "boolean",
             "title": "An option",
-            "description": "Keep notes out of plan mode",
+            "description": "Keep notes out of the Skill tool",
             "default": true,
         })
     );
