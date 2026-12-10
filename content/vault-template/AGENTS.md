@@ -152,9 +152,9 @@ session start asks for it.
 
 - What it reports: required fields, a known type and source, an `updated` that is a date, unique ids, a folder
   that matches `project`, `[[wikilinks]]` that resolve, a `why` of at least five words, pinned notes that fit
-  the session start in every scope, a body over 2,000 characters, a decision or preference not revised in 180
-  days, a note in `all` that names only one project, and two titles alike in one scope. Whether the `why` states
-  a cost and not a topic is the writer's check: the tool only counts words.
+  the session start in every scope, a body over 2,000 characters outside a handoff, a decision or preference
+  not revised in 180 days, a note in `all` that names only one project, and two titles alike in one scope.
+  Whether the `why` states a cost and not a topic is the writer's check: the tool only counts words.
 - A note whose situation has resolved → delete it. A contradiction → rewrite the note. Two notes alike → merge
   them, or link them when they hold two facts. A note past review → check it against the repo and the user,
   then rewrite it with a new `updated` or delete it.

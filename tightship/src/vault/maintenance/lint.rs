@@ -123,7 +123,8 @@ fn alike_pairs(notes: &[Note]) -> HashMap<&Path, &Note> {
 fn fact_problems(note: &Note, today: Date, scopes: &BTreeSet<String>) -> Vec<String> {
     let mut found = Vec::new();
     let length = note.body.chars().count();
-    if length > BODY_MAX_CHARS {
+    // A handoff holds a whole session on purpose, one per scope, so its size cannot be split away.
+    if length > BODY_MAX_CHARS && note.field("type") != "handoff" {
         found.push(format!(
             "body of {length} characters likely holds more than one fact — split it, one fact per note"
         ));

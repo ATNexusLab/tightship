@@ -143,10 +143,10 @@ whole vault or for one scope.
   names that note and the missing field, and the lint exits with failure.
 - **FR-MEM-05.2** — Given a vault where every note follows the rules, when it is linted, then it exits
   with success.
-- **FR-MEM-05.3** — Given a note whose body passes 2,000 characters, a decision or preference not revised
-  in 180 days, a note in `all` whose body names exactly one other scope, or two notes of one scope whose
-  titles share at least 50% of their character trigrams, when the vault is linted, then the report names
-  each with what to do.
+- **FR-MEM-05.3** — Given a note other than a handoff whose body passes 2,000 characters, a decision or
+  preference not revised in 180 days, a note in `all` whose body names exactly one other scope, or two
+  notes of one scope whose titles share at least 50% of their character trigrams, when the vault is linted,
+  then the report names each with what to do.
 - **FR-MEM-05.4** — Given a scope, when the vault is linted for it, then the report covers only that
   scope's notes and the date of the last full lint is unchanged; when the whole vault is linted, the date
   is recorded in the vault and reaches the other machines with the next sync.

@@ -605,7 +605,8 @@ fn new_stops_on_a_note_alike_until_it_is_told_the_fact_is_distinct() {
 }
 
 #[test]
-fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked() {
+fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked_but_no_large_handoff()
+{
     let sandbox = Sandbox::new();
     note(&sandbox, "tightship", "mem-0001", "", "Short.");
     note(&sandbox, "tightship", "mem-0002", "", &"x".repeat(2001));
@@ -625,6 +626,13 @@ fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked() {
         "vault/notes/tightship/mem-0006-again.md",
         "---\nid: mem-0006\ntype: gotcha\nproject: tightship\nwhy: the mem-0006 why costs real time\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# Bravo too\n\nThe first fact, twice.\n",
     );
+    sandbox.write(
+        "vault/notes/tightship/mem-0007-where-it-stopped.md",
+        &format!(
+            "---\nid: mem-0007\ntype: handoff\nproject: tightship\nwhy: the next session starts blind without it\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# Where it stopped\n\n{}\n",
+            "x".repeat(2001)
+        ),
+    );
 
     let scoped = run(&mut in_vault(
         &sandbox,
@@ -640,7 +648,7 @@ fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked() {
          \x20 - not revised since 2020-01-01 — check it still holds, then rewrite it with a new `updated` or delete it\n\
          notes/tightship/mem-0006-again.md\n\
          \x20 - title alike to notes/tightship/mem-0001-a-note.md — merge the two, or link them when they hold two facts\n\
-         4 notes, 3 with problems, 0 scopes over the session start\n"
+         5 notes, 3 with problems, 0 scopes over the session start\n"
     );
     assert!(!sandbox.path("vault/.tightship/lint.toml").exists());
 
@@ -655,7 +663,7 @@ fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked() {
         "{stdout}"
     );
     assert!(
-        stdout.ends_with("6 notes, 4 with problems, 0 scopes over the session start\n"),
+        stdout.ends_with("7 notes, 4 with problems, 0 scopes over the session start\n"),
         "{stdout}"
     );
     assert_eq!(
