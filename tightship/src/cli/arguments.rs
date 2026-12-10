@@ -5,7 +5,7 @@ use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
 #[derive(Parser)]
-#[command(name = "tightship")]
+#[command(name = "tightship", bin_name = "tightship")]
 pub(super) struct Arguments {
     #[command(subcommand)]
     pub(super) command: Command,
