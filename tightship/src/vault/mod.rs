@@ -40,6 +40,7 @@ pub(crate) enum Error {
     NoteCreatedInvalid,
     NoteBodyMissing,
     NoteExists(PathBuf),
+    NoteAlike(Vec<(PathBuf, String)>),
     NoteUnreadable(PathBuf, io::Error),
     NoteUnwritable(PathBuf, io::Error),
     NoteUnremovable(PathBuf, io::Error),
@@ -118,6 +119,19 @@ impl std::fmt::Display for Error {
             Self::NoteCreatedInvalid => write!(formatter, "--created must be a date as YYYY-MM-DD"),
             Self::NoteBodyMissing => write!(formatter, "the note's body must arrive on stdin"),
             Self::NoteExists(path) => write!(formatter, "{} already exists", path.display()),
+            Self::NoteAlike(notes) => {
+                writeln!(
+                    formatter,
+                    "nothing written; these notes have a title alike:"
+                )?;
+                for (path, why) in notes {
+                    writeln!(formatter, "- {} — {why}", path.display())?;
+                }
+                write!(
+                    formatter,
+                    "update one of them in place, or, when this is another fact, run the same command with --distinct"
+                )
+            }
             Self::NoteUnreadable(path, error) => {
                 write!(formatter, "cannot read {}: {error}", path.display())
             }

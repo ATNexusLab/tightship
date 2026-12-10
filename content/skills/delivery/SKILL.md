@@ -13,7 +13,8 @@ replaces it.
 - **Check the open issues** for work that already owns the change, duplicates it, or breaks with it. What
   already has an issue is folded into that issue.
 - **A bugfix runs investigate → confirmed root cause → plan → approval → implement.** No fix is written
-  before the cause is confirmed.
+  before the cause is confirmed. With a vault, the investigation starts with `tightship vault search` on the
+  symptom: the trap may already be on record.
 - **A plan has no open risks.** Each risk is a settled design decision, or a test that locks the behavior,
   before the plan is presented.
 - **Resolve, never mitigate.** The fix removes the class of bug at its root, not the one path reported.

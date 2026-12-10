@@ -112,6 +112,8 @@ went unwritten:
 - Anything durable that landed in the harness's own per-project memory is a write that went to the wrong
   place: move it into the vault and delete it there.
 - Derivable from the repo, its history, or its docs → it does not go in.
+- Run `tightship vault lint --scope <scope>`, with the project's scope the session start names, and fix what
+  it reports; a delete waits for the user's ok.
 
 ## 6. Prose — always
 
@@ -128,7 +130,7 @@ Closeout:
 - Docs:          [per doc `docs affected` named: updated at <path> / still holds; others: updated at <path>]
 - Traceability:  [issue #n · branch · PR → integration branch · Status/Sprint ok]
 - Security-debt: [none / issues #… / filed #…]
-- Memory:        [promoted <note> / nothing durable]
+- Memory:        [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]
 - Prose:         [done at <paths>]
 ```
 

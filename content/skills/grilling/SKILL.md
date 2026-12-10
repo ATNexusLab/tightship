@@ -23,6 +23,9 @@ The agent decides alone only names and wording.
 
 - **Look up every fact** the repository, its history, or the tools can give. The clone is compared with its
   remote first (`git fetch`, then `git status -sb`); a clone behind it answers with stale facts.
+- **Search the vault**, when there is one (`tightship vault path` succeeds): `tightship vault search` with
+  the subsystem and the kind of task. A note can hold a decision or a trap the repository does not; one that
+  bears on the work is named in the question it shapes.
 - **A sub-issue of an epic in progress:** read every doc the epic's earlier commits changed
   (`git diff --stat <integration-branch>...HEAD -- docs`). A decision taken while implementing lands in
   the domain doc, not back in the spec.

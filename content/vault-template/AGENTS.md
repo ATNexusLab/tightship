@@ -74,12 +74,25 @@ The type follows the gate: a rule the user stated is `preference`, a decision is
 a project fact is `project`. Then tell the user in one line what landed: `memory: <title> → notes/<scope>/<file>`.
 They veto after the fact; do not interrupt the work to ask first.
 
+**Write it when it appears.** A fact is written as soon as it is settled, not swept up at the end of the
+session, when half of it is gone.
+
+**A title alike stops the write.** When a note in reach has a title alike, `tightship vault new` writes nothing
+and lists it. Open it: when it holds the same fact, rewrite it in place with the new detail; when the new fact
+is another one, run the same command with `--distinct` and link the two.
+
 **Sync before writing.** `tightship vault new` takes the next id from the notes on disk, so a machine that has
 not synced can reuse an id another machine already pushed. `tightship vault sync` gives the local note a new id
 and fixes every `[[wikilink]]` to it.
 
-Rules of the write: English only, except a quote, which keeps the speaker's own words. Link related notes with
-`[[wikilinks]]` by filename stem. There is no changelog to append to; `git log` is the history.
+Rules of the write: English only, except a quote, which keeps the speaker's own words. There is no changelog to
+append to; `git log` is the history.
+
+### Linking
+
+A `[[wikilink]]` by filename stem joins two notes when one cannot be read right without the other: a decision
+that replaces or narrows an earlier one, a trap that follows from a decision, and two notes alike written with
+`--distinct`. A note that stands alone needs no link.
 
 ### Written to be found
 
@@ -131,18 +144,24 @@ updated: 2026-08-13       # when it was last revised — moving a file is not a 
 Every note in the vault is live. A note whose situation resolved is deleted; a fact that changed is rewritten
 in place with a new `updated`, never answered by a second note. `git log` keeps what was there before.
 
-## Lint (monthly)
+## Lint
 
-- `tightship vault lint` — required fields, a known type and source, an `updated` that is a date, unique ids,
-  a folder that matches `project`, `[[wikilinks]]` that resolve, a `why` of at least five words, and pinned
-  notes that fit the session start in every scope. Whether the `why` states a cost and not a topic is the
-  writer's check: the tool only counts words.
-- A note whose situation has resolved → delete it. A contradiction → rewrite the note.
-- Stale notes → verify against the repo; fix or delete.
+`tightship vault lint --scope <project>` runs before each commit, from the closeout. The whole vault is linted
+with `tightship vault lint`, which records the date in `.tightship/lint.toml`; 30 days after the last one, the
+session start asks for it.
+
+- What it reports: required fields, a known type and source, an `updated` that is a date, unique ids, a folder
+  that matches `project`, `[[wikilinks]]` that resolve, a `why` of at least five words, pinned notes that fit
+  the session start in every scope, a body over 2,000 characters, a decision or preference not revised in 180
+  days, a note in `all` that names only one project, and two titles alike in one scope. Whether the `why` states
+  a cost and not a topic is the writer's check: the tool only counts words.
+- A note whose situation has resolved → delete it. A contradiction → rewrite the note. Two notes alike → merge
+  them, or link them when they hold two facts. A note past review → check it against the repo and the user,
+  then rewrite it with a new `updated` or delete it.
 - Sweep each harness's own per-project memory: anything durable that landed there is a write that went to the
   wrong place — move it in and delete it there.
 
-Delete for real. Never archive junk.
+Delete for real, and only with the user's ok. Never archive junk.
 
 ## Never
 

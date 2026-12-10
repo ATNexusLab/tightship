@@ -46,7 +46,8 @@ fn start_lists_the_pinned_notes_of_the_project_then_all() {
              ## Scope — all\n\n\
              - [[mem-0001-a-note]] (2026-10-01) — the mem-0001 why costs real time\n\n\
              [1 more notes in these scopes — `tightship vault search <terms>`]\n\
-             [other scopes: other(1) — `tightship vault search --everywhere <terms>`]\n"
+             [other scopes: other(1) — `tightship vault search --everywhere <terms>`]\n\
+             [the whole vault has never been linted — run `tightship vault lint`, then fix what it reports, with the user's ok before any delete]\n"
         )
     );
     let environment = fs::read_to_string(sandbox.path("env-file")).expect("the environment file");
@@ -54,6 +55,38 @@ fn start_lists_the_pinned_notes_of_the_project_then_all() {
         environment.ends_with(&export_line(&sandbox)),
         "{environment}"
     );
+}
+
+#[test]
+fn start_asks_for_a_lint_until_a_full_one_ran_in_the_last_30_days() {
+    let sandbox = Sandbox::new();
+    note(&sandbox, "tightship", "mem-0001", "", "A note.");
+    sandbox.write("vault/.tightship/lint.toml", "last = 2026-01-01\n");
+    let working_directory = project(&sandbox, "tightship");
+
+    let overdue = stdout_of(&run(&mut hook(&sandbox, "start", &working_directory)));
+
+    assert!(
+        overdue.ends_with(
+            "[the whole vault was last linted on 2026-01-01 — run `tightship vault lint`, then fix what it reports, with the user's ok before any delete]\n"
+        ),
+        "{overdue}"
+    );
+
+    let mut scoped = sandbox.tightship(&["vault", "lint", "--scope", "tightship"]);
+    scoped.env("TIGHTSHIP_VAULT", sandbox.path("vault"));
+    assert_succeeds(&run(&mut scoped));
+    let after_scoped = stdout_of(&run(&mut hook(&sandbox, "start", &working_directory)));
+    assert!(
+        after_scoped.contains("was last linted on 2026-01-01"),
+        "{after_scoped}"
+    );
+
+    let mut full = sandbox.tightship(&["vault", "lint"]);
+    full.env("TIGHTSHIP_VAULT", sandbox.path("vault"));
+    assert_succeeds(&run(&mut full));
+    let after_full = stdout_of(&run(&mut hook(&sandbox, "start", &working_directory)));
+    assert!(!after_full.contains("the whole vault"), "{after_full}");
 }
 
 #[test]

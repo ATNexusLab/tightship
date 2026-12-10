@@ -3,7 +3,11 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use jiff::ToSpan;
+use jiff::Zoned;
+
 use crate::vault::Error;
+use crate::vault::maintenance::linted;
 use crate::vault::notes::{note::Note, store as note_store};
 
 const CAP: usize = 9000;
@@ -19,6 +23,7 @@ struct Selection<'notes> {
 
 struct Brackets {
     other_scopes: Option<String>,
+    lint_due: Option<String>,
 }
 
 impl Brackets {
@@ -57,6 +62,7 @@ pub(crate) fn load<E: From<Error>>(
 
 /// Renders the context and reports how many pinned notes exceeded its budget.
 pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (String, usize) {
+    let vault_path = vault;
     let vault = vault.display();
     let mut text = format!(
         "# Vault\n\n\
@@ -76,6 +82,7 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
                 counts.join(" ")
             )
         }),
+        lint_due: lint_due(vault_path),
     };
     // The brackets close the text, so the budget keeps room for the widest they can be.
     let widest_brackets: usize = [
@@ -85,6 +92,7 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
     ]
     .iter()
     .chain(&brackets.other_scopes)
+    .chain(&brackets.lint_due)
     .map(|line| length(line) + 1)
     .sum();
     let reserve = BRACKETS_RESERVE.max(widest_brackets + 2);
@@ -109,6 +117,7 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
         lines.push(Brackets::more(more));
     }
     lines.extend(brackets.other_scopes);
+    lines.extend(brackets.lint_due);
     if cut > 0 {
         lines.push(Brackets::pinned_cut(cut));
     }
@@ -120,6 +129,22 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
         text += &lines.join("\n");
     }
     (text + "\n", cut)
+}
+
+/// The notice that the whole vault is due a lint, when its last one is older than the notice's days.
+fn lint_due(vault: &Path) -> Option<String> {
+    let last = linted::last(vault);
+    let today = Zoned::now().date();
+    if last.is_some_and(|last| last.saturating_add(linted::NOTICE_DAYS.days()) >= today) {
+        return None;
+    }
+    let since = last.map_or_else(
+        || "has never been linted".to_owned(),
+        |last| format!("was last linted on {last}"),
+    );
+    Some(format!(
+        "[the whole vault {since} — run `tightship vault lint`, then fix what it reports, with the user's ok before any delete]"
+    ))
 }
 
 fn select<'notes>(notes: &'notes [Note], scope: &str) -> Selection<'notes> {

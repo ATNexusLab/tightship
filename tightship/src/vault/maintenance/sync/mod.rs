@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use jiff::Zoned;
 
-use super::{expire, rules};
+use super::{expire, linted, rules};
 
 mod renumber;
 use crate::system::git;
@@ -90,15 +90,38 @@ fn rebase(vault: &Path) -> Result<(String, HashSet<PathBuf>), Error> {
         .filter(|line| !line.is_empty())
         .map(PathBuf::from)
         .collect();
-    if let Err(message) = git::run(vault, &["rebase", "--quiet", "@{upstream}"]) {
+    let mut outcome = git::run(vault, &["rebase", "--quiet", "@{upstream}"]);
+    while let Err(message) = outcome {
         let unmerged = step(vault, "rebase", &["diff", "--name-only", "--diff-filter=U"])?;
-        let paths: Vec<String> = unmerged.lines().map(str::to_owned).collect();
+        let mut paths: Vec<String> = unmerged.lines().map(str::to_owned).collect();
         if paths.is_empty() {
             return Err(Error::SyncGitFailed(vault.to_path_buf(), "rebase", message));
         }
-        return Err(Error::SyncConflict(vault.to_path_buf(), paths));
+        if paths.iter().any(|path| path == linted::FILE) {
+            keep_later_lint(vault)?;
+            paths.retain(|path| path != linted::FILE);
+        }
+        if !paths.is_empty() {
+            return Err(Error::SyncConflict(vault.to_path_buf(), paths));
+        }
+        outcome = git::run(vault, &["-c", "core.editor=true", "rebase", "--continue"]);
     }
     Ok((pulled, local))
+}
+
+/// Resolves a conflict on the last lint's date, which two machines that both linted always raise, with
+/// the later of the two dates.
+fn keep_later_lint(vault: &Path) -> Result<(), Error> {
+    let side = |stage: &str| {
+        git::run(vault, &["show", &format!(":{stage}:{}", linted::FILE)])
+            .ok()
+            .and_then(|text| linted::parse(&text))
+    };
+    if let Some(later) = side("2").max(side("3")) {
+        linted::record(vault, later)?;
+    }
+    step(vault, "rebase", &["add", linted::FILE])?;
+    Ok(())
 }
 
 fn expire(vault: &Path) -> Result<usize, Error> {

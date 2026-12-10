@@ -124,9 +124,22 @@ pub fn note(sandbox: &Sandbox, scope: &str, id: &str, extra: &str, body: &str) -
     sandbox.write(
         &format!("vault/notes/{scope}/{id}-a-note.md"),
         &format!(
-            "---\nid: {id}\ntype: gotcha\nproject: {scope}\nwhy: the {id} why costs real time\n{extra}source: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# A note\n\n{body}\n"
+            "---\nid: {id}\ntype: gotcha\nproject: {scope}\nwhy: the {id} why costs real time\n{extra}source: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# {}\n\n{body}\n",
+            title_of(id)
         ),
     )
+}
+
+/// A fixture note's title, unlike the other fixtures' so that `vault new` and `vault lint` see no two
+/// notes alike unless a test means them to be.
+pub fn title_of(id: &str) -> String {
+    const WORDS: [&str; 26] = [
+        "Alfa", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India",
+        "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo",
+        "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu",
+    ];
+    let number: usize = id.trim_start_matches("mem-").parse().unwrap_or_default();
+    WORDS[number % WORDS.len()].to_owned()
 }
 
 pub fn with_stdin(command: &mut Command, input: &str) -> Output {

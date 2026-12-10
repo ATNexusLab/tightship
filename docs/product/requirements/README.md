@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 4.9.0 · **Date:** 2026-12-09 · [Changelog](CHANGELOG.md)
+**Version:** 4.10.0 · **Date:** 2026-12-09 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 

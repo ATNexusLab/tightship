@@ -6,6 +6,19 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+## [4.10.0] - 2026-12-09
+
+The vault had 305 notes, 22 with a link, two for the same fact, and a monthly lint nothing triggered.
+Change request [#193](https://github.com/ATNexusLab/tightship/issues/193), epic
+[#191](https://github.com/ATNexusLab/tightship/issues/191).
+
+### Changed
+
+- FR-MEM-01: the session start asks for a lint 30 days after the last one of the whole vault.
+- FR-MEM-04: a note whose title is alike to one in reach is not written unless the fact is distinct.
+- FR-MEM-05: the lint reports large, unrevised, misplaced, and alike notes, and lints one scope on request.
+- FR-MEM-13: the sync removes the copy of the rules a vault created before the block held outside it.
+
 ## [4.9.0] - 2026-12-09
 
 Every session paid for the listing of commands only the adopter starts, and the on-demand map cut a long

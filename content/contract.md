@@ -104,8 +104,6 @@ truth. The session start lists the project's debts and the pinned notes; any oth
   what not knowing it costs, it stays out.
 - **Writing is one step I report, not ask**: `tightship vault new` (its `--help` has the fields), then
   `memory: <title> → notes/<scope>/<file>`.
-- **Before non-trivial work I search the vault**: a note can hold a decision or a trap the repository does
-  not.
 - The harness's per-project `memory/` folder is session state only.
 - **A note tagged `to-repo` in this scope is a debt**: in that repository's work, its content goes where its
   `**Moves to:**` line says, in that work's commit, and the note is deleted.

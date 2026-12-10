@@ -107,7 +107,8 @@ folder and writes the workflow's into the user settings (`~/.claude/settings.jso
 **The adopter syncs the vault** (M1, #5). The command `sync` has the agent run `tightship vault sync`, which
 commits the vault's changes, rebases them on its git remote, renumbers colliding ids, removes the notes past
 their lifetime and rewrites the vault's rules block, each in its own commit (M3, #118), and pushes. A conflict
-or a git failure stops it with exit 1 and the next step, and the agent resolves it and syncs again
+on the last lint's date keeps the later one (#193); any other conflict or a git failure stops it with exit 1
+and the next step, and the agent resolves it and syncs again
 ([memory](concepts/memory.md)).
 
 ## Deployment
