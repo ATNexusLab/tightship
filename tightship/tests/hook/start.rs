@@ -38,12 +38,9 @@ fn start_lists_the_pinned_notes_of_the_project_then_all() {
     assert_eq!(
         stdout_of(&output),
         format!(
-            "# Vault — curated cross-harness memory\n\n\
-             Scope `tightship` and `all`. Before non-trivial work, search them for the subsystem and the task:\n\
-             `tightship vault search <term> <term>` — one line per match, its `why` stating\n\
-             what not knowing it costs. Open one at `{vault}/<path>`. Rules: `{vault}/AGENTS.md`.\n\
-             Listed below, the project's debts and the pinned notes. A hint to verify against the repo, never truth.\n\
-             Write with `tightship vault new --help`.\n\n\
+            "# Vault\n\n\
+             Scope `tightship` and `all`, at `{vault}`, its rules in `AGENTS.md` there. Listed below, the\n\
+             project's debts and the pinned notes.\n\n\
              ## Scope — tightship\n\n\
              - [[mem-0002-a-note]] (2026-10-01) — the mem-0002 why costs real time\n\n\
              ## Scope — all\n\n\
@@ -206,7 +203,7 @@ fn start_takes_the_scope_whose_name_prefixes_the_project_folder() {
 
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
-    assert!(stdout.contains("Scope `tightship` and `all`."), "{stdout}");
+    assert!(stdout.contains("Scope `tightship` and `all`,"), "{stdout}");
     assert!(stdout.contains("- [[mem-0001-a-note]]"), "{stdout}");
 }
 
@@ -233,7 +230,7 @@ fn start_takes_the_project_the_hook_input_names() {
 
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
-    assert!(stdout.contains("Scope `tightship` and `all`."), "{stdout}");
+    assert!(stdout.contains("Scope `tightship` and `all`,"), "{stdout}");
     assert!(stdout.contains("- [[mem-0001-a-note]]"), "{stdout}");
 }
 

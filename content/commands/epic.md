@@ -2,6 +2,7 @@
 name = "epic"
 description = "Turn a closed spec into a GitHub epic issue with native sub-issues"
 argument-hint = "[path to the closed spec]"
+invocation = "user"
 +++
 
 Publish the spec at {{capability:arguments}} as a GitHub epic plus one sub-issue per task.

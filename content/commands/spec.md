@@ -1,6 +1,6 @@
 +++
 name = "spec"
-description = "Map a feature into a closed, unambiguous spec — ready to become an epic"
+description = "Write the closed spec of a feature before any code, ready to become an epic"
 argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 +++
 

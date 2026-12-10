@@ -1,7 +1,8 @@
 +++
 name = "bootstrap"
-description = "Set up this repo for the workflow — its AGENTS.md, GitHub Project, editor setup (.vscode/, .zed/), and its docs — project docs, client docs, or both"
+description = "Set up a repository for the workflow: its AGENTS.md, GitHub Project, editor settings, and docs"
 argument-hint = "[optional notes about the project]"
+invocation = "user"
 +++
 
 Set up the repository for the workflow, layered on top of the global contract, for: {{capability:arguments}}

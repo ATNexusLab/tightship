@@ -1,6 +1,6 @@
 +++
 name = "spec-writing"
-description = "Use when writing a design document before implementation — a feature spec, an ADR, or acceptance criteria. Carries the templates and the gate that no spec ships with unresolved ambiguity."
+description = "Use for the templates of a feature spec, an ADR, or acceptance criteria, and the gate a spec passes to close."
 +++
 
 # Spec Writing

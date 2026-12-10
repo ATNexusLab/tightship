@@ -6,6 +6,16 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+## [4.9.0] - 2026-12-09
+
+Every session paid for the listing of commands only the adopter starts, and the on-demand map cut a long
+list alphabetically and no step asked for it. Epic [#191](https://github.com/ATNexusLab/tightship/issues/191).
+
+### Changed
+
+- FR-SKL-02: a command only the adopter starts leaves the agent's skill listing where the harness allows.
+- FR-CTR-09: a long map folds into folders with their file counts, and the reading method starts from it.
+
 ## [4.8.0] - 2026-12-09
 
 A subagent's cost estimate means tokens to an adopter on a subscription and dollars to one billed by API.

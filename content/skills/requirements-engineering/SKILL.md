@@ -1,6 +1,6 @@
 +++
 name = "requirements-engineering"
-description = "Use when eliciting, analysing, writing, validating, or changing a project's requirements — the docs/product/requirements/ SRS folder, its requirement IDs and attributes, its versioning, and change control. Based on ISO/IEC/IEEE 29148 and the ISO/IEC 25010 quality model, run inside Scrum sprints."
+description = "Use for the method of requirements work: the SRS layout, requirement IDs, the quality checklist, versioning, and change control."
 +++
 
 # Requirements Engineering

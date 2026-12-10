@@ -2,6 +2,7 @@
 name = "sprint"
 description = "Plan a sprint (building the roadmap on first run) or close the current one"
 argument-hint = "plan | close"
+invocation = "user"
 +++
 
 Run the sprint step for this repo: {{capability:arguments}}

@@ -99,3 +99,36 @@ fn a_skill_body_past_the_harness_limit_fails() {
     );
     assert!(!stderr_of(&output).contains("content/skills/audit/SKILL.md"));
 }
+
+#[test]
+fn a_command_only_the_adopter_starts_leaves_the_claude_code_listing() {
+    let mut files: Vec<(String, String)> = harness_files("claude-code");
+    files.extend(content_files());
+    let files: Vec<(&str, String)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.clone()))
+        .collect();
+    let repository = Repository::with(&files);
+
+    assert_succeeds(&repository.run("build"));
+    let skill = |name: &str| {
+        fs::read_to_string(repository.path(&format!("dist/claude-code/skills/{name}/SKILL.md")))
+            .expect("a rendered command")
+    };
+    assert!(skill("sprint").contains("\ndisable-model-invocation: true\n"));
+    assert!(!skill("closeout").contains("disable-model-invocation"));
+}
+
+#[test]
+fn an_invocation_other_than_user_fails() {
+    let repository = Repository::with(&[(
+        "content/commands/sprint.md",
+        "+++\nname = \"sprint\"\ndescription = \"Sprint\"\ninvocation = \"model\"\n+++\nPlan it.\n"
+            .to_owned(),
+    )]);
+
+    assert_fails_with(
+        &repository.run("build"),
+        "error: content/commands/sprint.md: front matter: \"invocation\" is outside its domain",
+    );
+}

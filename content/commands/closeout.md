@@ -1,6 +1,6 @@
 +++
 name = "closeout"
-description = "Check what the delivery gate does not — surfaces, docs, traceability, security debt, memory — before the commit"
+description = "Before a commit, check what the gates do not: surfaces, docs, traceability, security debt, and memory"
 argument-hint = "[optional scope note]"
 +++
 

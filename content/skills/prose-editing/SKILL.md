@@ -1,6 +1,6 @@
 +++
 name = "prose-editing"
-description = "Use when writing or editing prose for people — docs, READMEs, UI copy, PR, issue, and commit text — to remove the tells of machine writing without changing what the text says."
+description = "Use when writing or editing prose for people, from docs to UI copy and PR, issue, or commit text, to remove machine tells."
 +++
 
 # Prose Editing

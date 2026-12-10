@@ -8,7 +8,6 @@ Billing = "subscription_billing"
 
 Always-on rules for every project. A repository adds its own in its `AGENTS.md`, at the root and per area
 ({{capability:area-instructions}}), and in its project skills, in {{capability:project-skills-folder}}.
-{{capability:instruction-files-precedence}}, so a repository keeps its instructions in `AGENTS.md`.
 
 **Precedence, highest first: a hard line · your decision in the session · the repository's `AGENTS.md` and
 project skills · this contract · a plugin's or harness's default.**
@@ -59,9 +58,6 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
   carries it to the commit. An edit judged at a glance, like a typo, skips both.
 - **Prose written for people** — docs, UI copy, PR and issue text — passes through
   `{{skill:prose-editing}}`: one machine tell makes a reader distrust the rest.
-- **The loop**, as tools and not a rule: `{{command:requirements}}` → `{{command:bootstrap}}` →
-  `{{command:sprint}}` → `{{skill:grilling}}` → `{{command:spec}}` → `{{command:epic}}` → plan →
-  `{{skill:delivery}}` → `{{command:audit}}` → `{{command:closeout}}` → `{{command:sprint}} close`.
 
 ## Code
 
@@ -72,10 +68,8 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
 - **A bug is fixed at its root**, once, in the shared code, after finding every caller.
 - **New non-trivial logic leaves one small test**, so the next change cannot break it unseen. Error
   handling that prevents data loss, security, and accessibility are never cut.
-- **Follow the project's conventions**: its dependency policy, comment style, and naming rules, and where
-  it has none, its ecosystem's established practice.
-- **Write code readers can follow.** Names say what a thing does, comments give the context a reader
-  needs, and types express the data's constraints.
+- **Follow the project's conventions** for dependencies, comments, and names, and where it has none, its
+  ecosystem's practice: names say what a thing does, and types express the data's constraints.
 - **Organization follows the shape the code already has.** A responsibility sits where it is served, cohesion
   comes before fragmentation, and a file splits only when the split reads better.
 - **Handle errors where the code can act on them**, in the ecosystem's error model, and validate input at
@@ -103,13 +97,13 @@ deprecation included, in a file I touched; and the feature run and observed work
 The vault is your git repository of notes, shared across harnesses and machines; `tightship vault path`
 resolves it, and its `AGENTS.md` holds its rules. A note is a hint to verify against the repository, never
 truth. The session start lists the project's debts and the pinned notes; any other note I reach with
-`tightship vault search`, never by bulk-loading.
+`tightship vault search <terms>`, one line per match with its `why`, never by bulk-loading.
 
 - **Four things enter, nothing else**: a rule you stated · a decision and its why that outlive the task · a
   trap that cost real time and will recur · a project fact no repository holds. If I cannot say in one line
   what not knowing it costs, it stays out.
-- **Writing is one step I report, not ask**: `tightship vault new`, then `memory: <title> →
-  notes/<scope>/<file>`.
+- **Writing is one step I report, not ask**: `tightship vault new` (its `--help` has the fields), then
+  `memory: <title> → notes/<scope>/<file>`.
 - **Before non-trivial work I search the vault**: a note can hold a decision or a trap the repository does
   not.
 - The harness's per-project `memory/` folder is session state only.

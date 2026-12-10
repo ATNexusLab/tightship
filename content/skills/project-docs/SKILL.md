@@ -1,6 +1,6 @@
 +++
 name = "project-docs"
-description = "Use when creating or updating a project's docs under docs/ — the folder structure by audience and lifecycle, the global docs (requirements, design, architecture, data model, roadmap), their diagrams (.drawio.svg), and the local docs site (Zensical, themed light and dark with the product's identity), and the client docs that present a delivered project. Templates and what each doc owns."
+description = "Use when creating docs/ or changing its structure: folders, global docs, diagrams, the docs site, or client docs."
 +++
 
 # Project Docs

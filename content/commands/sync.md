@@ -1,6 +1,7 @@
 +++
 name = "sync"
 description = "Sync the memory vault with its git remote, and resolve what git hands back"
+invocation = "user"
 +++
 
 Sync the memory vault. `<vault>` below is what `tightship vault path` prints.

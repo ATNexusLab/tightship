@@ -39,6 +39,7 @@ pub struct FrontMatter {
     #[serde(rename = "argument-hint")]
     pub argument_hint: Option<String>,
     pub access: Option<String>,
+    pub invocation: Option<String>,
 }
 
 /// A skill, command, or agent, with where its body starts in its file.
@@ -293,7 +294,7 @@ fn validate(
     let (allowed, required): (&[&str], &[&str]) = match kind {
         Kind::Skill => (&["name", "description"], &["name", "description"]),
         Kind::Command => (
-            &["name", "description", "argument-hint"],
+            &["name", "description", "argument-hint", "invocation"],
             &["name", "description"],
         ),
         Kind::Agent => (
@@ -354,6 +355,7 @@ fn is_in_domain(key: &str, value: &toml::Value) -> bool {
         "description" => fits_one_line(text, 1024),
         "argument-hint" => fits_one_line(text, 200),
         "access" => text == "read-only",
+        "invocation" => text == "user",
         _ => false,
     }
 }

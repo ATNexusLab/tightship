@@ -207,7 +207,7 @@ fn option_settings(
     Ok(settings)
 }
 
-/// A piece as Markdown with YAML front matter, adding `agent_fields` to an agent's.
+/// A piece as Markdown with YAML front matter, adding the harness's own `fields` to it.
 ///
 /// # Errors
 ///
@@ -215,7 +215,7 @@ fn option_settings(
 pub fn document(
     piece: &Piece,
     harness: &Harness,
-    agent_fields: &[(&str, serde_json::Value)],
+    fields: &[(&str, serde_json::Value)],
 ) -> io::Result<String> {
     let front_matter = piece.front_matter.as_ref().ok_or_else(|| {
         io::Error::other(format!(
@@ -223,6 +223,7 @@ pub fn document(
             piece.path
         ))
     })?;
+    let harness_fields = fields;
     let mut fields = vec![
         ("name", serde_json::Value::from(piece.name.as_str())),
         (
@@ -238,8 +239,8 @@ pub fn document(
             "tools",
             serde_json::Value::from(harness.access.read_only.as_str()),
         ));
-        fields.extend_from_slice(agent_fields);
     }
+    fields.extend_from_slice(harness_fields);
     let mut document = String::from("---\n");
     for (key, value) in fields {
         document.push_str(&format!("{key}: {value}\n"));

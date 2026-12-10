@@ -2,6 +2,7 @@
 name = "pr-review"
 description = "Review someone else's PR — why and how, what changed, verified concerns, and conflicts with other PRs"
 argument-hint = "[PR number or URL] [--only sec|perf|arch|maint]"
+invocation = "user"
 +++
 
 Review the PR: {{capability:arguments}}

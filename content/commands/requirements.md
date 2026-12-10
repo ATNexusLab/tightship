@@ -2,6 +2,7 @@
 name = "requirements"
 description = "Elicit, change, or validate the project's requirements (docs/product/requirements/, a versioned SRS)"
 argument-hint = "[a change to make, a change-request issue number, or nothing for kickoff]"
+invocation = "user"
 +++
 
 Run requirements engineering on `docs/product/requirements/` for: {{capability:arguments}}

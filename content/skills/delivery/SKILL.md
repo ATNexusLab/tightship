@@ -1,6 +1,6 @@
 +++
 name = "delivery"
-description = "Use once a plan is approved and until its commit — bugfix order, stages, the gates of a delivery, what the adopter checks, and how commits and PRs are sized and written."
+description = "Use from an approved plan until its commit: stages, gates, the handover, commits, and PRs."
 +++
 
 # Delivery

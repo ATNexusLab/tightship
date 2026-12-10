@@ -1,6 +1,6 @@
 +++
 name = "database-design"
-description = "Use when modeling data, writing a schema or a migration, or designing queries — keys, constraints, NULL semantics, tenancy, indexes, transactions, safe migrations. Engine-agnostic."
+description = "Use when modeling data, writing a schema or a migration, or designing queries."
 +++
 
 # Database Design

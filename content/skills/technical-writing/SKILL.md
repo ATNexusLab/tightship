@@ -1,6 +1,6 @@
 +++
 name = "technical-writing"
-description = "Use when writing or updating a README, a page under docs/, or a runbook — whether the doc should exist, where each fact belongs, and how it stays true as the code moves."
+description = "Use when writing a README, a docs page, or a runbook: whether it should exist and where each fact lives."
 +++
 
 # Technical Writing

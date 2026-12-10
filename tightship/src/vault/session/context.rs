@@ -59,12 +59,9 @@ pub(crate) fn load<E: From<Error>>(
 pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (String, usize) {
     let vault = vault.display();
     let mut text = format!(
-        "# Vault — curated cross-harness memory\n\n\
-         Scope `{scope}` and `all`. Before non-trivial work, search them for the subsystem and the task:\n\
-         `tightship vault search <term> <term>` — one line per match, its `why` stating\n\
-         what not knowing it costs. Open one at `{vault}/<path>`. Rules: `{vault}/AGENTS.md`.\n\
-         Listed below, the project's debts and the pinned notes. A hint to verify against the repo, never truth.\n\
-         Write with `tightship vault new --help`."
+        "# Vault\n\n\
+         Scope `{scope}` and `all`, at `{vault}`, its rules in `AGENTS.md` there. Listed below, the\n\
+         project's debts and the pinned notes."
     );
     let selection = select(notes, scope);
     let brackets = Brackets {

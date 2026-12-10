@@ -156,7 +156,7 @@ fn the_hooks_honor_the_options() {
     }
     assert!(!repository.path("env-file").exists());
     assert!(!repository.path("data").exists());
-    assert!(run(memory_lines[0], &[]).starts_with("# Vault — curated cross-harness memory\n"));
+    assert!(run(memory_lines[0], &[]).starts_with("# Vault\n"));
 }
 
 #[test]

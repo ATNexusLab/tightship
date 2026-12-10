@@ -1,6 +1,6 @@
 +++
 name = "grilling"
-description = "Use before planning anything non-trivial or ambiguous, or on any 'grill' trigger — ask the user each decision that shapes the work, one at a time, with its options, their costs, and a recommendation."
+description = "Use before planning non-trivial or ambiguous work, or on a 'grill' trigger, to ask each decision one at a time."
 +++
 
 # Grilling

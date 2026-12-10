@@ -1,6 +1,6 @@
 +++
 name = "api-design"
-description = "Use when designing or reviewing an API contract — REST, GraphQL, RPC, webhooks, events. Resources, methods, status codes, validation, error shape, idempotency, caching, versioning."
+description = "Use when designing or reviewing an API contract: REST, GraphQL, RPC, webhooks, or events."
 +++
 
 # API Design

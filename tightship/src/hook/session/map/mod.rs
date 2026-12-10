@@ -177,23 +177,28 @@ fn render(mut listing: Listing) -> String {
     listing.paths.dedup();
     const HEADER: &str = "# Codebase map\n\n";
     const TRUNCATED: &str = "(More paths not listed)\n";
+    let available = BUDGET - HEADER.len() - TRUNCATED.len();
+    let paths: Vec<String> = listing.paths.iter().map(|path| escaped(path)).collect();
+    let deepest = paths
+        .iter()
+        .map(|path| path.matches('/').count())
+        .max()
+        .unwrap_or(0);
+    // A list past the budget folds into folders, deepest first, so every top folder stays in view.
+    let lines = (0..=deepest)
+        .rev()
+        .map(|depth| folded(&paths, depth))
+        .find(|lines| fits(lines, available))
+        .unwrap_or_else(|| folded(&paths, 0));
     let mut map = String::from(HEADER);
-    let mut available = BUDGET - HEADER.len() - TRUNCATED.len();
-    for path in listing.paths {
-        let mut line = String::new();
-        for character in path.chars() {
-            if character.is_control() || character == '\\' {
-                let _ = write!(line, "{}", character.escape_default());
-            } else {
-                line.push(character);
-            }
-        }
+    let mut remaining = available;
+    for line in lines {
         let length = line.chars().count() + 1;
-        if length > available {
+        if length > remaining {
             listing.partial = true;
             break;
         }
-        available -= length;
+        remaining -= length;
         map.push_str(&line);
         map.push('\n');
     }
@@ -201,4 +206,47 @@ fn render(mut listing: Listing) -> String {
         map.push_str(TRUNCATED);
     }
     map
+}
+
+fn escaped(path: &str) -> String {
+    let mut line = String::new();
+    for character in path.chars() {
+        if character.is_control() || character == '\\' {
+            let _ = write!(line, "{}", character.escape_default());
+        } else {
+            line.push(character);
+        }
+    }
+    line
+}
+
+/// Lists each path whose folder is at most `depth` deep, and each deeper folder with two or more files
+/// once, with its file count.
+fn folded(paths: &[String], depth: usize) -> Vec<String> {
+    let mut groups: Vec<(&str, &String, usize)> = Vec::new();
+    for path in paths {
+        let key = path
+            .match_indices('/')
+            .nth(depth)
+            .map_or(path.as_str(), |(end, _)| &path[..=end]);
+        match groups.last_mut() {
+            Some((last, _, count)) if *last == key && key.ends_with('/') => *count += 1,
+            _ => groups.push((key, path, 1)),
+        }
+    }
+    groups
+        .into_iter()
+        .map(|(key, first, count)| match count {
+            1 => first.clone(),
+            _ => format!("{key} ({count} files)"),
+        })
+        .collect()
+}
+
+fn fits(lines: &[String], available: usize) -> bool {
+    lines
+        .iter()
+        .map(|line| line.chars().count() + 1)
+        .sum::<usize>()
+        <= available
 }

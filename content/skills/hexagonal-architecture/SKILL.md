@@ -1,6 +1,6 @@
 +++
 name = "hexagonal-architecture"
-description = "Use when structuring an app with real domain logic — business modules with hexagonal layers inside, the dependency rule, the port catalog, inbound vs outbound adapters. Not for thin CRUD."
+description = "Use when structuring an app with real domain logic into modules, ports, and adapters. Not for thin CRUD."
 +++
 
 # Hexagonal Architecture (module-sliced)

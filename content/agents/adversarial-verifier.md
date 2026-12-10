@@ -1,6 +1,6 @@
 +++
 name = "adversarial-verifier"
-description = 'Read-only refute-by-default verifier of a single finding, claim, or Definition-of-Done. Dispatch after a fix, an audit finding, or a "done" claim to try to DISPROVE it before it is trusted. Use when you need an independent skeptic, not a friendly reviewer.'
+description = "Read-only skeptic that tries to disprove one finding, fix, or done claim before it is trusted."
 access = "read-only"
 +++
 
