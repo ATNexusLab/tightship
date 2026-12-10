@@ -1,7 +1,8 @@
 +++
 name = "bootstrap"
-description = "Set up this repo for the workflow — its AGENTS.md, GitHub Project, editor setup (.vscode/, .zed/), and its docs — project docs, client docs, or both"
+description = "Set up a repository for the workflow: its AGENTS.md, GitHub Project, editor settings, and docs"
 argument-hint = "[optional notes about the project]"
+invocation = "user"
 +++
 
 Set up the repository for the workflow, layered on top of the global contract, for: {{capability:arguments}}
@@ -139,13 +140,12 @@ Look before creating: `gh project list --owner <owner>` and the repo's linked pr
 that already serves this repo; never create a second one.
 
 - **Project** — titled after the repo, linked to it (`gh project create`, `gh project link`).
-- **Status** — exactly Backlog (GRAY) · Todo (GREEN) · In Progress (YELLOW) · In Review (BLUE) ·
-  Staging (ORANGE) · Done (PURPLE). Staging holds what is merged into the integration branch and waits
-  for the release. Read the current options first, with GraphQL (`options { id name color description }`).
-  All six there → leave the field alone. Otherwise set them with the `updateProjectV2Field` mutation,
-  passing every option that already exists with its `id`: `singleSelectOptions` replaces the whole list,
-  and an option sent without its `id` is created anew, so every item that held the old one loses its
-  Status.
+- **Status** — exactly Backlog (GRAY) · Todo (GREEN) · In Progress (YELLOW) · In Review (BLUE) · Staging
+  (ORANGE) · Done (PURPLE), whose flow `{{command:sprint}}` sets. Read the current options first, with
+  GraphQL (`options { id name color description }`). All six there → leave the field alone. Otherwise set
+  them with the `updateProjectV2Field` mutation, passing every option that already exists with its `id`:
+  `singleSelectOptions` replaces the whole list, and an option sent without its `id` is created anew, so
+  every item that held the old one loses its Status.
 - **Sprint** — an Iteration field, created with the `createProjectV2Field` GraphQL mutation,
   `dataType: ITERATION`, and the sprint length agreed in step 2.
 - **Estimate** — a Number field, created with `gh project field-create --data-type NUMBER`; it holds an
@@ -199,22 +199,11 @@ folder.
 
 ## 6. Docs
 
-The structure and templates are `{{skill:project-docs}}`, for the sets §2 settled. The project docs are
-written from the requirements, the ADRs, and — in detection — the code:
-
-- `docs/README.md` — the map of the documentation and how to open the local site.
-- `docs/product/`, `docs/system/`, `docs/work/`, and `docs/guides/`, each with the `README.md` that
-  indexes it.
-- `docs/system/architecture/` — arc42 with C4 diagrams, covering the whole system from infrastructure
-  to interface; its content inferred from the Architecture section and the ADRs, each element marked
-  with the milestone that builds it.
-- `docs/product/requirements/diagrams/` — the use cases, one diagram per area of the SRS.
-- `docs/system/data-model/` — conceptual and physical. Its method is `{{skill:database-design}}`.
-- `docs/product/design/` — the brand, the tokens, and every screen by feature, in the tool §2 settled.
-  A project with no interface says so in `docs/README.md` instead.
-- Diagrams as `.drawio.svg` in the `diagrams/` folder of the doc each one illustrates.
-- The local docs site: `zensical.toml` with both themes in the product's identity, `docs-theme.css`,
-  the image viewer, and the PDF export in `docs/assets/`, `site/` in `.gitignore`, and no deploy workflow.
+Load `{{skill:project-docs}}` with {{capability:skill-tool}}, and write the sets §2 settled by its
+Structure, its sections per folder, its Diagrams, and its Local docs site. The project docs are written
+from the requirements, the ADRs, and — in detection — the code: the architecture from the Architecture
+section and the ADRs, the data model with `{{skill:database-design}}`, and `docs/product/design/` in the
+tool §2 settled.
 
 An existing single-file doc (`docs/requirements.md`, `docs/architecture.md`, …) is split into its folder,
 its content kept, and every link to it updated.

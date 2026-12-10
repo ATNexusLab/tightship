@@ -77,7 +77,7 @@ fn run_vault(command: VaultCommand) -> ExitCode {
         VaultCommand::Init { folder } => vault::init(&folder),
         VaultCommand::Search { everywhere, terms } => vault::search(&terms, everywhere),
         VaultCommand::New(arguments) => vault::new_note(&arguments),
-        VaultCommand::Lint => vault::lint(),
+        VaultCommand::Lint { scope } => vault::lint(scope.as_deref()),
         VaultCommand::Sync => vault::sync(),
         VaultCommand::Handoff(command) => vault::handoff(&command),
     };

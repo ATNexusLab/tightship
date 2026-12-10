@@ -2,6 +2,7 @@
 
 mod expire;
 mod lint;
+pub(super) mod linted;
 pub(super) mod rules;
 mod sync;
 

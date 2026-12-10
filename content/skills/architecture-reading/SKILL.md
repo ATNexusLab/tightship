@@ -1,6 +1,6 @@
 +++
 name = "architecture-reading"
-description = "Use before a non-trivial change in an unfamiliar or large codebase — read it ground → data → backend → frontend → seam, then say where the change belongs and what constrains it."
+description = "Use before a non-trivial change in an unfamiliar or large codebase, to find where the change belongs."
 +++
 
 # Architecture Reading
@@ -38,8 +38,10 @@ surface as bugs, not as corrections. Each pass hands the next a set of facts to 
 
 Where the code lives and how it ships, before reading any of it.
 
-1. **Repo shape.** One app or many? Monorepo (workspaces, package graph, shared packages) or a single
-   deployable? Name every app and library and what each is *for* — a name is not a purpose.
+1. **Repo shape.** Start from `tightship hook map`: every tracked path, folded into folders with their
+   file counts when the list runs long. One app or many? Monorepo (workspaces, package graph, shared
+   packages) or a single deployable? Name every app and library and what each is *for* — a name is not a
+   purpose.
 2. **The decided architecture.** The repo's own `AGENTS.md` Architecture section, ADRs, README, docs.
    Record what it *claims*. This is the reference every later pass is checked against.
 3. **How it runs and ships.** Package/task scripts, container and compose files, CI/CD pipelines,

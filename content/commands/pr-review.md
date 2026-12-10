@@ -2,6 +2,7 @@
 name = "pr-review"
 description = "Review someone else's PR — why and how, what changed, verified concerns, and conflicts with other PRs"
 argument-hint = "[PR number or URL] [--only sec|perf|arch|maint]"
+invocation = "user"
 +++
 
 Review the PR: {{capability:arguments}}
@@ -68,12 +69,8 @@ already handled is time lost.
    covers the finding, discard it as *fixed in `<sha>` (PR #N)*.
 2. **Already being handled in an open PR** — from Phase 2's crossing: if an open PR attacks the same
    point, discard it as *being handled in #M*.
-3. **It is real** — validate in this session every finding an investigator returned that passed the first
-   two tests, except Low ones. Read the cited code and the rules that govern it, and check the concrete
-   scenario against the PR diff. Use read-only checks on the target and a private copy for any check that
-   writes files. Do not dispatch subagents during validation. Discard refuted findings. When the evidence
-   is insufficient, report what is missing and omit those findings from the confirmed totals. Low
-   findings appear only as a count.
+3. **It is real** — validate every finding that passed the first two tests as the Consolidate section of
+   `{{command:audit}}` does, with the scenario checked against the PR diff.
 
 ## Phase 5 — output
 

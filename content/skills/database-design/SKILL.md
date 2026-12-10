@@ -1,6 +1,6 @@
 +++
 name = "database-design"
-description = "Use when modeling data, writing a schema or a migration, or designing queries — keys, constraints, NULL semantics, tenancy, indexes, transactions, safe migrations. Engine-agnostic."
+description = "Use when modeling data, writing a schema or a migration, or designing queries."
 +++
 
 # Database Design
@@ -115,8 +115,8 @@ defeats the rule, what a leaked credential reaches, what the replicas and export
 - **Read the execution plan before claiming an index works.** A plan that still scans, or ignores the new
   index, is the answer — not the assumption that adding it helped.
 - **Every foreign key on a large table is indexed** — otherwise each parent delete or update scans the child.
-- **Keyset pagination for large or changing sets.** Offset pagination re-scans everything it skips and
-  silently shifts rows when the data changes underneath.
+- **Pagination** follows the Collections section of `{{skill:api-design}}`, loaded with
+  {{capability:skill-tool}}.
 - **Design against N+1 in the model.** If the natural flow is "fetch the list, then fetch each row's
   relation", the fix is a join, a batched fetch, or a different shape — decided here, before the loop exists.
 - **Never build a query by concatenating input.** Where dynamic structure is genuinely needed — a sortable

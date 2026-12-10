@@ -1,6 +1,6 @@
 +++
 name = "audit"
-description = "Full audit of a path or the current diff — security, performance, architecture, organization, maintainability"
+description = "Audit a path or the working diff for security, performance, architecture, and maintainability"
 argument-hint = "[path, module, or 'diff' — defaults to the working diff] [--only sec|perf|arch|maint]"
 +++
 

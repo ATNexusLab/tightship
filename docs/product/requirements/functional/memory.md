@@ -13,13 +13,13 @@ handoffs are written.
 > agent begins with them without my asking.
 
 The system shall place in the agent's context, at session start, the pinned notes of the project's scope
-and of `all`, the project's handoff when one exists, and the project's notes waiting to move into a
-repository.
+and of `all`, the project's handoff when one exists, the project's notes waiting to move into a
+repository, and a notice when the whole vault was not linted in the last 30 days.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A pinned note or a handoff is useful only if the session sees it before it starts working. A note waiting to move into a repository is a debt that stays in the vault until a session in that project sees it: the maintainer's vault held 41 of them, the oldest from July 2026. |
-| Source | Maintainer, elicitation 2026-10-14; baseline; change request [#118](https://github.com/ATNexusLab/tightship/issues/118) |
+| Rationale | A pinned note or a handoff is useful only if the session sees it before it starts working. A note waiting to move into a repository is a debt that stays in the vault until a session in that project sees it: the maintainer's vault held 41 of them, the oldest from July 2026. The vault's monthly lint was a rule nothing triggered. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; change requests [#118](https://github.com/ATNexusLab/tightship/issues/118) and [#193](https://github.com/ATNexusLab/tightship/issues/193) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
@@ -35,6 +35,9 @@ repository.
   starts, then the agent's context does not list it.
 - **FR-MEM-01.4** — Given memory is enabled and a note in the project's scope is tagged to move into a
   repository, when a session starts in that project, then the agent's context lists that note as a debt.
+- **FR-MEM-01.5** — Given memory is enabled and the whole vault was last linted more than 30 days ago, or
+  never, when a session starts, then the agent's context asks for a lint; a lint of one scope does not
+  count.
 
 <a id="fr-mem-02"></a>
 
@@ -95,12 +98,13 @@ stating why it matters.
 > than stating it.
 
 The system shall create a note in the vault from a title, a scope, a type, a reason line, and a body,
-in one invocation.
+in one invocation, unless a note in reach has a title alike and the agent did not state the fact is
+another one.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A write that takes several steps is skipped. |
-| Source | Maintainer, elicitation 2026-10-14; baseline |
+| Rationale | A write that takes several steps is skipped. A write that never looks at the vault adds a second note for a fact already there: the maintainer's vault held two notes on citing a document by its index. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; change request [#193](https://github.com/ATNexusLab/tightship/issues/193) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
@@ -110,6 +114,9 @@ in one invocation.
 
 - **FR-MEM-04.1** — Given memory is enabled, when the agent writes a note in one invocation, then the
   vault holds the note in its scope's folder with a new identifier and the fields given.
+- **FR-MEM-04.2** — Given a note in the scope or in `all` whose title shares at least 40% of its character
+  trigrams with the new title, when the agent writes the note, then nothing is written and the output
+  lists up to 3 such notes; given the agent states the fact is distinct, the note is written.
 
 <a id="fr-mem-05"></a>
 
@@ -118,12 +125,13 @@ in one invocation.
 > As an adopter, I want the vault checked against its rules, so that a malformed note is found before it
 > misleads a session.
 
-The system shall report every note that breaks the vault's rules, with the rule each one breaks.
+The system shall report every note that breaks the vault's rules, with the rule each one breaks, for the
+whole vault or for one scope.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A note with a missing field or a broken link degrades search and the session start. |
-| Source | Maintainer, elicitation 2026-10-14; baseline |
+| Rationale | A note with a missing field or a broken link degrades search and the session start. A note holding several facts, a decision no one revised, a project's fact filed under `all`, and two notes for one fact each make search return the wrong note. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; change request [#193](https://github.com/ATNexusLab/tightship/issues/193) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
@@ -135,6 +143,13 @@ The system shall report every note that breaks the vault's rules, with the rule 
   names that note and the missing field, and the lint exits with failure.
 - **FR-MEM-05.2** — Given a vault where every note follows the rules, when it is linted, then it exits
   with success.
+- **FR-MEM-05.3** — Given a note other than a handoff whose body passes 2,000 characters, a decision or
+  preference not revised in 180 days, a note in `all` whose body names exactly one other scope, or two
+  notes of one scope whose titles share at least 50% of their character trigrams, when the vault is linted,
+  then the report names each with what to do.
+- **FR-MEM-05.4** — Given a scope, when the vault is linted for it, then the report covers only that
+  scope's notes and the date of the last full lint is unchanged; when the whole vault is linted, the date
+  is recorded in the vault and reaches the other machines with the next sync.
 
 <a id="fr-mem-06"></a>
 
@@ -346,4 +361,7 @@ template the installed plugin ships, and leave the text outside the block unchan
 - **FR-MEM-13.1** — Given the vault's block is missing or differs from the installed template's rules,
   when the adopter syncs, then the block holds the template's rules.
 - **FR-MEM-13.2** — Given the vault's `AGENTS.md` holds text outside the block, when the adopter syncs,
-  then that text is unchanged.
+  then that text is unchanged, except for the copy of the rules a vault created before the block held.
+- **FR-MEM-13.3** — Given the vault's `AGENTS.md` holds, outside the block, the rules' heading, when the
+  adopter syncs, then the text from that heading to the next top-level heading or the end of the file is
+  removed, and the sync says so.

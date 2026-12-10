@@ -1,6 +1,6 @@
 +++
 name = "testing-contract"
-description = "Use before writing or changing a test — whether the change earns one, which existing test absorbs it, and how to write it so it locks real behavior and never flakes."
+description = "Use before writing or changing a test: whether the change earns one and how it locks behavior without flaking."
 +++
 
 # Testing Contract

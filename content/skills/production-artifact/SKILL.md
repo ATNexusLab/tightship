@@ -1,6 +1,6 @@
 +++
 name = "production-artifact"
-description = "Use when writing or changing anything that builds or ships a production artifact — a container image, a serverless bundle, a release binary, a package — so it carries only what runs in production."
+description = "Use when writing or changing what builds or ships a production artifact: an image, bundle, binary, or package."
 +++
 
 # Production Artifact

@@ -13,14 +13,14 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | Subcommand | Run by | Does |
 | --- | --- | --- |
 | `tightship hook start\|export\|checkpoint` | The plugin's hooks | Puts the [memory](../concepts/memory.md) context and the checkpoint in the session, and exports the vault's folder to it; `hook prompt` is gone since M3 (#118) |
-| `tightship vault path\|init\|search\|new\|lint\|sync` | The agent, through its shell | Reads, writes, lints, and syncs the adopter's vault, and creates one from the template; the sync also expires notes and keeps the rules block (M3, #118) |
+| `tightship vault path\|init\|search\|new\|lint\|sync` | The agent, through its shell | Reads, writes, lints, and syncs the adopter's vault, and creates one from the template; the sync also expires notes and keeps the rules block (M3, #118); `new` stops on a title alike, and a full lint records its date (#193) |
 | `tightship vault handoff release\|claim` | The agent, through the command `handoff` (M1, #6) | Writes the project's handoff, or removes it and prints what it removed; never runs git |
 | `tightship hook status-line` | The plugin's hook, at `startup` | Writes the [status line](../concepts/status-line.md) into the user settings while its option is on, follows the plugin's folder, or puts the previous one back (M1, #7; #55) |
 | `tightship status-line render` | Claude Code, Cursor's CLI, and Antigravity CLI, as the status line | Prints the baseline's two rows for the session's JSON (M1, #7; M2, #58; M3, #59) |
 | `tightship hook contract-part <file>` | The plugin's hooks in Cursor (M2, #58) and Antigravity CLI (#89) | Prints one packed contract part from `${TIGHTSHIP_ROOT}/contract/` unless its option is `false` |
 | `tightship hook update` | The session-start hook in Cursor and Antigravity CLI | Prints the pending update notice once, and starts `tightship update` as a detached process when the last check is more than a day old |
 | `tightship update` | That hook, or the adopter | Downloads the latest release when it is newer, checks its sha256, and swaps the plugin's files in place, rolling back on failure |
-| `tightship hook map` | The adopter or agent, on demand | Lists relative paths from the working folder as plain text, up to 2,000 characters including any truncation notice |
+| `tightship hook map` | The adopter or agent, on demand | Lists relative paths from the working folder as plain text, up to 2,000 characters; a longer list folds its deepest folders into one line each with their file count, and a truncation notice comes only when the top folders alone do not fit |
 | `tightship hook clean` | The session-start hook at `startup`, and the installer | Removes every leftover `clean.json` lists that still exists, and every older version folder of the plugin no session uses (#140) |
 | `tightship hook marketplace-auto-update` | Claude Code's hook, at `startup` | Writes `autoUpdate` on the plugin's entry in `extraKnownMarketplaces`, following the `auto_update` option |
 | `tightship options set\|list\|reset\|disabled` | The adopter | Edits `${TIGHTSHIP_DATA}/options.json`; `disabled` exits 0 when the option is `false`, and rejects `vault_folder`, which is no on/off option (#99) |

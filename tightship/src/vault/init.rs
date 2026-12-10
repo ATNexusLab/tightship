@@ -30,6 +30,7 @@ pub(crate) fn run(folder: &Path) -> Result<(), Error> {
     }
     fs::create_dir_all(folder.join("notes").join("all")).map_err(unwritable)?;
     fs::write(folder.join("AGENTS.md"), super::maintenance::rules::block()).map_err(unwritable)?;
+    super::maintenance::linted::record(folder, jiff::Zoned::now().date())?;
     git::run(folder, &["init", "--quiet"])
         .map_err(|message| Error::InitGitFailed(folder.to_path_buf(), message))?;
     let absolute = path::absolute(folder).map_err(unwritable)?;

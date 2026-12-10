@@ -1,6 +1,6 @@
 +++
 name = "security-audit"
-description = "Use when auditing code or a diff for vulnerabilities, or hardening a security-relevant change — enumerate the surfaces it touches, then check each against its required threat cases."
+description = "Use when auditing code or a diff for vulnerabilities, or hardening a security-relevant change."
 +++
 
 # Security Audit

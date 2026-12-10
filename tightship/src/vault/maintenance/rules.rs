@@ -31,12 +31,60 @@ pub(in crate::vault) fn run(vault: &Path) -> Result<bool, Error> {
     let text = read_if_present(&path)
         .map_err(|error| Error::NoteUnreadable(file.clone(), error))?
         .unwrap_or_default();
-    let Some(updated) = with_block(&text)? else {
+    let (kept, copy_removed) = without_old_copy(&text);
+    if copy_removed {
+        println!("> Removing the old copy of the vault's rules from outside its block");
+    }
+    let Some(updated) = with_block(&kept)?.or_else(|| copy_removed.then_some(kept)) else {
         return Ok(false);
     };
     println!("> Updating the vault's rules");
     fs::write(&path, updated).map_err(|error| Error::NoteUnwritable(file, error))?;
     Ok(true)
+}
+
+/// The text without the rules a vault created before the markers held outside the block: from their
+/// heading, the template's first line, to the next `# ` heading or the end of the file.
+fn without_old_copy(text: &str) -> (String, bool) {
+    let heading = TEMPLATE.lines().next().unwrap_or_default();
+    let mut kept = String::new();
+    let mut inside_block = false;
+    let mut skipping = false;
+    let mut removed = false;
+    for line in text.split_inclusive('\n') {
+        let trimmed = line.trim();
+        if trimmed == START {
+            inside_block = true;
+            skipping = false;
+        }
+        if !inside_block {
+            if trimmed == heading {
+                skipping = true;
+                removed = true;
+                continue;
+            }
+            if skipping && trimmed.starts_with("# ") {
+                skipping = false;
+            }
+        }
+        if trimmed == END {
+            inside_block = false;
+        }
+        if !skipping {
+            kept += line;
+        }
+    }
+    if !removed {
+        return (text.to_owned(), false);
+    }
+    // The copy sat after a blank line that separated it from the block; it goes with the copy.
+    let ending = if text.contains("\r\n") { "\r\n" } else { "\n" };
+    let kept = if kept.trim_end_matches(['\n', '\r']).ends_with(END) {
+        kept.trim_end_matches(['\n', '\r']).to_owned() + ending
+    } else {
+        kept
+    };
+    (kept, true)
 }
 
 fn with_block(text: &str) -> Result<Option<String>, Error> {

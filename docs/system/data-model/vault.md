@@ -17,6 +17,7 @@ folder they set; the plugin never copies it elsewhere.
 ```text
 <vault folder>/
   AGENTS.md             the plugin's rules block, then the adopter's own text (M3, #118)
+  .tightship/lint.toml  `last = <date>`, the last lint of the whole vault (#193)
   notes/<scope>/        one note per file; <scope> is a project's name or all
 ```
 
@@ -57,7 +58,16 @@ and that note's `updated` does not change.
 Since M3 (#118). The vault's `AGENTS.md` holds the template the installed binary embeds between the lines
 `<!-- tightship:rules:start -->` and `<!-- tightship:rules:end -->`. `vault init` writes the block alone, and
 each sync rewrites it when it is missing or differs, putting it at the top of a file without markers. The text
-outside the markers is the adopter's, and never changes.
+outside the markers is the adopter's and never changes, with one exception (#193). A vault created before the
+block existed held the template with no markers, so its first sync kept that copy below the new block.
+Each sync removes, outside the markers, the text from the template's first heading to the next top-level
+heading or the end of the file, and says so.
+
+## The last lint
+
+Since #193. `tightship vault lint` with no scope writes today's date to `.tightship/lint.toml`, `vault init`
+writes the creation date, and the next sync carries it to the other machines. Two machines that both linted
+before syncing raise a conflict on it, and the sync keeps the later date without stopping.
 
 ## A handoff
 

@@ -2,6 +2,7 @@
 name = "handoff"
 description = "Release this session's work as a handoff, or claim the one waiting — to switch machine, OS or harness mid-task"
 argument-hint = "release | claim"
+invocation = "user"
 +++
 
 Run the handoff step for this project: {{capability:arguments}}

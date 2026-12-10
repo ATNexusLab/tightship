@@ -1,6 +1,6 @@
 +++
 name = "frontend-architecture"
-description = "Use when structuring or reviewing interface code. Covers component boundaries, state, data, rendering, interaction, accessibility, and verification across platforms and frameworks."
+description = "Use when structuring or reviewing interface code: components, state, data, and accessibility."
 +++
 
 # Frontend Architecture

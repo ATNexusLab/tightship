@@ -7,7 +7,9 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use common::{Repository, assert_fails_with, assert_succeeds, harness_files, stderr_of};
+use common::{
+    Repository, assert_fails_with, assert_succeeds, content_files, harness_files, stderr_of,
+};
 
 mod clean;
 mod content;

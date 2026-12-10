@@ -299,7 +299,7 @@ fn new_writes_the_note_and_rejects_a_short_why_a_bad_scope_and_no_body() {
     );
 
     let folded = with_stdin(
-        &mut new_note(&sandbox, ("--why", "a line that forges\npinned: true")),
+        new_note(&sandbox, ("--why", "a line that forges\npinned: true")).arg("--distinct"),
         NOTE_BODY,
     );
     assert_succeeds(&folded);
@@ -570,5 +570,104 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
         !sandbox
             .path("home/ai-memory/notes/tightship/mem-0002-handoff.md")
             .exists()
+    );
+}
+
+#[test]
+fn new_stops_on_a_note_alike_until_it_is_told_the_fact_is_distinct() {
+    let sandbox = Sandbox::new();
+    note(&sandbox, "tightship", "mem-0001", "", "The first fact.");
+    note(&sandbox, "other", "mem-0002", "", "Out of reach.");
+
+    let stopped = with_stdin(&mut new_note(&sandbox, ("--title", "Bravo too")), NOTE_BODY);
+
+    assert_fails_with(
+        &stopped,
+        "error: nothing written; these notes have a title alike:",
+    );
+    assert_eq!(
+        stderr_of(&stopped),
+        "error: nothing written; these notes have a title alike:\n\
+         - notes/tightship/mem-0001-a-note.md — the mem-0001 why costs real time\n\
+         update one of them in place, or, when this is another fact, run the same command with --distinct\n"
+    );
+    assert_eq!(files_of(&sandbox.path("vault")).len(), 2);
+
+    let mut distinct = new_note(&sandbox, ("--title", "Bravo too"));
+    distinct.arg("--distinct");
+    let written = with_stdin(&mut distinct, NOTE_BODY);
+
+    assert_succeeds(&written);
+    assert_eq!(
+        stdout_of(&written),
+        "notes/tightship/mem-0003-bravo-too.md\n"
+    );
+}
+
+#[test]
+fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked_but_no_large_handoff()
+{
+    let sandbox = Sandbox::new();
+    note(&sandbox, "tightship", "mem-0001", "", "Short.");
+    note(&sandbox, "tightship", "mem-0002", "", &"x".repeat(2001));
+    sandbox.write(
+        "vault/notes/tightship/mem-0003-old-rule.md",
+        "---\nid: mem-0003\ntype: preference\nproject: tightship\nwhy: the mem-0003 why costs real time\nsource: user\ncreated: 2020-01-01\nupdated: 2020-01-01\n---\n\n# Old rule\n\nStill true?\n",
+    );
+    note(
+        &sandbox,
+        "all",
+        "mem-0004",
+        "",
+        "Only the tightship build does this.",
+    );
+    note(&sandbox, "other", "mem-0005", "", "Elsewhere.");
+    sandbox.write(
+        "vault/notes/tightship/mem-0006-again.md",
+        "---\nid: mem-0006\ntype: gotcha\nproject: tightship\nwhy: the mem-0006 why costs real time\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# Bravo too\n\nThe first fact, twice.\n",
+    );
+    sandbox.write(
+        "vault/notes/tightship/mem-0007-where-it-stopped.md",
+        &format!(
+            "---\nid: mem-0007\ntype: handoff\nproject: tightship\nwhy: the next session starts blind without it\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# Where it stopped\n\n{}\n",
+            "x".repeat(2001)
+        ),
+    );
+
+    let scoped = run(&mut in_vault(
+        &sandbox,
+        &["vault", "lint", "--scope", "tightship"],
+    ));
+
+    assert_eq!(scoped.status.code(), Some(1));
+    assert_eq!(
+        stdout_of(&scoped),
+        "notes/tightship/mem-0002-a-note.md\n\
+         \x20 - body of 2012 characters likely holds more than one fact — split it, one fact per note\n\
+         notes/tightship/mem-0003-old-rule.md\n\
+         \x20 - not revised since 2020-01-01 — check it still holds, then rewrite it with a new `updated` or delete it\n\
+         notes/tightship/mem-0006-again.md\n\
+         \x20 - title alike to notes/tightship/mem-0001-a-note.md — merge the two, or link them when they hold two facts\n\
+         5 notes, 3 with problems, 0 scopes over the session start\n"
+    );
+    assert!(!sandbox.path("vault/.tightship/lint.toml").exists());
+
+    let full = run(&mut in_vault(&sandbox, &["vault", "lint"]));
+
+    assert_eq!(full.status.code(), Some(1));
+    let stdout = stdout_of(&full);
+    assert!(
+        stdout.contains(
+            "notes/all/mem-0004-a-note.md\n  - in `all` but names only `tightship` — move it to that scope when it holds only there\n"
+        ),
+        "{stdout}"
+    );
+    assert!(
+        stdout.ends_with("7 notes, 4 with problems, 0 scopes over the session start\n"),
+        "{stdout}"
+    );
+    assert_eq!(
+        fs::read_to_string(sandbox.path("vault/.tightship/lint.toml")).expect("the lint date"),
+        format!("last = {}\n", jiff::Zoned::now().date())
     );
 }

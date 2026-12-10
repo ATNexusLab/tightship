@@ -120,7 +120,11 @@ pub(super) enum VaultCommand {
     )]
     New(vault::NewNoteArguments),
     #[command(about = "Report notes that break vault rules")]
-    Lint,
+    Lint {
+        /// Report only this scope's notes; without it, the whole vault is linted and the date recorded
+        #[arg(long)]
+        scope: Option<String>,
+    },
     #[command(about = "Synchronize the vault with its Git remote")]
     Sync,
     #[command(

@@ -12,7 +12,8 @@ covers:
 
 The `tightship` plugin as Claude Code loads it: `.claude-plugin/plugin.json`, one `skills/<name>/` per
 skill and per command, and `agents/<name>.md` for the subagent. Commands ship as skills, because Claude
-Code documents its `commands/` folder as legacy and runs a skill as a command.
+Code documents its `commands/` folder as legacy and runs a skill as a command. A command only the adopter starts
+carries `disable-model-invocation: true`, which keeps it out of the skill listing every session loads.
 
 The same folder is the plugin's catalog, `.claude-plugin/marketplace.json`, with the plugin's source `./`
 (M1, #2). The manifest declares no dependency, and the catalog allows no other catalog (#140). The manifest

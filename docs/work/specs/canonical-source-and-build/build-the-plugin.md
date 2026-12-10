@@ -82,6 +82,7 @@ Each `SKILL.md`, command, and subagent file opens with TOML between two `+++` li
 | `description` | string | Yes | 1 to 1,024 characters, one line |
 | `argument-hint` | string | No; commands only | 1 to 200 characters, one line |
 | `access` | string | Yes; subagents only | `"read-only"` |
+| `invocation` | string | No; commands only | `"user"`: only the adopter starts it, and a harness that can keep it out of the agent's skill listing does |
 
 Any other key fails the build. The body after the closing `+++` is Markdown.
 
@@ -154,7 +155,8 @@ maintainer writes the file by hand.
 | `agents/<name>.md` | A canonical subagent |
 
 Each generated Markdown file opens with YAML front matter between `---` lines: `name`, `description`,
-`argument-hint` when present, and `tools` for a subagent, taken from `[access]`. Each value is written as a
+`argument-hint` when present, `disable-model-invocation: true` for a command with `invocation = "user"`,
+and `tools` for a subagent, taken from `[access]`. Each value is written as a
 JSON string, which YAML reads as a double-quoted scalar. The body is the canonical body with every token
 replaced as `[references]` and `[capabilities]` say.
 

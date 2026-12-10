@@ -17,10 +17,26 @@ fn sync(sandbox: &Sandbox, vault: &Path) -> Output {
         .envs(IDENTITY))
 }
 
-fn note_text(scope: &str, id: &str, body: &str) -> String {
+fn note_text(scope: &str, stem: &str, body: &str) -> String {
+    let id = &stem[..8];
     format!(
-        "---\nid: {id}\ntype: decision\nproject: {scope}\nwhy: the {id} why costs real time\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# A note\n\n{body}\n"
+        "---\nid: {id}\ntype: decision\nproject: {scope}\nwhy: the {id} why costs real time\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-01\n---\n\n# {}\n\n{body}\n",
+        title_of(stem)
     )
+}
+
+/// A title unlike the other notes' of a test, so that the lint sees no two alike: the spelling word of
+/// the first letter of the stem's last part, which differs between the notes a test writes.
+fn title_of(stem: &str) -> &'static str {
+    const WORDS: [&str; 26] = [
+        "Alfa", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India",
+        "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo",
+        "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu",
+    ];
+    let letter = stem.rsplit('-').next().and_then(|part| part.bytes().next());
+    letter
+        .filter(u8::is_ascii_lowercase)
+        .map_or("Note", |letter| WORDS[usize::from(letter - b'a')])
 }
 
 fn write_dated(sandbox: &Sandbox, clone: &str, stem: &str, front: &str, body: &str) -> PathBuf {
@@ -38,10 +54,9 @@ fn write_note(sandbox: &Sandbox, clone: &str, stem: &str, body: &str) -> PathBuf
 }
 
 fn write_scoped(sandbox: &Sandbox, clone: &str, scope: &str, stem: &str, body: &str) -> PathBuf {
-    let id = &stem[..8];
     sandbox.write(
         &format!("{clone}/notes/{scope}/{stem}.md"),
-        &note_text(scope, id, body),
+        &note_text(scope, stem, body),
     )
 }
 
@@ -212,7 +227,7 @@ fn an_expired_note_and_its_links_leave_the_vault_and_the_remote() {
         "a",
         "mem-0004-thirty",
         &session(today - 30.days()),
-        "# A note\n\nStill live.",
+        "# Thirty days old\n\nStill live.",
     );
     write_dated(
         &sandbox,
@@ -223,7 +238,7 @@ fn an_expired_note_and_its_links_leave_the_vault_and_the_remote() {
             today - 83.days(),
             today - 12.days()
         ),
-        "# A note\n\nRevised in place.",
+        "# Revised in place\n\nRevised in place.",
     );
     commit(&sandbox, &a, "vault: a");
     git(&sandbox, &a, &["push", "--quiet"]);
@@ -299,7 +314,7 @@ fn a_conflict_stops_in_the_rebase_and_the_resolution_is_pushed() {
         ),
     );
 
-    let resolution = note_text("all", "mem-0001", "A's fact. B's fact.");
+    let resolution = note_text("all", "mem-0001-x", "A's fact. B's fact.");
     fs::write(&conflicting, &resolution).expect("the resolution");
     git(&sandbox, &a, &["add", "notes/all/mem-0001-x.md"]);
     git(
@@ -480,4 +495,64 @@ fn a_broken_rules_block_stops_before_the_push() {
         "error: the vault's AGENTS.md must hold one <!-- tightship:rules:start --> line followed by one <!-- tightship:rules:end --> line; fix it by hand, then run `tightship vault sync` again",
     );
     assert_eq!(git(&sandbox, &remote, &["rev-parse", "main"]), before);
+}
+
+#[test]
+fn the_rules_a_vault_held_before_the_block_leave_and_the_adopters_stay() {
+    let sandbox = Sandbox::new();
+    let vault = sandbox.path("vault");
+    git(
+        &sandbox,
+        &sandbox.path("."),
+        &["init", "--quiet", "-b", "main", "vault"],
+    );
+    let old_copy = "# Vault — cross-harness memory\n\nAn older template.\n\n## Never\n\n- Old.\n";
+    let rules = sandbox.write(
+        "vault/AGENTS.md",
+        &format!("{BLOCK}\n{old_copy}\n# My rules\n\nMine.\n"),
+    );
+
+    let doubled = sync(&sandbox, &vault);
+
+    assert_succeeds(&doubled);
+    assert_eq!(
+        stdout_of(&doubled),
+        "> Recording local changes\n\
+         > Removing the old copy of the vault's rules from outside its block\n\
+         > Updating the vault's rules\n\
+         kept local — the vault has no git remote; 0 expired\n"
+    );
+    assert_eq!(
+        fs::read_to_string(&rules).expect("AGENTS.md"),
+        format!("{BLOCK}\n# My rules\n\nMine.\n")
+    );
+
+    sandbox.write("vault/AGENTS.md", old_copy);
+
+    assert_succeeds(&sync(&sandbox, &vault));
+    assert_eq!(fs::read_to_string(&rules).expect("AGENTS.md"), BLOCK);
+}
+
+#[test]
+fn two_machines_that_linted_keep_the_later_date_without_a_conflict() {
+    let sandbox = Sandbox::new();
+    let (remote, a, b) = machines(&sandbox, "mem-0001-x");
+    sandbox.write("b/.tightship/lint.toml", "last = 2026-11-20\n");
+    commit(&sandbox, &b, "vault: b linted");
+    git(&sandbox, &b, &["push", "--quiet"]);
+    sandbox.write("a/.tightship/lint.toml", "last = 2026-11-02\n");
+    write_note(&sandbox, "a", "mem-0002-y", "Another fact.");
+
+    let synced = sync(&sandbox, &a);
+
+    assert_succeeds(&synced);
+    assert_eq!(
+        fs::read_to_string(a.join(".tightship/lint.toml")).expect("the lint date"),
+        "last = 2026-11-20\n"
+    );
+    assert_eq!(
+        git(&sandbox, &remote, &["show", "main:.tightship/lint.toml"]),
+        "last = 2026-11-20"
+    );
+    assert!(remote_files(&sandbox, &remote).contains("notes/all/mem-0002-y.md"));
 }

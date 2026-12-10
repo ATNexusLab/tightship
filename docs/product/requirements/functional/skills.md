@@ -51,6 +51,9 @@ The system shall make each of the 9 commands of the baseline invocable by the ad
 
 - **FR-SKL-02.1** — Given the plugin is installed, when the adopter invokes any of the 9 baseline
   commands, then the agent receives that command's instructions with the adopter's arguments.
+- **FR-SKL-02.2** — Given a command only the adopter starts, such as `sprint` or `bootstrap`, when a session
+  starts in a harness that can hide a skill from the agent, then the agent's skill listing leaves it out,
+  and the adopter still invokes it by name.
 
 <a id="fr-skl-03"></a>
 

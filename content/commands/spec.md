@@ -1,13 +1,14 @@
 +++
 name = "spec"
-description = "Map a feature into a closed, unambiguous spec — ready to become an epic"
+description = "Write the closed spec of a feature before any code, ready to become an epic"
 argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 +++
 
 Produce the design document **before** any implementation, for: {{capability:arguments}}
 
 This command writes the spec. It does **not** write code and does **not** open issues — `{{command:epic}}` publishes
-a closed spec. Use the `{{skill:spec-writing}}` skill for the templates and the closed-spec gate.
+a closed spec. Load `{{skill:spec-writing}}` with {{capability:skill-tool}} first: it holds the templates, where
+the spec and an ADR live, and the closed-spec gate.
 
 ## 1. Locate before asking
 
@@ -15,9 +16,8 @@ Find the facts yourself; spend my attention only on decisions.
 
 - The issue this work belongs to. No work starts without one: the chain is requirement ID (`FR-…`,
   `NFR-…`, `BR-…`) → epic and its spec → sub-issues, each a delivery read in one sitting → the epic's
-  branch, commits, and PR. A missing link is a gap to fix, never a shortcut. Check the open issues for
-  work that already owns this, duplicates it, or breaks with it; what already has an issue is folded into
-  that issue.
+  branch, commits, and PR. A missing link is a gap to fix, never a shortcut. Check the open issues as the
+  Before the plan section of `{{skill:delivery}}` says, loaded with {{capability:skill-tool}}.
 
 - For an epic, its branch: cut it from the updated integration branch before writing any file. The
   spec, its global-docs changes and `{{command:epic}}`'s update are commits there.
@@ -61,8 +61,8 @@ A fact I could not possibly know (a table name, an existing enum) is yours to lo
 
 ## 3. Write it
 
-Fill the profile's template from `templates.md`, in the repo's doc language, at
-`docs/work/specs/<epic>/<feature>.md`.
+Fill the profile's template from `templates.md`, in the repo's doc language, where the skill places a
+feature spec.
 Nothing invented: every value in the document traces to something I confirmed or something you found in
 the code.
 
@@ -90,7 +90,6 @@ me what changed there separately too. The feature's PR later makes the map match
 
 ## Also handles
 
-- **ADR** (an architectural decision) → `docs/decisions/NNNN-<slug>.md`, template in the skill. Must
-  conform to — or explicitly amend — the repo's `Architecture` section. One can come out of any spec;
-  when one does, ask me where it lands: with this spec, with another feature, or on its own. An ADR never
-  waits for a sprint.
+- **ADR** (an architectural decision) → the skill's ADR template. One can come out of any spec; when one
+  does, ask me where it lands: with this spec, with another feature, or on its own. An ADR never waits for
+  a sprint.

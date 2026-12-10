@@ -237,9 +237,12 @@ The system shall list paths under the working folder when the adopter or agent r
 - **FR-CTR-09.1** — Given a working folder with files, when the adopter or agent requests a map, then it
   lists relative paths without classifying them by file type or folder name. Inside a Git repository it
   lists tracked paths, and outside Git it uses a bounded directory walk.
-- **FR-CTR-09.2** — Given more paths than the map can list, when it is requested, then the output stays
-  within its limit and identifies itself as partial.
+- **FR-CTR-09.2** — Given more paths than the map can list, when it is requested, then it folds the
+  deepest folders into one line each with their file count until the list fits, and only when the top
+  folders alone do not fit does it stay within its limit and identify itself as partial.
 - **FR-CTR-09.3** — Given a session starts, clears, or compacts in a supported harness, then the system
   adds no map to the context automatically, regardless of the contract option.
 - **FR-CTR-09.4** — Given the contract option is off, when the adopter or agent requests a map, then
   they can still obtain it. An empty folder yields no output.
+- **FR-CTR-09.5** — Given an agent reads an unfamiliar codebase before a change, when it follows the
+  workflow's reading method, then the method starts from the map.
