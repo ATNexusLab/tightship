@@ -35,6 +35,8 @@ pub(crate) struct Arguments {
     status_line: bool,
     #[arg(long, action = ArgAction::Set)]
     auto_update: bool,
+    #[arg(long, action = ArgAction::Set)]
+    subscription_billing: bool,
     #[arg(long, default_value = "")]
     vault_folder: String,
     #[arg(long)]

@@ -9,6 +9,8 @@ param(
 
     [string]$AutoUpdate,
 
+    [string]$SubscriptionBilling,
+
     [string]$VaultFolder,
 
     [string]$InitVault,
@@ -68,6 +70,8 @@ Options:
   -Memory <bool>        Enable memory layer: true or false (default: true)
   -StatusLine <bool>    Enable status line: true or false (default: true)
   -AutoUpdate <bool>    Install each new release by itself: true or false (default: true)
+  -SubscriptionBilling <bool>
+                        You pay by subscription, not by API: true or false (default: true)
   -VaultFolder <path>   Path to memory vault (e.g. ~/ai-memory)
   -InitVault <bool>     Initialize missing vault folder with tightship vault init (default: false)
   -FromDir <path>       Install from a local directory instead of downloading this installer's release
@@ -387,6 +391,7 @@ $existingContract = $null
 $existingMemory = $null
 $existingStatusLine = $null
 $existingAutoUpdate = $null
+$existingSubscriptionBilling = $null
 $existingVaultFolder = $null
 
 foreach ($name in $selected) {
@@ -398,6 +403,7 @@ foreach ($name in $selected) {
     if ($existing.memory) { $existingMemory = $existing.memory }
     if ($existing.status_line) { $existingStatusLine = $existing.status_line }
     if ($existing.auto_update) { $existingAutoUpdate = $existing.auto_update }
+    if ($existing.subscription_billing) { $existingSubscriptionBilling = $existing.subscription_billing }
     if ($existing.vault_folder) { $existingVaultFolder = $existing.vault_folder }
 }
 
@@ -409,7 +415,7 @@ function Get-DefaultHint([string]$existing) {
     return "Default: $label."
 }
 
-if ($interactive -and (-not $Contract -or -not $Memory -or -not $StatusLine -or -not $AutoUpdate)) {
+if ($interactive -and (-not $Contract -or -not $Memory -or -not $StatusLine -or -not $AutoUpdate -or -not $SubscriptionBilling)) {
     Write-Section "Options"
 }
 
@@ -443,6 +449,14 @@ if ($AutoUpdate) {
     $finalAutoUpdate = if ($existingAutoUpdate) { $existingAutoUpdate } else { "true" }
 } else {
     $finalAutoUpdate = Read-Confirm "Keep tightship updated automatically?" "Installs each new release by itself and says so at the next session. $(Get-DefaultHint $existingAutoUpdate)" $existingAutoUpdate
+}
+
+if ($SubscriptionBilling) {
+    $finalSubscriptionBilling = ConvertTo-Bool "-SubscriptionBilling" $SubscriptionBilling
+} elseif (-not $interactive) {
+    $finalSubscriptionBilling = if ($existingSubscriptionBilling) { $existingSubscriptionBilling } else { "true" }
+} else {
+    $finalSubscriptionBilling = Read-Confirm "Do you pay for the model by subscription?" "No means billed by API: cost estimates add dollars to tokens. $(Get-DefaultHint $existingSubscriptionBilling)" $existingSubscriptionBilling
 }
 
 if ($VaultFolder) {
@@ -501,6 +515,7 @@ Write-Row "Memory" (Format-OnOff $finalMemory)
 Write-Row "Vault" $vaultSummary
 Write-Row "Status line" (Format-OnOff $finalStatusLine)
 Write-Row "Auto-update" (Format-OnOff $finalAutoUpdate)
+Write-Row "Subscription" (Format-OnOff $finalSubscriptionBilling)
 Write-Host "|"
 
 if ($interactive -and (Read-Confirm "Install with these choices?" "" "true" "Install" "Cancel") -ne "true") {

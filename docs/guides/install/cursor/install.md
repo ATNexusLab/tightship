@@ -57,6 +57,9 @@ yes or no question, an arrow switches the answer. Nothing is written until you c
 *  Keep tightship updated automatically?
 |  Yes
 |
+*  Do you pay for the model by subscription?
+|  Yes
+|
 |  Vault
 *  Where is your vault?
 |  ~/ai-memory
@@ -71,6 +74,7 @@ yes or no question, an arrow switches the answer. Nothing is written until you c
 |  Vault           ~/ai-memory, created now
 |  Status line     on
 |  Auto-update     on
+|  Subscription    on
 |
 ?  Install with these choices?
 |  (*) Install / ( ) Cancel
@@ -106,6 +110,7 @@ Create `~/.cursor/tightship/options.json`:
   "memory": true,
   "status_line": true,
   "auto_update": true,
+  "subscription_billing": true,
   "vault_folder": "~/ai-memory"
 }
 ```

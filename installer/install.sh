@@ -16,6 +16,8 @@ Options:
   --memory <bool>        Enable memory layer: true or false (default: true)
   --status-line <bool>   Enable status line: true or false (default: true)
   --auto-update <bool>   Install each new release by itself: true or false (default: true)
+  --subscription-billing <bool>
+                         You pay by subscription, not by API: true or false (default: true)
   --vault-folder <path>  Path to memory vault (e.g. ~/ai-memory)
   --init-vault <bool>    Initialize missing vault folder with tightship vault init (default: false)
   --from-dir <path>      Install from a local directory instead of downloading this installer's release
@@ -219,6 +221,7 @@ CONTRACT_ARG=""
 MEMORY_ARG=""
 STATUS_LINE_ARG=""
 AUTO_UPDATE_ARG=""
+SUBSCRIPTION_BILLING_ARG=""
 VAULT_FOLDER_ARG=""
 INIT_VAULT_ARG=""
 FROM_DIR=""
@@ -264,6 +267,14 @@ while [ $# -gt 0 ]; do
       ;;
     --auto-update=*)
       AUTO_UPDATE_ARG="${1#*=}"
+      shift
+      ;;
+    --subscription-billing)
+      SUBSCRIPTION_BILLING_ARG="$2"
+      shift 2
+      ;;
+    --subscription-billing=*)
+      SUBSCRIPTION_BILLING_ARG="${1#*=}"
       shift
       ;;
     --vault-folder)
@@ -613,6 +624,7 @@ existing_contract=""
 existing_memory=""
 existing_status_line=""
 existing_auto_update=""
+existing_subscription_billing=""
 existing_vault_folder=""
 
 for harness in $SELECTED; do
@@ -635,7 +647,7 @@ yes_no() {
   fi
 }
 
-if [ "$YES" -eq 0 ] && { [ -z "$CONTRACT_ARG" ] || [ -z "$MEMORY_ARG" ] || [ -z "$STATUS_LINE_ARG" ] || [ -z "$AUTO_UPDATE_ARG" ]; }; then
+if [ "$YES" -eq 0 ] && { [ -z "$CONTRACT_ARG" ] || [ -z "$MEMORY_ARG" ] || [ -z "$STATUS_LINE_ARG" ] || [ -z "$AUTO_UPDATE_ARG" ] || [ -z "$SUBSCRIPTION_BILLING_ARG" ]; }; then
   section "Options"
 fi
 
@@ -681,6 +693,17 @@ else
     "Installs each new release by itself and says so at the next session. $(kept_default "$existing_auto_update" "$(yes_no "$existing_auto_update")")" \
     "${existing_auto_update:-true}"
   AUTO_UPDATE="$ANSWER"
+fi
+
+if [ -n "$SUBSCRIPTION_BILLING_ARG" ]; then
+  SUBSCRIPTION_BILLING=$(to_bool --subscription-billing "$SUBSCRIPTION_BILLING_ARG")
+elif [ "$YES" -eq 1 ]; then
+  SUBSCRIPTION_BILLING="${existing_subscription_billing:-true}"
+else
+  ask_confirm "Do you pay for the model by subscription?" \
+    "No means billed by API: cost estimates add dollars to tokens. $(kept_default "$existing_subscription_billing" "$(yes_no "$existing_subscription_billing")")" \
+    "${existing_subscription_billing:-true}"
+  SUBSCRIPTION_BILLING="$ANSWER"
 fi
 
 if [ -n "$VAULT_FOLDER_ARG" ]; then
@@ -742,6 +765,7 @@ summary_row "Memory" "$(on_off "$MEMORY")"
 summary_row "Vault" "$vault_summary"
 summary_row "Status line" "$(on_off "$STATUS_LINE")"
 summary_row "Auto-update" "$(on_off "$AUTO_UPDATE")"
+summary_row "Subscription" "$(on_off "$SUBSCRIPTION_BILLING")"
 printf '%s\n' "|"
 
 if [ "$YES" -eq 0 ]; then

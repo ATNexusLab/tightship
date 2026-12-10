@@ -84,6 +84,10 @@ fn scenario_10_interactive_and_flag_driven_install_antigravity_cli() {
         assert!(options_text.contains("status_line = true"), "{installer:?}");
         assert!(options_text.contains("auto_update = true"), "{installer:?}");
         assert!(
+            options_text.contains("subscription_billing = true"),
+            "{installer:?}"
+        );
+        assert!(
             options_text.contains(r#"vault_folder = "~/ai-memory""#),
             "{installer:?}"
         );

@@ -4,7 +4,7 @@ claude_code_input() {
 
 read_options_claude_code() {
   _inputs=$(claude plugin configure tightship@tightship --json 2>/dev/null) || return 0
-  for _option in contract memory status_line auto_update vault_folder; do
+  for _option in contract memory status_line auto_update subscription_billing vault_folder; do
     _value=$(claude_code_input "$_inputs" "$_option")
     if [ -n "$_value" ]; then
       eval "existing_$_option=\$_value"
@@ -13,8 +13,8 @@ read_options_claude_code() {
 }
 
 configure_claude_code() {
-  _values=$(printf '"contract": "%s", "memory": "%s", "status_line": "%s", "auto_update": "%s"' \
-    "$CONTRACT" "$MEMORY" "$STATUS_LINE" "$AUTO_UPDATE")
+  _values=$(printf '"contract": "%s", "memory": "%s", "status_line": "%s", "auto_update": "%s", "subscription_billing": "%s"' \
+    "$CONTRACT" "$MEMORY" "$STATUS_LINE" "$AUTO_UPDATE" "$SUBSCRIPTION_BILLING")
   if [ -n "$VAULT_FOLDER" ]; then
     _values="$_values, \"vault_folder\": \"$(printf '%s' "$VAULT_FOLDER" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')\""
   fi
@@ -39,7 +39,7 @@ install_claude_code() {
     step "Applying the options to {{install:label}}" configure_claude_code
   else
     set -- --config "contract=$CONTRACT" --config "memory=$MEMORY" --config "status_line=$STATUS_LINE" \
-      --config "auto_update=$AUTO_UPDATE"
+      --config "auto_update=$AUTO_UPDATE" --config "subscription_billing=$SUBSCRIPTION_BILLING"
     if [ -n "$VAULT_FOLDER" ]; then
       set -- "$@" --config "vault_folder=$VAULT_FOLDER"
     fi

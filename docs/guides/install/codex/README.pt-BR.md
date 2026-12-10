@@ -45,8 +45,9 @@ valores salvos das opções que você deixar sem especificar.
 | `vault_folder` | Aponta para o seu vault Git. O instalador oferece `~/ai-memory` quando a memória está ativa. |
 | `status_line` | Configura juntos o rodapé nativo da CLI e o título do terminal. |
 | `auto_update` | Procura versões promovidas e prepara as atualizações verificadas. |
+| `subscription_billing` | Diz que você paga por assinatura, e a estimativa de custo de um subagente mostra tokens; desligada, para cobrança por API, soma dólares. |
 
-As quatro opções booleanas têm valor padrão `true`. A memória precisa do caminho do vault para
+As cinco opções booleanas têm valor padrão `true`. A memória precisa do caminho do vault para
 ler ou gravar notas. O instalador pode inicializar um vault ou usar o vault de outro harness.
 Com o contrato desativado, você ainda pode invocar comandos e skills do fluxo. Com ele ativado,
 `$tightship:contract` recarrega o texto habilitado sob demanda.

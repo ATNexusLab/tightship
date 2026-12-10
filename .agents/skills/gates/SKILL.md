@@ -12,6 +12,8 @@ description: Use before a commit or a pull request, or when CI fails — every g
 - PowerShell 7 (`pwsh`) on the `PATH`, for the installers' tests; the GitHub runners ship it. The tests drop
   every `PATH` folder that holds `agy`, `claude`, `codex`, or `cursor-agent`, so a `pwsh` next to one of
   them, as Homebrew puts `codex` and `pwsh` in `/opt/homebrew/bin`, needs a link in a folder of its own.
+- No `TIGHTSHIP_VAULT` in the environment: a tightship session exports it, and the Codex installer tests then
+  read the real vault. Run them with `env -u TIGHTSHIP_VAULT cargo test --workspace`.
 - No `.DS_Store` under `content/`: `cargo xtask build` reads the folder, not git, and rejects it.
 - `.identity-terms` at the root of the clone, ignored by git: one line per name, email address, user name,
   and handle of the maintainer.

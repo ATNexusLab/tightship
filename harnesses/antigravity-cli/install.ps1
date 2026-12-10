@@ -13,12 +13,13 @@ function Read-AntigravityCliOptions {
     if (-not (Test-Path $optionsFile)) {
         return $null
     }
-    $options = [ordered]@{ contract = $null; memory = $null; status_line = $null; auto_update = $null; vault_folder = $null }
+    $options = [ordered]@{ contract = $null; memory = $null; status_line = $null; auto_update = $null; subscription_billing = $null; vault_folder = $null }
     Get-Content $optionsFile | ForEach-Object {
         if ($_ -match '^\s*contract\s*=\s*(.+)$') { $options.contract = $Matches[1].Trim(" '`"").ToLowerInvariant() }
         if ($_ -match '^\s*memory\s*=\s*(.+)$') { $options.memory = $Matches[1].Trim(" '`"").ToLowerInvariant() }
         if ($_ -match '^\s*status_line\s*=\s*(.+)$') { $options.status_line = $Matches[1].Trim(" '`"").ToLowerInvariant() }
         if ($_ -match '^\s*auto_update\s*=\s*(.+)$') { $options.auto_update = $Matches[1].Trim(" '`"").ToLowerInvariant() }
+        if ($_ -match '^\s*subscription_billing\s*=\s*(.+)$') { $options.subscription_billing = $Matches[1].Trim(" '`"").ToLowerInvariant() }
         if ($_ -match '^\s*vault_folder\s*=\s*"((?:[^"\\]|\\.)*)"') { $options.vault_folder = $Matches[1] -replace '\\(.)', '$1' }
     }
     $options
@@ -78,6 +79,7 @@ contract = $finalContract
 memory = $finalMemory
 status_line = $finalStatusLine
 auto_update = $finalAutoUpdate
+subscription_billing = $finalSubscriptionBilling
 "@
     if ($finalVaultFolder) {
         $escapedVaultFolder = $finalVaultFolder.Replace('\', '\\').Replace('"', '\"')

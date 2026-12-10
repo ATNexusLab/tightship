@@ -11,6 +11,7 @@ valores que você definiu, e a desinstalação os apaga.
 | `memory` | ligada/desligada | Guarda notas curadas no seu vault e passa o estado da sessão para a próxima | Ligada |
 | `status_line` | ligada/desligada | Mostra a status line do tightship sob o prompt e devolve a sua quando desligada | Ligada |
 | `auto_update` | ligada/desligada | Liga a atualização automática do Claude Code para o catálogo do tightship, e cada release nova se instala sozinha. Veja [atualização](update.pt-BR.md) | Ligada |
+| `subscription_billing` | ligada/desligada | Você paga o modelo por assinatura: a estimativa de custo de um subagente mostra tokens. Desligada, para cobrança por API, ela soma o custo em dólares | Ligada |
 | `vault_folder` | pasta | O seu vault de memória, um repositório git, como caminho absoluto. A memória precisa dele | Sem vault: a memória não tem o que ler nem onde gravar |
 
 ## Defina ao instalar
@@ -22,7 +23,7 @@ claude plugin install tightship@tightship --config memory=true --config vault_fo
 ```
 
 Numa sessão, `/plugin install tightship@tightship` instala e depois abre um diálogo para cada opção ainda não
-definida. Uma instalação pelo shell sem `--config` informa `5 userConfig options not yet set` e deixa
+definida. Uma instalação pelo shell sem `--config` informa `6 userConfig options not yet set` e deixa
 ligada cada opção ligada/desligada.
 
 ## Mude depois

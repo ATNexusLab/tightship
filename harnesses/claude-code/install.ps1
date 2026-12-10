@@ -7,8 +7,8 @@ function Read-ClaudeCodeOptions {
     if (-not $parsed.inputs) {
         return $null
     }
-    $options = [ordered]@{ contract = $null; memory = $null; status_line = $null; auto_update = $null; vault_folder = $null }
-    foreach ($name in "contract", "memory", "status_line", "auto_update") {
+    $options = [ordered]@{ contract = $null; memory = $null; status_line = $null; auto_update = $null; subscription_billing = $null; vault_folder = $null }
+    foreach ($name in "contract", "memory", "status_line", "auto_update", "subscription_billing") {
         if ($null -ne $parsed.inputs.$name) { $options[$name] = ([string]$parsed.inputs.$name).ToLowerInvariant() }
     }
     if ($null -ne $parsed.inputs.vault_folder) { $options.vault_folder = [string]$parsed.inputs.vault_folder }
@@ -39,6 +39,7 @@ function Install-ClaudeCode {
             memory      = $finalMemory
             status_line = $finalStatusLine
             auto_update = $finalAutoUpdate
+            subscription_billing = $finalSubscriptionBilling
         }
         if ($finalVaultFolder) {
             $values["vault_folder"] = $finalVaultFolder
@@ -51,7 +52,8 @@ function Install-ClaudeCode {
             "--config", "contract=$finalContract",
             "--config", "memory=$finalMemory",
             "--config", "status_line=$finalStatusLine",
-            "--config", "auto_update=$finalAutoUpdate"
+            "--config", "auto_update=$finalAutoUpdate",
+            "--config", "subscription_billing=$finalSubscriptionBilling"
         )
         if ($finalVaultFolder) {
             $claudeArgs += @("--config", "vault_folder=$finalVaultFolder")
