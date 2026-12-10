@@ -61,7 +61,7 @@ CLI results use Codex CLI **0.174.0**. Desktop rows are for local Codex sessions
 1. The macOS CLI showed the project and activity spinner. Task-progress rendering still needs a
    session that exposes the plan tool. With two allowance windows at 80 columns, the footer fit on
    one line. At 60 columns, the model label wrapped and both allowances remained readable.
-   [Codex qualification evidence](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md)
+   [Codex qualification evidence](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/evidence.md)
 2. A Debian arm64 container verified Linux install and removal, both native settings, and a CLI
    session using a loopback recorder. The session delivered the contract, map, and pinned vault
    note index and resolved the handoff command skill with its argument. The other commands,

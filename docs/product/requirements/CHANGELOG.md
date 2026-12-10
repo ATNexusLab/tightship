@@ -6,6 +6,11 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+### Changed
+
+- BR-03: `CONTRIBUTING.md`, `SECURITY.md`, and `CODE_OF_CONDUCT.md` and their translations live in
+  `.github/`, which GitHub reads as it reads the root.
+
 ## [4.10.0] - 2026-12-09
 
 The vault had 305 notes, 22 with a link, two for the same fact, and a monthly lint nothing triggered.

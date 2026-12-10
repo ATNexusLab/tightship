@@ -15,8 +15,9 @@ Every change starts with an issue, including small fixes. Open a bug report or a
 confirm the scope before you write code. A pull request without an issue is closed with a request to open
 one.
 
-A change to what the product must do is a change to the [requirements](docs/product/requirements/README.md). It
-goes through a `requirement-change` issue, and the maintainer decides it before any code changes.
+A change to what the product must do is a change to the
+[requirements](../docs/product/requirements/README.md). It goes through a `requirement-change` issue, and
+the maintainer decides it before any code changes.
 
 ## Set up
 
@@ -83,4 +84,4 @@ The maintainer reviews every pull request and merges it into `develop`. Releases
 
 ## License
 
-By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contribution is licensed under the [MIT License](../LICENSE).

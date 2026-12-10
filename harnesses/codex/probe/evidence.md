@@ -43,7 +43,7 @@ The installed one-window footer and restoration are covered in [#184](#184-nativ
 | Repository owner/name, worktree name, and agent name | No dedicated native item in either list. The project item can show the directory name. |
 
 The mappings use the versioned native item definitions.
-[Baseline segments](../../docs/work/specs/status-line/show-the-status-line.md#render-stdout)
+[Baseline segments](../../../docs/work/specs/status-line/show-the-status-line.md#render-stdout)
 · [Native footer items][footer-items] · [Native title items][title-items]
 
 ## Local surfaces
@@ -164,9 +164,9 @@ reader setting that Codex had added to the same table.
 
 ## #185 acceptance record
 
-The [release checklist](../../docs/guides/release/checklist.md#codex) defines the repeatable checks.
-The [English](../../docs/guides/install/README.md#codex) and
-[Brazilian Portuguese](../../docs/guides/install/README.pt-BR.md#codex) matrices report the surfaces.
+The [release checklist](../../../docs/guides/release/checklist.md#codex) defines the repeatable checks.
+The [English](../../../docs/guides/install/README.md#codex) and
+[Brazilian Portuguese](../../../docs/guides/install/README.pt-BR.md#codex) matrices report the surfaces.
 The records above are historical macOS 0.174.0 evidence. The table below also cites shared automated
 tests when they exercise a criterion's underlying behavior. A canonical rendering or shared test
 can establish the behavior it covers. A criterion marked pending still needs the stated check.
@@ -239,7 +239,7 @@ The Linux verifier isolation check runs on the production host.
 
 ### Functional criteria
 
-The IDs come from the [functional requirements](../../docs/product/requirements/functional/README.md).
+The IDs come from the [functional requirements](../../../docs/product/requirements/functional/README.md).
 “Pending” records a test gap. “N/A” identifies an inapplicable precondition or a retired criterion.
 
 | Criteria | Evidence, limitation, or pending check |
@@ -298,5 +298,5 @@ The IDs come from the [functional requirements](../../docs/product/requirements/
 | FR-STL-02.1 | Retired in version 1.9.0. |
 | FR-STL-02.2, FR-STL-02.3, FR-STL-03.1, FR-STL-03.2 | #184 checked install-time settings, changes in both directions, and restoration. The Codex integration test covers absent keys, empty lists, repeated install, and manual edits. |
 | FR-VER-01.1 | #182 and the macOS candidate check returned independent live verdicts from the installed launcher. |
-| FR-VER-02.1, FR-VER-02.2 | #182 captured the native edit denial and shell boundary. The macOS candidate repeated the live probe with matching original status and hashes. The model-driven release and production checks are described in the [checklist](../../docs/guides/release/checklist.md#verifier-isolation). |
+| FR-VER-02.1, FR-VER-02.2 | #182 captured the native edit denial and shell boundary. The macOS candidate repeated the live probe with matching original status and hashes. The model-driven release and production checks are described in the [checklist](../../../docs/guides/release/checklist.md#verifier-isolation). |
 | NFR-FLEX-04.1 | Open until the applicable functional gaps above pass at the minimum version or have a documented limitation. |

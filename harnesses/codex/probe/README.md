@@ -13,7 +13,7 @@ commands in this shell. Run `codex login` in that home for the live checks.
 codex --version
 probe=$(mktemp -d)
 probe=$(cd "$probe" && pwd -P)
-source_dir=maintainer/codex-integration-probe
+source_dir=harnesses/codex/probe
 for binary in fixture recording-provider verifier-shell; do
   rustc --edition 2024 "$source_dir/$binary.rs" -o "$probe/$binary"
 done

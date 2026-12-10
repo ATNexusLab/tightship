@@ -18,7 +18,7 @@ espere o mantenedor confirmar o escopo antes de escrever código. Um pull reques
 pedido para abrir uma.
 
 Uma mudança no que o produto precisa fazer é uma mudança nos
-[requisitos](docs/product/requirements/README.md). Ela passa por uma issue `requirement-change`, e o
+[requisitos](../docs/product/requirements/README.md). Ela passa por uma issue `requirement-change`, e o
 mantenedor decide antes de qualquer código mudar.
 
 ## Prepare o ambiente
@@ -86,4 +86,4 @@ O mantenedor revisa cada pull request e faz o merge em `develop`. Os releases v�
 
 ## Licença
 
-Ao contribuir, você concorda que a sua contribuição é licenciada sob a [Licença MIT](LICENSE).
+Ao contribuir, você concorda que a sua contribuição é licenciada sob a [Licença MIT](../LICENSE).

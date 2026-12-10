@@ -17,14 +17,14 @@ Not built by `cargo xtask build` and not published to adopters.
 From the repository root:
 
 ```sh
-cp -R maintainer/cursor-hook-probe ~/.cursor/plugins/local/cursor-hook-probe
+cp -R harnesses/cursor/probe ~/.cursor/plugins/local/cursor-hook-probe
 chmod +x ~/.cursor/plugins/local/cursor-hook-probe/bin/cursor-probe-hook
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-Copy-Item -Recurse maintainer\cursor-hook-probe $env:USERPROFILE\.cursor\plugins\local\cursor-hook-probe
+Copy-Item -Recurse harnesses\cursor\probe $env:USERPROFILE\.cursor\plugins\local\cursor-hook-probe
 ```
 
 Reload the editor window. Under Customize → Plugins, **cursor-hook-probe** should appear as **Local**.
@@ -32,7 +32,7 @@ Reload the editor window. Under Customize → Plugins, **cursor-hook-probe** sho
 CLI-only load:
 
 ```sh
-agent --plugin-dir maintainer/cursor-hook-probe
+agent --plugin-dir harnesses/cursor/probe
 ```
 
 On Windows, run `agent` from PowerShell with `$env:SHELL = $null` if hooks fail under Git Bash (see the
@@ -52,7 +52,7 @@ Run once on your dev machine (Linux is enough; CI covers macOS/Windows for Rust,
 6. Optional: trigger a compaction and confirm `preCompact` logs and that `sessionStart` does not run again.
 7. Copy results into `.claude/skills/cursor-plugin/SKILL.md` (probe checklist).
 
-Optional: `agent --plugin-dir maintainer/cursor-hook-probe` in an interactive CLI session when `agent` is
+Optional: `agent --plugin-dir harnesses/cursor/probe` in an interactive CLI session when `agent` is
 installed.
 
 ## Windows notes

@@ -22,24 +22,14 @@ The folders group the docs by who reads them and how long each one lives
 uvx zensical==0.0.70 serve --open
 ```
 
-It opens at `http://localhost:8000`, with a light and a dark theme. In VS Code and in Zed, the
-`docs: serve` task runs the same command. Clicking any image or diagram opens it full screen to zoom and
-pan.
+It opens at `http://localhost:8000`, with a light and a dark theme. In VS Code, the `docs: serve` task runs
+the same command. Clicking any image or diagram opens it full screen to zoom and pan.
 
 Diagrams are `.drawio.svg` files in the `diagrams/` folder of the doc they illustrate. They open for
-editing in draw.io desktop, or in VS Code with the draw.io extension the workspace recommends. Zed
-previews them and cannot edit them.
+editing in draw.io desktop, or in VS Code with the draw.io extension the workspace recommends.
 
 ## Editor
 
-The repository carries its setup for VS Code in `.vscode/` and for Zed in `.zed/`: Rust formats on save,
-clippy's diagnostics show as you type, and the `docs: serve` task is there. VS Code offers its extensions
-when the folder opens. Zed installs extensions only from your own settings, so add these by ID:
-
-| Extension | What it serves |
-| --- | --- |
-| `markdownlint` | The Markdown lint, with the rules of `.markdownlint-cli2.jsonc` |
-| `toml` | `Cargo.toml`, `harness.toml`, and the other TOML files |
-| `powershell` | `install.ps1` and the PowerShell launchers |
-
-Rust support is built into Zed.
+The repository carries its setup for VS Code in `.vscode/`: Rust formats on save, clippy's diagnostics
+show as you type, the `docs: serve` task is there, and the generated folders stay out of the Explorer.
+VS Code offers its extensions when the folder opens.

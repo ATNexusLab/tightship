@@ -48,9 +48,9 @@ directory holds only personal settings and what a plugin cannot carry.
 ## BR-03 — English content, with Portuguese translations
 
 Everything a harness plugin installs and every document and identifier in this repository is written in
-English, and the English version prevails. The root `README.md`, `CONTRIBUTING.md`, `SECURITY.md`,
-`CODE_OF_CONDUCT.md`, and the install guides also have a Brazilian Portuguese translation, named
-`<file>.pt-BR.md` next to the English and updated in the same change.
+English, and the English version prevails. The root `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, and
+`CODE_OF_CONDUCT.md` in `.github/`, and the install guides also have a Brazilian Portuguese translation,
+named `<file>.pt-BR.md` next to the English and updated in the same change.
 
 | Attribute | Value |
 | --- | --- |
