@@ -8,40 +8,29 @@ invocation = "user"
 Run requirements engineering on `docs/product/requirements/` for: {{capability:arguments}}
 
 The method — phases, SRS template, requirement IDs and attributes, the quality checklist, versioning, and
-change control — is the `{{skill:requirements-engineering}}` skill. Follow it; this command only picks the path.
+change control — is the `{{skill:requirements-engineering}}` skill. Load it with {{capability:skill-tool}} and
+follow it; this command only picks the path, with me as the stakeholder.
 
 ## Kickoff — `docs/product/requirements/` does not exist
 
-1. **Elicitation.** Read the repo and any existing docs first, then interview me for what they cannot
-   answer — problem, stakeholders, scope, needs, constraints. Never invent an answer; an undecided item
-   goes to Open questions.
-2. **Analysis.** Classify and prioritise what came out, and show me the conflicts, duplicates, and
-   dependencies you found. We settle them before anything is written.
-3. **Specification.** Write the SRS from the skill's template at version `1.0.0`, every requirement with
-   Status `proposed`.
-4. **Validation.** Run the quality checklist on every requirement and on the set, fix what fails, then
-   walk me through it. What I confirm becomes `approved`.
+Run the skill's process, one phase at a time. Read the repo and any existing docs before asking me about
+the problem, stakeholders, scope, needs, and constraints, and never invent an answer: an undecided item
+goes to Open questions. Show me the conflicts, duplicates, and
+dependencies Analysis finds, and settle them before anything is written. The SRS starts at version
+`1.0.0`, every requirement `proposed`. Validation fixes what fails, then walks me through it; what I
+confirm becomes `approved`.
 
 ## Change — the SRS exists
 
-1. **Request.** The change comes from `{{capability:arguments}}` or a `requirement-change` issue. Without an issue,
-   open one first — every change is traceable.
-2. **Impact analysis.** Name the requirements it adds, changes, or retires, and — through
-   `docs/work/roadmap/` — the epics, specs, and shipped code that depend on them. Show me before editing.
-3. **Apply.** With my approval: edit the requirements (a changed one keeps its ID; a new one takes the
-   next free ID in its group; a removed one is `retired`, never deleted), bump the version, write the
-   `CHANGELOG.md` entry in Keep a Changelog, and update the roadmap's coverage table.
-4. **Validation.** The quality checklist on every requirement touched, and the set checks.
-
-## Relationship to the other docs
-
-- A `{{command:spec}}` details one or more requirements and cites their IDs. When it settles an Open question,
-  the question is deleted; question numbers are never reused.
-- A feature specced elsewhere is referenced here, never restated. One source per fact.
+Run the skill's Change control. The request comes from {{capability:arguments}} or a `requirement-change`
+issue; without an issue, open one first. Show me the impact analysis before editing, and apply it only
+with my approval: a changed requirement keeps its ID, and a new one takes the next free ID in its group.
+Then run the skill's Validation.
 
 ## Rules
 
-- This is product documentation — it lives in the repo, not in memory.
+- When a `{{command:spec}}` settles an Open question, the question is deleted, and its number is never
+  reused.
 - Do not write code from this command.
 
 ## Output

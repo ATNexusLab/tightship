@@ -14,6 +14,10 @@ Every project is documented as if a team depended on it, even with one person on
 a reason to skip what needs documenting. The repo keeps the global docs below, and every feature keeps its
 spec; a feature's PR updates the global docs it changes, so any part reads alone or against the whole.
 
+**Scope.** This skill decides the folders, each doc type's standard, the diagrams, and the site. Whether a
+doc should exist and where a fact lives is `{{skill:technical-writing}}`; the style of the prose is
+`{{skill:prose-editing}}`.
+
 ## Standards
 
 Each doc type follows one standard, chosen in this order: a global standard the industry already uses,
@@ -23,7 +27,7 @@ exists. A doc type missing from the table is chosen by the same order.
 | Doc type | Standard | Rung |
 | --- | --- | --- |
 | SRS | ISO/IEC/IEEE 29148 and the ISO/IEC 25010 quality model, with [SemVer](https://semver.org/) on the document | ISO |
-| SRS changelog | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | ecosystem |
+| SRS changelog | Keep a Changelog, as `{{skill:requirements-engineering}}` sets it | ecosystem |
 | Architecture | [arc42](https://arc42.org/overview) sections, drawn in the [C4 model](https://c4model.com/) | global |
 | Data model | Chen notation for the conceptual model, crow's foot for the physical | global |
 | Use cases, sequences, states | [UML](https://www.omg.org/spec/UML/) | global |
@@ -34,7 +38,7 @@ exists. A doc type missing from the table is chosen by the same order.
 | Roadmap | ours: milestones, then epics | own |
 | Feature spec | ours, `{{skill:spec-writing}}`; its scenarios in [Gherkin](https://cucumber.io/docs/gherkin/reference/) | own |
 | ADR | [Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), plus `Alternatives considered` | global |
-| User-facing pages, in `guides/` | [Diátaxis](https://diataxis.fr/): each page is a tutorial, a how-to guide, a reference, or an explanation | global |
+| User-facing pages, in `guides/` | [Diátaxis](https://diataxis.fr/): each page is a tutorial, a how-to guide, a reference, or an explanation; a page that mixes two is split, and the folder's index names each page's type | global |
 | Client docs | [Diátaxis](https://diataxis.fr/), in [`client-docs.md`](client-docs.md) | global |
 | README, runbook | ours, `{{skill:technical-writing}}` | own |
 

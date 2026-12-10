@@ -24,6 +24,9 @@ updates itself from GitHub Releases
 The map: [docs/system/architecture/](docs/system/architecture/README.md).
 
 - `content/` holds the one authored copy of every piece and names no harness, its paths, or its tools.
+- A command orchestrates skills, agents, and other commands; a skill holds the method. A fact lives in one
+  piece, and another piece that needs it says to load that piece with `{{capability:skill-tool}}`: Codex
+  does not follow a bare mention.
 - `harnesses/<harness>/` is the only place a harness is named: `harness.toml` its data, `plugin/` the files
   copied as they are, `launcher-env.*` its launchers' variables, `install.*` its install steps. The code
   keeps only what data cannot say, in `xtask/src/build/harnesses/<harness>.rs`.

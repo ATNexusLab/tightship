@@ -8,9 +8,10 @@ description = "Use when writing a README, a docs page, or a runbook: whether it 
 A doc is a claim about the code, and it decays the moment the code moves. Write the fewest docs that
 answer real questions, put each fact in exactly one place, and prefer the form that cannot go stale.
 
-**Scope.** This skill names criteria, never tools. A repo on this workflow takes its docs structure,
-diagrams, and site from `{{skill:project-docs}}`; any other repo takes them from its own `AGENTS.md`.
-Project docs live in the **repo** — never only in memory.
+**Scope.** This skill decides whether a doc should exist and where each fact lives, and names criteria,
+never tools. The folders, each doc type's standard, the diagrams, and the site are `{{skill:project-docs}}`
+in a repo on this workflow, and the repo's own `AGENTS.md` in any other; the style of the prose is
+`{{skill:prose-editing}}`. Project docs live in the **repo** — never only in memory.
 
 ## Before writing: should this doc exist?
 
@@ -34,14 +35,12 @@ One destination per fact. Most duplication starts as honest uncertainty about wh
 
 | The fact | Where it lives |
 | --- | --- |
-| How to run, use, or operate this | `README` / `docs/guides/` — here |
-| What the product must be able to do | `docs/product/requirements/`, the versioned SRS — its `CHANGELOG.md`, in Keep a Changelog, is the one change log a file keeps |
-| What the system is made of, and its data | `docs/system/architecture/`, `docs/system/data-model/` |
-| What is planned, per milestone and sprint | `docs/work/roadmap/` — status lives on GitHub |
+| How to run, use, or operate this | the README or a user guide — here |
+| What the product must do, what the system is made of, its data, and what is planned | the global docs, in the folder `{{skill:project-docs}}` gives each one |
 | How one feature behaves, in detail | that feature's spec |
 | Why it was decided this way | the ADR |
 | How the agent works in this repo | the repo's own `AGENTS.md` |
-| What changed, when, and by whom | git, issues, and pull requests — never a file |
+| What changed, when, and by whom | git, issues, and pull requests — never a file, save the SRS changelog |
 
 The global docs follow `{{skill:project-docs}}` and the SRS `{{skill:requirements-engineering}}`;
 continue in `{{skill:spec-writing}}` for a spec or an ADR, and in `{{command:bootstrap}}` for the repo's
@@ -86,10 +85,8 @@ standard is in `{{skill:project-docs}}`.
 
 - **README** — *"how do I run and use this?"* What it is · quick start, copy-pasteable, from clone to
   running · the commands that matter · where to go next. The one doc that must always be current.
-- **`docs/`** — the depth that would bury the README. One page per subject, linked from it. A page
-  written for the product's users is one [Diátaxis](https://diataxis.fr/) type: a tutorial, a how-to
-  guide, a reference, or an explanation. A page that mixes two is split, and the folder's index names each
-  page's type.
+- **`docs/`** — the depth that would bury the README. One page per subject, linked from it, in the
+  standard `{{skill:project-docs}}` sets for its type.
 - **Runbook** — *"it is broken at 3am, what do I do?"* Deploy, roll back, diagnose, escalate. Only
   where something is actually operated.
 

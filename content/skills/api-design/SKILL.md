@@ -58,7 +58,8 @@ conflicts with a rule here, name the conflict instead of silently bending either
 ## Collections
 
 - **Always bounded.** Every collection paginates, with a documented default and maximum page size.
-  cursor-based for large or changing sets; offset only for small, stable ones.
+  Keyset (cursor) pagination for large or changing sets, since offset re-scans everything it skips and
+  silently shifts rows when the data changes underneath; offset only for small, stable ones.
 - **Filtering and sorting are a closed set.** Allow-list the filterable fields, comparison operators,
   and sort keys. Never pass caller-supplied expressions into a query engine.
 - **Consistent envelope.** One shape for every collection: items plus paging metadata. Don't return a

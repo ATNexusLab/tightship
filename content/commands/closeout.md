@@ -97,8 +97,8 @@ on one, waits for my word, and every one opened is reported.
 
 Review open `security-debt` issues touching this area (via `gh`). Security may be deferred, never dropped:
 a deferred item becomes, at my word, an issue labeled `security-debt` with the surface, the risk, and the
-fix. A deliberate trade-off written down with its mitigations is not debt: an architectural one is an ADR,
-any other goes to the doc it concerns or the repository's `AGENTS.md`.
+fix. Whether a deliberate trade-off is debt follows the After the report section of this workflow's
+`{{command:audit}}`: read it.
 
 ## 5. Memory
 
@@ -106,12 +106,9 @@ Only with a vault: when `tightship vault path` fails, this item is left out. Fac
 vault as they appear, not swept up here. What this step checks is that nothing durable from this session
 went unwritten:
 
-- Walk the session for the four things that qualify — a rule the user stated · a decision plus its why
-  that outlives the task · a trap that cost real time and will recur · a project fact that lives in no
-  repo. Anything found gets written now with `tightship vault new`, per the gate in the vault's `AGENTS.md`.
-- Anything durable that landed in the harness's own per-project memory is a write that went to the wrong
-  place: move it into the vault and delete it there.
-- Derivable from the repo, its history, or its docs → it does not go in.
+- Read the vault's `AGENTS.md`, walk the session through its Write gate, and write what qualifies now with
+  `tightship vault new`.
+- Sweep the harness's own per-project memory as that file's Lint section says.
 - Run `tightship vault lint --scope <scope>`, with the project's scope the session start names, and fix what
   it reports; a delete waits for the user's ok.
 
