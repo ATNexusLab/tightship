@@ -193,13 +193,13 @@ disposable Codex home, a Git checkout, an isolated vault, and a signed-in test s
 calls for a live model. Build and package the same commit and binaries that will ship. Follow the
 [artifact build](../../system/architecture/building-blocks/release-pipeline.md) and install with the
 candidate's release installers.
-Use the [Codex probe](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/README.md)
+Use the [Codex probe](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/README.md)
 for the loopback compaction and terminal fixtures.
 
 Record the Tightship version and commit, OS and architecture, Codex CLI version or desktop build,
 and sanitized evidence for each row. Update both versions of the
 [support matrix](../install/README.md#codex).
-Record each functional result in the [criterion record](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md#185-acceptance-record).
+Record each functional result in the [criterion record](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/evidence.md#185-acceptance-record).
 Use the [Codex spec](../../work/specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
 for expected behavior. A pending check stays open until it has evidence or an applicable documented
 limitation.

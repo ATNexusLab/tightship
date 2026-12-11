@@ -37,8 +37,7 @@ hands the binary that command, with `${CURSOR_PLUGIN_ROOT}` left for the CLI to 
 `TIGHTSHIP_PROJECT_POINTER` to `/workspace_roots/0`, where the hook's input names the project.
 
 The plugin depends on no other plugin (#140). Its session-start hook runs `tightship hook clean`, which
-removes the companion plugins the installer of M2 copied into `~/.cursor/plugins/local/<name>/`, and
-`tightship hook map` unless the contract option is off.
+removes the companion plugins the installer of M2 copied into `~/.cursor/plugins/local/<name>/`.
 
 **It never** gets edited. Every change goes to the canonical content or `harnesses/cursor/harness.toml`, then
 through the build.

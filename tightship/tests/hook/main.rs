@@ -11,6 +11,7 @@ use std::process::{Command, Output};
 use common::{Sandbox, assert_succeeds, note, project, run, stderr_of, stdout_of, with_stdin};
 
 mod checkpoint;
+mod clean;
 mod contract_part;
 mod map;
 mod session;

@@ -6,6 +6,53 @@ The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles O
 It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
 the native CLI footer and terminal title under the existing status-line option.
 
+### Changed
+
+- BR-03: `CONTRIBUTING.md`, `SECURITY.md`, and `CODE_OF_CONDUCT.md` and their translations live in
+  `.github/`, which GitHub reads as it reads the root.
+
+## [4.10.0] - 2026-12-09
+
+The vault had 305 notes, 22 with a link, two for the same fact, and a monthly lint nothing triggered.
+Change request [#193](https://github.com/ATNexusLab/tightship/issues/193), epic
+[#191](https://github.com/ATNexusLab/tightship/issues/191).
+
+### Changed
+
+- FR-MEM-01: the session start asks for a lint 30 days after the last one of the whole vault.
+- FR-MEM-04: a note whose title is alike to one in reach is not written unless the fact is distinct.
+- FR-MEM-05: the lint reports large, unrevised, misplaced, and alike notes, and lints one scope on request.
+- FR-MEM-13: the sync removes the copy of the rules a vault created before the block held outside it.
+
+## [4.9.0] - 2026-12-09
+
+Every session paid for the listing of commands only the adopter starts, and the on-demand map cut a long
+list alphabetically and no step asked for it. Epic [#191](https://github.com/ATNexusLab/tightship/issues/191).
+
+### Changed
+
+- FR-SKL-02: a command only the adopter starts leaves the agent's skill listing where the harness allows.
+- FR-CTR-09: a long map folds into folders with their file counts, and the reading method starts from it.
+
+## [4.8.0] - 2026-12-09
+
+A subagent's cost estimate means tokens to an adopter on a subscription and dollars to one billed by API.
+Change request [#189](https://github.com/ATNexusLab/tightship/issues/189) has the installer ask which.
+
+### Changed
+
+- FR-INS-03: the installer also asks whether the adopter pays for the model by subscription, on by default.
+
+## [4.7.0] - 2026-12-06
+
+The map is useful when the agent needs to find existing files. A path listing works across languages
+and does not take up context at session start.
+
+### Changed
+
+- FR-CTR-09: the map lists paths on demand, independently of the contract option. Startup, context clear,
+  and compaction no longer inject a map.
+
 ## [4.6.0] - 2026-11-17
 
 Each harness runs on more than one surface, and the plugin was checked on some of them only. Change request

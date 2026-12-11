@@ -6,6 +6,13 @@ use std::process::Output;
 
 use common::{Sandbox, assert_succeeds, commit, git, run, stderr_of, stdout_of};
 
+// Git quotes tabs in its line-based output. Windows does not allow tabs in filenames.
+const SOURCE_NAME: &str = if cfg!(windows) {
+    "new notes.rs"
+} else {
+    "new\tnotes.rs"
+};
+
 fn repository(sandbox: &Sandbox) -> PathBuf {
     let root = sandbox.path("project");
     sandbox.write(
@@ -38,11 +45,13 @@ fn assert_findings(output: &Output, expected: &[&str]) {
 fn passes_docs_that_match_the_code() {
     let sandbox = Sandbox::new();
     repository(&sandbox);
+    sandbox.write(&format!("project/tool/src/vault/{SOURCE_NAME}"), "");
+    sandbox.write("project/.gitignore", "*.cache\n");
     sandbox.write(
         "project/docs/system/vault.md",
-        "---\ncovers: [tool/src/vault/**, tool/src/main.rs]\n---\n\n# Vault\n\n`tool search` and `tool marketplace-auto-update` run `search_notes()` from \
-         `tool/src/vault/search.rs`, which reads `options.toml`. See [the index](README.md#docs) and \
-         [the site](https://example.test).\n\n```sh\ntool gone TODO\n```\n",
+        &format!("---\ncovers: [\"tool/src/vault/{SOURCE_NAME}\", tool/src/vault/**, tool/src/main.rs]\n---\n\n# Vault\n\n`tool search` and `tool marketplace-auto-update` run `search_notes()` from \
+         `tool/src/vault/search.rs`, which reads `options.toml`. It writes `generated.cache`. See [the index](README.md#docs) and \
+         [the site](https://example.test).\n\n```sh\ntool gone TODO\n```\n"),
     );
     sandbox.write("project/docs/system/README.md", "# Docs\n\nThe index.\n");
     let output = docs(&sandbox, &["docs", "check"]);
@@ -54,9 +63,11 @@ fn passes_docs_that_match_the_code() {
 fn reports_links_to_missing_files_and_anchors() {
     let sandbox = Sandbox::new();
     repository(&sandbox);
+    sandbox.write("project/README.md", "# Project\n");
     sandbox.write(
         "project/docs/guide.md",
-        "# Guide\n\n[a](gone.md) and [b](other.md#nowhere) and [c](#guide).\n",
+        "# Guide\n\n[a](gone.md) and [b](other.md#nowhere) and [c](#guide).\n\n\
+         [d](../README.md#project) and [e](../README.md#nowhere).\n",
     );
     sandbox.write("project/docs/other.md", "# Other\n");
     assert_findings(
@@ -64,6 +75,7 @@ fn reports_links_to_missing_files_and_anchors() {
         &[
             "docs/guide.md:3 — link to gone.md: no such file",
             "docs/guide.md:3 — link to other.md#nowhere: no anchor #nowhere",
+            "docs/guide.md:5 — link to ../README.md#nowhere: no anchor #nowhere",
         ],
     );
 }
@@ -134,19 +146,18 @@ fn names_the_docs_a_diff_affects() {
         "project/tool/src/vault/search.rs",
         "pub fn find_notes() {}\n",
     );
-    sandbox.write("project/tool/src/vault/new.rs", "pub fn write() {}\n");
+    sandbox.write(
+        &format!("project/tool/src/vault/{SOURCE_NAME}"),
+        "pub fn write() {}\n",
+    );
+    let expected =
+        format!("docs/system/vault.md ← tool/src/vault/{SOURCE_NAME}, tool/src/vault/search.rs\n");
     let output = docs(&sandbox, &["docs", "affected"]);
     assert_succeeds(&output);
-    assert_eq!(
-        stdout_of(&output),
-        "docs/system/vault.md ← tool/src/vault/new.rs, tool/src/vault/search.rs\n"
-    );
+    assert_eq!(stdout_of(&output), expected);
 
     commit(&sandbox, &root, "change");
     let output = docs(&sandbox, &["docs", "affected", "--base", "HEAD~1"]);
     assert_succeeds(&output);
-    assert_eq!(
-        stdout_of(&output),
-        "docs/system/vault.md ← tool/src/vault/new.rs, tool/src/vault/search.rs\n"
-    );
+    assert_eq!(stdout_of(&output), expected);
 }

@@ -1,7 +1,8 @@
 +++
 name = "bootstrap"
-description = "Set up this repo for the workflow — its AGENTS.md, GitHub Project, editor setup (.vscode/, .zed/), and its docs — project docs, client docs, or both"
+description = "Set up a repository for the workflow: its AGENTS.md, GitHub Project, editor settings, and docs"
 argument-hint = "[optional notes about the project]"
+invocation = "user"
 +++
 
 Set up the repository for the workflow, layered on top of the global contract, for: {{capability:arguments}}
@@ -51,42 +52,46 @@ Two things usually asked that the environment answers: **branches** (`git branch
 via `gh api`) and the **project's languages** — docs, code, commits (the README, the code, the commit
 subjects).
 
-For the architecture itself, read it with `{{skill:architecture-reading}}` — its passes, in its order. If the
-codebase is large or unfamiliar, dispatch {{capability:explore-agent}} with that same lens.
+For the architecture itself, read it with `{{skill:architecture-reading}}` — its passes, in its order. On
+a codebase large enough that a parallel reading repays its cost, propose {{capability:explore-agent}}
+with that same lens, with its model, effort, and estimated tokens, input and output, and wait for my
+word.
 
 ## 2. Agree before writing
 
-**Evolution and detection** — run a `{{skill:grilling}}` session: the code answers the facts, so decide what it
-settles and state the assumptions this `AGENTS.md` rests on — the ones that change the file if they are
-wrong. Only what I contest becomes a question. Typically shape-changing here: the intended architecture
-when the code does not reveal it, a protected branch that is convention rather than configuration, and
-the languages when the repo is mixed.
+Run a `{{skill:grilling}}` session, one decision at a time, over what this `AGENTS.md` rests on.
 
-**Decision** — no assumptions list. List the decisions the file needs (stack, repo shape, architecture,
-branches, language), then take them **one at a time**: the options that fit the requirements, each
-with its trade-off, and I choose. A decision I have not made stays open and goes to `Open` in the
-output — it is never filled in to complete the file.
+**Evolution and detection** — the code answers the facts, and each one comes to me to confirm: the stack,
+the architecture as the code shows it, the branches, and the languages. Typically harder to settle here:
+the intended architecture when the code does not reveal it, a protected branch that is convention rather
+than configuration, and the languages when the repo is mixed.
+
+**Decision** — List the decisions the file needs (stack, repo shape, architecture, branches, language),
+then take them one at a time: the options that fit the requirements, each with its trade-off, and I
+choose. A decision I have not made stays open and goes to `Open` in the output — it is never filled in
+to complete the file.
 
 **In every mode**, the same step also settles the setup in §4–§6: the branch model (an integration
 branch plus `main`, or `main` alone), the sprint length, the label set, the editors and their setup
 contents, the docs the project gets, and the design tool the team documents screens with, when the
 project has an interface.
-These are decisions or assumptions like any other — nothing in §4–§6 runs before they close.
+These are decisions like any other — nothing in §4–§6 runs before they close.
 
-The editors are one assumption, said word for word: "Editors: \<editors\> — writes \<folders\>."
-`\<editors\>` is `VS Code`, `Zed`, or `VS Code and Zed`, and `\<folders\>` the matching `.vscode/`,
-`.zed/`, or `.vscode/ and .zed/`. The set starts from the folders the repo has: `.vscode/` puts VS Code in
-it, `.zed/` puts Zed in it, and with neither it is both. My correction replaces the set, and its only
-domain is those two editors. In evolution, the folder of an editor I removed from the set goes on the
-change list for deletion, and stays until I approve the list.
+The editors are one decision, asked word for word: "Editors: \<editors\> — writes \<folders\>. Confirm,
+or say what changes." `\<editors\>` is `VS Code`, `Zed`, or `VS Code and Zed`, and `\<folders\>` the
+matching `.vscode/`, `.zed/`, or `.vscode/ and .zed/`. The set starts from the folders the repo has:
+`.vscode/` puts VS Code in it, `.zed/` puts Zed in it, and with neither it is both. My correction
+replaces the set, and its only domain is those two editors. In evolution, the folder of an editor I
+removed from the set goes on the change list for deletion, and stays until I approve the list.
 
-The docs are one assumption, said word for word: "Docs: \<sets\> — writes \<folders\>." `\<sets\>` is
-`project`, `client`, or `project and client`, and `\<folders\>` the matching `docs/`, `client-docs/`, or
-`docs/ and client-docs/`. The set starts from what the repo has: `docs/system/` or `docs/product/design/`
-puts project in it, `client-docs/` puts client in it, and with neither it is project. With client in the
-set, a second assumption follows it, word for word: "Client docs in \<language\>.", starting from the
-language of the repo's docs. In evolution, the folders of a set I removed go on the change list for
-deletion, and stay until I approve the list.
+The docs are one decision, asked word for word: "Docs: \<sets\> — writes \<folders\>. Confirm, or say
+what changes." `\<sets\>` is `project`, `client`, or `project and client`, and `\<folders\>` the matching
+`docs/`, `client-docs/`, or `docs/ and client-docs/`. The set starts from what the repo has:
+`docs/system/` or `docs/product/design/` puts project in it, `client-docs/` puts client in it, and with
+neither it is project. With client in the set, a second decision follows it, word for word: "Client docs
+in \<language\>. Confirm, or say what changes.", starting from the language of the repo's docs. In
+evolution, the folders of a set I removed go on the change list for deletion, and stay until I approve
+the list.
 
 **Nothing is written until this step closes**, in every mode.
 
@@ -135,13 +140,12 @@ Look before creating: `gh project list --owner <owner>` and the repo's linked pr
 that already serves this repo; never create a second one.
 
 - **Project** — titled after the repo, linked to it (`gh project create`, `gh project link`).
-- **Status** — exactly Backlog (GRAY) · Todo (GREEN) · In Progress (YELLOW) · In Review (BLUE) ·
-  Staging (ORANGE) · Done (PURPLE). Staging holds what is merged into the integration branch and waits
-  for the release. Read the current options first, with GraphQL (`options { id name color description }`).
-  All six there → leave the field alone. Otherwise set them with the `updateProjectV2Field` mutation,
-  passing every option that already exists with its `id`: `singleSelectOptions` replaces the whole list,
-  and an option sent without its `id` is created anew, so every item that held the old one loses its
-  Status.
+- **Status** — exactly Backlog (GRAY) · Todo (GREEN) · In Progress (YELLOW) · In Review (BLUE) · Staging
+  (ORANGE) · Done (PURPLE), whose flow `{{command:sprint}}` sets. Read the current options first, with
+  GraphQL (`options { id name color description }`). All six there → leave the field alone. Otherwise set
+  them with the `updateProjectV2Field` mutation, passing every option that already exists with its `id`:
+  `singleSelectOptions` replaces the whole list, and an option sent without its `id` is created anew, so
+  every item that held the old one loses its Status.
 - **Sprint** — an Iteration field, created with the `createProjectV2Field` GraphQL mutation,
   `dataType: ITERATION`, and the sprint length agreed in step 2.
 - **Estimate** — a Number field, created with `gh project field-create --data-type NUMBER`; it holds an
@@ -195,22 +199,11 @@ folder.
 
 ## 6. Docs
 
-The structure and templates are `{{skill:project-docs}}`, for the sets §2 settled. The project docs are
-written from the requirements, the ADRs, and — in detection — the code:
-
-- `docs/README.md` — the map of the documentation and how to open the local site.
-- `docs/product/`, `docs/system/`, `docs/work/`, and `docs/guides/`, each with the `README.md` that
-  indexes it.
-- `docs/system/architecture/` — arc42 with C4 diagrams, covering the whole system from infrastructure
-  to interface; its content inferred from the Architecture section and the ADRs, each element marked
-  with the milestone that builds it.
-- `docs/product/requirements/diagrams/` — the use cases, one diagram per area of the SRS.
-- `docs/system/data-model/` — conceptual and physical. Its method is `{{skill:database-design}}`.
-- `docs/product/design/` — the brand, the tokens, and every screen by feature, in the tool §2 settled.
-  A project with no interface says so in `docs/README.md` instead.
-- Diagrams as `.drawio.svg` in the `diagrams/` folder of the doc each one illustrates.
-- The local docs site: `zensical.toml` with both themes in the product's identity, `docs-theme.css`,
-  the image viewer, and the PDF export in `docs/assets/`, `site/` in `.gitignore`, and no deploy workflow.
+Load `{{skill:project-docs}}` with {{capability:skill-tool}}, and write the sets §2 settled by its
+Structure, its sections per folder, its Diagrams, and its Local docs site. The project docs are written
+from the requirements, the ADRs, and — in detection — the code: the architecture from the Architecture
+section and the ADRs, the data model with `{{skill:database-design}}`, and `docs/product/design/` in the
+tool §2 settled.
 
 An existing single-file doc (`docs/requirements.md`, `docs/architecture.md`, …) is split into its folder,
 its content kept, and every link to it updated.

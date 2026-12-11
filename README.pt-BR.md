@@ -137,7 +137,7 @@ claude --plugin-dir dist/claude-code
 agent --plugin-dir dist/cursor
 ```
 
-O build precisa de um arquivo `.identity-terms` na raiz. O [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md)
+O build precisa de um arquivo `.identity-terms` na raiz. O [CONTRIBUTING.pt-BR.md](.github/CONTRIBUTING.pt-BR.md)
 explica esse arquivo e lista todos os gates.
 
 ## Docs
@@ -157,9 +157,9 @@ O guia de instalação tem versão em português. O resto da documentação est�
 
 ## Contribuir
 
-Issues e pull requests são bem-vindos. Leia o [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md) antes.
-Reporte vulnerabilidades como o [SECURITY.pt-BR.md](SECURITY.pt-BR.md) indica, nunca numa issue pública.
-Todos seguem o [Código de Conduta](CODE_OF_CONDUCT.pt-BR.md).
+Issues e pull requests são bem-vindos. Leia o [CONTRIBUTING.pt-BR.md](.github/CONTRIBUTING.pt-BR.md) antes.
+Reporte vulnerabilidades como o [SECURITY.pt-BR.md](.github/SECURITY.pt-BR.md) indica, nunca numa issue pública.
+Todos seguem o [Código de Conduta](.github/CODE_OF_CONDUCT.pt-BR.md).
 
 ## Licença
 

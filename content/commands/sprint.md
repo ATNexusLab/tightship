@@ -2,13 +2,15 @@
 name = "sprint"
 description = "Plan a sprint (building the roadmap on first run) or close the current one"
 argument-hint = "plan | close"
+invocation = "user"
 +++
 
 Run the sprint step for this repo: {{capability:arguments}}
 
 The backlog lives in the repo's GitHub Project (created by `{{command:bootstrap}}`); the plan and its
-history live in `docs/work/roadmap/`, written with the `{{skill:project-docs}}` template. Status is never
-mirrored into the docs — the Project and the GitHub Milestones own it.
+history live in `docs/work/roadmap/`, written with the templates of `{{skill:project-docs}}`'s
+`roadmap.md`, loaded with {{capability:skill-tool}}. Status is never mirrored into the docs — the Project
+and the GitHub Milestones own it.
 
 Status runs Backlog · Todo · In Progress · In Review · Staging · Done, and the `Sprint` iteration field says
 when. Staging is merged into the integration branch; the release to `main` closes the issue, which moves it
@@ -26,8 +28,8 @@ spending work on it.
 
 - Split the next unplanned milestone of `docs/product/requirements/` into epics. An epic is one
   capability a user can observe, sized to be specced as one `{{command:spec}}`.
-- Every approved requirement of the milestone maps to exactly one epic. One without an epic, or with
-  two, is fixed before anything is written.
+- The requirement coverage of `roadmap.md` holds before anything is written: a requirement with no
+  epic, or with two, is fixed first.
 - Run a `{{skill:grilling}}` session over the split: the epics, their order, and what each covers. Nothing is
   created before it closes.
 - Create the milestone as a GitHub Milestone `M<N> — <name>` if it does not exist
@@ -57,7 +59,7 @@ version of `docs/product/requirements/` — its **baseline**.
   in dependency order: an epic whole, or the part of one that the Sprint Goal needs.
 - Estimate each item from `docs/work/roadmap/estimation.md` and the items that already closed: propose 1,
   2, 3, 5, or 8 points, citing the closed item it resembles and its `Estimate`. An epic with sub-issues
-  gets no estimate; its sub-issues carry it, so nothing counts twice.
+  gets none, as `roadmap.md` says.
 - Ask each person assigned to the sprint how many days they have for it. The cap is the average points per
   person-day of the last three sprints in `estimation.md`, or of those there are, times the person-days.
   With no sprint there yet, say the plan has no cap. Items past the cap are cut, or kept by my explicit
@@ -105,4 +107,4 @@ Sprint <N>:
 - Docs drift:  [findings proposed as items: #… / none]
 ```
 
-Every doc change goes through the normal commit approval.
+Apply the contract's authorization rule to commits that update the docs.

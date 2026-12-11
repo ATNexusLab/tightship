@@ -136,7 +136,7 @@ claude --plugin-dir dist/claude-code
 agent --plugin-dir dist/cursor
 ```
 
-The build needs a `.identity-terms` file at the root. [CONTRIBUTING.md](CONTRIBUTING.md) explains it and
+The build needs a `.identity-terms` file at the root. [CONTRIBUTING.md](.github/CONTRIBUTING.md) explains it and
 lists every gate.
 
 ## Docs
@@ -154,9 +154,9 @@ lists every gate.
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report
-vulnerabilities as [SECURITY.md](SECURITY.md) says, never in a public issue. Everyone follows the
-[Code of Conduct](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) first. Report
+vulnerabilities as [SECURITY.md](.github/SECURITY.md) says, never in a public issue. Everyone follows the
+[Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## License
 

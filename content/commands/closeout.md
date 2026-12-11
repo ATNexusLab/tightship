@@ -1,13 +1,13 @@
 +++
 name = "closeout"
-description = "Check what the delivery gate does not — surfaces, docs, traceability, security debt, memory — before the commit"
+description = "Before a commit, check what the gates do not: surfaces, docs, traceability, security debt, and memory"
 argument-hint = "[optional scope note]"
 +++
 
 Run the closeout for the delivery in progress, after its gates are green and it has been run and
 observed, and before it is handed over for the commit. Those gates and run-to-verify belong to the
-delivery itself and are not repeated here. Each item below gets a recorded decision
-(`done at <path>` / `n/a` / `deferred → owner #n or none`). **Silence on any item is a failure.**
+delivery itself and are not repeated here. The block reports each item that applies, as done at a path
+or deferred to the issue that owns it; an item that does not apply is left out of it.
 
 Nothing here assumes a stack. Discover the repo's tooling, commands, and conventions from its own
 config — never invent them, never assume a particular linter, runner, framework, or database.
@@ -79,7 +79,7 @@ docs that list code, so the checks below still run for what it cannot see:
 - Something a page of `client-docs/` describes changed? → name the page, and update it in the client's
   language (`{{skill:project-docs}}`, its client docs).
 
-## 3. Traceability — always, never `n/a`
+## 3. Traceability — always
 
 - The work has an issue, and the chain holds: requirement ID → epic and its spec → sub-issue → the
   epic's branch, commits and PR, as `{{skill:delivery}}` names and sizes them.
@@ -97,39 +97,38 @@ on one, waits for my word, and every one opened is reported.
 
 Review open `security-debt` issues touching this area (via `gh`). Security may be deferred, never dropped:
 a deferred item becomes, at my word, an issue labeled `security-debt` with the surface, the risk, and the
-fix. A deliberate trade-off written down with its mitigations is not debt: an architectural one is an ADR,
-any other goes to the doc it concerns or the repository's `AGENTS.md`.
+fix. Whether a deliberate trade-off is debt follows the After the report section of this workflow's
+`{{command:audit}}`: read it.
 
 ## 5. Memory
 
-Only with a vault: when `tightship vault path` fails, this item is `n/a — no vault`. Facts are written to the
+Only with a vault: when `tightship vault path` fails, this item is left out. Facts are written to the
 vault as they appear, not swept up here. What this step checks is that nothing durable from this session
 went unwritten:
 
-- Walk the session for the four things that qualify — a rule the user stated · a decision plus its why
-  that outlives the task · a trap that cost real time and will recur · a project fact that lives in no
-  repo. Anything found gets written now with `tightship vault new`, per the gate in the vault's `AGENTS.md`.
-- Anything durable that landed in the harness's own per-project memory is a write that went to the wrong
-  place: move it into the vault and delete it there.
-- Derivable from the repo, its history, or its docs → it does not go in.
+- Read the vault's `AGENTS.md`, walk the session through its Write gate, and write what qualifies now with
+  `tightship vault new`.
+- Sweep the harness's own per-project memory as that file's Lint section says.
+- Run `tightship vault lint --scope <scope>`, with the project's scope the session start names, and fix what
+  it reports; a delete waits for the user's ok.
 
 ## 6. Prose — always
 
 Every text this delivery wrote for people — a doc, a README, a skill's or a command's text, UI copy, and the
 commit message and PR body about to be proposed — has been through `{{skill:prose-editing}}`. One not yet
-through it goes through now, before this block; `n/a` only when the delivery wrote no such text.
+through it goes through now, before this block. The item is left out when the delivery wrote no such text.
 
 ## Output
 
 ```text
 Closeout:
 - Surfaces:      [which the diff touched]
-- Surface gates: [per surface: pass / findings / n/a by scope]
-- Docs:          [per doc `docs affected` named: updated at <path> / still holds; others: updated at <path> / n/a]
+- Surface gates: [per surface named: pass / findings]
+- Docs:          [per doc `docs affected` named: updated at <path> / still holds; others: updated at <path>]
 - Traceability:  [issue #n · branch · PR → integration branch · Status/Sprint ok]
 - Security-debt: [none / issues #… / filed #…]
-- Memory:        [promoted <note> / nothing durable / n/a — no vault]
-- Prose:         [done at <paths> / n/a]
+- Memory:        [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]
+- Prose:         [done at <paths>]
 ```
 
 Do not hand the delivery over for the commit until this block is produced with no failing item.

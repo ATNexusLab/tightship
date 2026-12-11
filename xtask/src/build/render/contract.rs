@@ -1,6 +1,6 @@
 //! Packs the working contract into parts that fit each harness's limit per session-start hook.
 
-use crate::build::check::content::split_front_matter;
+use crate::build::check::content::{after_front_matter_opening, split_front_matter};
 use crate::build::check::options::OptionsFile;
 use crate::build::harness::{ContractLimits, Harness};
 use crate::build::render::tokens;
@@ -37,10 +37,11 @@ pub struct Part {
 /// Reads the contract's front matter and sections, reporting each problem as a diagnostic.
 pub fn read(
     path: &str,
-    text: String,
+    text: &str,
     options: Option<&OptionsFile>,
     diagnostics: &mut Vec<Diagnostic>,
 ) -> Contract {
+    let text = text.replace("\r\n", "\n");
     let found_before = diagnostics.len();
     let outline = outline(path, &text, options, diagnostics);
     Contract {
@@ -60,7 +61,7 @@ fn outline(
         Some((front_matter, body, body_line)) => {
             (gates(path, front_matter, diagnostics)?, body, body_line)
         }
-        None if text.starts_with("+++\n") => {
+        None if after_front_matter_opening(text).is_some() => {
             diagnostics.push(Diagnostic::in_file(
                 path,
                 "front matter: no closing +++".to_owned(),

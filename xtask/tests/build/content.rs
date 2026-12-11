@@ -49,9 +49,14 @@ fn every_error_is_reported_in_one_run_sorted_by_path_and_line() {
             "content/skills/grilling/SKILL.md",
             &on_line(8, "Use {{skill:missing}}."),
         ),
-        piece(
+        (
             "content/commands/spec.md",
-            &on_line(9, "Then ExitPlanMode in Claude Code."),
+            piece(
+                "content/commands/spec.md",
+                &on_line(9, "Then ExitPlanMode in Claude Code."),
+            )
+            .1
+            .replace('\n', "\r\n"),
         ),
     ]);
 
@@ -93,4 +98,37 @@ fn a_skill_body_past_the_harness_limit_fails() {
         "error: content/skills/grilling/SKILL.md: its body renders to 24 bytes for claude-code, which loads only the first 20",
     );
     assert!(!stderr_of(&output).contains("content/skills/audit/SKILL.md"));
+}
+
+#[test]
+fn a_command_only_the_adopter_starts_leaves_the_claude_code_listing() {
+    let mut files: Vec<(String, String)> = harness_files("claude-code");
+    files.extend(content_files());
+    let files: Vec<(&str, String)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.clone()))
+        .collect();
+    let repository = Repository::with(&files);
+
+    assert_succeeds(&repository.run("build"));
+    let skill = |name: &str| {
+        fs::read_to_string(repository.path(&format!("dist/claude-code/skills/{name}/SKILL.md")))
+            .expect("a rendered command")
+    };
+    assert!(skill("sprint").contains("\ndisable-model-invocation: true\n"));
+    assert!(!skill("closeout").contains("disable-model-invocation"));
+}
+
+#[test]
+fn an_invocation_other_than_user_fails() {
+    let repository = Repository::with(&[(
+        "content/commands/sprint.md",
+        "+++\nname = \"sprint\"\ndescription = \"Sprint\"\ninvocation = \"model\"\n+++\nPlan it.\n"
+            .to_owned(),
+    )]);
+
+    assert_fails_with(
+        &repository.run("build"),
+        "error: content/commands/sprint.md: front matter: \"invocation\" is outside its domain",
+    );
 }

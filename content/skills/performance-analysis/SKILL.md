@@ -1,6 +1,6 @@
 +++
 name = "performance-analysis"
-description = "Use when investigating slowness or checking a change for performance impact — set a target, measure at real volume, find where the time goes, fix at the cheapest rung."
+description = "Use when investigating slowness or checking a change for performance impact."
 +++
 
 # Performance Analysis

@@ -2,6 +2,7 @@
 name = "epic"
 description = "Turn a closed spec into a GitHub epic issue with native sub-issues"
 argument-hint = "[path to the closed spec]"
+invocation = "user"
 +++
 
 Publish the spec at {{capability:arguments}} as a GitHub epic plus one sub-issue per task.
@@ -11,17 +12,16 @@ This command does **not** design. If the spec is not closed, it stops — writin
 
 ## 1. Gate — refuse an open spec
 
-Read the spec and check, in this order. The spec is in the repo's doc language, so each section and
-status is recognized by its role in `{{skill:spec-writing}}`'s `templates.md`, never by a literal string. Any
-failure stops the command with the exact reason:
+Load `{{skill:spec-writing}}` with {{capability:skill-tool}}, read the spec, and check, in this order.
+The spec is in the repo's doc language, so each section and status is recognized by its role in the
+skill's `templates.md`, never by a literal string. Any failure stops the command with the exact reason:
 
 - The header's status is `closed`.
-- No placeholder or hedge in the spec's language — `TBD`, `???`, "to be defined", "maybe" and their
-  translations — and no question mark in a declarative sentence.
+- The skill's closed-spec gate passes on placeholders and hedges.
 - The Task Breakdown exists, is non-empty, and every row has a title, a scope, and an acceptance
   criterion.
 - Every Depends on value names a task number that exists in the table.
-- Every Gherkin scenario in the spec is claimed by at least one task.
+- The skill's Validation checklist passes on scenarios mapped to tasks.
 - Every task whose scope deletes or moves something states the count of its consumers.
 
 Report which check failed and what to fix. Do not partially publish.
@@ -103,10 +103,7 @@ Nothing is created before I say so — approving the plan is not approving the p
 ## 6. Close the loop
 
 Update the spec in place: the status to `published`, `Epic: #N`, and one column in the Task Breakdown carrying
-each task's issue number. Tell me what changed and get approval before committing it — the same rule as
-any other commit.
+each task's issue number. Report what changed and apply the contract's authorization rule before committing.
 
-Then print the epic URL and the task numbers in dependency order. The epic is one branch,
-`<type>/<epic>-<slug>`, cut from the integration branch; each sub-issue's last commit ends in
-`(closes #<sub-issue>)`, and one PR into the integration branch carries `Closes #<n>` for the epic and every
-sub-issue. `{{skill:delivery}}` sizes the commits.
+Then print the epic URL and the task numbers in dependency order. The epic's branch, commits, and PR
+follow the Commits and pull requests section of `{{skill:delivery}}`, loaded with {{capability:skill-tool}}.

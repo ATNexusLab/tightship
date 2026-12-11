@@ -64,7 +64,7 @@ do Codex.
    precisa de uma sessão com a ferramenta de plano. Com duas janelas de uso e 80 colunas,
    o rodapé coube em uma linha. Em 60 colunas, o nome do modelo passou para a segunda linha e
    os dois saldos continuaram legíveis.
-   [Evidências da qualificação do Codex](https://github.com/ATNexusLab/tightship/blob/develop/maintainer/codex-integration-probe/evidence.md)
+   [Evidências da qualificação do Codex](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/evidence.md)
 2. Um contêiner Debian arm64 confirmou a instalação e remoção no Linux, as duas configurações
    nativas e uma sessão da CLI com um gravador em loopback. A sessão recebeu o contrato, o mapa
    e o índice das notas fixadas do vault e resolveu a skill de comando do handoff com seu

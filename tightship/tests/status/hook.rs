@@ -185,7 +185,7 @@ fn a_linked_settings_file_stays_a_link_with_its_permissions() {
 
     let sandbox = Sandbox::new();
     let target = sandbox.write("elsewhere/settings.json", "{}");
-    fs::set_permissions(&target, fs::Permissions::from_mode(0o600)).expect("the mode");
+    fs::set_permissions(&target, fs::Permissions::from_mode(0o640)).expect("the mode");
     fs::create_dir_all(sandbox.path("config")).expect("the config folder");
     symlink(&target, sandbox.path("config/settings.json")).expect("the link");
 
@@ -205,7 +205,7 @@ fn a_linked_settings_file_stays_a_link_with_its_permissions() {
         .expect("the target")
         .permissions()
         .mode();
-    assert_eq!(mode & 0o777, 0o600);
+    assert_eq!(mode & 0o777, 0o640);
 }
 
 #[test]
@@ -272,7 +272,8 @@ fn files_that_cannot_be_written_fail_without_a_half_change() {
     assert_eq!(settings(&sandbox), MINE);
     assert_eq!(record(&sandbox), None);
 
-    fs::create_dir_all(sandbox.path("data")).expect("the data folder");
+    let old_record = r#"{"state": "declined"}"#;
+    sandbox.write("data/status-line.json", old_record);
     lock("data", 0o555);
 
     let unrecorded = hook(&sandbox, None);
@@ -286,6 +287,11 @@ fn files_that_cannot_be_written_fail_without_a_half_change() {
             sandbox.path("data/status-line.json").display()
         )),
         "{stderr}"
+    );
+    assert_eq!(settings(&sandbox), MINE);
+    assert_eq!(
+        fs::read_to_string(sandbox.path("data/status-line.json")).expect("the previous record"),
+        old_record
     );
 }
 

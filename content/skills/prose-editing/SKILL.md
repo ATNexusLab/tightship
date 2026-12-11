@@ -1,12 +1,15 @@
 +++
 name = "prose-editing"
-description = "Use when writing or editing prose for people — docs, READMEs, UI copy, PR, issue, and commit text — to remove the tells of machine writing without changing what the text says."
+description = "Use when writing or editing prose for people, from docs to UI copy and PR, issue, or commit text, to remove machine tells."
 +++
 
 # Prose Editing
 
 Prose for people should read as written by its author. Machine writing leaves tells: patterns a reader
 spots in a sentence and then distrusts the rest. This pass removes them and changes nothing the text says.
+
+**Scope.** This skill decides the style of the prose. Whether a doc should exist and where a fact lives is
+`{{skill:technical-writing}}`; the folders and each doc type's standard are `{{skill:project-docs}}`.
 
 ## The pass
 

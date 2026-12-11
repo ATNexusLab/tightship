@@ -3,7 +3,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use crate::build::check::content::Content;
+use crate::build::check::content::{Content, Piece};
 use crate::build::check::options::{self, OptionsFile};
 use crate::build::harness::Harness;
 use crate::build::render;
@@ -30,10 +30,25 @@ pub fn render(
     let layout = render::Layout {
         manifest: render::manifest(root, harness, Some("userConfig"), options)?,
         commands_as_files: false,
-        document: |piece, harness| render::document(piece, harness, &[]),
+        document,
         extra,
     };
     render::assemble(root, harness, content, parts, binaries, layout)
+}
+
+// A command only the adopter starts leaves the model's skill listing, which every session pays for.
+fn document(piece: &Piece, harness: &Harness) -> io::Result<String> {
+    let user_only = piece
+        .front_matter
+        .as_ref()
+        .and_then(|front_matter| front_matter.invocation.as_deref())
+        == Some("user");
+    let fields: &[(&str, serde_json::Value)] = if user_only {
+        &[("disable-model-invocation", serde_json::Value::Bool(true))]
+    } else {
+        &[]
+    };
+    render::document(piece, harness, fields)
 }
 
 const LAUNCHER: &str = "sh \"${CLAUDE_PLUGIN_ROOT}/bin/tightship\"";
@@ -65,7 +80,7 @@ fn hooks(parts: &[Part], options: Option<&OptionsFile>, clean: bool) -> io::Resu
 
 fn contract_hooks(parts: &[Part], has_contract_option: bool) -> Option<serde_json::Value> {
     let contract_option = has_contract_option.then_some("contract");
-    let mut commands: Vec<serde_json::Value> = parts
+    let commands: Vec<serde_json::Value> = parts
         .iter()
         .map(|part| {
             let tests: String = contract_option
@@ -84,12 +99,6 @@ fn contract_hooks(parts: &[Part], has_contract_option: bool) -> Option<serde_jso
             })
         })
         .collect();
-    if !parts.is_empty() && has_contract_option {
-        commands.push(serde_json::json!({
-            "type": "command",
-            "command": format!("[ \"$CLAUDE_PLUGIN_OPTION_CONTRACT\" = false ] || {LAUNCHER} hook map"),
-        }));
-    }
     (!commands.is_empty()).then(|| {
         serde_json::json!({
             "matcher": "startup|clear|compact",

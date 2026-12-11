@@ -27,3 +27,9 @@ name = "vault_folder"
 type = "directory"
 title = "Vault folder"
 description = "Your memory vault, a git repository; memory needs it, and tightship vault init creates one"
+
+[[options]]
+name = "subscription_billing"
+type = "boolean"
+title = "Subscription billing"
+description = "You pay for the model by subscription, so cost estimates stay in tokens; off adds dollars for API billing"

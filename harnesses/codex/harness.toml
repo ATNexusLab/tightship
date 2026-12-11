@@ -31,8 +31,6 @@ limit = 8000
 
 [capabilities]
 arguments = "the text supplied after this skill invocation"
-plan-mode = "Plan mode"
-plan-approval = "the proposed plan for approval"
 explore-agent = "an explorer subagent"
 general-agent = "a worker subagent"
 review-command = 'the native `/review` command'
@@ -40,7 +38,6 @@ security-review-command = 'the `$tightship:security-audit` skill'
 harness-instructions-file = '`AGENTS.override.md`'
 area-instructions = 'Codex loads scoped instructions from `AGENTS.md` and `AGENTS.override.md`'
 skill-tool = "native skill loading, or by reading the named skill's `SKILL.md` in full"
-instruction-files-precedence = 'Codex reads `AGENTS.override.md` before `AGENTS.md` in each directory'
 instruction-files-search = '`rg --files --hidden -g AGENTS.md -g AGENTS.override.md`'
 instruction-files-migration = 'Merge project rules into the scoped `AGENTS.md` and keep personal overrides in `AGENTS.override.md`.'
 project-skills-folder = '`.agents/skills/`'

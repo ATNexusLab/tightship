@@ -38,8 +38,6 @@ body-limit = 24000
 
 [capabilities]
 arguments = "$ARGUMENTS"
-plan-mode = "plan mode"
-plan-approval = "an artifact with `RequestFeedback: true`"
 explore-agent = "the `research` subagent"
 general-agent = "the `self` subagent"
 review-command = "`/pr-review`"
@@ -47,7 +45,6 @@ security-review-command = "the `security-audit` skill"
 harness-instructions-file = "`AGENTS.md`"
 area-instructions = "Antigravity CLI loads a directory's `AGENTS.md` when it works on files under it"
 skill-tool = "`view_file` on the skill's `SKILL.md`"
-instruction-files-precedence = "Antigravity CLI reads `AGENTS.md` and `.agent/rules/*.md` in the workspace"
 instruction-files-search = "`find . -name AGENTS.md -o -path '*/.agent/rules/*.md'`"
 instruction-files-migration = "Rules in `.agent/rules/*.md` that belong to the whole project or an area move into that directory's `AGENTS.md`, and the `.agent/rules/*.md` file is removed. A personal uncommitted rule stays untouched until I ask whether it belongs in the repo."
 project-skills-folder = "`.agents/skills/`"

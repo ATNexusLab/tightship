@@ -15,7 +15,7 @@ use crate::build::render::pretty_json;
 use crate::build::render::scripts::kebab_to_pascal;
 use crate::diagnostics::{Diagnostic, with_path};
 use crate::diagnostics::{Failure, stop_on_errors};
-use crate::files::remove_if_present;
+use crate::files::{self, remove_if_present};
 
 const CLAUDE_CATALOG: &str = "marketplace.json";
 const LATEST: &str = "latest.json";
@@ -40,14 +40,20 @@ struct Manifest {
 ///
 /// When `dist/` is incomplete, the tag does not match the version, or a file cannot be written.
 pub fn run(root: &Path, tag: &str) -> Result<String, Failure> {
+    let _lock = files::lock_dist(root)?;
     let dist = root.join("dist");
     let staging = dist.join(".package.tmp");
     let packed = pack(root, &staging, tag);
     let published = packed.and_then(|summary| {
-        for entry in fs::read_dir(&staging).map_err(with_path(&staging))? {
-            let file = entry?.file_name();
+        let mut files = fs::read_dir(&staging)
+            .map_err(with_path(&staging))?
+            .map(|entry| entry.map(|entry| entry.file_name()))
+            .collect::<io::Result<Vec<_>>>()?;
+        files.sort_unstable();
+        files.sort_by_key(|file| file == LATEST);
+        for file in files {
             let target = dist.join(&file);
-            fs::rename(staging.join(&file), &target).map_err(with_path(&target))?;
+            fs::rename(staging.join(file), &target).map_err(with_path(&target))?;
         }
         Ok(summary)
     });
@@ -86,7 +92,7 @@ fn pack(root: &Path, staging: &Path, tag: &str) -> Result<String, Failure> {
         let archive = format!("{}-{}.zip", harness.plugin.name, harness.name);
         println!("> Packing {archive}");
         let plugin = dist.join(&harness.name);
-        let (bytes, files) = zip_plugin(&plugin, harness.dist.catalog.as_ref())?;
+        let (bytes, files) = zip_plugin(&plugin, harness.dist.catalog.as_deref())?;
         let archive_path = staging.join(&archive);
         fs::write(&archive_path, &bytes).map_err(with_path(&archive_path))?;
         let sha256: String = Sha256::digest(&bytes)
@@ -190,13 +196,18 @@ fn check_dist(
     Ok(manifests)
 }
 
-fn zip_plugin(plugin: &Path, catalog: Option<&String>) -> io::Result<(Vec<u8>, usize)> {
-    let mut files = Vec::new();
-    list_files(plugin, "", &mut files)?;
-    files.retain(|file| Some(file) != catalog);
-    files.sort();
+fn zip_plugin(plugin: &Path, catalog: Option<&str>) -> io::Result<(Vec<u8>, usize)> {
+    let mut files = files::files_under(plugin)?
+        .into_iter()
+        .map(|source| {
+            let relative = source.strip_prefix(plugin).map_err(io::Error::other)?;
+            Ok((files::slash_path(relative), source))
+        })
+        .collect::<io::Result<Vec<_>>>()?;
+    files.retain(|(file, _)| Some(file.as_str()) != catalog);
+    files.sort_unstable_by(|(left, _), (right, _)| left.cmp(right));
     let mut writer = ZipWriter::new(io::Cursor::new(Vec::new()));
-    for file in &files {
+    for (file, source) in &files {
         let mode = if file.starts_with("bin/") {
             0o755
         } else {
@@ -207,8 +218,7 @@ fn zip_plugin(plugin: &Path, catalog: Option<&String>) -> io::Result<(Vec<u8>, u
             .system(System::Unix)
             .last_modified_time(DateTime::default())
             .unix_permissions(mode);
-        let source = plugin.join(file);
-        let bytes = fs::read(&source).map_err(with_path(&source))?;
+        let bytes = fs::read(source).map_err(with_path(source))?;
         writer.start_file(file, options).map_err(io::Error::other)?;
         writer.write_all(&bytes)?;
     }
@@ -279,9 +289,10 @@ fn write_installers(
                 format!("${} = ", kebab_to_pascal(name))
             };
             let empty = format!("{prefix}\"\"");
-            let mut matching = lines.iter_mut().filter(|line| **line == empty);
+            let filled = format!("{prefix}\"{value}\"");
+            let mut matching = lines.iter_mut().filter(|line| line.starts_with(&prefix));
             match (matching.next(), matching.next(), required) {
-                (Some(line), None, _) => *line = format!("{prefix}\"{value}\""),
+                (Some(line), None, _) if *line == empty || *line == filled => *line = filled,
                 (None, None, false) => {}
                 _ => {
                     return Err(
@@ -292,20 +303,6 @@ fn write_installers(
         }
         let target = staging.join(installer);
         fs::write(&target, lines.join("\n") + "\n").map_err(with_path(&target))?;
-    }
-    Ok(())
-}
-
-fn list_files(folder: &Path, prefix: &str, files: &mut Vec<String>) -> io::Result<()> {
-    for entry in fs::read_dir(folder).map_err(with_path(folder))? {
-        let entry = entry?;
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let relative = format!("{prefix}{name}");
-        if entry.file_type()?.is_dir() {
-            list_files(&entry.path(), &format!("{relative}/"), files)?;
-        } else {
-            files.push(relative);
-        }
     }
     Ok(())
 }

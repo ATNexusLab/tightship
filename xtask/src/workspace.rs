@@ -21,7 +21,8 @@ pub fn root() -> io::Result<PathBuf> {
         if !manifest.is_file() {
             continue;
         }
-        let declares_workspace = fs::read_to_string(&manifest)?
+        let declares_workspace = fs::read_to_string(&manifest)
+            .map_err(with_path(&manifest))?
             .parse::<toml::Table>()
             .is_ok_and(|table| table.contains_key("workspace"));
         if declares_workspace {

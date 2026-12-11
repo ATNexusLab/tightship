@@ -216,18 +216,17 @@ the shape of the agent's replies.
 
 <a id="fr-ctr-09"></a>
 
-## FR-CTR-09 — A codebase map at session start
+## FR-CTR-09 — A codebase map on demand
 
-> As an adopter, I want the agent to see what already exists in my repository when a session starts, so
-> that it reuses code instead of writing it again.
+> As an adopter, I want to request a codebase map when the agent needs to find existing files, so that
+> the agent can navigate the project without loading a map into every session.
 
-The system shall place in the agent's context, at session start and while the contract is on, a map of the
-session's folder that names the top-level declarations of each source folder.
+The system shall list paths under the working folder when the adopter or agent requests a codebase map.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A companion printed this map, and the contract's rule to reuse what exists works only when the agent knows what exists. |
-| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../work/specs/own-the-companions/own-the-companions.md) |
+| Rationale | A project map helps the agent locate existing code. Requesting it when needed keeps the session's context available for the task. |
+| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149), revised by the maintainer to run on demand |
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
@@ -235,10 +234,15 @@ session's folder that names the top-level declarations of each source folder.
 
 **Acceptance criteria**
 
-- **FR-CTR-09.1** — Given a repository with source files and the contract on, when a session starts, then
-  the agent's context holds one line per source folder with its top-level names, and no test, generated,
-  or vendored file appears in it.
-- **FR-CTR-09.2** — Given a repository whose map exceeds the size its spec sets, when a session starts,
-  then the map ends with the number of folders it left out.
-- **FR-CTR-09.3** — Given the contract off, or a folder where no source file declares a name, when a
-  session starts, then no map reaches the agent's context.
+- **FR-CTR-09.1** — Given a working folder with files, when the adopter or agent requests a map, then it
+  lists relative paths without classifying them by file type or folder name. Inside a Git repository it
+  lists tracked paths, and outside Git it uses a bounded directory walk.
+- **FR-CTR-09.2** — Given more paths than the map can list, when it is requested, then it folds the
+  deepest folders into one line each with their file count until the list fits, and only when the top
+  folders alone do not fit does it stay within its limit and identify itself as partial.
+- **FR-CTR-09.3** — Given a session starts, clears, or compacts in a supported harness, then the system
+  adds no map to the context automatically, regardless of the contract option.
+- **FR-CTR-09.4** — Given the contract option is off, when the adopter or agent requests a map, then
+  they can still obtain it. An empty folder yields no output.
+- **FR-CTR-09.5** — Given an agent reads an unfamiliar codebase before a change, when it follows the
+  workflow's reading method, then the method starts from the map.

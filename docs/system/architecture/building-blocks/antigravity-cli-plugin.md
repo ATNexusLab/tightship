@@ -20,11 +20,11 @@ per-option environment variables, so the adopter's [options](../concepts/options
 `~/.gemini/config/plugin_data/tightship/options.toml`, the plugin's data folder, which Antigravity CLI
 preserves across updates.
 
-Its `SessionStart` hooks in `hooks.json` run `tightship hook contract-part` for `part-1.md` and
-`memory.md`, `tightship hook start`, `tightship hook status-line`, and `tightship hook update`, which
-announces an update and starts the next check
-([auto-update spec](../../../work/specs/auto-update/update-the-plugin.md)). Since M3 (#118) no hook runs on a
-prompt, so Antigravity CLI, which has no compaction hook, gets no checkpoint.
+Its `SessionStart` hooks in `hooks.json` run `tightship hook contract-part` for `part-1.md`, `memory.md`,
+and `subscription_billing.md`, `tightship hook start`, `tightship hook status-line`, and `tightship hook
+update`, which announces an update and starts the next check ([auto-update
+spec](../../../work/specs/auto-update/update-the-plugin.md)). Since M3 (#118) no hook runs on a prompt,
+so Antigravity CLI, which has no compaction hook, gets no checkpoint.
 
 Antigravity CLI 1.4.2 runs a hook from the plugin's folder and gives it neither `PLUGIN_ROOT` nor
 `PLUGIN_DATA`, and the plugin's `bin/` is not on its `PATH` (probed on macOS, #89). It runs the hook

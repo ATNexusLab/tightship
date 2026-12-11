@@ -10,11 +10,11 @@ Every read and write the requirements call for. Volume: a vault of 1,000 notes
 
 | Operation | Reads / writes | Filter and order | When |
 | --- | --- | --- | --- |
-| Session start ([FR-MEM-01](../../product/requirements/functional/memory.md#fr-mem-01)) | Reads pinned notes, the handoff, and the debts; appends one line to the session's environment file | Pinned in the project's scope or `all`, by `id`; the handoff of the project's scope; notes of the project's scope tagged `to-repo`, by `id` (M3, #118) | Every session start, `/clear`, and compaction, within 500 ms at p95 |
+| Session start ([FR-MEM-01](../../product/requirements/functional/memory.md#fr-mem-01)) | Reads pinned notes, the handoff, the debts, and the last lint's date; appends one line to the session's environment file | Pinned in the project's scope or `all`, by `id`; the handoff of the project's scope; notes of the project's scope tagged `to-repo`, by `id` (M3, #118) | Every session start, `/clear`, and compaction, within 500 ms at p95 |
 | Checkpoint ([FR-MEM-02](../../product/requirements/functional/memory.md#fr-mem-02)) | Reads nothing | — | After each compaction; on every 10th prompt too until M3 (#118) |
 | Search ([FR-MEM-03](../../product/requirements/functional/memory.md#fr-mem-03)) | Reads notes | Terms in the `why`, tags, and body; the project's scope first, then `all`, then the rest with `--everywhere`; 10 at most | On demand |
-| Write a note ([FR-MEM-04](../../product/requirements/functional/memory.md#fr-mem-04)) | Writes one note | Into its scope's folder | On demand |
-| Lint ([FR-MEM-05](../../product/requirements/functional/memory.md#fr-mem-05)) | Reads every note | All | On demand |
+| Write a note ([FR-MEM-04](../../product/requirements/functional/memory.md#fr-mem-04)) | Reads every note's title, then writes one note | Titles in the scope and `all`, alike first, 3 at most; into its scope's folder (#193) | On demand |
+| Lint ([FR-MEM-05](../../product/requirements/functional/memory.md#fr-mem-05)) | Reads every note; a full lint writes `.tightship/lint.toml` | All, or one scope's folder (#193) | On demand; the closeout lints the project's scope |
 | Sync ([FR-MEM-11](../../product/requirements/functional/memory.md#fr-mem-11)) | Commits, rebases on the remote, renames and edits colliding notes, removes expired notes and rewrites the links to them, writes `AGENTS.md`, pushes | Notes added by unpushed commits whose `id` another note has; every note, for its lifetime (M3, #118) | On demand |
 | Release a handoff ([FR-MEM-06](../../product/requirements/functional/memory.md#fr-mem-06)) | Writes one handoff and removes the scope's others, then syncs | The project's scope | On demand |
 | Claim a handoff ([FR-MEM-07](../../product/requirements/functional/memory.md#fr-mem-07)) | Reads and removes every handoff of the scope, between two syncs | The project's scope; the latest `updated` first, then the highest `id` | On demand |

@@ -1,4 +1,11 @@
 {
+  "files.exclude": {
+    ".cache": true,
+    ".identity-terms": true,
+    "dist": true,
+    "site": true,
+    "target": true
+  },
   "rust-analyzer.check.command": "clippy",
   "rust-analyzer.check.extraArgs": ["--", "-D", "warnings"],
   "[rust]": {

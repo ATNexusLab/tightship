@@ -66,6 +66,7 @@ fn scenario_12_interactive_and_flag_driven_install_cursor() {
         assert_eq!(options["memory"], true, "{installer:?}");
         assert_eq!(options["status_line"], true, "{installer:?}");
         assert_eq!(options["auto_update"], true, "{installer:?}");
+        assert_eq!(options["subscription_billing"], true, "{installer:?}");
         assert_eq!(options["vault_folder"], "~/ai-memory", "{installer:?}");
 
         let settings_text =

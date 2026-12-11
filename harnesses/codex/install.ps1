@@ -14,7 +14,7 @@ function Read-CodexOptions {
     }
     $options = [ordered]@{}
     Get-Content -LiteralPath $optionsFile | ForEach-Object {
-        if ($_ -match '^\s*(contract|memory|status_line|auto_update)\s*=\s*(true|false)\s*(#.*)?$') {
+        if ($_ -match '^\s*(contract|memory|status_line|auto_update|subscription_billing)\s*=\s*(true|false)\s*(#.*)?$') {
             $options[$Matches[1]] = $Matches[2]
         }
         if ($_ -match '^\s*vault_folder\s*=\s*"((?:[^"\\]|\\.)*)"\s*$') {
@@ -47,7 +47,8 @@ function Install-Codex {
 
     $arguments = @("install-local", $sourceDir, $tightshipCodexHome,
         "--contract", $finalContract, "--memory", $finalMemory, "--status-line", $finalStatusLine,
-        "--auto-update", $finalAutoUpdate, "--vault-folder=$finalVaultFolder")
+        "--auto-update", $finalAutoUpdate, "--subscription-billing", $finalSubscriptionBilling,
+        "--vault-folder=$finalVaultFolder")
     if ($finalInitVault -and $expandedVault) {
         $arguments += "--init-vault=$expandedVault"
     }

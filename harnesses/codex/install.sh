@@ -10,13 +10,14 @@ check_codex() {
 read_options_codex() {
   _options="$TIGHTSHIP_CODEX_HOME/tightship/options.toml"
   [ -f "$_options" ] || return 0
-  for _option in contract memory status_line auto_update; do
+  for _option in contract memory status_line auto_update subscription_billing; do
     _value=$(sed -nE "s/^[[:space:]]*${_option}[[:space:]]*=[[:space:]]*(true|false)[[:space:]]*(#.*)?$/\1/p" "$_options")
     case "$_option:$_value" in
       contract:true|contract:false) existing_contract=$_value ;;
       memory:true|memory:false) existing_memory=$_value ;;
       status_line:true|status_line:false) existing_status_line=$_value ;;
       auto_update:true|auto_update:false) existing_auto_update=$_value ;;
+      subscription_billing:true|subscription_billing:false) existing_subscription_billing=$_value ;;
     esac
   done
   _vault=$(sed -nE 's/^[[:space:]]*vault_folder[[:space:]]*=[[:space:]]*"(([^"\\]|\\.)*)"[[:space:]]*$/\1/p' "$_options" | sed -E 's/\\(["\\])/\1/g')
@@ -39,7 +40,7 @@ install_codex() {
 
   set -- install-local "$_source" "$TIGHTSHIP_CODEX_HOME" --contract "$CONTRACT" \
     --memory "$MEMORY" --status-line "$STATUS_LINE" --auto-update "$AUTO_UPDATE" \
-    "--vault-folder=$VAULT_FOLDER"
+    --subscription-billing "$SUBSCRIPTION_BILLING" "--vault-folder=$VAULT_FOLDER"
   if [ "$INIT_VAULT" = "true" ] && [ -n "$expanded_vault" ]; then
     set -- "$@" "--init-vault=$expanded_vault"
   fi

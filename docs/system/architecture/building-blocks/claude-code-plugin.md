@@ -12,7 +12,8 @@ covers:
 
 The `tightship` plugin as Claude Code loads it: `.claude-plugin/plugin.json`, one `skills/<name>/` per
 skill and per command, and `agents/<name>.md` for the subagent. Commands ship as skills, because Claude
-Code documents its `commands/` folder as legacy and runs a skill as a command.
+Code documents its `commands/` folder as legacy and runs a skill as a command. A command only the adopter starts
+carries `disable-model-invocation: true`, which keeps it out of the skill listing every session loads.
 
 The same folder is the plugin's catalog, `.claude-plugin/marketplace.json`, with the plugin's source `./`
 (M1, #2). The manifest declares no dependency, and the catalog allows no other catalog (#140). The manifest
@@ -32,8 +33,7 @@ state, since turning the option off is what puts the adopter's status line back.
 ([status line](../concepts/status-line.md), M1, #7).
 
 The status line hook's command runs `tightship hook clean` first, which removes what the companion plugins
-and older versions of tightship left, from `clean.json` (#140). Another `SessionStart` hook, on
-`startup|clear|compact`, runs `tightship hook map` unless the contract option is off (#140).
+and older versions of tightship left, from `clean.json` (#140).
 
 Another `startup` hook runs `tightship hook marketplace-auto-update`, which sets `autoUpdate` on the
 plugin's marketplace entry in the user settings from the `auto_update` option, so Claude Code installs each

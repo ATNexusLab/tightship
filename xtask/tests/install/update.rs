@@ -17,7 +17,7 @@ fn existing_options_are_preserved_on_update() {
         fs::create_dir_all(cursor_options.parent().expect("a parent")).expect("options dir");
         fs::write(
             &antigravity_options,
-            "contract = false\nmemory = true\nstatus_line = true\nauto_update = false\nvault_folder = \"C:\\\\Users\\\\me \\\"work\\\"\\\\ai-memory\"\n",
+            "contract = false\nmemory = true\nstatus_line = true\nauto_update = false\nsubscription_billing = false\nvault_folder = \"C:\\\\Users\\\\me \\\"work\\\"\\\\ai-memory\"\n",
         )
         .expect("write options.toml");
         fs::write(
@@ -27,6 +27,7 @@ fn existing_options_are_preserved_on_update() {
                 "memory": true,
                 "status_line": true,
                 "auto_update": false,
+                "subscription_billing": false,
                 "vault_folder": vault_folder,
             })
             .to_string(),
@@ -62,6 +63,11 @@ fn existing_options_are_preserved_on_update() {
             "{installer:?}"
         );
         assert_eq!(
+            toml_options["subscription_billing"].as_bool(),
+            Some(false),
+            "{installer:?}"
+        );
+        assert_eq!(
             toml_options["vault_folder"].as_str(),
             Some(vault_folder),
             "{installer:?}"
@@ -71,10 +77,15 @@ fn existing_options_are_preserved_on_update() {
             serde_json::from_str(&json_text).expect("valid options.json");
         assert_eq!(json_options["contract"], false, "{installer:?}");
         assert_eq!(json_options["auto_update"], false, "{installer:?}");
+        assert_eq!(json_options["subscription_billing"], false, "{installer:?}");
         assert_eq!(json_options["vault_folder"], vault_folder, "{installer:?}");
         let claude_arguments = fs::read_to_string(env.home_dir.join("claude-arguments"))
             .expect("read claude arguments");
-        for kept in ["contract=false", "auto_update=false"] {
+        for kept in [
+            "contract=false",
+            "auto_update=false",
+            "subscription_billing=false",
+        ] {
             assert!(
                 claude_arguments.contains(kept),
                 "{installer:?}: {claude_arguments}"

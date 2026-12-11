@@ -171,11 +171,15 @@ fn contract_part_prints_through_the_hook_output_and_respects_the_options() {
     fs::write(&part, "Rule one.\n").expect("the part");
     let data = data_dir(&sandbox, "data");
     fs::write(data.join("options.json"), r#"{"contract":false}"#).expect("options");
+    let shape = sandbox.write(
+        "hook-output.json",
+        r#"{"additional_context":"{text}","steps":[{"content":"{text}"},"{text}"]}"#,
+    );
     let mut command = sandbox.tightship(&["hook", "contract-part", "part-1.md"]);
     command
         .env("TIGHTSHIP_ROOT", &plugin)
         .env("TIGHTSHIP_DATA", &data)
-        .env("TIGHTSHIP_HOOK_OUTPUT", context_output(&sandbox));
+        .env("TIGHTSHIP_HOOK_OUTPUT", shape);
     let off = run(&mut command);
     assert_succeeds(&off);
     assert_eq!(stdout_of(&off), "");
@@ -188,7 +192,13 @@ fn contract_part_prints_through_the_hook_output_and_respects_the_options() {
     assert_succeeds(&output);
     let value: serde_json::Value =
         serde_json::from_str(stdout_of(&output).trim()).expect("one JSON line");
-    assert_eq!(value["additional_context"], "Rule one.\n");
+    assert_eq!(
+        value,
+        serde_json::json!({
+            "additional_context": "Rule one.\n",
+            "steps": [{ "content": "Rule one.\n" }, "Rule one.\n"],
+        })
+    );
 }
 
 #[test]
@@ -211,4 +221,35 @@ fn contract_part_skips_gated_memory_when_memory_is_off() {
     let output = run(&mut command);
     assert_succeeds(&output);
     assert_eq!(stdout_of(&output), "");
+}
+
+#[test]
+fn contract_part_gates_billing_on_subscription_billing() {
+    let sandbox = Sandbox::new();
+    let plugin = sandbox.path("plugin");
+    let billing = plugin.join("contract/subscription_billing.md");
+    fs::create_dir_all(billing.parent().expect("contract folder")).expect("folders");
+    fs::write(&billing, "Estimates show tokens.\n").expect("the part");
+    for (name, options, shown) in [
+        ("data-billing-default", r#"{"contract":true}"#, true),
+        (
+            "data-billing-api",
+            r#"{"contract":true,"subscription_billing":false}"#,
+            false,
+        ),
+    ] {
+        let data = data_dir(&sandbox, name);
+        fs::write(data.join("options.json"), options).expect("options");
+        let mut command = sandbox.tightship(&["hook", "contract-part", "subscription_billing.md"]);
+        command
+            .env("TIGHTSHIP_ROOT", &plugin)
+            .env("TIGHTSHIP_DATA", &data);
+        let output = run(&mut command);
+        assert_succeeds(&output);
+        assert_eq!(
+            stdout_of(&output).contains("Estimates show tokens."),
+            shown,
+            "{options}"
+        );
+    }
 }

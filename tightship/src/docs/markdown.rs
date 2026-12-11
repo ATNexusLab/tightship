@@ -1,16 +1,16 @@
 //! The parts of a Markdown doc the check reads: its links, code spans, prose, and anchors.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// A piece of a doc with the line it sits on, 1-based.
-pub struct Item {
+pub(super) struct Item {
     pub text: String,
     pub line: usize,
 }
 
 /// What the check reads from one doc; fenced code blocks hold none of it.
 #[derive(Default)]
-pub struct Parsed {
+pub(super) struct Parsed {
     pub links: Vec<Item>,
     pub spans: Vec<Item>,
     pub prose: Vec<Item>,
@@ -18,15 +18,12 @@ pub struct Parsed {
 }
 
 /// Parses the doc from line `body_start` on.
-pub fn parse(text: &str, body_start: usize) -> Parsed {
+pub(super) fn parse(text: &str, body_start: usize) -> Parsed {
     let mut parsed = Parsed::default();
     let mut fence: Option<(char, usize)> = None;
-    let mut headings: Vec<String> = Vec::new();
-    for (index, line) in text.lines().enumerate() {
+    let mut headings = HashMap::new();
+    for (index, line) in text.lines().enumerate().skip(body_start.saturating_sub(1)) {
         let number = index + 1;
-        if number < body_start {
-            continue;
-        }
         let trimmed = line.trim_start();
         if let Some((mark, length)) = fence {
             let run = trimmed.chars().take_while(|c| *c == mark).count();
@@ -56,14 +53,14 @@ pub fn parse(text: &str, body_start: usize) -> Parsed {
         );
         anchors_of_tags(line, &mut parsed.anchors);
         if let Some(title) = heading(line) {
-            let base = slug(&title);
-            let count = headings.iter().filter(|seen| **seen == base).count();
-            parsed.anchors.insert(if count == 0 {
+            let base = slug(title);
+            let count = headings.entry(base.clone()).or_insert(0);
+            parsed.anchors.insert(if *count == 0 {
                 base.clone()
             } else {
                 format!("{base}_{count}")
             });
-            headings.push(base);
+            *count += 1;
         }
         parsed.prose.push(Item {
             text: prose,
@@ -158,17 +155,17 @@ fn anchors_of_tags(line: &str, anchors: &mut HashSet<String>) {
 }
 
 /// The text of an ATX heading, without its marks.
-fn heading(line: &str) -> Option<String> {
+fn heading(line: &str) -> Option<&str> {
     let hashes = line.chars().take_while(|c| *c == '#').count();
     if !(1..=6).contains(&hashes) {
         return None;
     }
     let title = line[hashes..].strip_prefix(' ')?;
-    Some(title.trim().trim_end_matches('#').trim().to_owned())
+    Some(title.trim().trim_end_matches('#').trim())
 }
 
 /// The anchor Python-Markdown's table of contents gives a heading.
-pub fn slug(title: &str) -> String {
+pub(super) fn slug(title: &str) -> String {
     let mut text = String::new();
     let mut rest = title;
     // A link in a heading renders as its text, so its target never reaches the anchor.

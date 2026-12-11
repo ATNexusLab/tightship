@@ -1,13 +1,14 @@
 +++
 name = "spec"
-description = "Map a feature into a closed, unambiguous spec — ready to become an epic"
+description = "Write the closed spec of a feature before any code, ready to become an epic"
 argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 +++
 
 Produce the design document **before** any implementation, for: {{capability:arguments}}
 
 This command writes the spec. It does **not** write code and does **not** open issues — `{{command:epic}}` publishes
-a closed spec. Use the `{{skill:spec-writing}}` skill for the templates and the closed-spec gate.
+a closed spec. Load `{{skill:spec-writing}}` with {{capability:skill-tool}} first: it holds the templates, where
+the spec and an ADR live, and the closed-spec gate.
 
 ## 1. Locate before asking
 
@@ -15,9 +16,8 @@ Find the facts yourself; spend my attention only on decisions.
 
 - The issue this work belongs to. No work starts without one: the chain is requirement ID (`FR-…`,
   `NFR-…`, `BR-…`) → epic and its spec → sub-issues, each a delivery read in one sitting → the epic's
-  branch, commits, and PR. A missing link is a gap to fix, never a shortcut. Check the open issues for
-  work that already owns this, duplicates it, or breaks with it; what already has an issue is folded into
-  that issue.
+  branch, commits, and PR. A missing link is a gap to fix, never a shortcut. Check the open issues as the
+  Before the plan section of `{{skill:delivery}}` says, loaded with {{capability:skill-tool}}.
 
 - For an epic, its branch: cut it from the updated integration branch before writing any file. The
   spec, its global-docs changes and `{{command:epic}}`'s update are commits there.
@@ -34,20 +34,21 @@ Find the facts yourself; spend my attention only on decisions.
   a new one when the codebase already has the concept.
 - Any draft of this spec already on disk.
 
-State the profile you picked (**UI** or **API**, per `templates.md`) and why, in one line.
+Propose the profile (**UI** or **API**, per `templates.md`) and why, in one line, as the first decision
+of §2.
 
 ## 2. Grill me — this is the default, not an option
 
-Run a `{{skill:grilling}}` session over the whole feature before writing anything: state the assumptions the spec
-rests on, let me correct them in one pass, and turn only what I contest into a question.
+Run a `{{skill:grilling}}` session over the whole feature before writing anything: every decision the
+spec rests on comes to me one at a time.
 
 **A spec grilling ends later than a plain one.** The standalone method stops when nothing left can change
 the shape of the work; a spec has to be *closed*, so it continues until every line of the chosen template
-has an answer and the closed-spec gate would pass. Once the assumption list is settled, decide every
-routine value — lengths, lifetimes, quotas, error codes — write the whole draft, and hand back one table
-of the proposed values to confirm in a single pass. A term taken from the SRS is explained the first time
-it appears, with the requirement it comes from. Only a value that changes the shape of the work is asked,
-one at a time. Do not stop while any of these is open:
+has an answer and the closed-spec gate would pass. Once the decisions that shape the work are settled,
+propose every routine value — lengths, lifetimes, quotas, error codes — in one table, each with its value
+and its reason, for me to confirm or correct in a single pass; a value I contest becomes a question of its
+own, and none reaches the draft before I confirm it. A term taken from the SRS is explained the first
+time it appears, with the requirement it comes from. Do not stop while any of these is open:
 
 - Who can do this, and which permission gates it.
 - What each field is: type, obligatoriness, domain, ordering, limit, where its data comes from.
@@ -60,8 +61,8 @@ A fact I could not possibly know (a table name, an existing enum) is yours to lo
 
 ## 3. Write it
 
-Fill the profile's template from `templates.md`, in the repo's doc language, at
-`docs/work/specs/<epic>/<feature>.md`.
+Fill the profile's template from `templates.md`, in the repo's doc language, where the skill places a
+feature spec.
 Nothing invented: every value in the document traces to something I confirmed or something you found in
 the code.
 
@@ -89,7 +90,6 @@ me what changed there separately too. The feature's PR later makes the map match
 
 ## Also handles
 
-- **ADR** (an architectural decision) → `docs/decisions/NNNN-<slug>.md`, template in the skill. Must
-  conform to — or explicitly amend — the repo's `Architecture` section. One can come out of any spec;
-  when one does, ask me where it lands: with this spec, with another feature, or on its own. An ADR never
-  waits for a sprint.
+- **ADR** (an architectural decision) → the skill's ADR template. One can come out of any spec; when one
+  does, ask me where it lands: with this spec, with another feature, or on its own. An ADR never waits for
+  a sprint.

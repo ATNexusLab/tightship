@@ -1,8 +1,10 @@
 //! Reads `content/`, the one authored copy of every piece, and checks its layout and front matter.
 
+use std::collections::HashMap;
 use std::fs;
 use std::io;
 use std::path::Path;
+use std::str;
 
 use serde::Deserialize;
 
@@ -37,6 +39,7 @@ pub struct FrontMatter {
     #[serde(rename = "argument-hint")]
     pub argument_hint: Option<String>,
     pub access: Option<String>,
+    pub invocation: Option<String>,
 }
 
 /// A skill, command, or agent, with where its body starts in its file.
@@ -152,13 +155,13 @@ fn add_file(
     let piece = match segments.as_slice() {
         ["options.toml"] => {
             if let Some(text) = utf8(path, bytes, diagnostics) {
-                content.options = Some(options::read(path, text, diagnostics));
+                content.options = Some(options::read(path, text.to_owned(), diagnostics));
             }
             None
         }
         ["contract.md"] => None,
         ["vault-template", "AGENTS.md"] => {
-            content.vault_template = utf8(path, bytes, diagnostics);
+            content.vault_template = utf8(path, bytes, diagnostics).map(str::to_owned);
             None
         }
         ["skills", skill, "SKILL.md"] => Some((Kind::Skill, (*skill).to_owned())),
@@ -172,7 +175,7 @@ fn add_file(
             let relative = rest.join("/");
             let body = if relative.ends_with(".md") {
                 match utf8(path, bytes, diagnostics) {
-                    Some(text) => SupportingBody::Markdown(text),
+                    Some(text) => SupportingBody::Markdown(text.replace("\r\n", "\n")),
                     None => return,
                 }
             } else {
@@ -203,11 +206,15 @@ fn add_file(
     };
     content
         .pieces
-        .push(parse_piece(kind, name, path, &text, diagnostics));
+        .push(parse_piece(kind, name, path, text, diagnostics));
 }
 
-fn utf8(path: &str, bytes: &[u8], diagnostics: &mut Vec<Diagnostic>) -> Option<String> {
-    match String::from_utf8(bytes.to_vec()) {
+fn utf8<'bytes>(
+    path: &str,
+    bytes: &'bytes [u8],
+    diagnostics: &mut Vec<Diagnostic>,
+) -> Option<&'bytes str> {
+    match str::from_utf8(bytes) {
         Ok(text) => Some(text),
         Err(_) => {
             diagnostics.push(Diagnostic::in_file(path, "is not UTF-8".to_owned()));
@@ -242,23 +249,29 @@ fn parse_piece(
         front_matter: validate(kind, &name, path, front_matter, diagnostics),
         name,
         path: path.to_owned(),
-        body: body.to_owned(),
+        body: body.replace("\r\n", "\n"),
         body_line,
     }
 }
 
 /// Splits a `+++` front matter from its body, with the line the body starts on.
 pub fn split_front_matter(text: &str) -> Option<(&str, &str, usize)> {
-    let after_opening = text.strip_prefix("+++\n")?;
+    let after_opening = after_front_matter_opening(text)?;
     let mut offset = 0;
     for (index, line) in after_opening.split_inclusive('\n').enumerate() {
-        if line.trim_end_matches('\n') == "+++" {
+        if line.lines().next() == Some("+++") {
             let body = &after_opening[offset + line.len()..];
             return Some((&after_opening[..offset], body, index + 3));
         }
         offset += line.len();
     }
     None
+}
+
+/// Skips an opening `+++` line, including its line ending.
+pub fn after_front_matter_opening(text: &str) -> Option<&str> {
+    text.strip_prefix("+++\n")
+        .or_else(|| text.strip_prefix("+++\r\n"))
 }
 
 fn validate(
@@ -281,7 +294,7 @@ fn validate(
     let (allowed, required): (&[&str], &[&str]) = match kind {
         Kind::Skill => (&["name", "description"], &["name", "description"]),
         Kind::Command => (
-            &["name", "description", "argument-hint"],
+            &["name", "description", "argument-hint", "invocation"],
             &["name", "description"],
         ),
         Kind::Agent => (
@@ -342,23 +355,21 @@ fn is_in_domain(key: &str, value: &toml::Value) -> bool {
         "description" => fits_one_line(text, 1024),
         "argument-hint" => fits_one_line(text, 200),
         "access" => text == "read-only",
+        "invocation" => text == "user",
         _ => false,
     }
 }
 
 fn check_names_are_unique(pieces: &[Piece], diagnostics: &mut Vec<Diagnostic>) {
-    for (index, piece) in pieces.iter().enumerate() {
-        let owner = pieces[..index]
-            .iter()
-            .find(|other| other.name == piece.name);
-        if let Some(owner) = owner {
+    let mut owners = HashMap::new();
+    for piece in pieces {
+        if let Some(owner) = owners.get(piece.name.as_str()) {
             diagnostics.push(Diagnostic::in_file(
                 &piece.path,
-                format!(
-                    "the name \"{}\" already belongs to {}",
-                    piece.name, owner.path
-                ),
+                format!("the name \"{}\" already belongs to {}", piece.name, owner),
             ));
+        } else {
+            owners.insert(piece.name.as_str(), piece.path.as_str());
         }
     }
 }

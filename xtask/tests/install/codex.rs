@@ -65,7 +65,14 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         let flags = ["--harness", "codex", "--yes"];
         let mut first = flags.to_vec();
         first.extend(["--memory", "false"]);
+        let existing_file = codex_home.join("tightship/session-launcher.tightship.tmp");
+        fs::create_dir_all(existing_file.parent().expect("the data folder")).expect("plugin data");
+        fs::write(&existing_file, "existing file").expect("the old temporary path");
         assert_exit(installer, &env.run_script(installer, &released, &first), 0);
+        assert_eq!(
+            fs::read_to_string(&existing_file).expect("the existing file"),
+            "existing file"
+        );
         let active = codex_home.join("tightship/active-version");
         let original_hooks = fs::read_to_string(&hooks_file).expect("hook file");
         let mut hooks: serde_json::Value = serde_json::from_str(&original_hooks).expect("JSON");
@@ -117,17 +124,32 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
             alternate_manifest.to_string(),
         )
         .expect("alternate manifest");
+        let alternate_path = alternate.to_str().expect("path");
+        let install_alternate = ["--harness", "codex", "--yes", "--from-dir", alternate_path];
+        #[cfg(unix)]
+        {
+            let invalid_entry = alternate.join("linked-release-entry");
+            std::os::unix::fs::symlink("local-install.json", &invalid_entry)
+                .expect("unsupported entry in the fixture");
+            let releases = codex_home.join("tightship/releases");
+            let existing_directory = releases.join(".installing");
+            fs::create_dir(&existing_directory).expect("the old temporary path");
+            let existing_file = existing_directory.join("keep");
+            fs::write(&existing_file, "existing file").expect("an existing file");
+            let before = fs::read_dir(&releases).expect("releases").count();
+            let attempt = env.run(installer, &install_alternate);
+            assert_installer_fails_with(installer, &attempt, "unsupported entry");
+            assert!(!releases.join("9.9.9").exists());
+            assert_eq!(fs::read_dir(&releases).expect("releases").count(), before);
+            assert_eq!(
+                fs::read_to_string(&existing_file).expect("the existing release file"),
+                "existing file"
+            );
+            assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+            fs::remove_file(invalid_entry).expect("allow copying the release");
+        }
         fs::write(codex_home.join("reject-version"), "9.9.9").expect("failed selection fixture");
-        let attempt = env.run(
-            installer,
-            &[
-                "--harness",
-                "codex",
-                "--yes",
-                "--from-dir",
-                alternate.to_str().expect("path"),
-            ],
-        );
+        let attempt = env.run(installer, &install_alternate);
         assert_installer_fails_with(
             installer,
             &attempt,
@@ -150,10 +172,51 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
         );
         assert!(!codex_home.join("tightship/releases/9.9.9").exists());
 
+        fs::remove_file(codex_home.join("reject-version")).expect("allow selection");
+        let hooks_before_failure = format!("\u{feff}{}\r\n", original_hooks.trim_end());
+        fs::write(&hooks_file, &hooks_before_failure).expect("hooks with a BOM and CRLF");
+        let record = codex_home.join("tightship/status-line.json");
+        let original_record = fs::read(&record).expect("restoration record");
+        fs::write(&record, "damaged").expect("invalid restoration record");
+        let attempt = env.run(
+            installer,
+            &[
+                "--harness",
+                "codex",
+                "--yes",
+                "--memory",
+                "true",
+                "--from-dir",
+                alternate_path,
+            ],
+        );
+        assert_installer_fails_with(installer, &attempt, "status-line.json");
+        assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+        assert_eq!(
+            fs::read_to_string(codex_home.join("selected"))
+                .expect("selection")
+                .trim(),
+            version
+        );
+        assert_eq!(
+            fs::read(&hooks_file).expect("restored hooks"),
+            hooks_before_failure.as_bytes()
+        );
+        assert_eq!(
+            fs::read_to_string(&options).expect("options"),
+            original_options
+        );
+        assert!(!codex_home.join("tightship/releases/9.9.9").exists());
+        fs::write(&record, original_record).expect("restore fixture");
+
         let released = env.released(installer, &["", "", &"0".repeat(64)]);
         let output = env.run_script(installer, &released, &flags);
         assert_installer_fails_with(installer, &output, "tightship-codex.zip has sha256");
         assert_eq!(fs::read_to_string(&active).expect("active").trim(), version);
+
+        let retry = env.run(installer, &install_alternate);
+        assert_exit(installer, &retry, 0);
+        assert_eq!(fs::read_to_string(&active).expect("active").trim(), "9.9.9");
     }
 }
 
@@ -505,6 +568,28 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
     );
     let selection_log = fs::read_to_string(home.join("selection-log")).expect("selection log");
     assert!(selection_log.ends_with(&format!("{prior}\n{next}\n")));
+
+    let mut committed: Value =
+        serde_json::from_slice(&fs::read(&ledger).expect("lifecycle ledger")).expect("JSON");
+    committed["pending"] = json!(next);
+    committed["activating"] = interrupted["activating"].clone();
+    fs::write(&ledger, committed.to_string()).expect("interruption after switching active version");
+
+    let recovered = start("recovered");
+    assert!(
+        recovered.contains("New release contract marker"),
+        "{recovered}"
+    );
+    assert!(
+        recovered.contains(&format!("tightship was updated from {prior} to {next}.")),
+        "{recovered}"
+    );
+    assert_eq!(active(), next);
+    assert_eq!(
+        fs::read_to_string(home.join("selection-log")).expect("selection log"),
+        selection_log
+    );
+
     fs::write(
         &options_file,
         options.replace("auto_update = true", "auto_update = false"),
@@ -532,6 +617,7 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
         displays
     );
     end("new");
+    end("recovered");
     end("next-a");
     end("next-b");
 
@@ -542,11 +628,17 @@ fn queued_update_waits_for_sessions_and_uninstall_resumes_without_losing_data() 
             .output()
             .expect("uninstall")
     };
+    let receipt = data.join("uninstall.json");
     fs::write(home.join("reject-removal"), "").expect("fail after native removal");
     assert_exit(Installer::Sh, &uninstall(), 1);
     assert!(!home.join("selected").exists());
+    let saved: Value =
+        serde_json::from_slice(&fs::read(&receipt).expect("uninstall receipt")).expect("JSON");
+    assert_eq!(saved["installation"], metadata);
+    assert_eq!(saved["vault"], json!(vault));
     fs::remove_file(home.join("reject-removal")).expect("retry native removal");
     assert_exit(Installer::Sh, &uninstall(), 0);
+    assert!(!receipt.exists());
     assert_exit(Installer::Sh, &uninstall(), 0);
     assert!(!data.join("releases").exists());
     assert_eq!(

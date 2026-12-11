@@ -1,7 +1,7 @@
 ---
 covers:
   - content/options.toml
-  - tightship/src/options.rs
+  - tightship/src/options/**
   - xtask/src/build/harnesses/**
 ---
 
@@ -25,6 +25,9 @@ lists them, and each harness stores the adopter's choices:
 `tightship update` downloads anything; Claude Code passes it to `tightship hook marketplace-auto-update`, which
 turns the harness's own marketplace auto-update on or off
 ([auto-update spec](../../../work/specs/auto-update/update-the-plugin.md)).
+
+`subscription_billing` gates the contract's Billing part, as `memory` gates its Memory part. On, a
+subagent's cost estimate shows tokens; off, for API billing, the contract adds their cost in dollars.
 
 ## Reading an option
 

@@ -76,16 +76,37 @@ fn reset_removes_options_json() {
 }
 
 #[test]
-fn disabled_exits_zero_when_option_is_off() {
+fn disabled_uses_environment_then_json_then_toml() {
     let sandbox = Sandbox::new();
-    let path = options_file(&sandbox, "data");
-    fs::create_dir_all(path.parent().expect("parent")).expect("folder");
-    fs::write(&path, "\u{feff}{\"contract\":false}\n").expect("options");
+    sandbox.write("data/options.toml", "\u{feff}contract = false\n");
     let mut command = with_data(&sandbox, "data");
     command.args(["disabled", "contract"]);
     let output = run(&mut command);
     assert_succeeds(&output);
     assert!(stderr_of(&output).is_empty());
+
+    let json = sandbox.write("data/options.json", "\u{feff}{\"memory\":false}\n");
+    let output = run(&mut command);
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr_of(&output).is_empty());
+
+    fs::write(&json, "\u{feff}{\"contract\":true}\n").expect("options JSON");
+    command.env("TIGHTSHIP_CONTRACT", "false");
+    let output = run(&mut command);
+    assert_succeeds(&output);
+    assert!(stderr_of(&output).is_empty());
+
+    command.env("TIGHTSHIP_CONTRACT", "");
+    let output = run(&mut command);
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr_of(&output).is_empty());
+
+    fs::write(&json, "[]\n").expect("invalid options table");
+    let output = run(&mut command);
+    assert_fails_with(
+        &output,
+        &format!("error: {} is not valid JSON", json.display()),
+    );
 }
 
 #[test]
