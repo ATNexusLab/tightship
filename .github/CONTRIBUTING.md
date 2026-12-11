@@ -28,6 +28,7 @@ You need:
 - gitleaks 8.30.1 on the `PATH`, for `cargo xtask scan` and the tests.
 - Node.js, for `npx markdownlint-cli2`.
 - `uv`, for the docs site through `uvx`.
+- PowerShell 7 (`pwsh`) on the `PATH`, for the installers' tests.
 - Git for Windows on Windows. Run every command in Git Bash.
 
 Then create `.identity-terms` at the root of your clone. git ignores it. Put one line per name, email
@@ -60,6 +61,7 @@ Run them cheapest first. Each must exit 0 with no warnings.
 | Markdown lint | `npx markdownlint-cli2@0.23.3` |
 | Rust lint | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Secrets and identity scan | `cargo xtask scan` |
+| Docs drift check | `cargo run -q -p tightship -- docs check` |
 | Type check | `cargo check --workspace --all-targets` |
 | Formatting | `cargo fmt --all --check` |
 | Docs build | `uvx zensical==0.0.70 build` |

@@ -17,7 +17,7 @@ latest release. It is the only workflow with
 | Command | Does |
 | --- | --- |
 | `cargo xtask build --binaries <folder>` | The plugins with the four prebuilt binaries of `<folder>`, as `macos/tightship`, `linux-x64/tightship`, `linux-arm64/tightship`, and `windows-x64/tightship.exe`, nothing compiled |
-| `cargo xtask package <tag>` | Packs the plugins into `dist/tightship-claude-code.zip`, `dist/tightship-antigravity-cli.zip`, and `dist/tightship-cursor.zip`, writes `dist/marketplace.json` and `dist/cursor-marketplace.json`, and `dist/install.sh` and `dist/install.ps1` with the tag and the Antigravity CLI and Cursor zips' `sha256` |
+| `cargo xtask package <tag>` | Packs the plugins into `dist/tightship-claude-code.zip`, `dist/tightship-antigravity-cli.zip`, `dist/tightship-cursor.zip`, and `dist/tightship-codex.zip`, writes `dist/marketplace.json`, `dist/cursor-marketplace.json`, and `dist/latest.json`, and writes `dist/install.sh` and `dist/install.ps1` with the tag and the Antigravity CLI, Cursor, and Codex zips' `sha256` |
 
 `develop` is merged into `main` only when every row of
 [the release checklist](../../../docs/guides/release/checklist.md) passes on a build of `develop` on macOS, Linux,

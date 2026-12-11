@@ -1,15 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## [4.10.1] - 2026-12-11
 
-The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles OQ-04, OQ-06, and OQ-08.
-It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
-the native CLI footer and terminal title under the existing status-line option.
+Closed the unreleased entry and aligned the SRS prose and operating environment with v1.6.0. Change
+request [#201](https://github.com/ATNexusLab/tightship/issues/201). The
+[Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settled OQ-04, OQ-06, and OQ-08, set
+CLI 0.174.0 as the minimum for M4, used a user-level session hook for the contract, and grouped the native
+CLI footer and terminal title under the status-line option.
 
 ### Changed
 
 - BR-03: `CONTRIBUTING.md`, `SECURITY.md`, and `CODE_OF_CONDUCT.md` and their translations live in
   `.github/`, which GitHub reads as it reads the root.
+- Purpose and Overview: updated pre-release wording in `README.md` and aligned adopter prerequisites and
+  network constraints in `overview.md` with Cursor, Codex, auto-update, and the verifier.
 
 ## [4.10.0] - 2026-12-09
 

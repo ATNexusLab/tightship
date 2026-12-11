@@ -30,6 +30,7 @@ Você precisa de:
 - gitleaks 8.30.1 no `PATH`, para o `cargo xtask scan` e os testes.
 - Node.js, para o `npx markdownlint-cli2`.
 - `uv`, para o site de docs via `uvx`.
+- PowerShell 7 (`pwsh`) no `PATH`, para os testes dos instaladores.
 - Git for Windows, no Windows. Rode todos os comandos no Git Bash.
 
 Depois crie o `.identity-terms` na raiz do seu clone. O git o ignora. Coloque uma linha por nome, endereço de
@@ -63,6 +64,7 @@ Rode do mais barato ao mais caro. Cada um precisa sair com 0 e sem avisos.
 | Lint de Markdown | `npx markdownlint-cli2@0.23.3` |
 | Lint de Rust | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Scan de segredos e identidade | `cargo xtask scan` |
+| Checagem de drift das docs | `cargo run -q -p tightship -- docs check` |
 | Checagem de tipos | `cargo check --workspace --all-targets` |
 | Formatação | `cargo fmt --all --check` |
 | Build das docs | `uvx zensical==0.0.70 build` |

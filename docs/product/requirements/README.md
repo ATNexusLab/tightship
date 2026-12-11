@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 4.10.0 · **Date:** 2026-12-09 · [Changelog](CHANGELOG.md)
+**Version:** 4.10.1 · **Date:** 2026-12-11 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -8,9 +8,9 @@ The workflow is a way of working with coding agents. It has an always-on working
 agent loads on demand, a command for each step of the development loop, a read-only verifier subagent,
 a curated memory layer, and a status line.
 
-Today it lives in one person's private Claude Code user directory and is installed by a guided script
-that merges files into that directory. In that form it reaches one harness, cannot be installed piece by
-piece, and is edited in a place nobody else can install from.
+Before this product, it lived in one person's private Claude Code user directory and was installed by a
+guided script that merged files into that directory. In that form it reached one harness, could not be
+installed piece by piece, and was edited in a place nobody else could install from.
 
 This product packages the workflow as a native plugin for four agent harnesses, built from one canonical
 source in this repository. Anyone installs it with the harness's own plugin mechanism and chooses which

@@ -26,16 +26,20 @@
   ([NFR-FLEX-03](non-functional/flexibility.md#nfr-flex-03)), and 0.174.0 for Codex CLI
   ([NFR-FLEX-04](non-functional/flexibility.md#nfr-flex-04)). The Cursor minimums are listed in
   [NFR-FLEX-02](non-functional/flexibility.md#nfr-flex-02).
-- **Adopter prerequisites:** nothing on macOS and Linux; Git for Windows on Windows for Claude Code, so
-  that its hooks run under Git Bash (Antigravity CLI on Windows runs `bin/tightship.cmd` under `cmd /c`).
-  The vault is a git repository, so the memory option needs git on every system
-  ([ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md)).
+- **Adopter prerequisites:** a supported harness at or above its minimum version (Claude Code 2.1.295,
+  Cursor 3.25.6 / `agent` 2026.10.14, Antigravity CLI 1.4.0, or Codex CLI 0.174.0); nothing else on macOS
+  and Linux. On Windows, Git for Windows for Claude Code so its hooks run under Git Bash (Antigravity CLI
+  and Codex run native launchers). The vault is a git repository, so the memory option needs git on every
+  system ([ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md)).
 
 ## Constraints
 
-- The plugin connects only to the git remote of the adopter's vault, and writes only to the vault, the
-  harness's persistent plugin data folder, the session's environment file, and the harness's settings file
-  for the status line, with consent ([ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md)).
+- The plugin connects only to the git remote of the adopter's vault, to GitHub Releases when auto-update
+  is on ([ADR 0003](../../decisions/0003-the-plugin-updates-itself-from-github-releases.md)), and to the
+  adopter's authenticated Codex session on an explicit verifier dispatch (whose dedicated shell has
+  networking disabled). It writes only to the vault, the harness's persistent plugin data folder, the
+  session's environment file, and the harness's settings file for the status line, with consent
+  ([ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md)).
 - Each harness's plugin limits are read in its own documentation and checked against the installed version
   by that harness's spec.
 

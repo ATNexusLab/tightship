@@ -62,12 +62,16 @@ it.
 Epic #120 and the auto-update of FR-INS-10 shipped after it, in
 [v1.2.0](https://github.com/ATNexusLab/tightship/releases/tag/v1.2.0), for every harness of M1 to M3.
 FR-INS-10 has no epic: [#128](https://github.com/ATNexusLab/tightship/pull/128) delivered it. Epic #140
-ships in the release after v1.2.0, for the same harnesses.
+shipped in [v1.3.0](https://github.com/ATNexusLab/tightship/releases/tag/v1.3.0) on 2026-11-16, and
+[v1.4.0](https://github.com/ATNexusLab/tightship/releases/tag/v1.4.0) followed on 2026-11-17.
 
 ## M4 — Codex
 
 The workflow installs and runs as a native Codex plugin.
 GitHub Milestone: [M4 — Codex](https://github.com/ATNexusLab/tightship/milestone/4).
+Released in [v1.5.0](https://github.com/ATNexusLab/tightship/releases/tag/v1.5.0) on 2026-12-05;
+[v1.6.0](https://github.com/ATNexusLab/tightship/releases/tag/v1.6.0) followed on 2026-12-11 with lean
+session context, vault curation, and subscription billing.
 
 | Epic | Issue | Covers |
 | --- | --- | --- |

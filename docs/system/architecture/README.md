@@ -1,8 +1,8 @@
 # Architecture
 
 The map of the system, in the sections of arc42, with C4 diagrams. The structure follows
-[ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md). Everything not built yet
-is drawn dashed, with the milestone and epic that builds it.
+[ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md). Every milestone from M1
+to M4 is built and shipped.
 
 ## Introduction and goals
 
@@ -30,7 +30,7 @@ See [the operating environment and constraints](../../product/requirements/overv
 
 ![C4 context](diagrams/context.drawio.svg)
 
-Dashed boxes are not built yet. Every element belongs to the milestone in its label.
+Every element belongs to the milestone in its label.
 
 | Element | Kind | What flows |
 | --- | --- | --- |
