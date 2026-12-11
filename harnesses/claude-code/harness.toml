@@ -55,6 +55,7 @@ paths = [
   "${user_config",
 ]
 tools = [
+  "Bash",
   "Skill tool",
   "Agent tool",
   "Task tool",
