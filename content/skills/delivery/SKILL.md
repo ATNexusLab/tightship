@@ -26,14 +26,13 @@ replaces it.
 ## Building it
 
 - **One delivery at a time.** The whole delivery is built, the gates close with zero errors and zero
-  warnings, `{{command:closeout}}` runs, and you get the list: the gates you run, the visual checks you do,
-  and what to read in the diff, on top of what I ran. You approve, you ask for the commit, and only then
-  does the next delivery start.
+  warnings, and `{{command:closeout}}` runs. Report the gates I ran, what to read in the diff, and which
+  checks still need you. Complete the delivery before starting the next one.
 - **A delivery too large to read in one sitting is built in stages.** The plan counts the files it touches,
   tests and fixtures included, and lists stages near 20 files each. A sweep across modules is its own stage,
   behind unchanged behavior and ahead of the change that needs it; the backend and frontend of one change
-  are separate stages. Each stage closes green and is handed to you to read before the next starts, and a
-  stage you have read is committed at your request. `{{command:closeout}}` runs once, after the last stage.
+  are separate stages. Report each stage after its gates pass and pause at any checkpoints you requested.
+  `{{command:closeout}}` runs once, after the last stage.
 - **What builds or ships a production artifact** loads `{{skill:production-artifact}}` before it is
   written.
 - **A refactor that only moves files**, logic unchanged, is committed one module at a time, with the gates
@@ -67,5 +66,3 @@ replaces it.
   committed by theme. A sub-issue's last commit ends in `(closes #<sub-issue>)`.
 - **One PR per epic** into the integration branch, with `Closes #<n>` for the epic and every sub-issue. The
   release into `main` is a merge commit, so every `closes` arrives.
-- **A release, a tag push, or a package publish** is left ready as a command and runs only when you ask,
-  even when the plan or the issue lists it.
