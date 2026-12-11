@@ -103,8 +103,7 @@ Nothing is created before I say so — approving the plan is not approving the p
 ## 6. Close the loop
 
 Update the spec in place: the status to `published`, `Epic: #N`, and one column in the Task Breakdown carrying
-each task's issue number. Tell me what changed and get approval before committing it — the same rule as
-any other commit.
+each task's issue number. Report what changed and apply the contract's authorization rule before committing.
 
 Then print the epic URL and the task numbers in dependency order. The epic's branch, commits, and PR
 follow the Commits and pull requests section of `{{skill:delivery}}`, loaded with {{capability:skill-tool}}.

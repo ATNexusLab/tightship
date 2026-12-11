@@ -107,4 +107,4 @@ Sprint <N>:
 - Docs drift:  [findings proposed as items: #… / none]
 ```
 
-Every doc change goes through the normal commit approval.
+Apply the contract's authorization rule to commits that update the docs.
