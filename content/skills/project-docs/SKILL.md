@@ -28,7 +28,9 @@ exists. A doc type missing from the table is chosen by the same order.
 | --- | --- | --- |
 | SRS | ISO/IEC/IEEE 29148 and the ISO/IEC 25010 quality model, with [SemVer](https://semver.org/) on the document | ISO |
 | SRS changelog | Keep a Changelog, as `{{skill:requirements-engineering}}` sets it | ecosystem |
+| Business processes | ours, [`processes.md`](processes.md); its diagram in BPMN (`{{skill:diagrams}}`) | own |
 | Architecture | [arc42](https://arc42.org/overview) sections | global |
+| API contracts | [OpenAPI](https://spec.openapis.org/oas/latest.html) for HTTP, [AsyncAPI](https://www.asyncapi.com/docs/reference/specification) for messages and events (`{{skill:api-design}}`) | global |
 | Diagrams | the notation `{{skill:diagrams}}` picks for the question | by notation |
 | Design tokens | the names and types of the [Design Tokens Format 2025.10](https://www.designtokens.org/TR/2025.10/) (W3C DTCG), in a Markdown table | global |
 | Brand, screens | ours; a screen cites [ISO 9241-161](https://www.iso.org/standard/85790.html) for its components | own |
@@ -208,6 +210,12 @@ record.
 - `access-patterns.md` — operation · reads/writes · filter and order · expected volume.
 - `storage.md` — a database: engine, indexes, row-level policies, migration path; the tables and keys
   are the physical diagram's. Files: path · format · written by · lifecycle.
+
+## `product/processes/`
+
+One page per business process where work passes from one person to another, written for the team with no
+technology names. A project where no one hands work to anyone has no `processes/` folder, and
+`product/README.md` says why in one line. The index and process page templates: [`processes.md`](processes.md).
 
 ## `product/design/`
 

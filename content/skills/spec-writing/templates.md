@@ -49,6 +49,8 @@ The status moves `draft` → `closed` (`{{command:spec}}`, after the gate) → `
 
 ### Roles and privileges
 
+Align roles and actions with `docs/product/requirements/permissions.md`.
+
 | Role / Action | Privilege | Note |
 | --- | --- | --- |
 | <role that sees the feature> | `<PERMISSION>` | — |
@@ -116,7 +118,7 @@ And <side effect: persistence, message, redirect>
 
 | Action name | Target / Effect | Enabling rule | Messages |
 | --- | --- | --- | --- |
-| <Button label> | <what it runs and where it goes> | <always enabled / condition / required permission> | Success: "<literal>" · Error: "<literal>" |
+| <Button label> | <endpoint or service called, navigation, and failure behavior> | <always enabled / condition / required permission> | Success: "<literal>" · Error: "<literal>" |
 
 ---
 
@@ -188,7 +190,18 @@ or changes, or `N/A — <why>`.>
 | `400` | <condition> |
 | `403` | <condition> |
 
+### Calls & events
+
+<Every outbound call to another building block or external service, and every event or message emitted —
+or `N/A — no calls to other parts`. Link a UML sequence diagram when call order across blocks matters.>
+
+| Target | Kind | Contract | On failure |
+| --- | --- | --- | --- |
+| `<service or channel>` | Sync HTTP / Internal / Async event | `<operation, schema, or topic>` | `<timeout, retry, rollback, or error returned>` |
+
 ### Roles and privileges
+
+Align roles and actions with `docs/product/requirements/permissions.md`.
 
 | Role | Permission | Note |
 | --- | --- | --- |
@@ -211,7 +224,6 @@ message.
 
 - **Tables/columns changed:** <list>.
 - **Audit:** writes *who* (user/IP), *what* (<operation and data>) and *when* (UTC).
-- **Events/integrations fired:** <list, or `N/A`>.
 
 ---
 

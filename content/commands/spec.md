@@ -23,15 +23,17 @@ Find the facts yourself; spend my attention only on decisions.
   spec, its global-docs changes and `{{command:epic}}`'s update are commits there.
 - Whether the feature is an item of the current sprint, with an epic issue on `docs/product/roadmap/`. If
   it is not, say so and ask whether to go on, before spending work on it.
-- `docs/product/requirements/` — name the requirement IDs this feature covers (the epic lists them), and
-  flag any `Open question` there that this spec will settle. If the feature contradicts what the
-  requirements say, stop and raise it: one of the two documents is wrong.
+- `docs/product/requirements/` — name the requirement IDs this feature covers (the epic lists them), read
+  `permissions.md` and any related process page in `docs/product/processes/`, and flag any `Open question`
+  there that this spec will settle. If the feature contradicts what the requirements say, stop and raise
+  it: one of the two documents is wrong.
 - `docs/system/architecture/` and `docs/system/data-model/` — the containers, components, and entities
   this feature touches.
 - The specs already in `docs/specs/<epic>/` and how they are named.
 - The repo's `Architecture` section, its doc language, and the module this feature lands in.
-- Existing permissions, roles, error codes, message strings, and field conventions to reuse — never invent
-  a new one when the codebase already has the concept.
+- Existing permissions and roles (`docs/product/requirements/permissions.md`), error codes, message
+  strings, and field conventions to reuse — never invent a new one when the codebase or SRS already has the
+  concept.
 - Any draft of this spec already on disk.
 
 Propose the profile (**UI** or **API**, per `templates.md`) and why, in one line, as the first decision
@@ -54,6 +56,8 @@ time it appears, with the requirement it comes from. Do not stop while any of th
 - What each field is: type, obligatoriness, domain, ordering, limit, where its data comes from.
 - Every literal message the user sees, word for word.
 - What happens on the exception paths — bad input, missing permission, state changed underneath.
+- Every call between parts — endpoints invoked, internal or external services called, events emitted, and
+  what happens on timeout or failure.
 - What persists, what is audited, what is emitted.
 - What is deliberately **out of scope**.
 
@@ -85,9 +89,10 @@ changed there, separately.
 And with the global docs: what the spec's Architecture impact and Data model impact sections declare is
 applied to `docs/system/architecture/`, `docs/system/data-model/`, and their diagrams, marked with the
 feature's milestone; load `{{skill:diagrams}}` with {{capability:skill-tool}} before touching a diagram.
-The feature's use cases go into its area's diagram in `docs/product/requirements/diagrams/`, and its
-screens into `docs/product/design/pages/<feature>/`. Tell me what changed there separately too. The
-feature's PR later makes the map match what was built.
+Any new or changed role actions go into `docs/product/requirements/permissions.md` (and any changed
+business process into `docs/product/processes/`), and its screens into
+`docs/product/design/pages/<feature>/`. Tell me what changed there separately too. The feature's PR later
+makes the map match what was built.
 
 ## Also handles
 

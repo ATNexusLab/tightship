@@ -76,7 +76,8 @@ docs that list code, so the checks below still run for what it cannot see:
   with {{capability:skill-tool}} first.
 - A screen, the brand, or a token changed? → `docs/product/design/` matches what was built, and the
   values in `docs/assets/stylesheets/docs-theme.css` match the app's tokens.
-- A use case changed? → its diagram in `docs/product/requirements/diagrams/`.
+- A role's actions or a business process changed? → `docs/product/requirements/permissions.md` and
+  `docs/product/processes/`.
 - Something a page of `client-docs/` describes changed? → name the page, and update it in the client's
   language (`{{skill:project-docs}}`, its client docs).
 

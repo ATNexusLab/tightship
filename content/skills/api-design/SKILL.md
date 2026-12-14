@@ -23,7 +23,9 @@ conflicts with a rule here, name the conflict instead of silently bending either
 4. **Specify the failure modes** — every error a caller must handle, with its shape and status.
 5. **Decide collections, concurrency, and idempotency** for the operations that need them.
 6. **Decide evolution** — versioning strategy and what counts as a breaking change here.
-7. **Write the contract artifact** (schema/IDL) and treat it as the source of truth, not a byproduct.
+7. **Write the contract artifact** — [OpenAPI](https://spec.openapis.org/oas/latest.html) (3.x) for HTTP
+   APIs and [AsyncAPI](https://www.asyncapi.com/docs/reference/specification) (3.x) for messages and events
+   — and treat it as the source of truth, not a byproduct.
 
 ## Contract fundamentals
 
@@ -128,10 +130,12 @@ conflicts with a rule here, name the conflict instead of silently bending either
   clever.
 - **Deprecation is a process, not a note**: announce, mark it in the response, give a sunset date,
   provide the migration path, then remove. Never silently drop a field.
-- **Every route is in the contract artifact** (OpenAPI for HTTP), and the artifact and its UI are served
-  only in development.
-- **The contract artifact and the implementation are checked against each other.** Drifting docs are
-  worse than no docs — a caller trusts them.
+- **Every HTTP route lives in an OpenAPI 3.x document, and every message or event channel lives in an
+  AsyncAPI 3.x document.** Each declares its operations or channels, request/response or payload schemas,
+  error shapes, auth rules, and compatibility policy. The artifact's file path follows the repository's stack;
+  interactive API UIs are served only in development.
+- **The contract artifact and the implementation are checked against each other** in tests or CI. Drifting
+  docs are worse than no docs — a caller trusts them.
 
 ## Observability
 
@@ -153,8 +157,9 @@ Everything above holds; these add their own failure modes.
 - **Webhooks (outbound)** — signed payloads with a timestamp to block replay, at-least-once delivery so
   the receiver must dedupe by event ID, documented retry schedule with backoff, and a versioned event
   payload with the same evolution rules as above.
-- **Events / messages** — an explicit schema with a compatibility policy, a stable event key, stated
-  ordering guarantees, and a poison-message path. "The consumer will figure it out" is not a contract.
+- **Events / messages** — documented in [AsyncAPI](https://www.asyncapi.com/docs/reference/specification)
+  (3.x) with an explicit payload schema, a compatibility policy, a stable event key, stated ordering
+  guarantees, and a poison-message path. "The consumer will figure it out" is not a contract.
 
 ## Validation checklist
 
@@ -164,7 +169,8 @@ Everything above holds; these add their own failure modes.
 - [ ] Collections bounded and paginated; filters and sorts allow-listed.
 - [ ] Unsafe retries idempotent; mutable resources use optimistic concurrency.
 - [ ] Caching, rate limits, timeouts, and payload limits stated.
-- [ ] Versioning and deprecation path decided; contract artifact matches the implementation.
+- [ ] Versioning and deprecation path decided; HTTP routes are in OpenAPI and messages/events in AsyncAPI,
+      checked against the implementation.
 
 ## Never do
 
