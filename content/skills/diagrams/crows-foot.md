@@ -29,6 +29,7 @@ source: the originals of Everest, Finkelstein, and Martin were not read.
 - At the referenced table, the end is exactly one, or zero or one when the foreign key is nullable.
 - At the table with the foreign key, the maximum is one when the key is unique and many otherwise. The
   minimum is zero, unless a documented rule demands one.
+- The table the others point to is in the center or at the left, and tables of the same subject sit together.
 - The relation's name is a verb, read from left to right or top to bottom.
 - A table not built yet is dashed, and the legend says so.
 - Servers, replicas, and backups stay out.

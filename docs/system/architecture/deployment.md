@@ -13,7 +13,7 @@ covers:
 | Environment | Runs | Milestone |
 | --- | --- | --- |
 | Maintainer's machine, macOS, Linux, or Windows | The build, `cargo xtask build` and `cargo xtask scan`, and the gates. The plugins are tried with `claude --plugin-dir dist/claude-code`, `agent --plugin-dir dist/cursor`, `agy plugin validate dist/antigravity-cli --strict`, and a throwaway `CODEX_HOME` install | M1, #1; M2, #58; M3, #59; M4, #142 |
-| GitHub | GitHub Actions runs the gates on the three systems at each pull request, and at a tag builds every target; a GitHub Release holds each harness's archive, the catalogs, `latest.json`, and `install.sh` / `install.ps1` | M1, #8; M2, #58; M3, #59; M4, #142 |
+| GitHub | GitHub Actions runs the gates on the three systems at each pull request, and at each push to `main` builds every target; a GitHub Release holds each harness's archive, the catalogs, `latest.json`, and `install.sh` / `install.ps1` | M1, #8; M2, #58; M3, #59; M4, #142 |
 | Adopter's machine | Claude Code, Cursor, Antigravity, and Codex, each in its supported CLI, desktop app, or IDE, the installed plugin, and the `tightship` binary its hooks run. The [support matrix](../../guides/install/README.md) says which pieces load on each surface | M1, #2 and #5; M2, #58; M3, #59; M4, #142 |
 | Zed, on the adopter's machine | Each harness in Zed's terminal, as in any terminal. Zed's agent panel runs the harness through its adapter for the Agent Client Protocol, installed from Zed's registry; the pieces it loads are not checked yet, and the harness's install guide says so | M3, #158 and #163 |
 

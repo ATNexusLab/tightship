@@ -36,6 +36,8 @@ textbook notation is followed.
   database. With the tables settled, the crow's foot diagram is enough.
 - Entities are singular nouns and relationships are verbs, read from left to right or top to bottom, both in
   the glossary's words.
+- The entities and relationships form rows and columns, and each entity's attributes fan out on its free sides,
+  evenly spaced, so that no line to an attribute crosses another.
 - The attributes shown are the key and those a reader needs to tell the entity apart. Types and foreign keys
   stay out.
 - `(min,max)` is not used. The textbook puts each pair on the opposite side from `1` and `N`, which invites

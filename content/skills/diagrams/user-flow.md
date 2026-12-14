@@ -21,6 +21,7 @@ the decision diamond, come from Garrett's
 - The arrow's label is what the person does: `taps "Confirm"`.
 - A diamond is a choice that sends people down different paths, written as a question, with the answer on
   each arrow.
-- Each screen has its name below it, the same as in its design page.
+- Each screen has its name below it, or above when an arrow enters from below, the same as in its design page.
 - What the system does behind the screen stays out.
+- The path to the result is one straight row, and failures and returns go below it.
 - The flow ends at the result the person wanted, and at each way it can fail that a requirement names.

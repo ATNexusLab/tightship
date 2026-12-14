@@ -31,4 +31,6 @@ Five rows, from top to bottom, and three lines between them:
 - The five rows are always there. One with nothing in it says why.
 - Time, failure points, and costs, which the article allows, are added only when a requirement asks for them.
 - A support process with several people and hand-offs is a box here and a BPMN diagram of its own.
+- Each customer action is a column. What happens because of it sits in the same column, so the links between
+  rows are vertical.
 - Boxes hold a verb and an object and name no technology.

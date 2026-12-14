@@ -249,7 +249,11 @@ has no `processes/`, and `product/README.md` says so in one line.
 5. When nothing in the box answers, the agent proposes another notation and the adopter decides.
 6. A notation's file separates what the standard demands from the workflow's convention, and links the
    source. A source read only in part is said to be so.
-7. Every diagram is opened as an image and looked at before it is handed over.
+7. A notation's file holds its whole set of symbols, with what each one says. The agent uses the one that says
+   what the source says, and adds no fact the source does not hold.
+8. The drawing tool's file holds the composition: measures, text levels, line routes, and where labels go.
+   C4 is in blue and gray, and every other notation in black and white with light gray headers.
+9. Every diagram is opened as an image and goes through the skill's visual check before it is handed over.
 
 ### 7. The drawing tool
 
@@ -638,7 +642,7 @@ front matter of the adopter's own docs.
 
 | # | Issue | Title | Scope | Acceptance criterion | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [#174](https://github.com/ATNexusLab/tightship/issues/174) | Pick each diagram by the question it answers | `content/skills/diagrams/` (new, 11 files); the Diagrams section of `content/skills/project-docs/SKILL.md` moves there, and `content/commands/{bootstrap,spec,closeout}.md`, the commands that draw or check a diagram, load the new skill; `content/skills/technical-writing/SKILL.md`, which names the owner of the diagrams; the conceptual diagram of `docs/system/data-model/`, redrawn; the skill count in `docs/guides/release/checklist.md`. Takes over #174 | Scenarios 1 to 3 | — |
+| 1 | [#174](https://github.com/ATNexusLab/tightship/issues/174) | Pick each diagram by the question it answers | `content/skills/diagrams/` (new, 11 files); the Diagrams section of `content/skills/project-docs/SKILL.md` moves there, and `content/commands/{bootstrap,spec,closeout}.md`, the commands that draw or check a diagram, load the new skill; `content/skills/technical-writing/SKILL.md`, which names the owner of the diagrams; the conceptual diagram of `docs/system/data-model/`, redrawn; the three C4 diagrams of `docs/system/architecture/`, redrawn; the skill count in `docs/guides/release/checklist.md`. Takes over #174 | Scenarios 1 to 3 | — |
 | 2 | [#203](https://github.com/ATNexusLab/tightship/issues/203) | Lay the docs out by reader, in the repository's language | `content/skills/project-docs/`; the 7 files of `content/` that name `docs/work/`; `tightship/src/docs/` (`repository.rs`, `check/`, `coverage/`) and `tightship/tests/docs.rs`; a `folders` map in this repository's `docs/README.md` that keeps `docs/work/` valid until task 8 | Scenarios 5 to 9 | 1 |
 | 3 | [#204](https://github.com/ATNexusLab/tightship/issues/204) | Write the docs the team validates | `content/skills/requirements-engineering/SKILL.md`, `content/skills/spec-writing/`, `content/skills/api-design/SKILL.md`, `content/commands/{requirements,spec,closeout}.md`, the process page in `content/skills/project-docs/` | Scenarios 13 and 14 | 2 |
 | 4 | [#205](https://github.com/ATNexusLab/tightship/issues/205) | Write the docs that leave the project | `content/skills/project-docs/presentation.md` (replaces `client-docs.md`), the 5 files of `content/` that name `client-docs/`, `content/commands/closeout.md` | Scenarios 10 to 12 | 2, 3 |
