@@ -1,6 +1,6 @@
 +++
 name = "project-docs"
-description = "Use when creating docs/ or changing its structure: folders, global docs, the docs site, or client docs."
+description = "Use when creating docs/ or changing its structure: folders, global docs, the docs site, or presentation docs."
 +++
 
 # Project Docs
@@ -39,7 +39,7 @@ exists. A doc type missing from the table is chosen by the same order.
 | Feature spec | ours, `{{skill:spec-writing}}`; its scenarios in [Gherkin](https://cucumber.io/docs/gherkin/reference/) | own |
 | ADR | [Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), plus `Alternatives considered` | global |
 | User-facing pages, in `guides/` | [Diátaxis](https://diataxis.fr/): each page is a tutorial, a how-to guide, a reference, or an explanation; a page that mixes two is split, and the folder's index names each page's type | global |
-| Client docs | [Diátaxis](https://diataxis.fr/), in [`client-docs.md`](client-docs.md) | global |
+| Presentation docs | [ISO 24495-1](https://www.iso.org/standard/78907.html) (plain language) for every page, and [Diátaxis](https://diataxis.fr/) for the manual, in [`presentation.md`](presentation.md) | ISO / global |
 | README, runbook | ours, `{{skill:technical-writing}}` | own |
 
 ## Structure
@@ -59,7 +59,7 @@ docs/
     how-it-works.md              the parts, the systems it talks to, how data is protected
     technical-sheet.md           for the outside engineer: architecture, technologies, security
     manual/                      getting-started.md, one page per task, environments.md
-    assets/                      copies of the images the pages show, and the client site's files
+    assets/                      copies of screens and C4 diagrams the pages show, and the client site's files
   product/                       the team: what the product must be — living
     README.md
     processes/                   one page per business process
@@ -102,6 +102,7 @@ docs/
 
 - **`presentation/` stands alone.** It links nothing outside itself but web addresses, so the folder can be
   sent as it is. Each page but `manual/README.md` lists in `covers` the docs or the code it was written from.
+  Templates, rules, word budgets, and the client site: [`presentation.md`](presentation.md).
 - **One file, one subject**, readable in one sitting. A file that grows a second subject splits.
 - **Every folder has a `README.md`**: what the folder holds and a linked list or table of its files.
   `assets/` and its folders are the exception: they hold the site's files, never a page.
@@ -258,6 +259,8 @@ goes and its name:
 - `system/data-model/diagrams/`: `conceptual`, `physical`, their `-<module>` versions, and
   `states-<entity>`, which the `Invariants` of its `README.md` link.
 - `product/processes/diagrams/`: `process-<name>`, embedded in the process's page.
+- `presentation/assets/images/`: copies or adapted versions of `context` and `containers` for
+  `how-it-works.md` and `technical-sheet.md` ([`presentation.md`](presentation.md)).
 - A diagram drawn as text, such as a Mermaid block, sits in the page itself.
 
 Which diagrams a project gets is in [Documents per reader](#documents-per-reader).

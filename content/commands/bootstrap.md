@@ -18,7 +18,8 @@ This command produces five things, each created on first run and realigned on ev
 4. The editor setup the project needs: `.vscode/` for VS Code, `.zed/` for Zed, or both.
 5. The docs from `{{skill:project-docs}}` that §2 settles: the project docs — `docs/README.md`, the
    folders of each group, `docs/system/architecture/` and `docs/system/data-model/` among them, their
-   diagrams, and the local docs site — the client docs in `client-docs/` with their own site, or both.
+   diagrams, and the local docs site — the presentation docs in `docs/presentation/` with their own site, or
+   both.
 
 It does not move code or open an ADR — an architectural decision that comes out of this belongs to
 `{{command:spec}}`. The roadmap and sprints belong to `{{command:sprint}}`.
@@ -85,13 +86,13 @@ replaces the set, and its only domain is those two editors. In evolution, the fo
 removed from the set goes on the change list for deletion, and stays until I approve the list.
 
 The docs are one decision, asked word for word: "Docs: \<sets\> — writes \<folders\>. Confirm, or say
-what changes." `\<sets\>` is `project`, `client`, or `project and client`, and `\<folders\>` the matching
-`docs/`, `client-docs/`, or `docs/ and client-docs/`. The set starts from what the repo has:
-`docs/system/` or `docs/product/design/` puts project in it, `client-docs/` puts client in it, and with
-neither it is project. With client in the set, a second decision follows it, word for word: "Client docs
-in \<language\>. Confirm, or say what changes.", starting from the language of the repo's docs. In
-evolution, the folders of a set I removed go on the change list for deletion, and stay until I approve
-the list.
+what changes." `\<sets\>` is `project`, `presentation`, or `project and presentation`, and `\<folders\>` the
+matching `docs/`, `docs/presentation/`, or `docs/ and docs/presentation/`. The set starts from what the repo
+has: `docs/system/` or `docs/product/design/` puts project in it, `docs/presentation/` puts presentation in
+it, and with neither it is project. With presentation in the set, a second decision follows it, word for
+word: "Presentation docs in \<language\>. Confirm, or say what changes.", starting from the language of the
+repo's docs. In evolution, the folders of a set I removed go on the change list for deletion, and stay until
+I approve the list.
 
 **Nothing is written until this step closes**, in every mode.
 
@@ -213,14 +214,13 @@ Docs on a previous layout of `{{skill:project-docs}}` are moved to the current o
 `previous-layouts.md`. Each folder moved and each link rewritten goes on the change list of §0, and nothing
 moves until I approve the list.
 
-The client docs are `client-docs/` and `zensical.client.toml`, by the skill's `client-docs.md`, in the
-language §2 settled: written from the requirements, the design pages, and — in detection — the running
-app, with `client-site/` in `.gitignore`.
+The presentation docs are `docs/presentation/` and `zensical.client.toml`, by the skill's `presentation.md`,
+in the language §2 settled: written from the requirements, the architecture, the design pages, and — in
+detection — the running app, with `client-site/` in `.gitignore`.
 
-With client docs only, `docs/` keeps what the other commands write — the requirements, the roadmap, the
-specs, and the decisions — and `docs/README.md` maps it. The `system/` group, `docs/product/design/`,
-`docs/product/requirements/diagrams/`, and the local docs site are not written, and `docs/README.md`
-says so.
+With presentation docs only, `docs/` keeps what the other commands write — the requirements, the roadmap,
+the specs, and the decisions — and `docs/README.md` maps it. The `system/` group, `docs/product/design/`,
+and the local docs site are not written, and `docs/README.md` says so.
 
 In evolution, realign them with what changed; a doc that contradicts the code or an ADR is fixed here.
 
@@ -249,7 +249,8 @@ Then check the setup: `gh project field-list` shows Status with its six options,
 iteration, and the `Estimate` number, `gh label list` holds the agreed labels, the integration branch
 exists on the remote, and each `.drawio.svg` carries its diagram (`grep -c mxfile <file>` is not 0),
 `zensical build` exits 0, and the served site passes the check in both themes that
-`{{skill:project-docs}}` sets. With client docs, their site passes the checks of the skill's `client-docs.md`.
+`{{skill:project-docs}}` sets. With presentation docs, their site passes the checks of the skill's
+`presentation.md`.
 
 ## Output
 
@@ -263,6 +264,6 @@ Bootstrap:
 - Gates:        [each, with exit code]
 - Project:      [url · Status ok · Sprint <length> · Estimate · labels created/reused · workflows for you to set]
 - Editor:       [editors · .vscode/ and .zed/ files written or removed]
-- Docs:         [project / client / project and client · docs/ paths written · client-docs/ and zensical.client.toml · client language]
+- Docs:         [project / presentation / project and presentation · docs/ paths written · docs/presentation/ and zensical.client.toml · presentation language]
 - Open:         [what is declared pending / none]
 ```
