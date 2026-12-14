@@ -38,7 +38,7 @@ the spec entirely. It never stays as a soft spot inside it.
 Two profiles — **UI** and **API** — in `templates.md`. Read that file before writing one. The template is
 ours; its scenarios follow the [Gherkin reference](https://cucumber.io/docs/gherkin/reference/).
 
-Location: `docs/work/specs/<epic>/<feature>.md`.
+Location: `docs/specs/<epic>/<feature>.md`.
 
 Every feature spec ends with its Task Breakdown — the table `{{command:epic}}` publishes verbatim. Rules for
 slicing it are in `templates.md`.

@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet, hash_map::Entry};
 use super::super::{
     Error,
     markdown::Parsed,
-    repository::{Doc, FOLDERS, Repository},
+    repository::{DOCS, Doc, Repository},
 };
 use super::links::resolve;
 use super::{Finding, found};
@@ -132,7 +132,7 @@ impl<'a> ReferenceCheck<'a> {
 fn read_corpus(repository: &Repository) -> Result<String, Error> {
     let mut corpus = String::new();
     for file in &repository.files {
-        if FOLDERS.iter().any(|folder| file.starts_with(folder)) {
+        if file.starts_with(DOCS) {
             continue;
         }
         let text = repository.read(file)?;

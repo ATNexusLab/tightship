@@ -1,3 +1,9 @@
+---
+folders:
+  product/roadmap: work/roadmap
+  specs: work/specs
+---
+
 # tightship documentation
 
 The docs of the tightship plugin. Every folder opens on its own `README.md`, on GitHub, in

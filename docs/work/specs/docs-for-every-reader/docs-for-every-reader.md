@@ -88,7 +88,11 @@ folders:
 | Key | path | Yes | [The structure](#the-structure-and-its-names) | With no `docs/` in front and no `/` at the end |
 | Value | path | Yes | The adopter's confirmation | Names a folder or file that exists under `docs/` |
 
-The binary reads four keys: `presentation`, `system`, `specs`, and `product/roadmap/sprints`. The agent reads
+A path with no entry takes the name of its closest mapped folder: with `product: produto`,
+`product/roadmap/sprints` is `produto/roadmap/sprints`.
+
+The binary looks up five paths: `presentation`, `presentation/manual`, `system`, `specs`, and
+`product/roadmap/sprints`, and checks every entry. The agent reads
 all of them: the bootstrap writes in the root `AGENTS.md`, under Language, that the docs' folder names are in
 `docs/README.md`.
 
@@ -264,7 +268,8 @@ tool. Another tool the adopter names is used, and its file in the skill is not r
 
 ### 8. The structure in `docs check`
 
-- **Folder names:** read from `folders`; a value that names nothing under `docs/` is a finding.
+- **Folder names:** read from `folders`; a value that names nothing under `docs/` is a finding, and so is a
+  key that is not a path of [the structure](#the-structure-and-its-names).
 - **System:** a page under `system/` with no `covers` is a finding, as today.
 - **Presentation:** a page with no `covers`, under Rule 3, and a link that leaves `presentation/` are findings.
 - **History:** `specs/` and `product/roadmap/sprints/` get only the link check, as `docs/work/` did.
@@ -356,6 +361,7 @@ gets and the reason for each one outside the core, and asks, word for word: "Doc
 | Code | When | Message |
 | --- | --- | --- |
 | Finding of `docs check` | A `folders` value names nothing under `docs/` | "`folders` names `\<value\>`, which does not exist under `docs/`" |
+| Finding of `docs check` | A key of `folders` is not a path of the structure | "`folders` has the key `\<key\>`, which is not a path of the docs structure" |
 | Finding of `docs check` | A link in `presentation/` resolves outside it | "link to \<target\>: leaves the presentation docs, which are sent on their own" |
 | Finding of `docs check` | A page of `presentation/` has no `covers` | "covers no source; list the docs or code it was written from under `covers` in its front matter" |
 | `/tightship:share` stops | The repository has no presentation docs | "This repository has no presentation docs. Run the bootstrap command with `docs` to write them." |
@@ -607,6 +613,23 @@ Then every one exits 0 with the docs in the new structure
 And its .vscode/extensions.json does not recommend the GitHub Actions extension
 ```
 
+### Scenario 27 — A folder with no entry of its own (alternative)
+
+```gherkin
+Given a docs/README.md that maps product to produto and has no entry for the sprints
+And a TODO in a page of docs/produto/roadmap/sprints/
+When tightship docs check runs
+Then the page gets only the link check, and the TODO is not reported
+```
+
+### Scenario 28 — A folder map with an unknown key (exception)
+
+```gherkin
+Given a docs/README.md that maps sytem to a folder that exists
+When tightship docs check runs
+Then it reports "`folders` has the key `sytem`, which is not a path of the docs structure" and exits with code 1
+```
+
 ---
 
 ## Architecture impact
@@ -643,7 +666,7 @@ front matter of the adopter's own docs.
 | # | Issue | Title | Scope | Acceptance criterion | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [#174](https://github.com/ATNexusLab/tightship/issues/174) | Pick each diagram by the question it answers | `content/skills/diagrams/` (new, 11 files); the Diagrams section of `content/skills/project-docs/SKILL.md` moves there, and `content/commands/{bootstrap,spec,closeout}.md`, the commands that draw or check a diagram, load the new skill; `content/skills/technical-writing/SKILL.md`, which names the owner of the diagrams; the conceptual diagram of `docs/system/data-model/`, redrawn; the three C4 diagrams of `docs/system/architecture/`, redrawn; the skill count in `docs/guides/release/checklist.md`. Takes over #174 | Scenarios 1 to 3 | — |
-| 2 | [#203](https://github.com/ATNexusLab/tightship/issues/203) | Lay the docs out by reader, in the repository's language | `content/skills/project-docs/`; the 7 files of `content/` that name `docs/work/`; `tightship/src/docs/` (`repository.rs`, `check/`, `coverage/`) and `tightship/tests/docs.rs`; a `folders` map in this repository's `docs/README.md` that keeps `docs/work/` valid until task 8 | Scenarios 5 to 9 | 1 |
+| 2 | [#203](https://github.com/ATNexusLab/tightship/issues/203) | Lay the docs out by reader, in the repository's language | `content/skills/project-docs/`; the 7 files of `content/` that name `docs/work/`; `tightship/src/docs/` (`repository.rs`, `check/`, `coverage/`) and `tightship/tests/docs.rs`; a `folders` map in this repository's `docs/README.md` that keeps `docs/work/` valid until task 8 | Scenarios 5 to 9, 27, and 28 | 1 |
 | 3 | [#204](https://github.com/ATNexusLab/tightship/issues/204) | Write the docs the team validates | `content/skills/requirements-engineering/SKILL.md`, `content/skills/spec-writing/`, `content/skills/api-design/SKILL.md`, `content/commands/{requirements,spec,closeout}.md`, the process page in `content/skills/project-docs/` | Scenarios 13 and 14 | 2 |
 | 4 | [#205](https://github.com/ATNexusLab/tightship/issues/205) | Write the docs that leave the project | `content/skills/project-docs/presentation.md` (replaces `client-docs.md`), the 5 files of `content/` that name `client-docs/`, `content/commands/closeout.md` | Scenarios 10 to 12 | 2, 3 |
 | 5 | [#206](https://github.com/ATNexusLab/tightship/issues/206) | Send the docs as PDF, Word, or slides | `content/commands/share.md` (new), and its row in `docs/guides/release/checklist.md` | Scenarios 16 to 19 | 4 |

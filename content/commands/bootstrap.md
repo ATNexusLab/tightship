@@ -209,8 +209,8 @@ settled.
 An existing single-file doc (`docs/requirements.md`, `docs/architecture.md`, …) is split into its folder,
 its content kept, and every link to it updated.
 
-Docs on the previous layout of `{{skill:project-docs}}` are moved to the current one by its table
-`Previous layout`. Each folder moved and each link rewritten goes on the change list of §0, and nothing
+Docs on a previous layout of `{{skill:project-docs}}` are moved to the current one by its
+`previous-layouts.md`. Each folder moved and each link rewritten goes on the change list of §0, and nothing
 moves until I approve the list.
 
 The client docs are `client-docs/` and `zensical.client.toml`, by the skill's `client-docs.md`, in the

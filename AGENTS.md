@@ -52,7 +52,8 @@ merge commit. Both are convention (no branch protection on GitHub).
 
 English throughout ([BR-03](docs/product/requirements/business-rules.md#br-03)). Root `README.md`,
 `.github/{CONTRIBUTING,SECURITY,CODE_OF_CONDUCT}.md`, and every page in `docs/guides/install/` have a
-Brazilian Portuguese `<file>.pt-BR.md` updated in the same commit.
+Brazilian Portuguese `<file>.pt-BR.md` updated in the same commit. `folders` in `docs/README.md` names the
+docs folders that differ from the structure the commands write.
 
 ## Gotchas
 

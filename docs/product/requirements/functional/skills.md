@@ -363,7 +363,8 @@ the `covers` patterns that match no file, the system docs that cover no code, an
   and proposes each finding as an item of the next sprint.
 - **FR-SKL-13.7** — Given docs with no finding, when the check runs, then it exits with code 0.
 - **FR-SKL-13.8** — Given docs whose folders have names of their own, when the check runs, then it applies the
-  same rules to them, and reports a name that matches no folder.
+  same rules to them, and reports a name that matches no folder and a name given to a path the structure does
+  not have.
 
 <a id="fr-skl-14"></a>
 

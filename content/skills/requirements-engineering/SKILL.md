@@ -135,7 +135,7 @@ bumps the version; it enters the running sprint only by the user's decision.
 ## Change control
 
 1. **Request** — a GitHub issue labelled `requirement-change`: what should change, and why.
-2. **Impact analysis** — the requirements affected, and through `docs/work/roadmap/` the epics, specs,
+2. **Impact analysis** — the requirements affected, and through `docs/product/roadmap/` the epics, specs,
    and shipped code that depend on them.
 3. **Decision** — the stakeholder approves or rejects it; the decision is written on the issue.
 4. **Apply** — `{{command:requirements}}` edits the SRS, bumps the version, writes `CHANGELOG.md`, and

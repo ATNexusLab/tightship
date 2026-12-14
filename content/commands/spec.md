@@ -21,14 +21,14 @@ Find the facts yourself; spend my attention only on decisions.
 
 - For an epic, its branch: cut it from the updated integration branch before writing any file. The
   spec, its global-docs changes and `{{command:epic}}`'s update are commits there.
-- Whether the feature is an item of the current sprint, with an epic issue on `docs/work/roadmap/`. If
+- Whether the feature is an item of the current sprint, with an epic issue on `docs/product/roadmap/`. If
   it is not, say so and ask whether to go on, before spending work on it.
 - `docs/product/requirements/` — name the requirement IDs this feature covers (the epic lists them), and
   flag any `Open question` there that this spec will settle. If the feature contradicts what the
   requirements say, stop and raise it: one of the two documents is wrong.
 - `docs/system/architecture/` and `docs/system/data-model/` — the containers, components, and entities
   this feature touches.
-- The specs already in `docs/work/specs/<epic>/` and how they are named.
+- The specs already in `docs/specs/<epic>/` and how they are named.
 - The repo's `Architecture` section, its doc language, and the module this feature lands in.
 - Existing permissions, roles, error codes, message strings, and field conventions to reuse — never invent
   a new one when the codebase already has the concept.

@@ -100,26 +100,81 @@ fn reports_references_the_covered_code_dropped() {
 }
 
 #[test]
-fn reports_system_docs_without_covers_and_markers_outside_work() {
+fn reports_system_docs_without_covers_and_only_links_in_history() {
     let sandbox = Sandbox::new();
     repository(&sandbox);
+    sandbox.write("project/docs/README.md", "# Docs\n");
     sandbox.write("project/docs/system/README.md", "# System\n");
     sandbox.write("project/docs/system/build.md", "# Build\n\nTBD.\n");
     sandbox.write(
-        "project/docs/work/sprint.md",
+        "project/docs/specs/export.md",
+        "# Export\n\nTODO later, and [x](gone.md).\n",
+    );
+    sandbox.write(
+        "project/docs/product/roadmap/sprints/sprint-01.md",
         "# Sprint\n\nTODO later, and [x](gone.md).\n",
     );
     sandbox.write(
-        "project/client-docs/start.md",
-        "# Start\n\nFIXME, see `TODO`.\n",
+        "project/docs/product/roadmap/README.md",
+        "# Roadmap\n\nFIXME, see `TODO`.\n",
     );
     assert_findings(
         &docs(&sandbox, &["docs", "check"]),
         &[
-            "client-docs/start.md:3 — FIXME marker left in the doc",
+            "docs/product/roadmap/README.md:3 — FIXME marker left in the doc",
+            "docs/product/roadmap/sprints/sprint-01.md:3 — link to gone.md: no such file",
+            "docs/specs/export.md:3 — link to gone.md: no such file",
             "docs/system/build.md:1 — covers no code; list the paths it describes under `covers` in its front matter",
             "docs/system/build.md:3 — TBD marker left in the doc",
-            "docs/work/sprint.md:3 — link to gone.md: no such file",
+        ],
+    );
+}
+
+#[test]
+fn applies_the_rules_to_the_folder_names_of_the_repository() {
+    let sandbox = Sandbox::new();
+    repository(&sandbox);
+    sandbox.write(
+        "project/docs/README.md",
+        "---\nfolders:\n  product: produto\n  presentation: apresentacao\n  presentation/manual: apresentacao/manuel\n  system: sistema\n  specs: especificacoes\n  sytem/architecture: sistema\n---\n\n# Docs\n",
+    );
+    sandbox.write("project/docs/sistema/build.md", "# Build\n");
+    sandbox.write(
+        "project/docs/produto/roadmap/sprints/sprint-01.md",
+        "# Sprint\n\nTODO later.\n",
+    );
+    sandbox.write("project/docs/apresentacao/manuel/README.md", "# Manual\n");
+    assert_findings(
+        &docs(&sandbox, &["docs", "check"]),
+        &[
+            "docs/README.md:7 — `folders` names `especificacoes`, which does not exist under `docs/`",
+            "docs/README.md:8 — `folders` has the key `sytem/architecture`, which is not a path of the docs structure",
+            "docs/sistema/build.md:1 — covers no code; list the paths it describes under `covers` in its front matter",
+        ],
+    );
+}
+
+#[test]
+fn reports_presentation_docs_that_do_not_stand_alone() {
+    let sandbox = Sandbox::new();
+    repository(&sandbox);
+    sandbox.write("project/docs/product/requirements/README.md", "# SRS\n");
+    sandbox.write("project/docs/presentation/README.md", "# Overview\n");
+    sandbox.write(
+        "project/docs/presentation/manual/README.md",
+        "# Manual\n\n[Overview](../README.md) and [the site](https://example.test).\n",
+    );
+    sandbox.write(
+        "project/docs/presentation/scope.md",
+        "---\ncovers: [docs/product/requirements/**]\n---\n\n# Scope\n\n\
+         [a](../product/requirements/README.md) and ![b](../gone.png).\n",
+    );
+    assert_findings(
+        &docs(&sandbox, &["docs", "check"]),
+        &[
+            "docs/presentation/README.md:1 — covers no source; list the docs or code it was written from under `covers` in its front matter",
+            "docs/presentation/scope.md:7 — link to ../product/requirements/README.md: leaves the presentation docs, which are sent on their own",
+            "docs/presentation/scope.md:7 — link to ../gone.png: leaves the presentation docs, which are sent on their own",
         ],
     );
 }

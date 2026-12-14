@@ -3,6 +3,8 @@
 mod affected;
 mod check;
 mod coverage;
+mod folders;
+mod front_matter;
 mod markdown;
 mod repository;
 
