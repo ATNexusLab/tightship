@@ -1,6 +1,6 @@
 +++
 name = "project-docs"
-description = "Use when creating docs/ or changing its structure: folders, global docs, diagrams, the docs site, or client docs."
+description = "Use when creating docs/ or changing its structure: folders, global docs, the docs site, or client docs."
 +++
 
 # Project Docs
@@ -14,9 +14,9 @@ Every project is documented as if a team depended on it, even with one person on
 a reason to skip what needs documenting. The repo keeps the global docs below, and every feature keeps its
 spec; a feature's PR updates the global docs it changes, so any part reads alone or against the whole.
 
-**Scope.** This skill decides the folders, each doc type's standard, the diagrams, and the site. Whether a
-doc should exist and where a fact lives is `{{skill:technical-writing}}`; the style of the prose is
-`{{skill:prose-editing}}`.
+**Scope.** This skill decides the folders, each doc type's standard, and the site. The diagrams are
+`{{skill:diagrams}}`. Whether a doc should exist and where a fact lives is `{{skill:technical-writing}}`;
+the style of the prose is `{{skill:prose-editing}}`.
 
 ## Standards
 
@@ -28,10 +28,8 @@ exists. A doc type missing from the table is chosen by the same order.
 | --- | --- | --- |
 | SRS | ISO/IEC/IEEE 29148 and the ISO/IEC 25010 quality model, with [SemVer](https://semver.org/) on the document | ISO |
 | SRS changelog | Keep a Changelog, as `{{skill:requirements-engineering}}` sets it | ecosystem |
-| Architecture | [arc42](https://arc42.org/overview) sections, drawn in the [C4 model](https://c4model.com/) | global |
-| Data model | Chen notation for the conceptual model, crow's foot for the physical | global |
-| Use cases, sequences, states | [UML](https://www.omg.org/spec/UML/) | global |
-| Business processes | [BPMN](https://www.omg.org/spec/BPMN/) | global |
+| Architecture | [arc42](https://arc42.org/overview) sections | global |
+| Diagrams | the notation `{{skill:diagrams}}` picks for the question | by notation |
 | Design tokens | the names and types of the [Design Tokens Format 2025.10](https://www.designtokens.org/TR/2025.10/) (W3C DTCG), in a Markdown table | global |
 | Brand, screens | ours; a screen cites [ISO 9241-161](https://www.iso.org/standard/85790.html) for its components | own |
 | Sprints | the [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html): Sprint Goal, Product Goal, Definition of Done | global |
@@ -98,8 +96,6 @@ client-docs/                     the docs for the client, with their own site �
   and on the site.
 - A level the project does not have is one line in the parent `README.md` saying why, not an empty file.
   A group with no folder left in it is dropped, and `docs/README.md` says why.
-- **Diagrams are `.drawio.svg`**, each in the `diagrams/` folder of the doc it illustrates: edited in
-  VS Code, rendered by GitHub.
 
 ## Previous layout
 
@@ -181,8 +177,9 @@ system from day one. A section that only describes something another doc owns is
 The method — access patterns first, identity, invariants — is `{{skill:database-design}}`. This folder is its
 record.
 
-- `README.md` — the conceptual model (Chen diagram), the physical model diagram, the invariants, and a
-  table: entity · one-line meaning · milestone.
+- `README.md` — the physical model diagram, the invariants, and a table: entity · one-line meaning ·
+  milestone. The conceptual model, a Chen diagram, is added when the entities are discussed before the tables
+  or the data is not in a database.
 - **The physical model is always documented, as a diagram, never text.** It exists in every project with a
   database, however wide it gets, and no per-entity file or attribute table in Markdown restates it.
   `diagrams/physical.drawio.svg` is the model as the engine holds it: every table with its columns, types,
@@ -229,67 +226,22 @@ Its templates, the velocity history included: [`roadmap.md`](roadmap.md).
 
 ## Diagrams
 
-- One diagram per file, in the `diagrams/` folder of the doc that owns it, embedded with a relative
-  path; a diagram never sits in a folder shared by every doc. `system/architecture/diagrams/`:
-  `context`, `containers`, `deployment`, `components-<block>`, `runtime-<scenario>`.
-  `system/data-model/diagrams/`: `conceptual`, `physical`, and their `-<module>` versions, and
-  `states-<entity>`. `product/requirements/diagrams/`: `use-cases-<area>`, `process-<name>`. Each is
-  `<topic>.drawio.svg`, a valid SVG with the diagram inside: GitHub, the site, and Zed's preview render
-  it, and draw.io desktop or the `hediet.vscode-drawio` extension in VS Code edits it. Zed has no editor
-  for it: its extension API has no webview.
-- **Producing one:** write the diagram as draw.io XML (`<mxfile>`) in the scratchpad, then export with
-  the draw.io desktop CLI: `<drawio> --export --embed-diagram --svg-theme light --output
-  docs/<group>/<doc>/diagrams/<topic>.drawio.svg <file>.drawio`, where `<drawio>` is `drawio` on Linux,
-  `/Applications/draw.io.app/Contents/MacOS/draw.io` on macOS, and `"C:\Program
-  Files\draw.io\draw.io.exe"` on Windows. Without `--embed-diagram` the SVG can no longer be edited.
-  Without `--svg-theme light` the SVG follows the reader's browser theme and turns black on a light page:
-  the root carries `color-scheme: light;`. Labels are plain text (`html=0`) and the model has
-  `background="#ffffff"`. No draw.io desktop on the machine → ask to install it: `winget install
-  JGraph.Draw` on Windows, `brew install --cask drawio` on macOS, and on Linux the distribution's `drawio`
-  package or the AppImage from `jgraph/drawio-desktop` releases. Never hand-write the SVG half.
-- **Right after every export:** draw.io 30 still writes `light-dark()` in every color and a transparent
-  background, and Zed's preview, which renders SVG with resvg, resolves neither. This step replaces each
-  `light-dark(<light>, <dark>)` with `<light>` and gives the root a white background; the embedded diagram
-  is left as it is, so draw.io still opens the file. On macOS and Linux:
+The notation, its rules, the drawing tool, and the export are `{{skill:diagrams}}`, loaded with
+{{capability:skill-tool}} before a diagram is drawn, changed, or reviewed. This skill holds where each one
+goes and its name:
 
-  ```sh
-  perl -0pi -e 's/light-dark\(((?:[^(),]|\([^()]*\))+),\s*(?:[^()]|\([^()]*\))*\)/$1/g; s/background: transparent; background-color: transparent;/background: #ffffff; background-color: #ffffff;/' <file>
-  ```
+- One diagram per file, in the `diagrams/` folder of the doc that owns it, embedded with a relative path; a
+  diagram never sits in a folder shared by every doc.
+- `system/architecture/diagrams/`: `context`, `containers`, `deployment`, `components-<block>`,
+  `runtime-<scenario>`.
+- `system/data-model/diagrams/`: `conceptual`, `physical`, their `-<module>` versions, and
+  `states-<entity>`, which the `Invariants` of its `README.md` link.
+- `product/requirements/diagrams/`: `use-cases-<area>` and `process-<name>`, each linked from its area's
+  requirements file.
+- A diagram drawn as text, such as a Mermaid block, sits in the page itself.
 
-  On Windows, in PowerShell 7 (`pwsh`): Windows PowerShell 5.1 reads and writes the file in the system
-  code page and breaks every non-ASCII character in it.
-
-  ```powershell
-  $svg = Get-Content -Raw <file>
-  $svg = $svg -replace 'light-dark\(((?:[^(),]|\([^()]*\))+),\s*(?:[^()]|\([^()]*\))*\)', '$1'
-  $svg = $svg -replace 'background: transparent; background-color: transparent;', 'background: #ffffff; background-color: #ffffff;'
-  Set-Content -NoNewline -Path <file> -Value $svg
-  ```
-
-  The check: `grep -c 'light-dark(' <file>` prints `0`, and `grep -c mxfile <file>` does not.
-- **Architecture diagrams:** boxes labeled `<name>` + `[<technology>]` + a one-line responsibility; arrows
-  labeled with what flows and the protocol. Built elements solid, later milestones dashed.
-- **Conceptual model in Chen notation** (the BR-Modelo look): entity = rectangle; weak entity = double
-  rectangle; relationship = diamond; attribute = ellipse, key attribute underlined, multivalued = double
-  ellipse; cardinality `(min,max)` on each entity–relationship edge.
-- **Physical model in crow's foot notation:** one box per table, the table name in the header and one
-  row per column as `<key> <column> : <type>`, where the key is `PK`, `FK`, `UK` or blank and a nullable
-  column ends in `?`. A composite unique constraint is its own last row. Each foreign key is an edge
-  with crow's foot ends carrying the cardinality. Tables not built yet are dashed.
-- **Use cases in UML:** the system boundary as a rectangle, each actor outside it, one ellipse per use
-  case labeled `<FR-…> <verb phrase>`, and `«include»`/`«extend»` as dashed arrows. One diagram per area
-  of the SRS, linked from the area's requirements file; a spec links the diagram, never redraws it.
-- **Runtime scenarios in UML sequence:** one lifeline per building block the scenario crosses, named as
-  the container diagram names it, and each message labeled with what flows and the protocol.
-
-Two more exist only when the case calls for them, never as a set to fill:
-
-- **State machine in UML,** `states-<entity>`, for an entity whose lifecycle has rules — an order, a
-  subscription, an invoice: one rounded box per state, each transition labeled `<event> [<guard>]`, the
-  initial and final states as the UML dots. The `Invariants` of `system/data-model/README.md` links it.
-- **Business process in BPMN,** `process-<name>`, for a process with people, hand-offs and decisions —
-  an approval, a return: one lane per role, tasks as rounded boxes, gateways as diamonds, start and end
-  events as circles. The requirements file of its area links it.
+**The core** is C4 context and container, and crow's foot when there is a database. Any other is drawn when
+its question comes up, and the reason is said to the adopter.
 
 ## Local docs site
 

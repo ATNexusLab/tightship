@@ -84,9 +84,10 @@ changed there, separately.
 
 And with the global docs: what the spec's Architecture impact and Data model impact sections declare is
 applied to `docs/system/architecture/`, `docs/system/data-model/`, and their diagrams, marked with the
-feature's milestone. The feature's use cases go into its area's diagram in
-`docs/product/requirements/diagrams/`, and its screens into `docs/product/design/pages/<feature>/`. Tell
-me what changed there separately too. The feature's PR later makes the map match what was built.
+feature's milestone; load `{{skill:diagrams}}` with {{capability:skill-tool}} before touching a diagram.
+The feature's use cases go into its area's diagram in `docs/product/requirements/diagrams/`, and its
+screens into `docs/product/design/pages/<feature>/`. Tell me what changed there separately too. The
+feature's PR later makes the map match what was built.
 
 ## Also handles
 

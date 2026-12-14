@@ -153,6 +153,11 @@ accent; the site's menu shows the accents, through `nav` in `zensical.toml`.
 | Which concepts does the business have, before the tables? | Chen | Columns and types |
 | Which tables exist? | Crow's foot | A project with no database |
 
+Chosen by the maintainer on 2026-12-14, where a notation has no single standard: Chen as the textbooks teach it,
+with attributes, `1`, `M`, and `N`, and a double line for total participation; the user flow as a wireflow,
+with a named rectangle for a screen not designed yet; the service blueprint by Bitner, Ostrom, and Morgan
+(2008); and C4 in blue for what is ours and gray for what is not, every other notation in monochrome.
+
 The files of the skill: `bpmn.md`, `decision-table.md`, `user-flow.md`, `service-blueprint.md`, `c4.md`,
 `uml.md`, `chen.md`, `crows-foot.md`, `drawio.md`, and `mermaid.md`. The table of role × action needs no file.
 
@@ -623,8 +628,9 @@ front matter of the adopter's own docs.
 - **Elaborate slide design**: the slides carry title, topics, and image.
 - **SysML and other hardware notations**: Rule 6 lets the agent propose one.
 - **Turning off an editor's AI features**: it is one person's preference, not the project's.
-- **The skills drafted in another repository** keep that repository's conventions there; only the rules of
-  each standard come here, in English.
+- **The skills drafted in another repository** keep that repository's conventions there. Only the rules of
+  each standard come here, in English, with four conventions of the BPMN draft: how an activity, an event,
+  and a gateway are named, and the limit of 10 activities per level.
 - **The pieces this epic does not touch** stay in [#198](https://github.com/ATNexusLab/tightship/issues/198).
 - **GitLab**: [#188](https://github.com/ATNexusLab/tightship/issues/188) owns it.
 
@@ -632,7 +638,7 @@ front matter of the adopter's own docs.
 
 | # | Issue | Title | Scope | Acceptance criterion | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [#174](https://github.com/ATNexusLab/tightship/issues/174) | Pick each diagram by the question it answers | `content/skills/diagrams/` (new, 11 files); the Diagrams section of `content/skills/project-docs/SKILL.md` moves there, and `content/commands/bootstrap.md`, the one piece that names it, follows; the skill count in `docs/guides/release/checklist.md`. Takes over #174 | Scenarios 1 to 3 | — |
+| 1 | [#174](https://github.com/ATNexusLab/tightship/issues/174) | Pick each diagram by the question it answers | `content/skills/diagrams/` (new, 11 files); the Diagrams section of `content/skills/project-docs/SKILL.md` moves there, and `content/commands/{bootstrap,spec,closeout}.md`, the commands that draw or check a diagram, load the new skill; `content/skills/technical-writing/SKILL.md`, which names the owner of the diagrams; the conceptual diagram of `docs/system/data-model/`, redrawn; the skill count in `docs/guides/release/checklist.md`. Takes over #174 | Scenarios 1 to 3 | — |
 | 2 | [#203](https://github.com/ATNexusLab/tightship/issues/203) | Lay the docs out by reader, in the repository's language | `content/skills/project-docs/`; the 7 files of `content/` that name `docs/work/`; `tightship/src/docs/` (`repository.rs`, `check/`, `coverage/`) and `tightship/tests/docs.rs`; a `folders` map in this repository's `docs/README.md` that keeps `docs/work/` valid until task 8 | Scenarios 5 to 9 | 1 |
 | 3 | [#204](https://github.com/ATNexusLab/tightship/issues/204) | Write the docs the team validates | `content/skills/requirements-engineering/SKILL.md`, `content/skills/spec-writing/`, `content/skills/api-design/SKILL.md`, `content/commands/{requirements,spec,closeout}.md`, the process page in `content/skills/project-docs/` | Scenarios 13 and 14 | 2 |
 | 4 | [#205](https://github.com/ATNexusLab/tightship/issues/205) | Write the docs that leave the project | `content/skills/project-docs/presentation.md` (replaces `client-docs.md`), the 5 files of `content/` that name `client-docs/`, `content/commands/closeout.md` | Scenarios 10 to 12 | 2, 3 |

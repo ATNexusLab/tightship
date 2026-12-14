@@ -200,10 +200,11 @@ folder.
 ## 6. Docs
 
 Load `{{skill:project-docs}}` with {{capability:skill-tool}}, and write the sets §2 settled by its
-Structure, its sections per folder, its Diagrams, and its Local docs site. The project docs are written
-from the requirements, the ADRs, and — in detection — the code: the architecture from the Architecture
-section and the ADRs, the data model with `{{skill:database-design}}`, and `docs/product/design/` in the
-tool §2 settled.
+Structure, its sections per folder, and its Local docs site. Every diagram is drawn by
+`{{skill:diagrams}}`, loaded the same way before the first one. The project docs are written from the
+requirements, the ADRs, and — in detection — the code: the architecture from the Architecture section and
+the ADRs, the data model with `{{skill:database-design}}`, and `docs/product/design/` in the tool §2
+settled.
 
 An existing single-file doc (`docs/requirements.md`, `docs/architecture.md`, …) is split into its folder,
 its content kept, and every link to it updated.

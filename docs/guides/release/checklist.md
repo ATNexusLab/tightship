@@ -65,7 +65,7 @@ On Windows, run every command in Git Bash.
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-SKL-01.1 | Manual: in a session, the skill list holds the 16 skills of `content/skills/` under `tightship:` | | | |
+| FR-SKL-01.1 | Manual: in a session, the skill list holds the 18 skills of `content/skills/` under `tightship:` | | | |
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |

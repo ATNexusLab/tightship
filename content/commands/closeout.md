@@ -72,7 +72,8 @@ docs that list code, so the checks below still run for what it cannot see:
 - Architectural decision made? → `{{command:spec}}` an ADR in `docs/decisions/`.
 - Setup/run commands changed? → update README Quick Start.
 - Architecture or data changed? → `docs/system/architecture/`, `docs/system/data-model/`, and their
-  diagrams match what was built (`{{skill:project-docs}}`).
+  diagrams match what was built (`{{skill:project-docs}}`). A diagram to change → load `{{skill:diagrams}}`
+  with {{capability:skill-tool}} first.
 - A screen, the brand, or a token changed? → `docs/product/design/` matches what was built, and the
   values in `docs/assets/stylesheets/docs-theme.css` match the app's tokens.
 - A use case changed? → its diagram in `docs/product/requirements/diagrams/`.

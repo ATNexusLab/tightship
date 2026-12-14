@@ -22,9 +22,10 @@ Since #140, `skills/prose-editing/` edits prose written for people, the pass hum
 Since #158 (M3), `skills/production-artifact/` keeps every production artifact to what runs in production,
 and the bootstrap writes `.zed/` next to `.vscode/` for the editors the adopter confirms.
 
-Planned for M5: a diagrams skill picks each notation by the question it answers
-([ADR 0007](../../../decisions/0007-a-diagram-is-picked-by-the-question-it-answers.md)), and a share command
-turns the presentation docs into a file to send.
+Since #174 (M5), `skills/diagrams/` picks each notation by the question it answers, with one file per notation
+and per drawing tool ([ADR 0007](../../../decisions/0007-a-diagram-is-picked-by-the-question-it-answers.md)).
+
+Planned for M5: a share command turns the presentation docs into a file to send.
 
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
