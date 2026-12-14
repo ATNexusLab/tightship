@@ -167,7 +167,8 @@ author, without changing what it says.
 > editor with its formatter, linter, tasks, and diagrams working and no manual step.
 
 The system shall write, through the bootstrap command, the setup of each editor the adopter confirms,
-VS Code in `.vscode/` and Zed in `.zed/`, and export every diagram so that both editors render it.
+VS Code in `.vscode/` and Zed in `.zed/`, with only the extensions the project misses without them, each
+one configured, and export every diagram so that both editors render it.
 
 | Attribute | Value |
 | --- | --- |
@@ -185,6 +186,10 @@ VS Code in `.vscode/` and Zed in `.zed/`, and export every diagram so that both 
   manual setup.
 - **FR-SKL-07.2** — Given a diagram the workflow exported, when the file is read, then it holds 0
   `light-dark(` colors, its background is white, and draw.io still opens the embedded diagram.
+- **FR-SKL-07.3** — Given the extensions the bootstrap proposes, when the adopter reads the list, then each
+  one states what is missed without it and the settings it enters with.
+- **FR-SKL-07.4** — Given a project whose commands the editor already lists, when the bootstrap writes its
+  tasks, then none repeats one of those commands.
 
 <a id="fr-skl-08"></a>
 
@@ -216,61 +221,50 @@ runtime dependencies, and the files read at run time.
 
 <a id="fr-skl-09"></a>
 
-## FR-SKL-09 — The docs follow one structure by audience and lifecycle
+## FR-SKL-09 — The docs follow one structure by reader
 
-> As an adopter, I want the docs the workflow writes to sit in one structure grouped by who reads them
-> and how long they live, so that I find a doc without knowing the history of the folder.
+> As an adopter, I want the docs the workflow writes to sit in one structure grouped by who reads them, with
+> folder names in my docs' language, so that each reader opens one folder and finds what is theirs.
 
-The system shall prescribe, through the docs skill and the bootstrap command, one docs structure that
-keeps apart the description of the product and the system, the decisions, the history of the work, and
-the pages for users.
+The system shall prescribe, through the docs skill and the bootstrap command, one docs structure under
+`docs/` that keeps apart what can be sent outside the project, what the product must be, how the system is
+built, the specs, the decisions, and the pages a user follows, named in the language of the repository's docs.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | The root of `docs/` mixed the living description of the system, the history of the work, the pages for users, and the files of the site, and each doc type was placed one at a time. |
-| Source | Maintainer, [#138](https://github.com/ATNexusLab/tightship/issues/138); ADR 0005 |
+| Rationale | The structure of version 4.2.0 grouped the docs by type more than by reader: the roadmap the team follows sat among the developer's specs, the client docs sat outside `docs/`, and a repository in Portuguese got folders named in English. |
+| Source | Maintainer, 2026-12-14; ADR 0006 |
 | Priority | Should |
 | Status | approved |
-| Milestone | M4 |
-| Since | v4.2.0 |
+| Milestone | M5 |
+| Since | v4.2.0, changed in v5.0.0 |
 
 **Acceptance criteria**
 
-- **FR-SKL-09.1** — Given a repository the adopter bootstraps, when its docs are written, then each of the
-  four groups sits in its own folder under `docs/`, and the internal docs site builds with exit code 0.
-- **FR-SKL-09.2** — Given a repository whose docs follow the previous structure, when the adopter runs the
-  bootstrap on it, then the bootstrap lists every folder it moves and every link it rewrites, and changes
-  nothing until the adopter approves the list.
+- **FR-SKL-09.1** — Given a repository the adopter bootstraps, when its docs are written, then each group sits
+  in its own folder under `docs/`, and the internal docs site builds with exit code 0.
+- **FR-SKL-09.2** — Given a repository whose docs follow a previous structure, when the adopter runs the
+  bootstrap on it, then the bootstrap lists every folder it moves, every file it renames, and how many links
+  it rewrites, and changes nothing until the adopter approves the list.
+- **FR-SKL-09.3** — Given a repository whose docs are in Portuguese, when its docs are written, then the
+  folder names are in Portuguese, the terms the market uses in English stay in English, and the docs commands
+  work as they do with the English names.
 
 <a id="fr-skl-10"></a>
 
 ## FR-SKL-10 — The bootstrap writes project docs, client docs, or both
 
-> As an adopter who delivers a project to a client, I want the bootstrap to write docs that present the
-> project to the client, next to or instead of the docs for whoever builds it, so that the client gets
-> documentation written for them.
-
-The system shall write, through the bootstrap command, the project docs, the client docs, or both, as the
-adopter confirms.
+Retired in version 5.0.0: the client docs were a user manual and presented neither the scope nor the
+architecture. [FR-SKL-15](#fr-skl-15) replaces them, and the manual is part of it.
 
 | Attribute | Value |
 | --- | --- |
 | Rationale | The bootstrap documented a repository only for whoever builds it, and a project delivered to a client had no piece for the docs that present it. |
 | Source | Maintainer, [#138](https://github.com/ATNexusLab/tightship/issues/138); ADR 0005 |
 | Priority | Should |
-| Status | approved |
+| Status | retired |
 | Milestone | M4 |
 | Since | v4.2.0 |
-
-**Acceptance criteria**
-
-- **FR-SKL-10.1** — Given an adopter who confirms the client docs, when the bootstrap ends, then the client
-  docs hold an explanation, a tutorial, how-to guides, and a reference, in the client's language, with no
-  link into the project docs, and their own site builds with exit code 0.
-- **FR-SKL-10.2** — Given an adopter who confirms the project docs only, when the bootstrap ends, then no
-  client docs exist.
-- **FR-SKL-10.3** — Given a diff that changes what a page of the client docs describes, when the adopter
-  runs the closeout command, then it names that page to update.
 
 <a id="fr-skl-11"></a>
 
@@ -298,7 +292,7 @@ pages the reader checks, or the whole docs to a single PDF, built from the HTML 
   the site's navigation, in its order, with the diagrams rendered.
 - **FR-SKL-11.2** — Given a folder or pages checked in the export dialog, when the reader exports, then the
   PDF holds only those pages, in the navigation's order.
-- **FR-SKL-11.3** — Given a repository with client docs, when the reader opens the client docs site, then
+- **FR-SKL-11.3** — Given a repository with presentation docs, when the reader opens their site, then
   it has the same export.
 - **FR-SKL-11.4** — Given the site in its dark scheme, when the reader exports, then the PDF is in the light
   scheme.
@@ -330,6 +324,8 @@ against the files a diff changes, and name every doc they match during the close
   command, then it names no doc from `covers`.
 - **FR-SKL-12.3** — Given an untracked file that a doc covers, when the closeout runs, then that doc is
   named.
+- **FR-SKL-12.4** — Given a presentation page whose `covers` lists another doc, when a diff changes that doc,
+  then the closeout names the page.
 
 <a id="fr-skl-13"></a>
 
@@ -360,11 +356,14 @@ the `covers` patterns that match no file, the system docs that cover no code, an
   subcommand the doc names, then the check reports the reference.
 - **FR-SKL-13.3** — Given a doc under `docs/system/` with no `covers`, other than a folder's `README.md`,
   when the check runs, then it reports the doc.
-- **FR-SKL-13.4** — Given a doc under `docs/work/`, when the check runs, then it checks only its links.
-- **FR-SKL-13.5** — Given a repository with client docs, when the check runs, then it checks them too.
+- **FR-SKL-13.4** — Given a spec or a sprint's page, when the check runs, then it checks only its links.
+- **FR-SKL-13.5** — Given a page of the presentation docs that links into the project's other docs, or that
+  lists no source under `covers`, when the check runs, then it reports the page.
 - **FR-SKL-13.6** — Given the adopter closes a sprint, when the sprint command runs, then it runs the check
   and proposes each finding as an item of the next sprint.
 - **FR-SKL-13.7** — Given docs with no finding, when the check runs, then it exits with code 0.
+- **FR-SKL-13.8** — Given docs whose folders have names of their own, when the check runs, then it applies the
+  same rules to them, and reports a name that matches no folder.
 
 <a id="fr-skl-14"></a>
 
@@ -378,7 +377,7 @@ similar items that already closed, ask each assigned person's days available, an
 average points per person-day of the last three sprints, going past the cap only on an explicit decision;
 and shall, during its close, record the points planned, delivered, and carried, update that average, and
 give a cause for each item whose actual size ran more than half over or under its estimate, all in
-`docs/work/roadmap/estimation.md`.
+`docs/product/roadmap/estimation.md`.
 
 | Attribute | Value |
 | --- | --- |
@@ -399,6 +398,153 @@ give a cause for each item whose actual size ran more than half over or under it
 - **FR-SKL-14.3** — Given fewer than three closed sprints in the history, when the adopter plans, then the
   cap uses the ones there are; given none, the plan says it has no cap.
 - **FR-SKL-14.4** — Given an item whose actual size was more than half over or under its estimate, when the
-  adopter closes the sprint, then `docs/work/roadmap/estimation.md` gets one line with its cause.
+  adopter closes the sprint, then `docs/product/roadmap/estimation.md` gets one line with its cause.
 - **FR-SKL-14.5** — Given a Project with no `Estimate` field, when the adopter runs the bootstrap, then the
   field is created as a number.
+
+<a id="fr-skl-15"></a>
+
+## FR-SKL-15 — The docs that leave the project are ready to send
+
+> As an adopter, I want documents that present my project to whoever is outside it, kept next to the
+> project's other docs, so that I send one without writing it from nothing.
+
+The system shall write, through the bootstrap command, docs that present the project to a reader who does not
+know technology and to an engineer from outside, in the language the adopter confirms for them, each readable
+without any other doc of the project.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | No doc could be sent to a client, a government secretary, or another agency: each one had to be generated again and adjusted several times. |
+| Source | Maintainer, 2026-12-14 |
+| Priority | Must |
+| Status | approved |
+| Milestone | M5 |
+| Since | v5.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-15.1** — Given an adopter who confirms them, when the bootstrap ends, then the repository has an
+  overview of at most 400 words, the scope, the features, and how the system works, with no name of a
+  technology and no requirement ID.
+- **FR-SKL-15.2** — Given the same repository, when the technical sheet is read, then it states the
+  architecture, the technologies, the integrations, the infrastructure, and how access and personal data are
+  treated, in at most 2,000 words, with no known flaw, risk, or server address.
+- **FR-SKL-15.3** — Given any of these docs, when its links are followed, then none leads into the project's
+  other docs.
+
+<a id="fr-skl-16"></a>
+
+## FR-SKL-16 — The team validates the docs that are theirs
+
+> As someone who works on the processes or the requirements of a project, I want docs I can read without
+> programming, so that I confirm what the system must do before it is built.
+
+The system shall prescribe, through the docs and requirements skills, one page per business process, a
+requirement text that the team and the developer share, and a table of who can do what.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | A process was only a diagram among the requirements, and the requirements opened with codes and named files, so the people who had to approve them could not. |
+| Source | Maintainer, 2026-12-14 |
+| Priority | Must |
+| Status | approved |
+| Milestone | M5 |
+| Since | v5.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-16.1** — Given a project where people hand work to each other, when its docs are written, then each
+  process has a page with who takes part, the diagram, how it is today, what the system changes, and the
+  requirements that came from it.
+- **FR-SKL-16.2** — Given a requirement the workflow writes, when it is read, then it states no field type,
+  error code, or call between parts of the system, and the spec that details it cites its ID.
+- **FR-SKL-16.3** — Given a project with more than one role, when its requirements are written, then one table
+  states which role can do each action.
+
+<a id="fr-skl-17"></a>
+
+## FR-SKL-17 — A skill picks each diagram by the question it answers
+
+> As an adopter, I want the agent to choose the notation that answers the question at hand and to follow its
+> standard, so that each diagram is correct and serves who reads it.
+
+The system shall ship one skill that maps each question to a notation, states when not to use it, carries the
+rules of each notation apart from the drawing tool, and is loaded before a diagram is drawn or reviewed.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | One notation was fixed per doc type and summed up in a few lines, which produced invalid diagrams and diagrams the reader could not use. |
+| Source | Maintainer, [#174](https://github.com/ATNexusLab/tightship/issues/174) and 2026-12-14; ADR 0007 |
+| Priority | Must |
+| Status | approved |
+| Milestone | M5 |
+| Since | v5.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-17.1** — Given a question the skill maps, when the agent draws its answer, then it uses that
+  notation and reads the rules of no other.
+- **FR-SKL-17.2** — Given a question the skill does not map, when the agent has to draw it, then it proposes a
+  notation and waits for the adopter.
+- **FR-SKL-17.3** — Given a drawing tool the adopter chose for a type of diagram, when the agent draws that
+  type, then it uses that tool.
+
+<a id="fr-skl-18"></a>
+
+## FR-SKL-18 — A command turns the docs into a file to send
+
+> As an adopter, I want to say who receives the docs, about what, and in which format, so that I get a file
+> cut for them from text I have already approved.
+
+The system shall generate, through a command, a PDF, a Word document, or slides from the presentation docs,
+cut for the recipient the adopter names, after the adopter approves the text.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The site exports whole pages to PDF only. A shorter cut, an editable file, or slides for a meeting were made by hand. |
+| Source | Maintainer, 2026-12-14 |
+| Priority | Must |
+| Status | approved |
+| Milestone | M5 |
+| Since | v5.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-18.1** — Given a recipient, a subject, and a format, when the adopter runs the command, then the
+  text is shown first and the file is generated only after the adopter approves it.
+- **FR-SKL-18.2** — Given the file, when its text is compared with the presentation docs, then it states no
+  fact they do not hold, unless the adopter gave it in the session.
+- **FR-SKL-18.3** — Given a template of the adopter's organization, when the file is generated in that
+  template's format, then it has the template's header, fonts, and colors.
+- **FR-SKL-18.4** — Given a program the format needs and the machine lacks, when the adopter runs the command,
+  then it names the program and how to install it, and writes nothing.
+
+<a id="fr-skl-19"></a>
+
+## FR-SKL-19 — The bootstrap updates one area at a time
+
+> As an adopter, I want the bootstrap to show what is out of date in my repository and change only what I
+> pick, so that updating is a short routine.
+
+The system shall compare, through the bootstrap command, a repository already on the workflow with what the
+workflow writes today, show the state of the contract, the project skills, the Project, the editor, and the
+docs, and update only the areas the adopter picks.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | A later run went through the whole command, asked again what was already decided, and put every change under one approval. |
+| Source | Maintainer, 2026-12-14 |
+| Priority | Must |
+| Status | approved |
+| Milestone | M5 |
+| Since | v5.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-19.1** — Given a repository on the workflow, when the adopter runs the bootstrap, then it shows the
+  state of each area and changes nothing until the adopter picks.
+- **FR-SKL-19.2** — Given an area named in the command, when it runs, then only that area is compared,
+  approved, and changed.
+- **FR-SKL-19.3** — Given a decision the repository already records and nothing contradicts, when the
+  bootstrap runs, then it is not asked again.

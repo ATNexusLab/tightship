@@ -88,6 +88,19 @@ a companion plugin, Codex included.
 Epic #138 and issues #160, #161, and #162 are not part of the harness: they ride on M4 because M4 is
 the open milestone, and they ship in the same release.
 
+<a id="m5-docs-for-every-reader"></a>
+
+## M5 — Docs for every reader
+
+Each reader of a project gets docs of their own, ready to send when they leave the project, and the bootstrap
+updates one area at a time. It ships as v2.0.0, since the previous docs structure is no longer recognized.
+GitHub Milestone: [M5 — Docs for every reader](https://github.com/ATNexusLab/tightship/milestone/5).
+[Spec](../specs/docs-for-every-reader/docs-for-every-reader.md).
+
+| Epic | Issue | Covers |
+| --- | --- | --- |
+| Docs for every reader | [#202](https://github.com/ATNexusLab/tightship/issues/202) | FR-SKL-07, FR-SKL-09, FR-SKL-11 to FR-SKL-19 |
+
 ## Requirement coverage
 
 Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue with no epic.
@@ -109,14 +122,19 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-SKL-04 | #120 | M3 |
 | FR-SKL-05 | #120 | M3 |
 | FR-SKL-06 | #140 | M3 |
-| FR-SKL-07 | #158 | M3 |
+| FR-SKL-07 | #158, and #202 since 5.0.0 | M3, M5 |
 | FR-SKL-08 | #158 | M3 |
-| FR-SKL-09 | #138 | M4 |
-| FR-SKL-10 | #138 | M4 |
-| FR-SKL-11 | #162 | M4 |
-| FR-SKL-12 | #160 | M4 |
-| FR-SKL-13 | #160 | M4 |
-| FR-SKL-14 | #161 | M4 |
+| FR-SKL-09 | #138, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-10 | #138, retired in 5.0.0 | M4 |
+| FR-SKL-11 | #162, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-12 | #160, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-13 | #160, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-14 | #161, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-15 | #202 | M5 |
+| FR-SKL-16 | #202 | M5 |
+| FR-SKL-17 | #202 | M5 |
+| FR-SKL-18 | #202 | M5 |
+| FR-SKL-19 | #202 | M5 |
 | FR-VER-01 | #2 | M1 |
 | FR-VER-02 | #2 | M1 |
 | FR-MEM-01 | #5 | M1 |

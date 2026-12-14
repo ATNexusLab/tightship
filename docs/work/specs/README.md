@@ -19,3 +19,4 @@ One folder per epic, one closed spec per feature, written by `/spec` before any 
 | [#134 Every surface](every-surface/README.md) | [Support every surface of each harness](every-surface/every-surface.md) | published |
 | [#142 Codex plugin](codex-plugin/README.md) | [Build, install, and run the Codex plugin](codex-plugin/codex-plugin.md) | published |
 | [Auto-update](auto-update/README.md), no epic | [Keep the plugin updated in every harness](auto-update/update-the-plugin.md) | closed |
+| [#202 Docs for every reader](docs-for-every-reader/README.md) | [Write docs for every reader and bootstrap by area](docs-for-every-reader/docs-for-every-reader.md) | published |

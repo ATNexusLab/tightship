@@ -27,6 +27,10 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | `tightship docs check\|affected` | The agent, through the commands `closeout` and `sprint close`; CI | `check` reports where `docs/` and `client-docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160) |
 | `tightship verifier` | The Codex skill `$tightship:adversarial-verifier` | Reads one claim from stdin and returns a structured verdict from an independent, ephemeral session (M4, #182) |
 
+Planned for M5: the docs check reads the names of the docs folders from `docs/README.md`, and keeps the
+presentation docs from linking into the rest
+([ADR 0006](../../../decisions/0006-docs-are-laid-out-by-reader.md)).
+
 The binary reads `TIGHTSHIP_*` variables, which the hook lines or the launcher of each harness set from
 that harness's own, and falls back to `${TIGHTSHIP_DATA}/options.toml` when an option variable is unset
 (M3, #59), or to no file at all when `TIGHTSHIP_DATA` is unset (#90), so it names no harness, plus

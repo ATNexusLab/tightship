@@ -1,5 +1,34 @@
 # Changelog
 
+## [5.0.0] - 2026-12-14
+
+The docs the workflow writes served whoever programs the project: a process team could not validate them,
+and none could be sent outside without being written again. The
+[spec](../../work/specs/docs-for-every-reader/docs-for-every-reader.md) of epic
+[#202](https://github.com/ATNexusLab/tightship/issues/202) gives each reader docs of their own, and takes
+over [#174](https://github.com/ATNexusLab/tightship/issues/174).
+
+### Added
+
+- FR-SKL-15: docs that present the project to a lay reader and to an engineer from outside, ready to send.
+- FR-SKL-16: a page per business process, one requirement text for the team and the developer, and a table
+  of who can do what.
+- FR-SKL-17: one skill picks each diagram by the question it answers.
+- FR-SKL-18: a command turns the presentation docs into a PDF, a Word document, or slides.
+- FR-SKL-19: the bootstrap shows what is out of date and updates one area at a time.
+
+### Changed
+
+- FR-SKL-07: an editor extension enters only when the project misses something without it, and configured.
+- FR-SKL-09: the docs are grouped by reader, all under `docs/`, with folder names in the docs' language.
+- FR-SKL-11: the export of the client docs site is the presentation docs site's.
+- FR-SKL-12 and FR-SKL-13: the presentation docs are covered, and folders may have names of their own.
+- FR-SKL-14: the estimation history moves with the roadmap to `docs/product/roadmap/`.
+
+### Removed
+
+- FR-SKL-10: retired, since FR-SKL-15 replaces the client docs.
+
 ## [4.10.1] - 2026-12-11
 
 Closed the unreleased entry and aligned the SRS prose and operating environment with v1.6.0. Change
