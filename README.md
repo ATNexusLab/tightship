@@ -8,6 +8,7 @@ English · [Português](README.pt-BR.md)
 [![Claude Code 2.1.295+](https://img.shields.io/badge/Claude%20Code-2.1.295%2B-FF5A1F?style=flat-square)](docs/guides/install/claude-code/README.md)
 [![Cursor 3.25.6+](https://img.shields.io/badge/Cursor-3.25.6%2B-121212?style=flat-square)](docs/guides/install/cursor/README.md)
 [![Antigravity CLI 1.4.0+](https://img.shields.io/badge/Antigravity%20CLI-1.4.0%2B-4285F4?style=flat-square)](docs/guides/install/antigravity-cli/README.md)
+[![Codex 0.174.0+](https://img.shields.io/badge/Codex-0.174.0%2B-10A37F?style=flat-square)](docs/guides/install/codex/README.md)
 [![Release](https://img.shields.io/github/v/release/ATNexusLab/tightship?include_prereleases&style=flat-square&label=release&color=121212)](https://github.com/ATNexusLab/tightship/releases)
 
 **A workflow for AI coding agents, from requirement to release.**
@@ -31,7 +32,7 @@ alone gets the same rigor a team would demand.
 | --- | --- |
 | Contract | Rules in every session: how the agent plans, writes code, tests, handles git and secrets, and what counts as done |
 | 10 commands | One per step: `/requirements`, `/bootstrap`, `/sprint`, `/spec`, `/epic`, `/audit`, `/closeout`, `/pr-review`, `/handoff`, `/sync` |
-| 14 skills | Loaded on demand: API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, security audit, testing, performance, technical writing, and more |
+| 16 skills | Loaded on demand: grilling, delivery, project docs, API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, security audit, testing, performance, production artifacts, prose editing, and technical writing |
 | Verifier | A read-only subagent that tries to disprove a fix, a finding, or a "done" before you trust it |
 | Memory | Optional. Curated notes in a git repository you own, shared across sessions, machines, and harnesses |
 | Status line | Optional. Written to your settings only while you have it turned on |
@@ -51,7 +52,7 @@ with zero errors and zero warnings and you have read the change.
 ## Quickstart
 
 Run the installer for Claude Code (2.1.295+), Cursor (3.25.6+, `agent` 2026.10.14+), Antigravity CLI
-(1.4.0+), or all three:
+(1.4.0+), Codex (0.174.0+), or any combination:
 
 ```sh
 curl -fsSL https://github.com/ATNexusLab/tightship/releases/latest/download/install.sh | sh
@@ -76,8 +77,8 @@ On Windows 11 with Smart App Control on, read
 The installer detects your CLIs, asks where to install and which options to turn on, and writes nothing
 until you confirm the summary. The install guides
 ([Claude Code](docs/guides/install/claude-code/README.md), [Cursor](docs/guides/install/cursor/README.md),
-[Antigravity CLI](docs/guides/install/antigravity-cli/README.md)) cover options, updates, uninstalling,
-and installing by hand.
+[Antigravity CLI](docs/guides/install/antigravity-cli/README.md), [Codex](docs/guides/install/codex/README.md))
+cover options, updates, uninstalling, and installing by hand.
 
 ### Native install, without the installer
 
@@ -117,7 +118,7 @@ unzip -q -o /tmp/tightship.zip -d ~/.cursor/plugins/local/tightship
 | Claude Code | Available | M1 |
 | Cursor | Available | M2 |
 | Antigravity CLI | Available | M3 |
-| Codex | Planned | M4 |
+| Codex | Available | M4 |
 
 Every piece is written once in `content/`, which names no harness. A Rust build turns it into each
 harness's native plugin format ([ADR 0001](docs/decisions/0001-rust-build-and-tokenized-canonical-content.md)).
@@ -146,6 +147,7 @@ lists every gate.
 | [Install guide (Claude Code)](docs/guides/install/claude-code/README.md) | Installing, options, updates, uninstalling, migration |
 | [Install guide (Cursor)](docs/guides/install/cursor/README.md) | Installing, options, updates, uninstalling |
 | [Install guide (Antigravity CLI)](docs/guides/install/antigravity-cli/README.md) | Installing, options, updates, uninstalling, migration |
+| [Install guide (Codex)](docs/guides/install/codex/README.md) | Installing, hook review, options, updates, uninstalling, migration |
 | [Requirements](docs/product/requirements/README.md) | The versioned SRS: every requirement and its acceptance criteria |
 | [Architecture](docs/system/architecture/README.md) | The system map, in arc42 sections with C4 diagrams |
 | [Decisions](docs/decisions/README.md) | The architecture decision records |

@@ -8,6 +8,7 @@
 [![Claude Code 2.1.295+](https://img.shields.io/badge/Claude%20Code-2.1.295%2B-FF5A1F?style=flat-square)](docs/guides/install/claude-code/README.pt-BR.md)
 [![Cursor 3.25.6+](https://img.shields.io/badge/Cursor-3.25.6%2B-121212?style=flat-square)](docs/guides/install/cursor/README.pt-BR.md)
 [![Antigravity CLI 1.4.0+](https://img.shields.io/badge/Antigravity%20CLI-1.4.0%2B-4285F4?style=flat-square)](docs/guides/install/antigravity-cli/README.pt-BR.md)
+[![Codex 0.174.0+](https://img.shields.io/badge/Codex-0.174.0%2B-10A37F?style=flat-square)](docs/guides/install/codex/README.pt-BR.md)
 [![Release](https://img.shields.io/github/v/release/ATNexusLab/tightship?include_prereleases&style=flat-square&label=release&color=121212)](https://github.com/ATNexusLab/tightship/releases)
 
 **Um workflow para agentes de código com IA, do requisito ao release.**
@@ -32,7 +33,7 @@ sozinho ganha o mesmo rigor que um time exigiria.
 | --- | --- |
 | Contrato | Regras em toda sessão: como o agente planeja, escreve código, testa, lida com git e segredos, e o que conta como pronto |
 | 10 comandos | Um por etapa: `/requirements`, `/bootstrap`, `/sprint`, `/spec`, `/epic`, `/audit`, `/closeout`, `/pr-review`, `/handoff`, `/sync` |
-| 14 skills | Carregadas sob demanda: arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de segurança, testes, performance, escrita técnica e outras |
+| 16 skills | Carregadas sob demanda: grilling, delivery, docs de projeto, arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
 | Verificador | Um subagente somente leitura que tenta refutar uma correção, um achado ou um "pronto" antes que você confie nele |
 | Memória | Opcional. Notas curadas num repositório git seu, compartilhadas entre sessões, máquinas e harnesses |
 | Status line | Opcional. Gravada nas suas configurações só enquanto você a deixa ligada |
@@ -41,8 +42,8 @@ sozinho ganha o mesmo rigor que um time exigiria.
 ## Como uma mudança anda
 
 ```text
-/requirements → /bootstrap → /sprint plan → grilling → /spec → /epic
-      → plan → tests → code → gates green → /audit → /closeout → commit → PR
+/requirements → /bootstrap → /sprint plan → /spec → /epic
+      → grilling → tests → code → gates green → /audit → /closeout → commit → PR
 ```
 
 Todo requisito tem um ID. A spec cita os IDs que cobre. O épico e as sub-issues saem da spec. Todo commit e
@@ -52,7 +53,7 @@ zero avisos e de você ter lido a mudança.
 ## Início rápido
 
 Execute o instalador para o Claude Code (2.1.295+), Cursor (3.25.6+, `agent` 2026.10.14+), Antigravity CLI
-(1.4.0+) ou os três:
+(1.4.0+), Codex (0.174.0+) ou qualquer combinação:
 
 ```sh
 curl -fsSL https://github.com/ATNexusLab/tightship/releases/latest/download/install.sh | sh
@@ -76,8 +77,10 @@ No Windows 11 com o Controle Inteligente de Aplicativos ligado, leia antes
 
 O instalador detecta seus CLIs, pergunta onde instalar e quais opções ligar, e não grava nada antes de você
 confirmar o resumo. Os guias de instalação ([Claude Code](docs/guides/install/claude-code/README.pt-BR.md),
-[Cursor](docs/guides/install/cursor/README.pt-BR.md), [Antigravity CLI](docs/guides/install/antigravity-cli/README.pt-BR.md))
-cobrem opções, atualizações, desinstalação e a instalação manual.
+[Cursor](docs/guides/install/cursor/README.pt-BR.md),
+[Antigravity CLI](docs/guides/install/antigravity-cli/README.pt-BR.md),
+[Codex](docs/guides/install/codex/README.pt-BR.md)) cobrem opções, atualizações, desinstalação e a
+instalação manual.
 
 ### Instalação nativa, sem o instalador
 
@@ -117,7 +120,7 @@ unzip -q -o /tmp/tightship.zip -d ~/.cursor/plugins/local/tightship
 | Claude Code | Disponível | M1 |
 | Cursor | Disponível | M2 |
 | Antigravity CLI | Disponível | M3 |
-| Codex | Planejado | M4 |
+| Codex | Disponível | M4 |
 
 Cada peça é escrita uma vez em `content/`, que não cita nenhum harness. Um build em Rust a transforma no
 formato de plugin nativo de cada harness
@@ -149,6 +152,7 @@ O guia de instalação tem versão em português. O resto da documentação est�
 | [Guia de instalação (Claude Code)](docs/guides/install/claude-code/README.pt-BR.md) | Instalação, opções, atualizações, desinstalação, migração |
 | [Guia de instalação (Cursor)](docs/guides/install/cursor/README.pt-BR.md) | Instalação, opções, atualizações, desinstalação |
 | [Guia de instalação (Antigravity CLI)](docs/guides/install/antigravity-cli/README.pt-BR.md) | Instalação, opções, atualizações, desinstalação, migração |
+| [Guia de instalação (Codex)](docs/guides/install/codex/README.pt-BR.md) | Instalação, revisão de hooks, opções, atualizações, desinstalação, migração |
 | [Requisitos](docs/product/requirements/README.md) | A SRS versionada: cada requisito e seus critérios de aceite |
 | [Arquitetura](docs/system/architecture/README.md) | O mapa do sistema, nas seções do arc42 com diagramas C4 |
 | [Decisões](docs/decisions/README.md) | Os registros de decisão de arquitetura |
