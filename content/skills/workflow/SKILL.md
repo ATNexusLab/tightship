@@ -6,8 +6,7 @@ description = "Use when a command starts or ends, or when unsure what comes next
 # Workflow
 
 The workflow has no single order: the situation picks the sequence. Each command checks at its start that
-what it reads exists, and ends by naming the next step. It never starts that step; the adopter does, in the
-same session or another.
+what it reads exists, and ends by naming the next step.
 
 ## Sequences by situation
 
@@ -52,7 +51,7 @@ Each doc belongs to the command whose work produces its facts:
 and ask whether to go on before writing anything.
 
 **Next line.** A command's report ends with one line: `Next: <command or skill> — <why, in one clause>`. When
-two rows could apply, name the first one in the order of the table above and why.
+two conditions of its Next cell hold, name the first one and why.
 
 ## At any time
 

@@ -21,6 +21,11 @@ The agent decides alone only names and wording.
 
 ## Before the first question
 
+- **Check the open issues** for work that already owns the change, duplicates it, or breaks with it. What
+  already has an issue is folded into that issue.
+- **A bugfix is investigated first**, down to a confirmed root cause, before any question about the fix. With
+  a vault, the investigation starts with `tightship vault search` on the symptom: the trap may already be on
+  record.
 - **Look up every fact** the repository, its history, or the tools can give. The clone is compared with its
   remote first (`git fetch`, then `git status -sb`); a clone behind it answers with stale facts.
 - **Search the vault**, when there is one (`tightship vault path` succeeds): `tightship vault search` with
@@ -28,7 +33,9 @@ The agent decides alone only names and wording.
   bears on the work is named in the question it shapes.
 - **A sub-issue of an epic in progress:** read every doc the epic's earlier commits changed
   (`git diff --stat <integration-branch>...HEAD -- docs`). A decision taken while implementing lands in
-  the domain doc, not back in the spec.
+  the domain doc, not back in the spec. Work another sub-issue owns stays with it, unless it has to land
+  together for the build to stay green; what lands early is named in the plan and noted on the issue that
+  owned it.
 - **Count the files the work touches**, consumers of anything it deletes or moves included. A count too
   large to read in one sitting makes the stages a decision of their own.
 - **Order the decisions** so that an answer able to remove others comes first.
@@ -65,20 +72,19 @@ alone gets answered blind.
 - The answer is recorded and the next question follows. A correction that opens a new decision joins the
   queue.
 - An answer that leaves room for two readings gets one follow-up question, never an assumption.
+- An answer the agent gives is never scope: only what the user states as required becomes required.
 
 ## The plan
 
 When no decision remains, the plan is one chat message: the decisions taken, then what changes, by file or
-by area, the stages, and how each one closes. It holds no decision the user has not made: anything found
-while writing it is asked first, and the plan waits. The user answers "ok" or corrects it in free text, and
+by area, the stages, and how each one closes. It holds no decision the user has not made and no open risk:
+each risk is a settled decision or a test that locks the behavior, and anything found while writing it is
+asked first, and the plan waits. The user answers "ok" or corrects it in free text, and
 work starts at the ok. The decisions open the plan, or the spec when the grilling serves one, so they are
 written down and none is asked twice.
 
 ## Never do
 
-- Record a decision as an assumption, or fill one in to complete a file.
-- Ask two decisions in one turn, outside the table of routine values.
-- Ask what the repository can answer without showing what it answered.
+- Fill a decision in to complete a file.
 - Invent an option to have something to ask; when only one option is real, say so and ask for the
   confirmation.
-- Walk a decision tree branch by branch: ask the decision that removes the most branches first.
