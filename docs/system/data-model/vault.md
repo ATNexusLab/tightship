@@ -87,9 +87,10 @@ does not apply):
 | `## Open questions & risks` | What waits for the adopter, blockers, unverified assumptions, or `none` |
 | `## Repo & environment state` | Branch, clean or dirty files, each unpushed commit as `<short hash> <subject>`, plus local state such as stashes or running servers |
 
-A release removes the scope's other handoffs. Two machines that release before syncing leave two until the
-next claim, which removes both and prints them. A claim prints only the handoffs it removed itself, so of
-two sessions that claim at once, only one gets each handoff.
+A release removes the scope's other handoffs, read under the lock that reserves its id, so two sessions
+that release at once on one machine leave one handoff. Two machines that release before syncing leave two
+until the next claim, which removes both and prints them. A claim prints only the handoffs it removed
+itself, so of two sessions that claim at once, only one gets each handoff.
 
 ## Outside the vault
 

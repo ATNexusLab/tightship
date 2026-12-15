@@ -1,6 +1,9 @@
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
+use std::thread;
+use std::time::Duration;
 
 use super::common::{
     Sandbox, assert_fails_with, assert_succeeds, commit, git, note, run, stderr_of, stdout_of,
@@ -142,6 +145,44 @@ fn release_replaces_the_scope_handoff() {
         .tightship(&["vault", "lint"])
         .env("TIGHTSHIP_VAULT", sandbox.path("vault")));
     assert_succeeds(&lint);
+}
+
+#[test]
+fn release_replaces_a_handoff_written_while_it_waited() {
+    let sandbox = Sandbox::new();
+    let project = project(&sandbox);
+    fs::create_dir_all(sandbox.path("vault")).expect("the vault");
+    // A first run, so that the binary's launch does not eat the wait below.
+    run(&mut sandbox.tightship(&[]));
+    let lock = fs::File::create(sandbox.path("vault/.tightship-new.lock")).expect("the lock file");
+    lock.lock().expect("the lock");
+    let mut child = handoff_command(&sandbox, &project, &["release", "--title", "Second"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("release starts");
+    child
+        .stdin
+        .take()
+        .expect("a stdin")
+        .write_all(BODY.as_bytes())
+        .expect("the body");
+    thread::sleep(Duration::from_millis(500));
+
+    let first = handoff(
+        &sandbox,
+        "tightship",
+        "mem-0001-first",
+        "2026-10-01",
+        "2026-10-01",
+    );
+    drop(lock);
+
+    let output = child.wait_with_output().expect("release ends");
+    assert_succeeds(&output);
+    assert!(!first.exists(), "{}", stdout_of(&output));
+    assert_eq!(files_under(&sandbox.path("vault/notes/tightship")).len(), 1);
 }
 
 #[test]

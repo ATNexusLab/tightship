@@ -31,21 +31,14 @@ pub(in crate::vault) fn read_body() -> Result<String, Error> {
     Ok(body.to_owned())
 }
 
-/// Writes the note with the next free id, under a lock, and returns its path under the vault.
+/// Writes the note with the next free id, under a lock, once `check` passes on the vault's notes read
+/// under that lock, so that sessions writing at once each see the notes the others wrote. Returns its
+/// path under the vault.
 ///
 /// # Errors
 ///
-/// When the vault cannot be read, the lock cannot be taken, or the file exists or cannot be written.
-pub(in crate::vault) fn write(vault: &Path, note: &NewNote) -> Result<PathBuf, Error> {
-    write_unless(vault, note, |_| Ok(()))
-}
-
-/// Writes the note as [`write`] does, once `check` passes on the vault's notes read under the lock, so
-/// that sessions writing at once each see the notes the others wrote.
-///
-/// # Errors
-///
-/// When `check` fails, and as [`write`] does.
+/// When `check` fails, the vault cannot be read, the lock cannot be taken, or the file exists or cannot
+/// be written.
 pub(in crate::vault) fn write_unless(
     vault: &Path,
     note: &NewNote,

@@ -2,7 +2,7 @@
 
 use std::fs;
 use std::io;
-use std::path::Path;
+use std::path::PathBuf;
 
 use clap::Subcommand;
 use jiff::Zoned;
@@ -85,14 +85,11 @@ fn release(title: &str) -> Result<(), Error> {
 
     let vault = crate::vault::folder()?;
     let scope = scope::scope(&vault)?;
-    let notes = note_store::read_all(&vault)?;
-    let mut earlier: Vec<&Path> = in_scope(&notes, &scope)
-        .into_iter()
-        .map(|handoff| handoff.path.as_path())
-        .collect();
-    earlier.sort();
+    let mut earlier: Vec<PathBuf> = Vec::new();
     let today = Zoned::now().date().to_string();
-    let written = note_store::write(
+    // The earlier handoffs are read under the write lock, so that a release running at the same time
+    // is one of them and two releases leave one handoff.
+    let written = note_store::write_unless(
         &vault,
         &NewNote {
             scope: &scope,
@@ -106,11 +103,23 @@ fn release(title: &str) -> Result<(), Error> {
             updated: today,
             body: &body,
         },
+        |notes| {
+            earlier = in_scope(notes, &scope)
+                .into_iter()
+                .map(|handoff| handoff.path.clone())
+                .collect();
+            earlier.sort();
+            Ok(())
+        },
     )?;
     println!("{}", written.display());
     for path in earlier {
-        remove(&vault, path)?;
-        println!("replaced {}", path.display());
+        // A release that ran at the same time may have removed it already.
+        match fs::remove_file(vault.join(&path)) {
+            Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(Error::NoteUnremovable(path, error)),
+            Ok(()) => println!("replaced {}", path.display()),
+        }
     }
     Ok(())
 }
@@ -143,9 +152,4 @@ fn claim() -> Result<(), Error> {
         println!("no handoff for {scope}");
     }
     Ok(())
-}
-
-fn remove(vault: &Path, relative: &Path) -> Result<(), Error> {
-    fs::remove_file(vault.join(relative))
-        .map_err(|error| Error::NoteUnremovable(relative.to_path_buf(), error))
 }
