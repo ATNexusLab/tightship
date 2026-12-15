@@ -19,19 +19,17 @@ first question: whether a doc should exist at all.
 
 Run `tightship docs affected`. It names every doc whose `covers` front matter matches a file this diff
 changes (staged, unstaged, or untracked); for a branch already committed, pass
-`--base <integration branch>`. Record `updated at <path>` or `still holds` for each doc it names. Before
-updating a doc under `docs/` or changing a diagram, load `{{skill:project-docs}}` (with its
-`presentation.md` for pages under `docs/presentation/`, kept in the presentation docs' language) or
-`{{skill:diagrams}}` with {{capability:skill-tool}}.
+`--base <integration branch>`. Record `still holds` or `outdated` for each doc it names. An outdated doc
+under `system/`, `presentation/`, `product/design/`, or `guides/` is realigned by `{{command:docs}}` with its
+group, in this delivery's commit; name the command and the group.
 
 Check what `covers` cannot see, limited to paths that exist in this repository:
 
-- Public contract or setup/run commands changed (API, CLI, env, schema)? → update `README.md` / `docs/`.
+- Public contract or setup/run commands changed (API, CLI, env, schema)? → update `README.md`, and
+  `{{command:docs}}` with `guides` or `system`.
 - Architectural decision made? → `{{command:spec}}` an ADR in `docs/decisions/`.
-- Screen, brand, or design token changed? → `docs/product/design/` and
-  `docs/assets/stylesheets/docs-theme.css` match what was built.
-- Role actions or a business process changed? → `docs/product/requirements/permissions.md` and
-  `docs/product/processes/`.
+- Screen, brand, or design token changed? → `{{command:docs}}` with `design`.
+- Role actions or a business process changed? → `{{command:requirements}}`.
 
 ## 2. Traceability
 
@@ -84,7 +82,7 @@ be proposed. Leave this item out when the delivery wrote no such text.
 
 ```text
 Closeout:
-- Docs:         [per doc `docs affected` named: updated at <path> / still holds; others: updated at <path>]
+- Docs:         [per doc `docs affected` named: still holds / realigned by docs <group>; others: <command> run]
 - Traceability: [issue #n · branch · commits · Project Status/Sprint ok]
 - Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item>]
 - Memory:       [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]

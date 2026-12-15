@@ -2,7 +2,7 @@
 
 The docs that leave the project, for two readers outside it: the **lay reader** (a client, a manager, or a
 secretary who knows neither the project nor its technology) and the **outside engineer** (a tech lead or
-another organization's IT). Every page is written in the language `{{command:bootstrap}}` confirmed for
+another organization's IT). Every page is written in the language `{{command:docs}}` confirmed for
 whoever receives them, whatever language the repository uses. Folder and file names follow
 [`folder-names.md`](folder-names.md).
 

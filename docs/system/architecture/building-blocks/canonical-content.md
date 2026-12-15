@@ -28,6 +28,9 @@ and per drawing tool ([ADR 0007](../../../decisions/0007-a-diagram-is-picked-by-
 Since #206 (M5), `commands/share.md` turns the presentation docs into a PDF, Word document, or slides cut for
 one recipient through `tightship docs export`.
 
+Since #213, `commands/docs.md` writes and realigns the docs that describe what exists, and the bootstrap's
+`site` area keeps only the structure of `docs/` and its local site.
+
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
 writes another piece's name literally. Both go through [tokens](../concepts/tokens.md). The build rejects

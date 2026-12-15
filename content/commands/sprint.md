@@ -89,7 +89,7 @@ Only this sprint is planned in detail. The next one is planned when this one clo
    `docs/product/roadmap/estimation.md`, with the average of the last three sprints recomputed.
 5. Run `tightship docs check`, and read each doc under `docs/system/` against the code its `covers` lists:
    does it still hold? Each finding, and each doc that no longer holds, is proposed as an item of the next
-   sprint; it becomes one at my word.
+   sprint, to be realigned by `{{command:docs}}` with its group; it becomes one at my word.
 6. A requirement or architecture change the sprint revealed → `{{command:requirements}}` or an ADR, named here.
 7. Then run `plan` for the next sprint.
 

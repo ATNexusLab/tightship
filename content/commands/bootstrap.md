@@ -1,7 +1,7 @@
 +++
 name = "bootstrap"
-description = "Set up a repository for the workflow, or update one area at a time: contract, skills, project, editor, and docs"
-argument-hint = "[contract|skills|project|editor|docs | optional notes]"
+description = "Set up a repository for the workflow, or update one area at a time: contract, skills, project, docs site, and editor"
+argument-hint = "[contract|skills|project|site|editor | optional notes]"
 invocation = "user"
 +++
 
@@ -15,13 +15,14 @@ This command manages five areas, each created on first run and updated alone on 
 2. **`skills`** — project skills in {{capability:project-skills-folder}}: `gates` and one skill per procedure
    of an area or step.
 3. **`project`** — the repo's GitHub Project, labels, and integration branch.
-4. **`editor`** — `.vscode/` for VS Code, `.zed/` for Zed, or both.
-5. **`docs`** — the project and presentation docs from `{{skill:project-docs}}`, their diagrams from
-   `{{skill:diagrams}}`, and their local docs sites.
+4. **`site`** — the structure of `docs/` and its local docs site: `docs/README.md` with its folder map, the
+   site's config and theme, and the drawing tool. The content of the docs is `{{command:docs}}`'s.
+5. **`editor`** — `.vscode/` for VS Code, `.zed/` for Zed, or both.
 
 If {{capability:arguments}} is one of those five area names, target only that area; any other text is a note
-about the project. This command does not move code or open an ADR (`{{command:spec}}` owns ADRs, and
-`{{command:sprint}}` owns the roadmap and sprints).
+about the project. This command does not move code, open an ADR, or write the content of the docs
+(`{{command:spec}}` owns ADRs, `{{command:sprint}}` the roadmap and sprints, `{{command:requirements}}` the
+SRS, and `{{command:docs}}` the docs that describe what exists).
 
 ## 0. Path and routing
 
@@ -54,7 +55,7 @@ file:
 ```text
 | Area | State | What changes |
 | --- | --- | --- |
-| docs | outdated | client-docs/ moves to docs/presentation/; docs/work/ is dissolved |
+| site | outdated | client-docs/ moves to docs/presentation/; docs/work/ is dissolved |
 | editor | up to date | — |
 ```
 
@@ -63,7 +64,8 @@ file:
   `editor`).
 
 Run the selected areas — or all five on a first run (`detection` or `decision`) — in order: `contract` →
-`skills` → `project` → `editor` → `docs`. Complete each area through all five steps before starting the next:
+`skills` → `project` → `site` → `editor`, since the editor's tasks serve the site. Complete each area
+through all five steps before starting the next:
 
 1. **Ask** — load `{{skill:grilling}}` with {{capability:skill-tool}} and ask, one decision at a time, only
    what is new or what the repository contradicts. Never re-ask what `AGENTS.md` or the repository files
@@ -206,7 +208,72 @@ Check that `gh project field-list` shows Status with its six options, `Sprint`, 
 `gh label list` holds the agreed labels, and that the integration branch exists on the remote. No commit is
 made for this area.
 
-## 5. Area: `editor`
+## 5. Area: `site`
+
+The structure of `docs/` and the local site that serves it; `{{command:requirements}}` and `{{command:docs}}`
+write what goes in it. Load `{{skill:project-docs}}` and `{{skill:diagrams}}` with {{capability:skill-tool}}
+before diagnosing or writing.
+
+### Diagnose
+
+Check `docs/` (and `client-docs/` if present) against `{{skill:project-docs}}`:
+
+- Previous layouts (`previous-layouts.md`): `docs/work/`, `client-docs/`, `docs/architecture/`,
+  `docs/data-model/`, `docs/requirements/`, `docs/design/`, `docs/roadmap/`, or `process-*` / `use-cases-*`
+  in `requirements/diagrams/`.
+- Folder names (`folder-names.md`): whether non-English docs carry `folders` in `docs/README.md` front matter
+  and the matching pointer in root `AGENTS.md` under **Language**. On a new project, `{{command:requirements}}`
+  may have written them already.
+- The site: `docs/README.md` as the home page, `zensical.toml`, the stylesheets and scripts under
+  `docs/assets/`, and `site/` in `.gitignore`, by **Local docs site** in `{{skill:project-docs}}`.
+- Drawing tool: whether root `AGENTS.md` records the project's drawing tool under **Conventions**.
+
+### Ask
+
+Ask only what is new or contradicted, one decision at a time:
+
+1. **Folder names:** when the docs' language is not English and `docs/README.md` has no `folders`, propose
+   names by `folder-names.md` (its Portuguese table for Portuguese, or names to confirm for any other
+   language; tool-fixed names like `README.md` and `CHANGELOG.md` and the market's English terms stay in
+   English, without accents).
+2. **Drawing tool:** ask word for word: "Diagrams: draw.io\<exceptions\>. Confirm, or say what changes.",
+   where `\<exceptions\>` is empty or `, with \<types\> in Mermaid`. Offer Mermaid for sequence, state,
+   class, and crow's foot. Another tool the adopter names is used, and no file for it in `{{skill:diagrams}}`
+   is required.
+
+### Change list and migration
+
+Include every created, moved, renamed, or edited path in the change list, deleted files listed apart, and
+the root `AGENTS.md` lines below.
+
+When docs follow a previous layout, read `{{skill:project-docs}}`'s `previous-layouts.md` and plan the move
+by its table — including `docs/work/roadmap/` → `docs/product/roadmap/`, `docs/work/specs/` → `docs/specs/`,
+`client-docs/` → `docs/presentation/` (`tutorial.md`, `guides/`, and `reference/environments.md` into
+`manual/`, `reference/features.md` as `features.md`), `process-<name>` diagrams into
+`docs/product/processes/diagrams/`, and `use-cases-<area>` diagrams replaced by
+`docs/product/requirements/permissions.md` with the old diagrams listed for deletion. Apply target-language
+folder and file names in the same move. State in the change list **every folder moved, every file renamed or
+listed for deletion, and the number of links rewritten**. Move nothing until approved. A moved doc that no
+longer matches the code is left for `{{command:docs}}`, named in the output.
+
+### Write
+
+- `docs/README.md` as the home page by `{{skill:project-docs}}`: the map of the documentation and how to open
+  the local site, with `folders` in its front matter when the docs are not in English.
+- The local site by **Local docs site** in `{{skill:project-docs}}`: `zensical.toml`, the stylesheets and
+  scripts copied to `docs/assets/`, and `site/` in `.gitignore`. The theme takes the values of
+  `product/design/tokens.md` when it exists, and the Zensical defaults otherwise.
+- The drawing tool in root `AGENTS.md` under **Conventions** (a diagram type always uses its recorded tool),
+  and, when the docs are not in English, a line under **Language** stating that the docs' folder names are in
+  `docs/README.md`.
+
+### Validate
+
+- `tightship docs check` exits 0.
+- `zensical build` exits 0, and the served site passes the crawl and both-themes checks in
+  `{{skill:project-docs}}`.
+
+## 6. Area: `editor`
 
 ### Diagnose and ask
 
@@ -283,88 +350,6 @@ never personal preferences (theme, font, keymap). Extensions read gate configs w
   verify it serves without error, and stop it), matching active docs sites or commands the editor does not
   list itself.
 
-## 6. Area: `docs`
-
-Load `{{skill:project-docs}}` and `{{skill:diagrams}}` with {{capability:skill-tool}} before diagnosing or
-writing.
-
-### Diagnose
-
-Check `docs/` (and `client-docs/` if present) against `{{skill:project-docs}}`:
-
-- Previous layouts (`previous-layouts.md`): `docs/work/`, `client-docs/`, `docs/architecture/`,
-  `docs/data-model/`, `docs/requirements/`, `docs/design/`, `docs/roadmap/`, or `process-*` / `use-cases-*`
-  in `requirements/diagrams/`.
-- Folder names (`folder-names.md`): whether non-English docs carry `folders` in `docs/README.md` front matter
-  and the matching pointer in root `AGENTS.md` under **Language**.
-- Readers and content: whether confirmed readers' docs exist, match code and ADRs, and pass
-  `tightship docs check`.
-- Drawing tool: whether root `AGENTS.md` records the project's drawing tool under **Conventions**.
-
-### Ask
-
-Ask only what is new or contradicted, one decision at a time:
-
-1. **Documents per reader:** propose documents from `{{skill:project-docs}}`'s **Documents per reader** table
-   for all four readers by default (in evolution, keep any reader previously excluded in `docs/README.md`
-   unless changed). Include the "Always" column whole, and include an optional document only when its case
-   exists in this project, stating its reason next to it (for example, omit component, class, state, Chen,
-   and crow's foot diagrams on a single-block project with no database). Ask word for word: "Docs for:
-   \<readers\> — writes \<documents\>. Confirm, or say what changes."
-2. **Presentation language:** when presentation docs are in the confirmed list, ask word for word:
-   "Presentation docs in \<language\>. Confirm, or say what changes.", starting from the repo's docs
-   language.
-3. **Drawing tool:** ask word for word: "Diagrams: draw.io\<exceptions\>. Confirm, or say what changes.",
-   where `\<exceptions\>` is empty or `, with \<types\> in Mermaid`. Offer Mermaid for sequence, state,
-   class, and crow's foot. Another tool the adopter names is used, and no file for it in `{{skill:diagrams}}`
-   is required.
-4. **Design tool:** when the project has an interface and no design tool is settled yet, ask which tool the
-   team uses to document screens.
-5. **Folder names:** when the docs' language is not English, propose names by `folder-names.md` (using its
-   Portuguese table for Portuguese, or proposing names to confirm for any other language; tool-fixed names
-   like `README.md` and `CHANGELOG.md` and market English terms stay in English, without accents).
-
-### Change list and migration
-
-Include every created, moved, renamed, or edited path in the change list, listing removed readers' folders
-and deleted files apart. Include the root `AGENTS.md` lines below in the same change list.
-
-When docs follow a previous layout, read `{{skill:project-docs}}`'s `previous-layouts.md` and plan the move
-by its table — including `docs/work/roadmap/` → `docs/product/roadmap/`, `docs/work/specs/` → `docs/specs/`,
-`client-docs/` → `docs/presentation/` (`tutorial.md`, `guides/`, and `reference/environments.md` into
-`manual/`, `reference/features.md` as `features.md`), `process-<name>` diagrams into
-`docs/product/processes/diagrams/`, and `use-cases-<area>` diagrams replaced by
-`docs/product/requirements/permissions.md` with the old diagrams listed for deletion. Apply target-language
-folder and file names in the same move. State in the change list **every folder moved, every file renamed or
-listed for deletion, and the number of links rewritten**. Move nothing until approved.
-
-### Write
-
-- Write or realign the confirmed docs by `{{skill:project-docs}}` (structure, per-folder sections, and local
-  docs site) from requirements, ADRs, and — in detection — code. Split any single-file doc
-  (`docs/requirements.md`, `docs/architecture.md`, …) into its folder, preserving content and updating links.
-  Load `{{skill:database-design}}` with {{capability:skill-tool}} for `system/data-model/`.
-- Draw every diagram with `{{skill:diagrams}}`, using each type's confirmed tool.
-- Record the drawing tool answer in root `AGENTS.md` under **Conventions** (a diagram type always uses its
-  recorded tool). When docs are not in English, write `folders` in `docs/README.md` front matter and add a
-  line in root `AGENTS.md` under **Language** stating that the docs' folder names are in `docs/README.md`.
-- Write presentation docs (`docs/presentation/` and `zensical.client.toml`) by `presentation.md` in the
-  confirmed presentation language, with `client-site/` in `.gitignore`. Put `site/` in `.gitignore` for the
-  internal site.
-- When a reader or group is excluded, drop its folders and state why in `docs/README.md`. With presentation
-  docs only, `docs/` keeps what other commands write (requirements, roadmap, specs, decisions) and omits
-  `system/`, `product/design/`, and the internal site.
-- In evolution, realign docs with what changed and fix any doc that contradicts code or an ADR.
-
-### Validate
-
-- `tightship docs check` exits 0.
-- Every `.drawio.svg` carries its diagram (`grep -c mxfile <file>` is not 0).
-- `zensical build` exits 0 for the internal site (when present), and the served site passes the crawl and
-  both-themes checks in `{{skill:project-docs}}`.
-- With presentation docs, `zensical build -f zensical.client.toml` exits 0 and passes the checks in
-  `presentation.md`.
-
 ## Output
 
 Report the path and only the areas that ran:
@@ -376,7 +361,7 @@ Bootstrap:
 - Contract: [paths written/changed · ≤ 4,000 chars]
 - Skills:   [project skills written · each gate with exit code]
 - Project:  [url · Status ok · Sprint <length> · Estimate · labels created/reused · workflows for you to set]
+- Site:     [folder map or English · drawing tool · layout moved · site checked]
 - Editor:   [editors · .vscode/, .zed/, and .code-workspace files written or removed · extensions removed]
-- Docs:     [readers · folder map or English · drawing tool · sites checked · presentation language]
 - Open:     [what is declared pending / none]
 ```

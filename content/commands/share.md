@@ -16,8 +16,8 @@ the text, and writes the file into `exports/` through `tightship docs export`. I
 1. Resolve the paths of `presentation/` and `assets/templates/` from `folders` in `docs/README.md` (load
    `{{skill:project-docs}}` with {{capability:skill-tool}} and read its `folder-names.md` when needed).
 2. If the presentation folder does not exist or holds no pages, tell the adopter, word for word, in the
-   chat's language: "This repository has no presentation docs. Run the bootstrap command with `docs` to write
-   them." and stop.
+   chat's language: "This repository has no presentation docs. Run the docs command with `presentation` to
+   write them." and stop.
 3. Gather the three inputs from {{capability:arguments}}, asking for each missing one a question at a time:
    - **Recipient:** who will read the file (decides the cut and tone).
    - **Subject:** what the file covers (decides which pages enter).
