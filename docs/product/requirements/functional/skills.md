@@ -2,8 +2,6 @@
 
 The skills the agent loads on demand and the commands the adopter invokes.
 
-![Use cases: skills and commands](../diagrams/use-cases-skills.drawio.svg)
-
 <a id="fr-skl-01"></a>
 
 ## FR-SKL-01 — Skills available
@@ -146,7 +144,7 @@ author, without changing what it says.
 | Attribute | Value |
 | --- | --- |
 | Rationale | The contract sent every text for people through a companion that did this. With the companions gone ([BR-05](../business-rules.md#br-05)), the workflow carries the skill itself. |
-| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../work/specs/own-the-companions/own-the-companions.md) |
+| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../specs/own-the-companions/own-the-companions.md) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
@@ -173,7 +171,7 @@ one configured, and export every diagram so that both editors render it.
 | Attribute | Value |
 | --- | --- |
 | Rationale | The bootstrap wrote `.vscode/` only, and the diagrams it exports turned black in Zed's preview, which resolves no `light-dark()` color and shows a transparent background on a dark editor. |
-| Source | Maintainer, [#156](https://github.com/ATNexusLab/tightship/issues/156); the [spec of epic #158](../../../work/specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
+| Source | Maintainer, [#156](https://github.com/ATNexusLab/tightship/issues/156); the [spec of epic #158](../../../specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
 | Priority | Should |
 | Status | approved |
 | Milestone | M3 |
@@ -205,7 +203,7 @@ runtime dependencies, and the files read at run time.
 | Attribute | Value |
 | --- | --- |
 | Rationale | In two projects the production image installed the development dependencies, and no ignore file kept the rest of the repository out. |
-| Source | Maintainer, [#157](https://github.com/ATNexusLab/tightship/issues/157); the [spec of epic #158](../../../work/specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
+| Source | Maintainer, [#157](https://github.com/ATNexusLab/tightship/issues/157); the [spec of epic #158](../../../specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
 | Priority | Should |
 | Status | approved |
 | Milestone | M3 |

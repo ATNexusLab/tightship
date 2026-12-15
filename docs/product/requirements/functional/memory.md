@@ -3,8 +3,6 @@
 The optional memory layer: a vault of curated notes, what reaches the session from it, and how notes and
 handoffs are written.
 
-![Use cases: memory](../diagrams/use-cases-memory.drawio.svg)
-
 <a id="fr-mem-01"></a>
 
 ## FR-MEM-01 — Memory context at session start

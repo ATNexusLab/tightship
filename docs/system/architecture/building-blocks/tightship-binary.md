@@ -76,7 +76,7 @@ lists. Command failures leave the session running
 ([NFR-REL-01](../../../product/requirements/non-functional/reliability.md#nfr-rel-01)).
 
 **To change it safely:** the original rules, messages, and exit codes are in the specs of
-[epic #5](../../../work/specs/memory/keep-the-vault.md), [epic #6](../../../work/specs/handoff/hand-off-the-session.md),
-[epic #7](../../../work/specs/status-line/show-the-status-line.md),
-[epic #59](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
-[auto-update](../../../work/specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.
+[epic #5](../../../specs/memory/keep-the-vault.md), [epic #6](../../../specs/handoff/hand-off-the-session.md),
+[epic #7](../../../specs/status-line/show-the-status-line.md),
+[epic #59](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
+[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.

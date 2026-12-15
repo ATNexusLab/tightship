@@ -29,5 +29,5 @@ reference to a known piece fails too, so the check cannot be bypassed by writing
 A harness without a capability defines its token as the plain instruction that replaces it, never as an
 empty string, so the piece still reads as a whole sentence.
 
-Every rule and error message: the [epic #1 spec](../../../work/specs/canonical-source-and-build/build-the-plugin.md),
-and for `option`, the [epic #6 spec](../../../work/specs/handoff/hand-off-the-session.md).
+Every rule and error message: the [epic #1 spec](../../../specs/canonical-source-and-build/build-the-plugin.md),
+and for `option`, the [epic #6 spec](../../../specs/handoff/hand-off-the-session.md).

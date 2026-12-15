@@ -36,6 +36,7 @@ Releases ([ADR 0003](docs/decisions/0003-the-plugin-updates-itself-from-github-r
 ## Conventions
 
 - Prose in `docs/` wraps at ~105 columns; lint stops past 110 outside tables.
+- Diagrams: draw.io.
 - `<a>` is the only HTML allowed in Markdown (requirement ID anchors).
 - Rust comments (replacing the global contract's comment rule):
   - Start each module with a one-line `//!` describing its responsibility.
@@ -52,8 +53,7 @@ merge commit. Both are convention (no branch protection on GitHub).
 
 English throughout ([BR-03](docs/product/requirements/business-rules.md#br-03)). Root `README.md`,
 `.github/{CONTRIBUTING,SECURITY,CODE_OF_CONDUCT}.md`, and every page in `docs/guides/install/` have a
-Brazilian Portuguese `<file>.pt-BR.md` updated in the same commit. `folders` in `docs/README.md` names the
-docs folders that differ from the structure the commands write.
+Brazilian Portuguese `<file>.pt-BR.md` updated in the same commit.
 
 ## Gotchas
 

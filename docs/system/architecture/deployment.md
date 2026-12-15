@@ -88,7 +88,7 @@ Windows (M1, #8; M3, #59).
 
 ## Codex deployment (M4, #142)
 
-The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
+The [Codex plugin spec](../../specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
 a stable user-reviewed session hook, a versioned release store, and an independent sandboxed verifier.
 The release artifact and local CLI and desktop checks join the existing release flow.
 

@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 5.0.0 · **Date:** 2026-12-14 · [Changelog](CHANGELOG.md)
+**Version:** 5.0.1 · **Date:** 2026-12-14 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -43,12 +43,12 @@ Out of scope:
 
 ## Contents
 
-[Overview](overview.md) · [Glossary](glossary.md) · [Business rules](business-rules.md) ·
-[Open questions](open-questions.md) · [Functional](functional/README.md) ·
-[Non-functional](non-functional/README.md)
+[Overview](overview.md) · [Glossary](glossary.md) · [Permissions](permissions.md) ·
+[Business rules](business-rules.md) · [Open questions](open-questions.md) ·
+[Functional](functional/README.md) · [Non-functional](non-functional/README.md)
 
 Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by the
-[roadmap](../../work/roadmap/README.md#m5-docs-for-every-reader).
+[roadmap](../roadmap/README.md#m5-docs-for-every-reader).
 
 ## Requirements
 

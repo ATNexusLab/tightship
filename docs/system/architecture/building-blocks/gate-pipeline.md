@@ -34,4 +34,4 @@ checks gitleaks the same way and fetches every branch with the whole history.
 **It never** writes to the repository: its token has `contents: read`.
 
 **To change it safely:** the triggers, paths, systems, and steps are in the
-[epic #8 spec](../../../work/specs/release-m1/release-the-plugin.md).
+[epic #8 spec](../../../specs/release-m1/release-the-plugin.md).

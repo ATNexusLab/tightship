@@ -43,7 +43,7 @@ The installed one-window footer and restoration are covered in [#184](#184-nativ
 | Repository owner/name, worktree name, and agent name | No dedicated native item in either list. The project item can show the directory name. |
 
 The mappings use the versioned native item definitions.
-[Baseline segments](../../../docs/work/specs/status-line/show-the-status-line.md#render-stdout)
+[Baseline segments](../../../docs/specs/status-line/show-the-status-line.md#render-stdout)
 · [Native footer items][footer-items] · [Native title items][title-items]
 
 ## Local surfaces

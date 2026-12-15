@@ -25,7 +25,7 @@ adopter turns on or off ([FR-INS-03](../../../product/requirements/functional/in
 `auto_update` decides whether each release installs by itself. Cursor and Antigravity CLI read it before
 `tightship update` downloads anything; Claude Code passes it to `tightship hook marketplace-auto-update`, which
 turns the harness's own marketplace auto-update on or off
-([auto-update spec](../../../work/specs/auto-update/update-the-plugin.md)).
+([auto-update spec](../../../specs/auto-update/update-the-plugin.md)).
 
 `subscription_billing` gates the contract's Billing part, as `memory` gates its Memory part. On, a
 subagent's cost estimate shows tokens; off, for API billing, the contract adds their cost in dollars.
@@ -54,5 +54,5 @@ A change reaches the hooks from the next session start. Each option's epic reads
 in #4, whose [hooks](contract.md) are the first to read one, memory in #5 and #6, the status line in #7. The
 handoff command (#6) is the first piece to read one, to say memory is off.
 
-Every rule and error message: the [epic #3 spec](../../../work/specs/options/choose-the-options.md) and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).
+Every rule and error message: the [epic #3 spec](../../../specs/options/choose-the-options.md) and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

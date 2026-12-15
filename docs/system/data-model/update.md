@@ -11,7 +11,7 @@ covers:
 
 # Update
 
-**Specs:** [keep the plugin updated](../../work/specs/auto-update/update-the-plugin.md)
+**Specs:** [keep the plugin updated](../../specs/auto-update/update-the-plugin.md)
 
 What the `auto_update` [option](options.md) reads and writes. Cursor and Antigravity CLI keep two files in
 the plugin's data folder (`TIGHTSHIP_DATA`), which survives an update. Claude Code keeps one key in its user
@@ -68,7 +68,7 @@ changes.
 
 ## Codex active release (M4, #142)
 
-The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) adds versioned release directories
+The [Codex plugin spec](../../specs/codex-plugin/codex-plugin.md) adds versioned release directories
 and a durable active-version record. The record contains the version from the verified manifest and is
 replaced under the update lock after Codex selects the same installed version.
 

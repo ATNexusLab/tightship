@@ -2,8 +2,6 @@
 
 The always-on working contract: how it reaches every session, how it is turned off, and what it carries.
 
-![Use cases: contract](../diagrams/use-cases-contract.drawio.svg)
-
 <a id="fr-ctr-01"></a>
 
 ## FR-CTR-01 — Contract in every session
@@ -198,7 +196,7 @@ the shape of the agent's replies.
 | Attribute | Value |
 | --- | --- |
 | Rationale | The companions carried these rules, and the contract left them to them. With the companions gone ([BR-05](../business-rules.md#br-05)), the rules still apply to every task, so they belong in the contract ([FR-CTR-07](#fr-ctr-07)). |
-| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../work/specs/own-the-companions/own-the-companions.md) |
+| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../specs/own-the-companions/own-the-companions.md) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |

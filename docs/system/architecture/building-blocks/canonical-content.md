@@ -35,4 +35,4 @@ a symbolic link in it, so no file from outside the repository ships. `.gitattrib
 out with LF line endings.
 
 **To change it safely:** edit the one file, run `cargo xtask build`, and read the errors it lists. The
-front matter keys and every rule the build enforces are in the [epic #1 spec](../../../work/specs/canonical-source-and-build/build-the-plugin.md).
+front matter keys and every rule the build enforces are in the [epic #1 spec](../../../specs/canonical-source-and-build/build-the-plugin.md).

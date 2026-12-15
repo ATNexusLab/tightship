@@ -2,8 +2,6 @@
 
 How the plugin is installed, configured, updated, removed, and how the pre-plugin install moves to it.
 
-![Use cases: installation](../diagrams/use-cases-install.drawio.svg)
-
 <a id="fr-ins-01"></a>
 
 ## FR-INS-01 — Install through the harness's plugin mechanism
@@ -278,7 +276,7 @@ plugin that no session uses.
 | Attribute | Value |
 | --- | --- |
 | Rationale | Version 1.2.0 installed the companions with the plugin, and [BR-05](../business-rules.md#br-05) now rules them out. Left in place, their rules load beside the contract, and the harness keeps every older version of the plugin on the disk. |
-| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../work/specs/own-the-companions/own-the-companions.md) |
+| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../specs/own-the-companions/own-the-companions.md) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |

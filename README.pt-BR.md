@@ -156,7 +156,7 @@ O guia de instalação tem versão em português. O resto da documentação est�
 | [Requisitos](docs/product/requirements/README.md) | A SRS versionada: cada requisito e seus critérios de aceite |
 | [Arquitetura](docs/system/architecture/README.md) | O mapa do sistema, nas seções do arc42 com diagramas C4 |
 | [Decisões](docs/decisions/README.md) | Os registros de decisão de arquitetura |
-| [Roadmap](docs/work/roadmap/README.md) | Marcos, épicos e cobertura dos requisitos |
+| [Roadmap](docs/product/roadmap/README.md) | Marcos, épicos e cobertura dos requisitos |
 | [Design](docs/product/design/README.md) | A marca, a voz e os tokens |
 
 ## Contribuir

@@ -1,10 +1,22 @@
 # Changelog
 
+## [5.0.1] - 2026-12-14
+
+Replaced the six use case diagrams with `permissions.md` and updated internal links to the reader-based
+layout of [ADR 0006](../../decisions/0006-docs-are-laid-out-by-reader.md), with no change to requirement
+behavior.
+
+### Changed
+
+- Replaced `diagrams/use-cases-*.drawio.svg` and their embeds across `functional/*.md` with
+  [permissions.md](permissions.md).
+- Updated SRS links from `docs/work/` to `docs/product/roadmap/` and `docs/specs/`.
+
 ## [5.0.0] - 2026-12-14
 
 The docs the workflow writes served whoever programs the project: a process team could not validate them,
 and none could be sent outside without being written again. The
-[spec](../../work/specs/docs-for-every-reader/docs-for-every-reader.md) of epic
+[spec](../../specs/docs-for-every-reader/docs-for-every-reader.md) of epic
 [#202](https://github.com/ATNexusLab/tightship/issues/202) gives each reader docs of their own, and takes
 over [#174](https://github.com/ATNexusLab/tightship/issues/174).
 
@@ -33,7 +45,7 @@ over [#174](https://github.com/ATNexusLab/tightship/issues/174).
 
 Closed the unreleased entry and aligned the SRS prose and operating environment with v1.6.0. Change
 request [#201](https://github.com/ATNexusLab/tightship/issues/201). The
-[Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settled OQ-04, OQ-06, and OQ-08, set
+[Codex plugin spec](../../specs/codex-plugin/codex-plugin.md) settled OQ-04, OQ-06, and OQ-08, set
 CLI 0.174.0 as the minimum for M4, used a user-level session hook for the contract, and grouped the native
 CLI footer and terminal title under the status-line option.
 
@@ -152,7 +164,7 @@ docs a delivered project needs.
 ## [4.1.0] - 2026-11-11
 
 Adopters work in Zed as well as in VS Code, and in two projects the production image carried the development
-dependencies. The [spec of epic #158](../../work/specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md)
+dependencies. The [spec of epic #158](../../specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md)
 adds the requirements for both.
 
 ### Added
@@ -167,7 +179,7 @@ The workflow required ponytail, i-have-adhd, and humanizer, and installed them w
 epic [#140](https://github.com/ATNexusLab/tightship/issues/140) found that it used a few of their rules
 and functions, small enough to carry, and that each plugin could change them at any release. Change
 request [#149](https://github.com/ATNexusLab/tightship/issues/149) brings the epic's
-[spec](../../work/specs/own-the-companions/own-the-companions.md) into the SRS: tightship carries each of those
+[spec](../../specs/own-the-companions/own-the-companions.md) into the SRS: tightship carries each of those
 functions itself and removes the three plugins.
 
 ### Added
@@ -213,7 +225,7 @@ part of the open questions, but the SRS still asked about Cursor.
 - FR-CTR-06, FR-CTR-07, FR-SKL-04, FR-SKL-05, FR-MEM-12, FR-MEM-13, NFR-PERF-03, and FR-INS-10 move from M4
   to M3.
 - OQ-04, OQ-05, OQ-06, and OQ-08 ask about Codex only. For Cursor, the
-  [spec of epic #58](../../work/specs/cursor-plugin/ship-for-cursor.md) settles them.
+  [spec of epic #58](../../specs/cursor-plugin/ship-for-cursor.md) settles them.
 
 ### Removed
 
@@ -339,7 +351,7 @@ status line off with the option on.
 
 ## [1.8.1] - 2026-10-16
 
-Editorial. The [spec of epic #59](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles OQ-04,
+Editorial. The [spec of epic #59](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles OQ-04,
 OQ-05, OQ-06, and OQ-08 for Antigravity CLI.
 
 ### Changed
@@ -348,7 +360,7 @@ OQ-05, OQ-06, and OQ-08 for Antigravity CLI.
   FR-MEM-02.2 as the only criterion Antigravity CLI 1.4.0 cannot fire automatically because `SessionStart`
   runs only once at conversation start.
 - OQ-04, OQ-05, OQ-06, and OQ-08 now ask about Cursor and Codex only. For Antigravity CLI, the
-  [spec of epic #59](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles them: minimum
+  [spec of epic #59](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles them: minimum
   version 1.4.0; companions and options installed by the one-command interactive installer (`install.sh` /
   `install.ps1`) or the install guide's commands; contract injected by `SessionStart` hooks in
   `injectSteps` JSON format with a `contract` skill for reload after `/compact`; status line written to
@@ -403,7 +415,7 @@ line. Change request [#31](https://github.com/ATNexusLab/tightship/issues/31).
 
 ## [1.5.1] - 2026-10-15
 
-Editorial. The [spec of epic #8](../../work/specs/release-m1/release-the-plugin.md) settles OQ-04 for Claude Code.
+Editorial. The [spec of epic #8](../../specs/release-m1/release-the-plugin.md) settles OQ-04 for Claude Code.
 
 ### Changed
 
@@ -457,7 +469,7 @@ during the implementation of epic #5, which takes it into sprint 3.
 FR-MEM-02 asks for a checkpoint before a compaction. Claude Code can't add text to the context before a
 compaction, and the baseline never did: its checkpoint came right after. Change request
 [#22](https://github.com/ATNexusLab/tightship/issues/22), approved during the
-[spec of epic #5](../../work/specs/memory/keep-the-vault.md).
+[spec of epic #5](../../specs/memory/keep-the-vault.md).
 
 ### Changed
 
@@ -471,7 +483,7 @@ compaction, and the baseline never did: its checkpoint came right after. Change 
 The baseline contract quotes ponytail 4.9.0, and the plugin installs ponytail 5.2.0, whose comment marker,
 self-check rule, and comment default differ. One clause of the baseline also repeats ponytail. Change request
 [#20](https://github.com/ATNexusLab/tightship/issues/20), approved after the comparison of scenario 18 of the
-[spec of epic #4](../../work/specs/contract/load-the-contract.md).
+[spec of epic #4](../../specs/contract/load-the-contract.md).
 
 ### Changed
 
@@ -486,7 +498,7 @@ Editorial. No requirement changes meaning. The spec of epic #4 settles OQ-06 for
 ### Changed
 
 - OQ-06 now asks about Cursor, Antigravity CLI, and Codex only. For Claude Code, the
-  [spec of epic #4](../../work/specs/contract/load-the-contract.md) settles it: the contract reaches the session
+  [spec of epic #4](../../specs/contract/load-the-contract.md) settles it: the contract reaches the session
   through `SessionStart` hooks, one per part of at most 10,000 characters, fired again after each compaction.
 
 ## [1.1.0] - 2026-10-14
@@ -505,7 +517,7 @@ epic #2.
   harness and changes files only through its shell, in a private copy. FR-VER-02.1 says the harness refuses
   its file-editing tool.
 - OQ-05 now asks about Cursor, Antigravity CLI, and Codex only. For Claude Code, the
-  [spec of epic #2](../../work/specs/install-with-skills-commands-and-verifier/install-the-plugin.md)
+  [spec of epic #2](../../specs/install-with-skills-commands-and-verifier/install-the-plugin.md)
   settles it: the companions are dependencies of the plugin, each installed from its own catalog.
 
 ## [1.0.2] - 2026-10-14

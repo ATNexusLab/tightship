@@ -2,26 +2,26 @@
 
 - Status: accepted
 - Date: 2026-10-14
-- Amended: 2026-10-14, by the [epic #3 spec](../work/specs/options/choose-the-options.md): the options' state
+- Amended: 2026-10-14, by the [epic #3 spec](../specs/options/choose-the-options.md): the options' state
   is the harness's, not the plugin's
-- Amended: 2026-10-15, by the [epic #4 spec](../work/specs/contract/load-the-contract.md): a hook
+- Amended: 2026-10-15, by the [epic #4 spec](../specs/contract/load-the-contract.md): a hook
   command line that only prints a file the plugin ships is not a program
-- Amended: 2026-10-15, by the [epic #5 spec](../work/specs/memory/keep-the-vault.md): the plugin also
+- Amended: 2026-10-15, by the [epic #5 spec](../specs/memory/keep-the-vault.md): the plugin also
   writes in two places the harness owns, its data folder and the session's environment file
-- Amended: 2026-10-15, by the [epic #5 spec](../work/specs/memory/keep-the-vault.md): the plugin also
+- Amended: 2026-10-15, by the [epic #5 spec](../specs/memory/keep-the-vault.md): the plugin also
   reaches the vault's git remote when it syncs the vault
   ([FR-MEM-11](../product/requirements/functional/memory.md#fr-mem-11))
-- Amended: 2026-10-15, by the [epic #6 spec](../work/specs/handoff/hand-off-the-session.md): a piece reads an
+- Amended: 2026-10-15, by the [epic #6 spec](../specs/handoff/hand-off-the-session.md): a piece reads an
   option through the token kind `option`, which each harness renders as its own value of the option
-- Amended: 2026-10-16, by the [epic #59 spec](../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
+- Amended: 2026-10-16, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
   `install.sh` and `install.ps1` at the repository root bootstrap installation across harnesses,
   `bin/tightship.cmd` launches the binary when a harness on Windows runs hooks through `cmd /c`, and a
   harness with no manifest `userConfig` stores options in `${PLUGIN_DATA}/options.toml`
-- Amended: 2026-10-16, by the [epic #59 spec](../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
+- Amended: 2026-10-16, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
   the build assembles the two installers from a neutral core in `installer/` and one fragment per harness,
   and each launcher from a neutral part in `tightship/` and the harness's variables, with the harness's
   folders written once in its `harness.toml`
-- Amended: 2026-10-16, by the [epic #59 spec](../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
+- Amended: 2026-10-16, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
   a harness's plugin files, its launcher variables, and its hook output shape live in its folder, and the
   build and the package read them from there
 

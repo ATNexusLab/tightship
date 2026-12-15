@@ -9,8 +9,8 @@ covers:
 
 # Options
 
-**Milestone:** M1, epic #3; M3, epic #59 · **Specs:** [choose the options](../../work/specs/options/choose-the-options.md),
-[Antigravity CLI plugin](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
+**Milestone:** M1, epic #3; M3, epic #59 · **Specs:** [choose the options](../../specs/options/choose-the-options.md),
+[Antigravity CLI plugin](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
 
 The [Option](README.md#conceptual-model) entity as each harness stores it.
 

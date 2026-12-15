@@ -1,7 +1,7 @@
 # Release
 
 How a version of the plugin reaches adopters. The maintainer cuts every release; nothing here runs without
-their word. The pipeline is in the [release spec](../../work/specs/release-m1/release-the-plugin.md).
+their word. The pipeline is in the [release spec](../../specs/release-m1/release-the-plugin.md).
 
 ## Steps
 
@@ -21,7 +21,7 @@ their word. The pipeline is in the [release spec](../../work/specs/release-m1/re
    `cursor-marketplace.json`, `latest.json`, `install.sh`, and `install.ps1`. Adopters install and update to
    it from then on.
 5. **Close the milestone** the release completes, and mark it released in the
-   [roadmap](../../work/roadmap/README.md) with the version and the date.
+   [roadmap](../../product/roadmap/README.md) with the version and the date.
 
 ## When a row fails
 

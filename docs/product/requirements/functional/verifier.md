@@ -2,8 +2,6 @@
 
 The read-only subagent that tries to refute a claim before it is trusted.
 
-![Use cases: verifier](../diagrams/use-cases-verifier.drawio.svg)
-
 <a id="fr-ver-01"></a>
 
 ## FR-VER-01 — Verifier can be dispatched
