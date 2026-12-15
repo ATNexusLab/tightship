@@ -119,4 +119,5 @@ You pay by subscription: estimates show tokens, no dollars.
 
 The chat follows the harness's language setting. The repository's `AGENTS.md` sets its own language — code,
 names, docs, commits, branches — and each part that differs; a repository that states none is read from what
-it uses.
+it uses. In any language, a technical term programming uses worldwide (controller, router, middleware, db,
+feat) and a name a tool or framework fixes stay in English, in names and prose; only the domain is translated.
