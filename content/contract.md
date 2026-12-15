@@ -56,6 +56,8 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
 - **Non-trivial work starts with `{{skill:grilling}}`**, which asks you each decision, one at a time. The
   plan then comes as one message with none you did not make, and waits for your ok; `{{skill:delivery}}`
   carries it to the commit. An edit judged at a glance, like a typo, skips both.
+- **What comes next is `{{skill:workflow}}`'s**: it picks the command by the situation, and no command
+  starts the next one by itself.
 - **Prose written for people** — docs, UI copy, PR and issue text — passes through
   `{{skill:prose-editing}}`: one machine tell makes a reader distrust the rest.
 

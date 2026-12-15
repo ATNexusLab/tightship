@@ -7,6 +7,9 @@ invocation = "user"
 
 Publish the closed spec at {{capability:arguments}} to GitHub.
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 This command does not design. If the spec is not `closed`, stop and tell the user what `{{command:spec}}`
 must finish first.
 

@@ -7,6 +7,9 @@ invocation = "user"
 
 Write or realign the docs that describe what the project is and how it is built, for: {{capability:arguments}}
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 This command manages four groups of `docs/`, each written on first run and realigned alone on later runs:
 
 1. **`system`** — `system/architecture/` and `system/data-model/`, with their diagrams.
@@ -111,4 +114,5 @@ Docs:
 - Realigned: [docs rewritten and why / none]
 - Elsewhere: [gaps for requirements, sprint, or spec / none]
 - Open:     [what is declared pending / none]
+- Next:     [<command or skill> — why]
 ```

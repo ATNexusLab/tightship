@@ -17,10 +17,8 @@ when. Staging is merged into the integration branch; the release to `main` close
 to Done and archives it. Only the current sprint is planned in detail; the next one is planned when it
 closes.
 
-Check what this needs before starting: a Project with the six-option Status, a `Sprint` iteration
-field, and an `Estimate` number field (`{{command:bootstrap}}`), and a `docs/product/requirements/` SRS
-with requirement IDs (`{{command:requirements}}`). One missing → say so and ask whether to go on, before
-spending work on it.
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
 
 ## `plan`
 
@@ -106,6 +104,7 @@ Sprint <N>:
 - Roadmap:     [docs/product/roadmap/ updated — what changed]
 - Carried:     [from the previous sprint / none]
 - Docs drift:  [findings proposed as items: #… / none]
+- Next:        [<command or skill> — why]
 ```
 
 Apply the contract's authorization rule to commits that update the docs.

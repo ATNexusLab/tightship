@@ -8,6 +8,9 @@ invocation = "user"
 Run requirements engineering on `docs/product/requirements/` (and `docs/product/processes/`, when the
 project has business processes) for: {{capability:arguments}}
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 The method — phases, SRS template, requirement IDs and attributes, `permissions.md`, the quality checklist,
 versioning, and change control — is the `{{skill:requirements-engineering}}` skill. Load it and
 `{{skill:project-docs}}` (for `processes.md` and `folder-names.md`) with {{capability:skill-tool}} first;
@@ -57,4 +60,5 @@ Requirements:
 - Checklist:   [passed / what failed and was fixed]
 - Open:        [questions still open / none]
 - Request:     [#issue / kickoff]
+- Next:        [<command or skill> — why]
 ```

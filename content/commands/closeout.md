@@ -9,6 +9,9 @@ gates are green and it has been run and observed, and before it is handed over f
 owns the gates and run-to-verify, so neither repeats here. Report each item that applies as done at a path
 or deferred to the issue that owns it; leave out any item that does not apply.
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 Discover the repository's tooling, commands, and conventions from its own config instead of assuming a stack
 or a workflow layout.
 
@@ -87,6 +90,7 @@ Closeout:
 - Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item>]
 - Memory:       [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]
 - Prose:        [done at <paths>]
+- Next:         [<command or skill> — why]
 ```
 
 Do not hand the delivery over for the commit until this block is produced with no failing item.

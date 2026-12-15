@@ -6,6 +6,9 @@ argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 
 Produce the design document before any implementation, for: {{capability:arguments}}
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 This command designs and closes the spec; it does not write code. Load `{{skill:spec-writing}}` with
 {{capability:skill-tool}} first, and read its `templates.md`.
 
@@ -59,8 +62,8 @@ When the gate passes:
 
 1. Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the spec text through it.
 2. Set `Status` to `closed`.
-3. Ask the user whether to publish the spec to GitHub now (running `{{command:epic}}` on confirmation) or
-   stop here with the closed spec on disk.
+3. Stop with the closed spec on disk; publishing it to GitHub is `{{command:epic}}`'s, named in the `Next:`
+   line.
 
 ## Also handles — ADR
 

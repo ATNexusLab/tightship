@@ -29,7 +29,8 @@ Since #206 (M5), `commands/share.md` turns the presentation docs into a PDF, Wor
 one recipient through `tightship docs export`.
 
 Since #213, `commands/docs.md` writes and realigns the docs that describe what exists, and the bootstrap's
-`site` area keeps only the structure of `docs/` and its local site.
+`site` area keeps only the structure of `docs/` and its local site. `skills/workflow/` holds the sequence of
+commands by situation, what each command needs before it starts, and the `Next:` line each one ends with.
 
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never

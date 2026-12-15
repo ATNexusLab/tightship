@@ -7,6 +7,9 @@ invocation = "user"
 
 Set up the repository for the workflow, layered on top of the global contract, for: {{capability:arguments}}
 
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
+
 This command manages five areas, each created on first run and updated alone on later runs:
 
 1. **`contract`** — the repo's `AGENTS.md` files: one at the root, plus one per area (`apps/<app>/`, a
@@ -364,4 +367,5 @@ Bootstrap:
 - Site:     [folder map or English · drawing tool · layout moved · site checked]
 - Editor:   [editors · .vscode/, .zed/, and .code-workspace files written or removed · extensions removed]
 - Open:     [what is declared pending / none]
+- Next:     [<command or skill> — why]
 ```
