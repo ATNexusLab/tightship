@@ -1,0 +1,56 @@
+# Axes
+
+Each axis is a short checklist of the cases that most often hold a real defect. The lens skill is loaded
+only when the area touches its surface for real; otherwise the checklist is enough.
+
+## sec
+
+Load `{{skill:security-audit}}` when the area changes authentication, authorization, a trust boundary that
+takes outside input, secrets, uploads, or what runs in CI.
+
+- A new or changed entry point: who can reach it, and is ownership checked per resource?
+- Outside input reaching a query, a command, a path, markup, or an outbound request without the layer's
+  parameterizing or escaping mechanism.
+- A secret, token, or personal data in a response, a log, an error, or a committed file.
+- Check-then-act on shared state without a lock or an atomic write.
+- A rule that fails open when identity or a field is missing.
+
+## perf
+
+Load `{{skill:performance-analysis}}` when the area changes a query, a loop over data that grows with use,
+concurrency, or a path the project marks as hot.
+
+- A query or a call inside a loop (N+1).
+- Work repeated per item that could run once.
+- Unbounded reads: no limit, no pagination, a whole file or table in memory.
+- Blocking I/O on a path that serves requests or the UI.
+
+## arch
+
+Load `{{skill:architecture-reading}}` when the area adds a module or changes a boundary that `AGENTS.md`
+or an ADR governs.
+
+- A dependency that crosses a boundary the repository forbids.
+- Logic placed in a layer or module the repository assigns to another.
+- A second mechanism for something the repository already does one way.
+
+A departure the adopter decided is not a finding.
+
+## maint
+
+No lens. Concrete hazards that hurt the next change:
+
+- real duplication of logic, not of shape;
+- dead code the work left behind;
+- a hidden side effect, or a name that contradicts what the code does;
+- an abstraction with one caller, added by the work;
+- a type-safety escape that breaks an invariant.
+
+## Conditional lenses
+
+Loaded only when the area touches the surface, for the cases they hold:
+
+- an API contract (HTTP, RPC, GraphQL, webhooks, events) → `{{skill:api-design}}`;
+- a schema, a migration, or a query → `{{skill:database-design}}`;
+- screens, components, forms, or client routing → `{{skill:frontend-architecture}}`;
+- containers, build or release workflows, deploy config, or packaging → `{{skill:production-artifact}}`.

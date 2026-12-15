@@ -66,7 +66,7 @@ The most honest description of the domain, because it is the hardest to change.
 3. **The state machines hiding in enums and status columns.** List the legal values and infer the legal
    transitions. Most domain logic upstream is a partial implementation of these.
 4. **The real query patterns.** Indexes are the record of what the application actually asks for.
-   An index nobody's query matches, or a hot filter with no index, is a finding.
+   An index nobody's query matches, or a hot filter with no index, is a candidate finding.
 5. **How code reaches the data.** ORM, query builder, raw statements, stored procedures — and whether
    more than one mechanism coexists. Note transaction boundaries and any row-level access rules.
 6. **How the schema changes.** Migration tooling, naming, whether migrations are reversible, whether

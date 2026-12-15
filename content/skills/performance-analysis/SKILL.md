@@ -111,8 +111,8 @@ separates them is utilization, not latency. Latency alone cannot tell you which 
   engine picks a scan because the table is small, and the index you added is never used where it counts.
 - **The slow query log is the cheapest instrument that exists.** Turn it on before profiling application
   code — the answer is usually already sitting in it.
-- **An unused index is pure write cost.** Check usage statistics, not existence. The reverse is a finding
-  too: a hot filter with nothing supporting it.
+- **An unused index is pure write cost.** Check usage statistics, not existence. The reverse is a candidate
+  finding too: a hot filter with nothing supporting it.
 - **Pool exhaustion looks like a slow database.** The request is waiting for a *connection*, not for the
   query. Measure wait-for-connection separately from query time — one is capacity, the other is the
   query, and they have nothing to do with each other.

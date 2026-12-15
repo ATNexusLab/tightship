@@ -6,7 +6,8 @@ description = "Use when auditing code or a diff for vulnerabilities, or hardenin
 # Security Audit
 
 Read-only review method: **enumerate the surfaces a change touches, then check each against its
-required cases.** A surface with a missing case is a finding.
+required cases.** A surface with a missing case is a candidate, kept only if the attempt to refute it
+in `{{skill:code-audit}}` fails.
 
 **Scope.** This skill names failures, never technologies. The language, the framework, the validation
 library, and the scanner belong to the repository's own `AGENTS.md`.
@@ -134,7 +135,8 @@ not a finding.
 
 ## Deferral rule
 
-Only what the work under audit did not build may be deferred; what it built is fixed. A deferred
+Only what the work under audit did not build may be deferred; what it built is fixed. What the work
+built is decided by git, as `{{skill:code-audit}}` defines it, never by memory of the session. A deferred
 finding is **never dropped**: it is reported, and becomes a GitHub issue labeled `security-debt`
 (surface · risk · fix · severity) when the user says so. Critical and High are promoted, not parked.
 
