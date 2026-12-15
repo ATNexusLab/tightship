@@ -120,6 +120,30 @@ download_file() {
   fi
 }
 
+extract_zip() {
+  mkdir -p "$2"
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q "$1" -d "$2"
+  elif command -v pwsh >/dev/null 2>&1 || command -v powershell.exe >/dev/null 2>&1; then
+    _zip_src="$1"
+    _zip_dst="$2"
+    if command -v cygpath >/dev/null 2>&1; then
+      _zip_src=$(cygpath -w "$_zip_src")
+      _zip_dst=$(cygpath -w "$_zip_dst")
+    fi
+    if command -v pwsh >/dev/null 2>&1; then
+      _zip_ps=pwsh
+    else
+      _zip_ps=powershell.exe
+    fi
+    _zip_src="$_zip_src" _zip_dst="$_zip_dst" "$_zip_ps" -NoProfile -NonInteractive -Command \
+      '$ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; Expand-Archive -LiteralPath $env:_zip_src -DestinationPath $env:_zip_dst -Force'
+  else
+    echo "error: neither unzip nor PowerShell is available to extract $1" >&2
+    return 1
+  fi
+}
+
 quietly() {
   "$@" >/dev/null 2>&1 || true
 }
