@@ -68,8 +68,8 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
   already exists here · the standard library or platform · an installed dependency · one line read at a
   glance · the least new code. No abstraction, option, or code for later that nobody asked for.
 - **A bug is fixed at its root**, once, in the shared code, after finding every caller.
-- **New non-trivial logic leaves one small test**, so the next change cannot break it unseen. Error
-  handling that prevents data loss, security, and accessibility are never cut.
+- **New non-trivial logic leaves one small test**, by `{{skill:testing-contract}}`, so the next change cannot
+  break it unseen. Error handling that prevents data loss, security, and accessibility are never cut.
 - **Follow the project's conventions** for dependencies, comments, and names, and where it has none, its
   ecosystem's practice: names say what a thing does, and types express the data's constraints.
 - **Organization follows the shape the code already has.** A responsibility sits where it is served, cohesion
