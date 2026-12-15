@@ -25,7 +25,8 @@ and the bootstrap writes `.zed/` next to `.vscode/` for the editors the adopter 
 Since #174 (M5), `skills/diagrams/` picks each notation by the question it answers, with one file per notation
 and per drawing tool ([ADR 0007](../../../decisions/0007-a-diagram-is-picked-by-the-question-it-answers.md)).
 
-Planned for M5: a share command turns the presentation docs into a file to send.
+Since #206 (M5), `commands/share.md` turns the presentation docs into a PDF, Word document, or slides cut for
+one recipient through `tightship docs export`.
 
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never

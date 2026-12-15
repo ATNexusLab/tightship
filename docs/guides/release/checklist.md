@@ -69,6 +69,7 @@ On Windows, run every command in Git Bash.
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
+| FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `tightship/tests/docs_export.rs` | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

@@ -24,7 +24,7 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | `tightship hook clean` | The session-start hook at `startup`, and the installer | Removes every leftover `clean.json` lists that still exists, and every older version folder of the plugin no session uses (#140) |
 | `tightship hook marketplace-auto-update` | Claude Code's hook, at `startup` | Writes `autoUpdate` on the plugin's entry in `extraKnownMarketplaces`, following the `auto_update` option |
 | `tightship options set\|list\|reset\|disabled` | The adopter | Edits `${TIGHTSHIP_DATA}/options.json`; `disabled` exits 0 when the option is `false`, and rejects `vault_folder`, which is no on/off option (#99) |
-| `tightship docs check\|affected` | The agent, through the commands `closeout` and `sprint close`; CI | `check` reports where `docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160) |
+| `tightship docs check\|affected\|export` | The agent, through the commands `closeout`, `sprint close`, and `share`; CI | `check` reports where `docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160); `export` turns presentation Markdown into PDF (with optional per-page PNG previews), Word (`.docx`), or slides (`.pptx`), with optional organization templates (M5, #206) |
 | `tightship verifier` | The Codex skill `$tightship:adversarial-verifier` | Reads one claim from stdin and returns a structured verdict from an independent, ephemeral session (M4, #182) |
 
 The docs check reads the repository's own names for the docs folders from `folders` in `docs/README.md`, and

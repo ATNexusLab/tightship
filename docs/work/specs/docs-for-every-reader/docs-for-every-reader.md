@@ -278,16 +278,22 @@ tool. Another tool the adopter names is used, and its file in the skill is not r
 ### 9. Sending the docs
 
 1. Inputs not given are asked, one at a time.
-2. The command checks the programs the format needs. One missing stops it, before anything is written.
-3. It picks the pages of `presentation/` that answer the request, cuts them to the recipient, and adds no
+2. It picks the pages of `presentation/` that answer the request, cuts them to the recipient, and adds no
    fact the pages do not hold.
-4. A fact the request needs and the pages lack is named, with the page that should hold it. The adopter
+3. A fact the request needs and the pages lack is named, with the page that should hold it. The adopter
    decides between completing the page first and sending without it.
-5. The text is shown in the chat. Nothing is generated before the adopter approves it.
-6. Pandoc generates the file: PDF through Typst, Word, or slides of title, topics, and image, with the
-   repository's template when there is one. Word and slides receive each diagram as PNG.
-7. The agent opens the result and checks every page before handing it over. The pages of `presentation/` are
-   not changed, and the command never sends the file to anyone.
+4. The text is shown in the chat. Nothing is generated before the adopter approves it.
+5. `tightship docs export` generates the file locally with no Pandoc or Typst CLI required: PDF through
+   embedded Typst (with per-page PNG previews), Word (`.docx`), or slides of title, topics, and image
+   (`.pptx`), with the repository's template when there is one. Any embedded `.drawio.svg` diagram is
+   rasterized to PNG via draw.io CLI across all three formats; if draw.io is missing when a `.drawio.svg` is
+   embedded, the command stops before writing anything.
+6. Before writing to `exports/`, the command checks that `exports/` is ignored by git and asks before
+   changing `.gitignore` when it is not.
+7. The agent opens the result and checks every page before handing it over (via the PNG previews for PDF,
+   and via LibreOffice or Microsoft Office plus `pdftoppm` when installed for Word and slides, falling back
+   to a structural check and an explicit visual-inspection notice when no local Office renderer is present).
+   The pages of `presentation/` are not changed, and the command never sends the file to anyone.
 
 ### 10. The bootstrap diagnoses first
 
@@ -515,7 +521,7 @@ And every document outside the core has its reason next to it
 ### Scenario 16 — Send a page to a secretary (happy path)
 
 ```gherkin
-Given presentation docs, Pandoc and Typst installed
+Given presentation docs
 When the adopter runs /tightship:share for a secretary, about security, in PDF
 Then the text is shown in the chat and no file exists until the adopter approves it
 And exports/ then holds the PDF, with every fact in it present in docs/presentation/
@@ -546,7 +552,7 @@ And waits for the adopter to complete it or to send without it
 Given a repository with no presentation docs
 When the adopter runs /tightship:share
 Then it says "This repository has no presentation docs. Run the bootstrap command with `docs` to write them." and stops
-And given presentation docs and no Pandoc, it says "Pandoc is not installed, and <format> needs it. Install it with `<command>` and run the command again." and writes nothing
+And given presentation docs that embed a .drawio.svg diagram and no draw.io installed, it says "draw.io is not installed, and <format> needs it. Install it with `<command>` and run the command again." and writes nothing
 ```
 
 ### Scenario 20 — Update one area (happy path)
@@ -637,9 +643,10 @@ Then it reports "`folders` has the key `sytem`, which is not a path of the docs 
 - **Canonical content** (`building-blocks/canonical-content.md`): the `diagrams` skill and the `share`
   command are new.
 - **tightship binary** (`building-blocks/tightship-binary.md`): `docs check` reads the folder names from
-  `docs/README.md` and checks the presentation docs.
-- **Deployment, runtime, and concepts:** no change. Pandoc and Typst run on the adopter's machine, started by
-  the agent, and only for `/tightship:share`.
+  `docs/README.md` and checks the presentation docs, and `docs export` generates PDF (with per-page PNG
+  previews), `.docx`, and `.pptx` locally through embedded Typst and OOXML packaging.
+- **Deployment, runtime, and concepts:** no change. `tightship docs export` runs locally inside the plugin's
+  binary; draw.io CLI is invoked only when selected presentation pages embed `.drawio.svg` diagrams.
 
 ## Data model impact
 

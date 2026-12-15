@@ -153,5 +153,21 @@ fn run_docs(command: DocsCommand) -> ExitCode {
             }
             ExitCode::SUCCESS
         }
+        DocsCommand::Export(arguments) => match docs::export(&arguments) {
+            Ok(summary) => {
+                println!("Exported {}", summary.output.display());
+                if summary.preview_pages > 0
+                    && let Some(dir) = &arguments.preview_dir
+                {
+                    println!(
+                        "Previewed {} page(s) in {}",
+                        summary.preview_pages,
+                        dir.display()
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            Err(error) => report(&error),
+        },
     }
 }
