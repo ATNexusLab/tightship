@@ -78,33 +78,35 @@ pub(crate) fn run(arguments: &Arguments) -> Result<(), Error> {
         Some(scope) => scope::normalize(scope),
         None => scope::scope(&vault)?,
     };
-    if !arguments.distinct {
-        let notes = note_store::read_all(&vault)?;
+    let note = NewNote {
+        scope: &scope,
+        kind: &arguments.kind,
+        title: &title,
+        why: &why,
+        tags: tags.iter().map(String::as_str).collect(),
+        pinned: arguments.pin,
+        source: &arguments.source,
+        created,
+        updated: today,
+        body: &body,
+    };
+    // The check runs under the write lock, so that sessions saving the same fact at once write it once.
+    let relative = note_store::write_unless(&vault, &note, |notes| {
+        if arguments.distinct {
+            return Ok(());
+        }
         let alike: Vec<(PathBuf, String)> =
-            similar::to_title(&title, &scope, &notes, similar::NEW_THRESHOLD)
+            similar::to_title(&title, &scope, notes, similar::NEW_THRESHOLD)
                 .into_iter()
                 .take(3)
                 .map(|note| (note.path.clone(), note.field("why").to_owned()))
                 .collect();
-        if !alike.is_empty() {
-            return Err(Error::NoteAlike(alike));
+        if alike.is_empty() {
+            Ok(())
+        } else {
+            Err(Error::NoteAlike(alike))
         }
-    }
-    let relative = note_store::write(
-        &vault,
-        &NewNote {
-            scope: &scope,
-            kind: &arguments.kind,
-            title: &title,
-            why: &why,
-            tags: tags.iter().map(String::as_str).collect(),
-            pinned: arguments.pin,
-            source: &arguments.source,
-            created,
-            updated: today,
-            body: &body,
-        },
-    )?;
+    })?;
     println!("{}", relative.display());
     Ok(())
 }
