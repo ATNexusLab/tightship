@@ -18,8 +18,8 @@ Find every fact the repository can answer before asking the user a single questi
 
 - Relevant source code, `AGENTS.md`, and open issues (when the repository uses GitHub) to avoid duplicating
   existing work or asking facts the code already states.
-- Existing specs under `docs/specs/` — match their folder layout (`docs/specs/<slug>.md` by default, or
-  `docs/specs/<epic>/<feature>.md` if the repository already groups specs by folder) and doc language.
+- Existing specs under `docs/specs/` — match their folder layout, as `{{skill:spec-writing}}` places them, and
+  doc language.
 - When present in the repository: `docs/product/requirements/` (relevant requirement IDs, `permissions.md`,
   `open-questions.md`), `docs/product/roadmap/`, `docs/system/architecture/`, and `docs/system/data-model/`.
 
@@ -30,10 +30,7 @@ conflict before continuing.
 ## 2. Grill the decisions
 
 Load `{{skill:grilling}}` with {{capability:skill-tool}} and settle every decision that shapes behavior,
-contracts, permissions, boundaries, or failure paths — one question at a time.
-
-Once structural decisions are settled, group routine values (numeric limits, status codes, exact user-facing
-or contract-critical messages) into one table to confirm in a single pass. Ask only what applies to this
+contracts, permissions, boundaries, or failure paths — one question at a time. Ask only what applies to this
 feature: skip UI fields for a CLI, skip HTTP errors for a pure refactor.
 
 ## 3. Write the spec and agree on the execution plan
@@ -46,12 +43,8 @@ Record any changes needed in global docs (`docs/system/`, diagrams, `permissions
 under `System impact` so the implementation PR and `{{command:closeout}}` apply them when the code lands. Do
 not edit global docs or redraw diagrams from this command.
 
-Walk the user through the `Execution plan` before closing:
-
-- Default to **1 issue** (no sub-issues) whenever the feature fits in one cohesive review.
-- Propose sub-issues only on a real size or delivery boundary, in the fewest cuts possible.
-- Verify that the steps run in strict linear build order (`1 → 2 → 3 → …`), with a green build at each step
-  and shared foundations placed first.
+Walk the user through the `Execution plan` before closing, against `templates.md`'s "Writing the execution
+plan".
 
 ## 4. Close the spec — and optionally publish
 

@@ -128,16 +128,13 @@ or `With approval`.
 | <plain-language action> | [FR-<AREA>-01](functional/<area>.md#fr-<area>-01) | Yes | Own only |
 ```
 
-When a project has only one role, omit `permissions.md` and state why in one line in
-`docs/product/requirements/README.md`.
-
 ## Quality checklist (ISO/IEC/IEEE 29148)
 
 Each requirement is:
 
 - **Necessary** — removing it leaves a stakeholder need unmet.
 - **Appropriate (implementation-free)** — states *what* the system does at product level, not *how* it is
-  built: no field types, error codes, or calls between parts.
+  built.
 - **Unambiguous** — one reading only; no vague qualifiers ("fast", "easy", "adequate"), open lists
   ("etc.", "and so on"), or escape hatches ("and/or", "if possible", "as appropriate", "TBD").
 - **Complete** — states the conditions and boundaries needed to understand it without hidden assumptions.

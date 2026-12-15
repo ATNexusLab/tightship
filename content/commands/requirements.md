@@ -33,9 +33,8 @@ an undecided item goes to Open questions.
    and link each page to the requirements it produces. When no one hands work to anyone, do not create
    `docs/product/processes/`, and write one line in `docs/product/README.md` saying why.
 2. Show me the conflicts, duplicates, and dependencies Analysis finds, and settle them before writing.
-   Write each area's plain-language summary, one-text requirements in the glossary's words (no field
-   types, error codes, or calls between parts), and `permissions.md` when there is more than one role
-   (otherwise one line in `docs/product/requirements/README.md`).
+   Write each area's plain-language summary, the requirements, and `permissions.md`, as the skill sets
+   them.
 3. Start the SRS at version `1.0.0`, every requirement `proposed`. Validation fixes what fails, then walks
    me through it; what I confirm becomes `approved`.
 
@@ -44,8 +43,8 @@ an undecided item goes to Open questions.
 Run the skill's Change control. The request comes from {{capability:arguments}} or a `requirement-change`
 issue; without an issue, open one first. Show me the impact analysis — including affected pages in
 `docs/product/processes/` and `permissions.md` — before editing, and apply it only with my approval: a
-changed requirement keeps its ID, a new one takes the next free ID in its group, and existing requirements
-move to the current order and vocabulary only when touched, never in bulk. Then run the skill's Validation.
+changed requirement keeps its ID, and a new one takes the next free ID in its group. Then run the skill's
+Validation.
 
 ## Rules
 

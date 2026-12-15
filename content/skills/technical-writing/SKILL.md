@@ -42,9 +42,9 @@ One destination per fact. Most duplication starts as honest uncertainty about wh
 | How the agent works in this repo | the repo's own `AGENTS.md` |
 | What changed, when, and by whom | git, issues, and pull requests — never a file, save the SRS changelog |
 
-The global docs follow `{{skill:project-docs}}` and the SRS `{{skill:requirements-engineering}}`;
-continue in `{{skill:spec-writing}}` for a spec or an ADR, and in `{{command:bootstrap}}` for the repo's
-`AGENTS.md`. A doc here **links** to them and never restates them.
+To write one of them, load its skill with {{capability:skill-tool}}: `{{skill:project-docs}}` for the global
+docs, `{{skill:requirements-engineering}}` for the SRS, and `{{skill:spec-writing}}` for a spec or an ADR;
+the repo's `AGENTS.md` is `{{command:bootstrap}}`'s. A doc here **links** to them and never restates them.
 
 ## Staying true
 
@@ -72,8 +72,6 @@ survives:
   any explanation of how it works.
 - **Scannable.** Short sections, headings, lists, runnable blocks. No walls of text.
 - **Show, don't assert.** A concrete command beats an adjective.
-- **The repo's languages, as its `AGENTS.md` states them** — the doc language for the prose, the code
-  language for identifiers, paths, and file names.
 - **A reusable doc or skill uses generic placeholders**, never names from the project it was written in,
   and names no OS, machine, or absolute path it does not document.
 
@@ -99,6 +97,3 @@ standard is in `{{skill:project-docs}}`.
 ## Never do
 
 - Document an aspiration as if it exists.
-- Restate what the code, a tool, or the history already answers.
-- Bury the action the reader needs under background.
-- Reword a doc to match the code without asking which of the two is wrong.

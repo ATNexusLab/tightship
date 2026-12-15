@@ -29,9 +29,9 @@ Check this gate before moving `Status` to `closed`:
 - Only optional sections that apply to this feature are present — no `N/A` filler blocks.
 - `Out of scope` draws a clear boundary.
 - Every key behavior and meaningful failure path has a testable `Given / When / Then` scenario.
-- `Execution plan` defaults to 1 issue; when split into sub-issues, every step justifies its boundary, follows
-  a strict linear order (`1 → 2 → …`) with a green build at each step, counts consumers on moves or deletes,
-  and covers all acceptance criteria.
+- `Execution plan` follows `templates.md`'s "Writing the execution plan".
+- When the repository has an SRS or `docs/system/`, requirement IDs, permissions, and `System impact` match
+  them.
 
 When the repository has an SRS (`docs/product/requirements/`), technical detail that does not belong in the
 SRS — field types, error codes, literal messages, numeric limits, and calls between parts — lives in the spec,
@@ -83,29 +83,4 @@ What becomes easier, what becomes harder, what we accept.
 - Number sequentially with four zero-padded digits (`0001`, `0002`, …). Never reuse a number, even when an ADR
   is `rejected`.
 - Update `docs/decisions/README.md` in the same commit as any new or superseded ADR.
-- An ADR conforms to — or explicitly amends — the repository's `Architecture` section.
-
-## Acceptance criteria format
-
-Lean `Given / When / Then` in the repository's doc language. Every scenario must assert an observable result.
-Cover the happy path, meaningful alternatives, and real failure paths — do not invent padding scenarios for
-trivial rules.
-
-## Validation checklist
-
-- [ ] The closed-spec gate passes line by line.
-- [ ] Every acceptance scenario is owned by the single issue or by at least one step in `Execution plan`.
-- [ ] When split into sub-issues, `Step` is numbered `1..N` in build order and `After` names only earlier step
-      numbers, never prose.
-- [ ] Any step that deletes or moves code states its consumer count in `Scope`.
-- [ ] When the repository has an SRS or `docs/system/`, requirement IDs, permissions, and `System impact`
-      match them.
-- [ ] An ADR states context, decision, consequences, and alternatives, leaves prior accepted ADRs immutable,
-      uses the next free number, and updates `docs/decisions/README.md`.
-
-## Never do
-
-- Write code from `{{command:spec}}` — design only.
-- Invent a requirement, permission, message, or limit the user did not confirm.
-- Publish a spec that is still `draft`.
-- Split a feature into sub-issues when it fits cleanly in one delivery.
+- An ADR conforms to — or explicitly amends — the `Architecture` section of the repository's `AGENTS.md`.
