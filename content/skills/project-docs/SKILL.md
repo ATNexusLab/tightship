@@ -89,7 +89,7 @@ docs/
       access-patterns.md
       storage.md                 engine, indexes, policies, migrations — or files on disk
       diagrams/<topic>.drawio.svg
-  specs/<epic>/<feature>.md      the developer: one feature in depth — history
+  specs/<slug>.md                the developer: one feature in depth — history (or <epic>/<feature>.md)
   decisions/NNNN-<slug>.md       the developer: ADRs — never edited once accepted
   guides/                        whoever installs, operates, or releases; each page one Diátaxis type
     README.md

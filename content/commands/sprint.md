@@ -65,7 +65,8 @@ version of `docs/product/requirements/` — its **baseline**.
   With no sprint there yet, say the plan has no cap. Items past the cap are cut, or kept by my explicit
   decision, which the sprint's plan records with its reason.
 - An item whose epic has no closed spec gets one before any code — list those specs as the sprint's
-  first work, each a `{{command:spec}}` then an `{{command:epic}}` that hangs the tasks on the existing epic issue.
+  first work, each a `{{command:spec}}` followed by `{{command:epic}}` to publish the issue (and sub-issues
+  only when the spec splits).
 - Agree the Sprint Goal, the items, and their estimates with me. Then set each item's `Sprint` to the
   iteration, its `Estimate` (`gh project item-edit --number`), and its Status to Todo, write
   `docs/product/roadmap/sprints/sprint-NN.md` with its requirements baseline and its estimate, and link it

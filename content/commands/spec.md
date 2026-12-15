@@ -1,101 +1,68 @@
 +++
 name = "spec"
-description = "Write the closed spec of a feature before any code, ready to become an epic"
+description = "Write and close a lean feature spec before code, ready to implement or publish to GitHub"
 argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 +++
 
-Produce the design document **before** any implementation, for: {{capability:arguments}}
+Produce the design document before any implementation, for: {{capability:arguments}}
 
-This command writes the spec. It does **not** write code and does **not** open issues — `{{command:epic}}` publishes
-a closed spec. Load `{{skill:spec-writing}}` with {{capability:skill-tool}} first: it holds the templates, where
-the spec and an ADR live, and the closed-spec gate.
+This command designs and closes the spec; it does not write code. Load `{{skill:spec-writing}}` with
+{{capability:skill-tool}} first, and read its `templates.md`.
 
-## 1. Locate before asking
+## 1. Read what the repository already has
 
-Find the facts yourself; spend my attention only on decisions.
+Find every fact the repository can answer before asking the user a single question:
 
-- The issue this work belongs to. No work starts without one: the chain is requirement ID (`FR-…`,
-  `NFR-…`, `BR-…`) → epic and its spec → sub-issues, each a delivery read in one sitting → the epic's
-  branch, commits, and PR. A missing link is a gap to fix, never a shortcut. Check the open issues as the
-  Before the plan section of `{{skill:delivery}}` says, loaded with {{capability:skill-tool}}.
+- Relevant source code, `AGENTS.md`, and open issues (when the repository uses GitHub) to avoid duplicating
+  existing work or asking facts the code already states.
+- Existing specs under `docs/specs/` — match their folder layout (`docs/specs/<slug>.md` by default, or
+  `docs/specs/<epic>/<feature>.md` if the repository already groups specs by folder) and doc language.
+- When present in the repository: `docs/product/requirements/` (relevant requirement IDs, `permissions.md`,
+  `open-questions.md`), `docs/product/roadmap/`, `docs/system/architecture/`, and `docs/system/data-model/`.
 
-- For an epic, its branch: cut it from the updated integration branch before writing any file. The
-  spec, its global-docs changes and `{{command:epic}}`'s update are commits there.
-- Whether the feature is an item of the current sprint, with an epic issue on `docs/product/roadmap/`. If
-  it is not, say so and ask whether to go on, before spending work on it.
-- `docs/product/requirements/` — name the requirement IDs this feature covers (the epic lists them), read
-  `permissions.md` and any related process page in `docs/product/processes/`, and flag any `Open question`
-  there that this spec will settle. If the feature contradicts what the requirements say, stop and raise
-  it: one of the two documents is wrong.
-- `docs/system/architecture/` and `docs/system/data-model/` — the containers, components, and entities
-  this feature touches.
-- The specs already in `docs/specs/<epic>/` and how they are named.
-- The repo's `Architecture` section, its doc language, and the module this feature lands in.
-- Existing permissions and roles (`docs/product/requirements/permissions.md`), error codes, message
-  strings, and field conventions to reuse — never invent a new one when the codebase or SRS already has the
-  concept.
-- Any draft of this spec already on disk.
+Do not block when a repository has no SRS, roadmap, sprint, or open issue yet, and do not cut a git
+branch just to write a spec. If the feature contradicts an existing SRS requirement, stop and flag the
+conflict before continuing.
 
-Propose the profile (**UI** or **API**, per `templates.md`) and why, in one line, as the first decision
-of §2.
+## 2. Grill the decisions
 
-## 2. Grill me — this is the default, not an option
+Load `{{skill:grilling}}` with {{capability:skill-tool}} and settle every decision that shapes behavior,
+contracts, permissions, boundaries, or failure paths — one question at a time.
 
-Run a `{{skill:grilling}}` session over the whole feature before writing anything: every decision the
-spec rests on comes to me one at a time.
+Once structural decisions are settled, group routine values (numeric limits, status codes, exact user-facing
+or contract-critical messages) into one table to confirm in a single pass. Ask only what applies to this
+feature: skip UI fields for a CLI, skip HTTP errors for a pure refactor.
 
-**A spec grilling ends later than a plain one.** The standalone method stops when nothing left can change
-the shape of the work; a spec has to be *closed*, so it continues until every line of the chosen template
-has an answer and the closed-spec gate would pass. Once the decisions that shape the work are settled,
-propose every routine value — lengths, lifetimes, quotas, error codes — in one table, each with its value
-and its reason, for me to confirm or correct in a single pass; a value I contest becomes a question of its
-own, and none reaches the draft before I confirm it. A term taken from the SRS is explained the first
-time it appears, with the requirement it comes from. Do not stop while any of these is open:
+## 3. Write the spec and agree on the execution plan
 
-- Who can do this, and which permission gates it.
-- What each field is: type, obligatoriness, domain, ordering, limit, where its data comes from.
-- Every literal message the user sees, word for word.
-- What happens on the exception paths — bad input, missing permission, state changed underneath.
-- Every call between parts — endpoints invoked, internal or external services called, events emitted, and
-  what happens on timeout or failure.
-- What persists, what is audited, what is emitted.
-- What is deliberately **out of scope**.
+Draft the spec using the modular template in `templates.md`, in the repository's doc language. Include only
+the optional blocks this feature needs — never add `N/A` sections. Every value in the spec traces to the
+codebase or to something the user confirmed.
 
-A fact I could not possibly know (a table name, an existing enum) is yours to look up, not to ask.
+Record any changes needed in global docs (`docs/system/`, diagrams, `permissions.md`, `open-questions.md`)
+under `System impact` so the implementation PR and `{{command:closeout}}` apply them when the code lands. Do
+not edit global docs or redraw diagrams from this command.
 
-## 3. Write it
+Walk the user through the `Execution plan` before closing:
 
-Fill the profile's template from `templates.md`, in the repo's doc language, where the skill places a
-feature spec.
-Nothing invented: every value in the document traces to something I confirmed or something you found in
-the code.
+- Default to **1 issue** (no sub-issues) whenever the feature fits in one cohesive review.
+- Propose sub-issues only on a real size or delivery boundary, in the fewest cuts possible.
+- Verify that the steps run in strict linear build order (`1 → 2 → 3 → …`), with a green build at each step
+  and shared foundations placed first.
 
-## 4. Break it into tasks
+## 4. Close the spec — and optionally publish
 
-Propose the Task Breakdown and walk me through it before finalizing. Slicing rules are in
-`templates.md` — vertical slices, ordered by dependency, every scenario owned by a task.
+Run the closed-spec gate from `{{skill:spec-writing}}` line by line. If anything is still open, name it and
+resolve it before closing.
 
-## 5. Close it
+When the gate passes:
 
-Run the closed-spec gate from the skill line by line and report the result. If it passes, set the status
-to `closed` and tell me the spec is ready for `{{command:epic}}`. If it does not, name exactly what is
-still open — never close a spec that has a soft spot.
+1. Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the spec text through it.
+2. Set `Status` to `closed`.
+3. Ask the user whether to publish the spec to GitHub now (running `{{command:epic}}` on confirmation) or
+   stop here with the closed spec on disk.
 
-Then close the loop with the requirements: for every question in
-`docs/product/requirements/open-questions.md` this spec answered, write the answer where it belongs,
-delete the question, fix every link to it, and record the removal in the SRS changelog. Tell me what
-changed there, separately.
+## Also handles — ADR
 
-And with the global docs: what the spec's Architecture impact and Data model impact sections declare is
-applied to `docs/system/architecture/`, `docs/system/data-model/`, and their diagrams, marked with the
-feature's milestone; load `{{skill:diagrams}}` with {{capability:skill-tool}} before touching a diagram.
-Any new or changed role actions go into `docs/product/requirements/permissions.md` (and any changed
-business process into `docs/product/processes/`), and its screens into
-`docs/product/design/pages/<feature>/`. Tell me what changed there separately too. The feature's PR later
-makes the map match what was built.
-
-## Also handles
-
-- **ADR** (an architectural decision) → the skill's ADR template. One can come out of any spec; when one
-  does, ask me where it lands: with this spec, with another feature, or on its own. An ADR never waits for
-  a sprint.
+For an architectural decision (requested directly or emerging during a spec), write it with the ADR template
+in `{{skill:spec-writing}}` under `docs/decisions/NNNN-<slug>.md` and update `docs/decisions/README.md`.

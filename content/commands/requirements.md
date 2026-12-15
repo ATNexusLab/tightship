@@ -41,8 +41,8 @@ move to the current order and vocabulary only when touched, never in bulk. Then 
 
 ## Rules
 
-- When a `{{command:spec}}` settles an Open question, the question is deleted, and its number is never
-  reused.
+- When a `{{command:spec}}` records an answer to an Open question under `System impact`, the feature's PR
+  deletes that question and never reuses its number.
 - Do not write code from this command.
 
 ## Output

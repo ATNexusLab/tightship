@@ -1,301 +1,146 @@
-# Spec templates
+# Spec template
 
-Two profiles. Pick one at the start of `{{command:spec}}` — the profile is a header field, not a guess made later.
+One modular template for any feature — UI, API, CLI, library, or refactor. Write the whole spec in the
+repository's doc language (headings, status values, table columns, and `Given / When / Then` keywords).
+Identifiers, routes, commands, tables, and columns stay in the repository's code language. When the
+repository already has specs, reuse their wording for headings and statuses.
 
-- **UI** — the feature has a screen, a modal, or a form a human operates.
-- **API** — the feature is an endpoint, a job, or a service contract with no screen of its own.
+Include only the optional sections this feature actually has. Never pad a spec with `N/A` sections for
+layers the feature does not touch.
 
-A feature that has both gets **two** specs (one per profile) linked to the same epic — never one hybrid
-document, because the field-level detail of each profile is what makes the spec testable.
-
-**The spec is written entirely in the repo's doc language**: headings, header labels, status values,
-table columns, and the Gherkin keywords of that language. This file names them in English; the names
-are roles, not literals. When the repo already has specs, their wording of each heading and status is
-the one to reuse, so every spec in a repo reads the same. **Identifiers, routes, table and column names
-follow the repo's code language** — they are code.
-
-Every section is mandatory. A section that does not apply is written as `N/A` with one line saying why.
-`N/A` proves it was considered; a missing section proves nothing.
-
-The status moves `draft` → `closed` (`{{command:spec}}`, after the gate) → `published` (`{{command:epic}}`).
+Status lifecycle: `draft` → `closed` (`{{command:spec}}`, after the gate) → `published` (`{{command:epic}}`).
 
 ---
 
-## Profile: UI
+## Feature spec
 
 ````markdown
-# <ID> — <Verb> <object> (<actor>)
+# <Feature title>
 
 > **Status:** draft
-> **Profile:** UI
-> **Module:** <where it lives in the repo>
-> **Epic:** —
-> **Requirements:** FR-<AREA>-NN, NFR-<CHAR>-NN
-> **Sprint:** <N>
+> **Issue:** —
+> **Requirements:** <FR-..., NFR-... — omit line when the repo has no SRS>
 
-## Acceptance Criteria
+<2–4 lines: what changes, for whom, and why.>
 
-### Visual reference
+## Decisions
 
-<Link to the screen's page in `docs/product/design/pages/<feature>/`, or `N/A — no design yet; layout set by the rules below`>
+Settled before implementation:
 
-### Screen specification
+1. **<Decision>:** <chosen option and short reason.>
 
-<What the screen is: page, modal, drawer; what it shows when it opens; what it lists.>
+## Behavior & rules
 
-### Menu path
+Numbered, one per behavior. State exact numeric limits (never "a reasonable limit") and exact user-facing or
+contract-critical strings in quotes.
 
-`Menu` → `Submenu` → `Feature`
+1. **<Behavior name>:** <when it triggers, what the system does, and any exact message or error.>
+2. **<Next behavior>:** <...>
 
-### Roles and privileges
+<!-- Include ONLY the optional blocks below that apply to this feature. Drop the rest. -->
 
-Align roles and actions with `docs/product/requirements/permissions.md`.
+### Interface
 
-| Role / Action | Privilege | Note |
-| --- | --- | --- |
-| <role that sees the feature> | `<PERMISSION>` | — |
-| <specific action> | `<ACTION_PERMISSION>` | <what the permission grants> |
+Include when the feature has a screen, modal, form, or UI state. Link `docs/product/design/pages/<feature>/`
+if a design exists.
 
----
-
-## Business Rules
-
-Numbered, one per behavior. Each rule settles three things: **when** it fires, **what** the system does,
-and **which literal message** appears (in quotes, exact text). Numeric limits are numbers, never
-"a reasonable limit".
-
-### 1. Access restriction
-
-- Access is restricted to users with the `<PERMISSION>` privilege.
-- **Check:** <the exact moment the permission is checked>. Without the permission, processing is
-  blocked and the system shows:
-  > "<literal message>"
-
-  and redirects to <destination>.
-
-#### Flow origin
-
-<Where the user arrives at this screen from — the list, the menu action, the previous story.>
-
-### 2. <Next rule>
-
-### N. Persistence and audit
-
-- **User boundary (visible):** <the action the user clicks>.
-- **System action (internal):** writes to the audit log *who* (user/IP), *what* (<the operation and
-  the data changed>) and *when* (UTC).
-
----
-
-## Acceptance Scenarios (Gherkin)
-
-Minimum coverage: **1 happy path**, **1 alternative per dynamic behavior**, and **1 exception per rule
-that can fail**. A business rule with no matching scenario is a rule that cannot be tested.
-
-### Scenario 1 — <name> (happy path)
-
-```gherkin
-Given <initial state and permission>
-And <precondition>
-When <user action>
-Then <observable result>
-And <side effect: persistence, message, redirect>
-```
-
-### Scenario 2 — <name> (alternative path)
-
-### Scenario 3 — <name> (exception path)
-
----
-
-## Screen Data Dictionary (Fields)
-
-| Field name | Type | Enabled | Required | Rule / Validation |
-| --- | --- | --- | --- | --- |
-| `<Displayed label>` | <Dropdown / Text (N) / Date / Checkbox> | Yes / No / Conditional (<condition>) | Yes / No / Conditional | <data source, domain, ordering, limit, mask> |
-
-## Screen Actions
-
-| Action name | Target / Effect | Enabling rule | Messages |
+| Field / Element | Type | Required / Enabled | Rule / Validation |
 | --- | --- | --- | --- |
-| <Button label> | <endpoint or service called, navigation, and failure behavior> | <always enabled / condition / required permission> | Success: "<literal>" · Error: "<literal>" |
+| `<label>` | <type> | <Yes / No / condition> | <source, domain, ordering, limit> |
 
----
-
-## Architecture impact
-
-<The building blocks, runtime scenarios, deployment and concepts of `docs/system/architecture/` this
-feature creates or changes — each by the name the map uses.>
-
-## Data model impact
-
-<The entities, attributes, relations and files/tables of `docs/system/data-model/` this feature creates
-or changes, or `N/A — <why>`.>
-
-## Out of Scope
-
-- <What this spec deliberately does not cover, and where it will be handled.>
-
-## Task Breakdown
-
-| # | Title | Scope | Acceptance criterion | Depends on |
-| --- | --- | --- | --- | --- |
-| 1 | <imperative issue title> | <files/layer the task touches> | <Scenario N, or rule N verified> | — |
-| 2 | <...> | <...> | <...> | 1 |
-````
-
----
-
-## Profile: API
-
-````markdown
-# <ID> — <Verb> <resource>
-
-> **Status:** draft
-> **Profile:** API
-> **Module:** <where it lives in the repo>
-> **Epic:** —
-> **Requirements:** FR-<AREA>-NN, NFR-<CHAR>-NN
-> **Sprint:** <N>
-
-## Acceptance Criteria
+| Action | Effect / Target | Enabling rule | Messages |
+| --- | --- | --- | --- |
+| `<button or trigger>` | <endpoint, navigation, failure behavior> | <condition or permission> | Success: "<literal>" · Error: "<literal>" |
 
 ### Contract
 
-| Method | Route | Auth / Role | Idempotent |
-| --- | --- | --- | --- |
-| `POST` | `/v1/<resource>` | `<ROLE>` | Yes / No |
+Include when the feature exposes or calls an HTTP endpoint, CLI command, job, or event.
 
-### Request
+- **Entry point:** `<method + route, CLI command, job, or event>` · **Auth:** `<role/permission or none>`
+- **Input:** `<fields, types, required flags, validation — table or short schema>`
+- **Output / Side effects:** `<response shape, status/exit codes, persistence, concurrency/transaction rules>`
+- **Calls & events:** `<target, contract, timeout/failure behavior — omit when none>`
+- **Errors:** `<code / status · exact condition · literal message>`
 
-| Field | Type | Required | Validation |
-| --- | --- | --- | --- |
-| `field` | `string` | Yes | <limit, format, domain> |
+### Permissions
 
-```json
-{ "field": "example" }
-```
+Include when access is gated by roles or privileges. Align with `docs/product/requirements/permissions.md`
+when the repository has one.
 
-### Response
-
-**`201 Created`**
-
-```json
-{ "id": "uuid", "field": "example" }
-```
-
-| Status | When |
-| --- | --- |
-| `201` | <condition> |
-| `400` | <condition> |
-| `403` | <condition> |
-
-### Calls & events
-
-<Every outbound call to another building block or external service, and every event or message emitted —
-or `N/A — no calls to other parts`. Link a UML sequence diagram when call order across blocks matters.>
-
-| Target | Kind | Contract | On failure |
-| --- | --- | --- | --- |
-| `<service or channel>` | Sync HTTP / Internal / Async event | `<operation, schema, or topic>` | `<timeout, retry, rollback, or error returned>` |
-
-### Roles and privileges
-
-Align roles and actions with `docs/product/requirements/permissions.md`.
-
-| Role | Permission | Note |
+| Role / Action | Permission | When denied |
 | --- | --- | --- |
-| <role> | `<PERMISSION>` | <what it grants> |
+| <role or action> | `<PERMISSION>` | <blocked action, exact message, redirect or status> |
 
----
+### System impact
 
-## Business Rules
+Include when the feature changes global docs, architecture, data model, diagrams, or settles open questions
+in the SRS. Recorded here so the implementation PR and `{{command:closeout}}` apply them when the code lands.
 
-The same discipline as the UI profile: numbered, with the trigger, the effect, and the literal error
-message.
+- **Architecture / Data model:** <affected building blocks, tables, or diagrams>
+- **SRS / Open questions:** <question numbers settled or requirements touched>
 
-### 1. Authorization
+<!-- End of optional blocks. -->
 
-<Who may call it, when the check happens, what happens without the permission.>
+## Out of scope
 
-### 2. <Domain rule>
+- <What this spec deliberately leaves out, and where it belongs if deferred.>
 
-### N. Persistence and audit
+## Acceptance criteria
 
-- **Tables/columns changed:** <list>.
-- **Audit:** writes *who* (user/IP), *what* (<operation and data>) and *when* (UTC).
+Lean, testable `Given / When / Then` scenarios covering the happy path, meaningful alternatives, and real
+failure paths.
 
----
-
-## Errors
-
-| Code | HTTP | When | Message |
-| --- | --- | --- | --- |
-| `<ERROR_CODE>` | `400` | <exact condition> | "<literal message>" |
-
-## Side Effects
-
-- **Persistence:** <what it writes, in which state>
-- **Concurrency:** <what happens if the state changes between the read and the write>
-- **Transaction:** <what is atomic with what>
-
----
-
-## Acceptance Scenarios (Gherkin)
-
-Minimum coverage: **1 happy path**, **1 per error in the table above**, **1 denied authorization**.
-
-### Scenario 1 — <name> (happy path)
+### 1. <Scenario name>
 
 ```gherkin
-Given <actor> holds the <PERMISSION> permission
-And <resource state>
-When it sends `POST /v1/<resource>` with <payload>
-Then the system responds `201`
-And persists <what, in which state>
-And writes the operation to the audit log
+Given <initial state>
+When <action>
+Then <observable result>
 ```
 
-### Scenario 2 — <name> (exception)
+## Execution plan
 
----
+<!-- Option 1 (default): Single issue — use whenever the feature fits in one cohesive review. -->
 
-## Architecture impact
+Single issue.
 
-<The building blocks, runtime scenarios, deployment and concepts of `docs/system/architecture/` this
-feature creates or changes — each by the name the map uses.>
+1. <First implementation step>
+2. <Next implementation step>
 
-## Data model impact
+<!-- Option 2: Split into sub-issues — use ONLY when size or delivery boundaries justify multiple issues. -->
 
-<The entities, attributes, relations and files/tables of `docs/system/data-model/` this feature creates
-or changes, or `N/A — <why>`.>
-
-## Out of Scope
-
-- <What this spec deliberately does not cover.>
-
-## Task Breakdown
-
-| # | Title | Scope | Acceptance criterion | Depends on |
+| Step | Title | Scope | Done when | After |
 | --- | --- | --- | --- | --- |
-| 1 | <imperative issue title> | <files/layer the task touches> | <Scenario N verified> | — |
+| 1 | <imperative title> | <files/area touched; consumer count if deleting or moving> | <observable check + scenario numbers> | — |
+| 2 | <imperative title> | <...> | <...> | 1 |
 ````
 
 ---
 
-## Writing the task breakdown
+## Writing the execution plan
 
-The breakdown table is the contract `{{command:epic}}` publishes verbatim — it does not re-read the spec to invent
-tasks. So the table has to hold up on its own:
+`{{command:epic}}` publishes the Execution plan verbatim. Get the cut and the order right here before closing
+the spec.
 
-- **One task = one delivery**: a sub-issue on the epic's branch, sized to be reviewed in one sitting. If
-  a task cannot be verified without another task's code, it is half of one — merge them. A task too small
-  to be worth its own review cycle joins its neighbour.
-- **A task that deletes or moves something counts its consumers.** The importers and the tests that
-  reference it are searched for, and the number goes in the task's Scope. A sweep hidden behind
-  "delete `<file>`" is what turns one task into a diff nobody can read.
-- **Order by dependency.** Depends on carries task numbers, never prose.
-- **Every acceptance scenario in the spec maps to at least one task.** A scenario nobody owns is a feature
-  nobody builds.
-- Slice vertically along the repo's own architecture: one behavior through every part it crosses beats
-  one part for every behavior.
+- **Default to 1 issue (no sub-issues).** If the feature fits in one cohesive review (roughly up to ~20 files,
+  matching `{{skill:delivery}}`), keep it as a single issue. You may list ordered internal steps under
+  `Single issue.` as an implementation guide, without spawning sub-issues.
+- **Split into sub-issues only on a real delivery boundary:**
+  1. The feature is too large to review in one sitting, or
+  2. Parts merge or ship independently (separate PRs, distinct layers or services such as API and UI, or work
+     split across people).
+- **Keep the count minimal.** Use the fewest sub-issues that respect those boundaries. Never open a sub-issue
+  for a micro-task or just to isolate one test scenario — multiple scenarios belong in the same delivery.
+- **Strict linear sequence (`1 → 2 → 3 → …`):**
+  - Order steps in the exact order they will be built.
+  - Every step builds on the previous step and leaves the build and tests green — never jump forward and come
+    back to fix an earlier step.
+  - When several behaviors share a foundation (schema, shared contract, core refactor), put that foundation as
+    **Step 1** instead of hiding it inside a vertical slice.
+  - `After` carries step numbers only, never prose, and never points forward. Most steps point to `N - 1`.
+    Only point two steps to the same earlier step when they have zero file overlap and can truly run in
+    parallel.
+- **Count consumers on moves and deletions.** Any step that deletes, renames, or moves existing code or files
+  searches its callers, importers, and tests and writes the count in `Scope`.
+- **Full coverage without padding.** Every acceptance scenario is covered by the single issue or by at least
+  one step in the table.

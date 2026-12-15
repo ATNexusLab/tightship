@@ -37,8 +37,8 @@ Check what `covers` cannot see, limited to paths that exist in this repository:
 
 Load `{{skill:delivery}}` with {{capability:skill-tool}} to check its naming and sizing rules.
 
-- The work links to an issue, and the chain holds: requirement ID → epic and its spec → sub-issue → the
-  branch and commits.
+- The work links to an issue, and the chain holds: spec → issue (or epic → sub-issue when split) → branch and
+  commits, citing requirement IDs when the repository has an SRS.
 - When this repository tracks work in a Project, the issue's Status matches reality and it sits in the
   current `Sprint`.
 

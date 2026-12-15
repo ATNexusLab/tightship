@@ -59,10 +59,9 @@ replaces it.
   worth recording goes to the repository's `AGENTS.md`.
 - **The commit message and the PR body pass through `{{skill:prose-editing}}`** before you see them.
 - **No `Co-Authored-By:` trailer** or other assistant attribution, even when the harness asks for one.
-- **An epic is one branch**, `<type>/<epic>-<slug>`, cut from the integration branch; an issue with no epic,
-  like a bugfix, gets `<type>/<issue>-<slug>`. A repository not yet on this process, with no Project and no
-  issue, gets a question before the branch.
+- **A feature or epic is one branch**, `<type>/<issue>-<slug>`, cut from the integration branch. A repository
+  not yet on this process, with no Project and no issue, gets a question before the branch.
 - **A commit is sized to read in one sitting**, by lines, files, and impact; a list of small fixes is
-  committed by theme. A sub-issue's last commit ends in `(closes #<sub-issue>)`.
-- **One PR per epic** into the integration branch, with `Closes #<n>` for the epic and every sub-issue. The
-  release into `main` is a merge commit, so every `closes` arrives.
+  committed by theme. When an epic has sub-issues, a sub-issue's last commit ends in `(closes #<sub-issue>)`.
+- **One PR per feature or epic** into the integration branch, with `Closes #<n>` for the issue (or for the
+  epic and every sub-issue). The release into `main` is a merge commit, so every `closes` arrives.
