@@ -59,6 +59,9 @@ the text, and writes the file into `exports/` through `tightship docs export`. I
    - For any plain non-draw.io `.svg` embedded in Word or slides, rasterize it to PNG in the temporary folder
      with `rsvg-convert`; if missing, stop with the same missing-program sentence and write nothing. Plain
      SVGs pass straight to PDF.
+   - Point every other image with a relative path at its absolute path, resolved from the page that
+     embeds it. The export reads images relative to the temporary Markdown's folder, where they do not
+     exist.
 
 ## 4. Generate and check every page
 
