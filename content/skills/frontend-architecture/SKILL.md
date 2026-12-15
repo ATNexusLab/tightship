@@ -47,7 +47,7 @@ simplest approach that meets the user's needs and fits the platform.
 
 ## Accessibility
 
-- Meet **WCAG AA**. Use semantic controls and the platform's accessibility APIs to expose names,
+- Meet **WCAG 2.2 AA**. Use semantic controls and the platform's accessibility APIs to expose names,
   roles, and states. Provide text alternatives for meaningful images and convey state through more
   than color. Verify contrast for text and interactive elements.
 - Support keyboard navigation with visible focus and a logical order. Keep a way to leave every
@@ -58,7 +58,8 @@ simplest approach that meets the user's needs and fits the platform.
 ## Verification
 
 - Exercise the real interface on its supported surfaces. Check the common path, recovery from a failed
-  action, layout at relevant sizes, and WCAG AA coverage. Verify keyboard and assistive technology
+  action, layout at relevant sizes, and WCAG 2.2 AA coverage. Verify keyboard and assistive technology
   behavior in addition to automated checks.
-- Verify data changes at the boundary they affect using fixtures or a test environment. Use
-  {{skill:performance-analysis}} to measure changes to loading and interaction when their cost matters.
+- Verify data changes at the boundary they affect using fixtures or a test environment. When the cost
+  of a change to loading or interaction matters, load `{{skill:performance-analysis}}` with
+  {{capability:skill-tool}} and measure it.

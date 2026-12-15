@@ -60,8 +60,9 @@ conflicts with a rule here, name the conflict instead of silently bending either
 ## Collections
 
 - **Always bounded.** Every collection paginates, with a documented default and maximum page size.
-  Keyset (cursor) pagination for large or changing sets, since offset re-scans everything it skips and
-  silently shifts rows when the data changes underneath; offset only for small, stable ones.
+- **The pagination style is the adopter's to choose**: ask it, with its cost. Keyset (cursor) holds on large
+  or changing sets; offset re-scans everything it skips and shifts rows when the data changes underneath,
+  and is simpler on small, stable ones.
 - **Filtering and sorting are a closed set.** Allow-list the filterable fields, comparison operators,
   and sort keys. Never pass caller-supplied expressions into a query engine.
 - **Consistent envelope.** One shape for every collection: items plus paging metadata. Don't return a
@@ -88,9 +89,10 @@ conflicts with a rule here, name the conflict instead of silently bending either
   reject a stale one with a precondition failure. Last-write-wins is a data-loss decision, not a default.
 - **Timeouts and payload limits are part of the contract** — maximum request size, maximum processing
   time, and what the caller sees when either is exceeded.
-- **Every API is rate limited**, counted on two keys per limited route — the caller's IP and an identity
-  (an account, a session, a network range) — and the limits are documented and observable: the limit,
-  the window, and the headers that expose remaining quota and reset time.
+- **Which routes are rate limited, and on which key** — the caller's IP, an identity (an account, a
+  session, a network range), or both — is the adopter's to choose: ask it. A limit that exists is
+  documented and observable: the limit, the window, and the headers that expose remaining quota and reset
+  time.
 
 ## Security
 
@@ -132,8 +134,7 @@ conflicts with a rule here, name the conflict instead of silently bending either
   provide the migration path, then remove. Never silently drop a field.
 - **Every HTTP route lives in an OpenAPI 3.x document, and every message or event channel lives in an
   AsyncAPI 3.x document.** Each declares its operations or channels, request/response or payload schemas,
-  error shapes, auth rules, and compatibility policy. The artifact's file path follows the repository's stack;
-  interactive API UIs are served only in development.
+  error shapes, auth rules, and compatibility policy. The artifact's file path follows the repository's stack.
 - **The contract artifact and the implementation are checked against each other** in tests or CI. Drifting
   docs are worse than no docs — a caller trusts them.
 
@@ -171,12 +172,3 @@ Everything above holds; these add their own failure modes.
 - [ ] Caching, rate limits, timeouts, and payload limits stated.
 - [ ] Versioning and deprecation path decided; HTTP routes are in OpenAPI and messages/events in AsyncAPI,
       checked against the implementation.
-
-## Never do
-
-- Ship an endpoint without its authorization rule defined.
-- Trust client-supplied identity, role, tenant, or ownership.
-- Return an unbounded collection, or a mutation behind a safe method.
-- Expose internal errors, internal identifiers, or the difference between "forbidden" and "not found".
-- Pair a wildcard origin with credentials, or put a secret in a URL.
-- Make a breaking change inside an existing version, or remove a field without a deprecation window.
