@@ -11,7 +11,7 @@ Who starts or carries out each capability of the plugin, grouped by functional a
 | Omit rules for disabled options | [FR-CTR-03](functional/contract.md#fr-ctr-03) | — | — | Automatic | — |
 | Read what changes without the contract | [FR-CTR-05](functional/contract.md#fr-ctr-05) | Yes | — | — | — |
 | Override a convention for the session | [FR-CTR-06](functional/contract.md#fr-ctr-06) | Yes | — | — | — |
-| Apply hard lines, code, and reply rules | [FR-CTR-07](functional/contract.md#fr-ctr-07), [FR-CTR-08](functional/contract.md#fr-ctr-08) | — | When enabled | — | — |
+| Apply hard lines, code, reply, and language rules | [FR-CTR-07](functional/contract.md#fr-ctr-07), [FR-CTR-08](functional/contract.md#fr-ctr-08), [FR-CTR-10](functional/contract.md#fr-ctr-10) | — | When enabled | — | — |
 | Request a codebase map on demand | [FR-CTR-09](functional/contract.md#fr-ctr-09) | Yes | On request | — | — |
 
 ## Skills and commands
@@ -23,6 +23,8 @@ Who starts or carries out each capability of the plugin, grouped by functional a
 | Resolve cross-piece references | [FR-SKL-03](functional/skills.md#fr-skl-03) | — | Automatic | — | — |
 | Bootstrap or update repository areas | [FR-SKL-04](functional/skills.md#fr-skl-04), [FR-SKL-05](functional/skills.md#fr-skl-05), [FR-SKL-07](functional/skills.md#fr-skl-07), [FR-SKL-19](functional/skills.md#fr-skl-19) | Starts | On approval | — | — |
 | Edit prose and check production artifacts | [FR-SKL-06](functional/skills.md#fr-skl-06), [FR-SKL-08](functional/skills.md#fr-skl-08) | — | Yes | — | — |
+| Write or realign the docs that describe what exists | [FR-SKL-20](functional/skills.md#fr-skl-20) | Starts | On approval | — | — |
+| Name the next step and check what a command needs | [FR-SKL-21](functional/skills.md#fr-skl-21), [FR-SKL-22](functional/skills.md#fr-skl-22) | — | Automatic | — | — |
 | Write docs by reader and pick diagrams | [FR-SKL-09](functional/skills.md#fr-skl-09), [FR-SKL-15](functional/skills.md#fr-skl-15), [FR-SKL-16](functional/skills.md#fr-skl-16), [FR-SKL-17](functional/skills.md#fr-skl-17) | Approves | Yes | — | — |
 | Export docs site pages to PDF | [FR-SKL-11](functional/skills.md#fr-skl-11) | Yes | — | — | — |
 | Run closeout and docs drift check | [FR-SKL-12](functional/skills.md#fr-skl-12), [FR-SKL-13](functional/skills.md#fr-skl-13) | Yes | Yes | — | — |

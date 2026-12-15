@@ -1,5 +1,29 @@
 # Changelog
 
+## [6.0.0] - 2026-12-15
+
+The bootstrap set the repository up and also wrote and realigned every doc, keeping a doc current was spread
+over four commands, the workflow showed one fixed order while the starting point changes with the situation,
+and repositories not in English got their technical terms translated. Each doc now belongs to the command
+whose work produces its facts, each command checks what it needs and names the next step, and the contract
+keeps technical terms in English. The docs that leave the project move from the bootstrap to the docs
+command, which changes FR-SKL-15 incompatibly. Request [#213](https://github.com/ATNexusLab/tightship/issues/213).
+
+### Added
+
+- FR-SKL-20: the docs command writes and realigns the docs that describe what exists.
+- FR-SKL-21: each command of the development loop ends with the next step for the repository's situation.
+- FR-SKL-22: each command of the development loop checks what it reads before it starts.
+- FR-SKL-09.4: on a repository with no docs, the requirements command asks the docs' language and folder
+  names, and the bootstrap does not ask them again.
+- FR-CTR-10: a technical term programming uses worldwide stays in English, and only the domain is translated.
+
+### Changed
+
+- FR-SKL-09: the bootstrap creates the docs structure, and FR-SKL-09.1 checks it when the bootstrap ends.
+- FR-SKL-15: the docs command writes the docs that leave the project, in place of the bootstrap.
+- FR-SKL-19: the bootstrap's docs area covers the docs structure and site.
+
 ## [5.1.0] - 2026-12-15
 
 Handoffs had five one-line fields that dropped session decisions, findings, and dead ends, and printing the

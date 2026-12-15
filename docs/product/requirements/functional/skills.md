@@ -224,8 +224,8 @@ runtime dependencies, and the files read at run time.
 > As an adopter, I want the docs the workflow writes to sit in one structure grouped by who reads them, with
 > folder names in my docs' language, so that each reader opens one folder and finds what is theirs.
 
-The system shall prescribe, through the docs skill and the bootstrap command, one docs structure under
-`docs/` that keeps apart what can be sent outside the project, what the product must be, how the system is
+The system shall prescribe, through the docs skill, one docs structure under `docs/`, created by the bootstrap
+command, that keeps apart what can be sent outside the project, what the product must be, how the system is
 built, the specs, the decisions, and the pages a user follows, named in the language of the repository's docs.
 
 | Attribute | Value |
@@ -235,18 +235,21 @@ built, the specs, the decisions, and the pages a user follows, named in the lang
 | Priority | Should |
 | Status | approved |
 | Milestone | M5 |
-| Since | v4.2.0, changed in v5.0.0 |
+| Since | v4.2.0, changed in v5.0.0 and v6.0.0 |
 
 **Acceptance criteria**
 
-- **FR-SKL-09.1** — Given a repository the adopter bootstraps, when its docs are written, then each group sits
-  in its own folder under `docs/`, and the internal docs site builds with exit code 0.
+- **FR-SKL-09.1** — Given a repository the adopter bootstraps, when the bootstrap ends, then each group the
+  adopter confirmed has its folder under `docs/`, and the internal docs site builds with exit code 0.
 - **FR-SKL-09.2** — Given a repository whose docs follow a previous structure, when the adopter runs the
   bootstrap on it, then the bootstrap lists every folder it moves, every file it renames, and how many links
   it rewrites, and changes nothing until the adopter approves the list.
 - **FR-SKL-09.3** — Given a repository whose docs are in Portuguese, when its docs are written, then the
   folder names are in Portuguese, the terms the market uses in English stay in English, and the docs commands
   work as they do with the English names.
+- **FR-SKL-09.4** — Given a repository with no `docs/`, when the adopter runs the requirements command before
+  the bootstrap, then it asks the language of the docs and their folder names before writing, and the
+  bootstrap does not ask them again.
 
 <a id="fr-skl-10"></a>
 
@@ -408,22 +411,22 @@ give a cause for each item whose actual size ran more than half over or under it
 > As an adopter, I want documents that present my project to whoever is outside it, kept next to the
 > project's other docs, so that I send one without writing it from nothing.
 
-The system shall write, through the bootstrap command, docs that present the project to a reader who does not
+The system shall write, through the docs command, docs that present the project to a reader who does not
 know technology and to an engineer from outside, in the language the adopter confirms for them, each readable
 without any other doc of the project.
 
 | Attribute | Value |
 | --- | --- |
 | Rationale | No doc could be sent to a client, a government secretary, or another agency: each one had to be generated again and adjusted several times. |
-| Source | Maintainer, 2026-12-14 |
+| Source | Maintainer, 2026-12-14; [#213](https://github.com/ATNexusLab/tightship/issues/213) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M5 |
-| Since | v5.0.0 |
+| Since | v5.0.0, changed in v6.0.0 |
 
 **Acceptance criteria**
 
-- **FR-SKL-15.1** — Given an adopter who confirms them, when the bootstrap ends, then the repository has an
+- **FR-SKL-15.1** — Given an adopter who confirms them, when the docs command ends, then the repository has an
   overview of at most 400 words, the scope, the features, and how the system works, with no name of a
   technology and no requirement ID.
 - **FR-SKL-15.2** — Given the same repository, when the technical sheet is read, then it states the
@@ -528,16 +531,16 @@ cut for the recipient the adopter names, after the adopter approves the text.
 
 The system shall compare, through the bootstrap command, a repository already on the workflow with what the
 workflow writes today, show the state of the contract, the project skills, the Project, the editor, and the
-docs, and update only the areas the adopter picks.
+docs structure and site, and update only the areas the adopter picks.
 
 | Attribute | Value |
 | --- | --- |
 | Rationale | A later run went through the whole command, asked again what was already decided, and put every change under one approval. |
-| Source | Maintainer, 2026-12-14 |
+| Source | Maintainer, 2026-12-14; [#213](https://github.com/ATNexusLab/tightship/issues/213) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M5 |
-| Since | v5.0.0 |
+| Since | v5.0.0, changed in v6.0.0 |
 
 **Acceptance criteria**
 
@@ -547,3 +550,91 @@ docs, and update only the areas the adopter picks.
   approved, and changed.
 - **FR-SKL-19.3** — Given a decision the repository already records and nothing contradicts, when the
   bootstrap runs, then it is not asked again.
+
+<a id="fr-skl-20"></a>
+
+## FR-SKL-20 — A command describes what exists
+
+> As an adopter, I want one command that writes the docs describing my project and realigns them when they
+> fall behind, so that I know what to run when a doc is out of date.
+
+The system shall write and realign, through the docs command, the docs that describe what exists, from the
+code, the decisions, and the requirements, one group at a time: how the system is built, the docs that leave
+the project, the design, and the user guides.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The bootstrap set the repository up and also wrote and realigned every doc, and keeping a doc current was spread over the closeout, the sprint review, the bootstrap, and the spec, so no one knew which command fixed a stale doc. |
+| Source | Maintainer, [#213](https://github.com/ATNexusLab/tightship/issues/213) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-20.1** — Given a repository with a docs structure and no description of the system, when the
+  adopter runs the docs command, then it writes the docs of each reader the adopter confirms and changes
+  nothing until the adopter approves the list.
+- **FR-SKL-20.2** — Given a doc that no longer matches the code it covers, when the adopter runs the docs
+  command, then it lists that doc with what changed and realigns it once the adopter approves.
+- **FR-SKL-20.3** — Given a group named in the command, when it runs, then only that group is compared and
+  changed.
+- **FR-SKL-20.4** — Given the docs command, when it runs, then it asks the adopter nothing about what the
+  product must do, and writes nothing in the requirements, the processes, the roadmap, the specs, or the
+  decisions.
+- **FR-SKL-20.5** — Given a doc the closeout or the sprint review finds out of date, when either reports it,
+  then the report names the docs command.
+
+<a id="fr-skl-21"></a>
+
+## FR-SKL-21 — Each command names the next step
+
+> As an adopter, I want each command to end by naming what comes next in my situation, so that I follow the
+> workflow without remembering its order.
+
+The system shall end each command of the development loop with the next step for the repository's
+situation, taken from one table of situations the agent can load at any time.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The workflow showed one fixed line from requirements to release, while the starting point and the steps change with the situation: a new project, a repository adopting the workflow, a feature, a fix, a change of requirement. No command said what came after it. |
+| Source | Maintainer, [#213](https://github.com/ATNexusLab/tightship/issues/213) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-21.1** — Given a command of the development loop, when it ends, then its last line names the next
+  command for the repository's situation.
+- **FR-SKL-21.2** — Given a session outside any command, when the adopter asks what comes next, then the
+  agent answers from the same table of situations.
+- **FR-SKL-21.3** — Given the next step, when the command ends, then it does not start that step; the
+  adopter starts it, in the same session or another.
+
+<a id="fr-skl-22"></a>
+
+## FR-SKL-22 — Each command checks what it needs first
+
+> As an adopter, I want a command to tell me what is missing before it starts, so that I do not run it in
+> the wrong order and redo work.
+
+The system shall check, at the start of each command of the development loop, that what the command reads
+exists, and when something is missing, name it and the command that creates it before doing anything else.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Only the sprint checked what it needed. A command run out of order wrote docs without requirements or planned without a Project. |
+| Source | Maintainer, [#213](https://github.com/ATNexusLab/tightship/issues/213) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.0.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-22.1** — Given a repository missing something a command reads, when the adopter runs that
+  command, then it names what is missing and the command that creates it, and asks whether to go on before
+  writing anything.

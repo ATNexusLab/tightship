@@ -116,6 +116,7 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-CTR-07 | #120 | M3 |
 | FR-CTR-08 | #140 | M3 |
 | FR-CTR-09 | #140 | M3 |
+| FR-CTR-10 | #213 | — |
 | FR-SKL-01 | #2 | M1 |
 | FR-SKL-02 | #2 | M1 |
 | FR-SKL-03 | #1 | M1 |
@@ -124,17 +125,20 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-SKL-06 | #140 | M3 |
 | FR-SKL-07 | #158, and #202 since 5.0.0 | M3, M5 |
 | FR-SKL-08 | #158 | M3 |
-| FR-SKL-09 | #138, and #202 since 5.0.0 | M4, M5 |
+| FR-SKL-09 | #138, #202 since 5.0.0, and #213 since 6.0.0 | M4, M5 |
 | FR-SKL-10 | #138, retired in 5.0.0 | M4 |
 | FR-SKL-11 | #162, and #202 since 5.0.0 | M4, M5 |
 | FR-SKL-12 | #160, and #202 since 5.0.0 | M4, M5 |
 | FR-SKL-13 | #160, and #202 since 5.0.0 | M4, M5 |
 | FR-SKL-14 | #161, and #202 since 5.0.0 | M4, M5 |
-| FR-SKL-15 | #202 | M5 |
+| FR-SKL-15 | #202, and #213 since 6.0.0 | M5 |
 | FR-SKL-16 | #202 | M5 |
 | FR-SKL-17 | #202 | M5 |
 | FR-SKL-18 | #202 | M5 |
-| FR-SKL-19 | #202 | M5 |
+| FR-SKL-19 | #202, and #213 since 6.0.0 | M5 |
+| FR-SKL-20 | #213 | — |
+| FR-SKL-21 | #213 | — |
+| FR-SKL-22 | #213 | — |
 | FR-VER-01 | #2 | M1 |
 | FR-VER-02 | #2 | M1 |
 | FR-MEM-01 | #5 | M1 |

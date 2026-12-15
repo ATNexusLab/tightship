@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 5.1.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
+**Version:** 6.0.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -63,6 +63,7 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-CTR-07](functional/contract.md#fr-ctr-07) | The contract holds only what every task needs | Must | approved | M3 |
 | [FR-CTR-08](functional/contract.md#fr-ctr-08) | The contract carries the code and reply rules | Must | approved | M3 |
 | [FR-CTR-09](functional/contract.md#fr-ctr-09) | A codebase map on demand | Must | approved | M3 |
+| [FR-CTR-10](functional/contract.md#fr-ctr-10) | Technical terms stay in English | Must | approved | — |
 | [FR-SKL-01](functional/skills.md#fr-skl-01) | Skills available | Must | approved | M1 |
 | [FR-SKL-02](functional/skills.md#fr-skl-02) | Commands invocable | Must | approved | M1 |
 | [FR-SKL-03](functional/skills.md#fr-skl-03) | References resolve | Must | approved | M1 |
@@ -82,6 +83,9 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-SKL-17](functional/skills.md#fr-skl-17) | A skill picks each diagram by the question it answers | Must | approved | M5 |
 | [FR-SKL-18](functional/skills.md#fr-skl-18) | A command turns the docs into a file to send | Must | approved | M5 |
 | [FR-SKL-19](functional/skills.md#fr-skl-19) | The bootstrap updates one area at a time | Must | approved | M5 |
+| [FR-SKL-20](functional/skills.md#fr-skl-20) | A command describes what exists | Must | approved | — |
+| [FR-SKL-21](functional/skills.md#fr-skl-21) | Each command names the next step | Must | approved | — |
+| [FR-SKL-22](functional/skills.md#fr-skl-22) | Each command checks what it needs first | Must | approved | — |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |
