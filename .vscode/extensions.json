@@ -4,7 +4,6 @@
     "DavidAnson.vscode-markdownlint",
     "tamasfe.even-better-toml",
     "ms-vscode.powershell",
-    "github.vscode-github-actions",
     "hediet.vscode-drawio"
   ]
 }

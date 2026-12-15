@@ -37,5 +37,5 @@ editing in draw.io desktop, or in VS Code with the draw.io extension the workspa
 ## Editor
 
 The repository carries its setup for VS Code in `.vscode/`: Rust formats on save, clippy's diagnostics
-show as you type, the `docs: serve` task is there, and the generated folders stay out of the Explorer.
-VS Code offers its extensions when the folder opens.
+show as you type, the `docs: serve` task is there, and the generated folders stay out of search and the
+file watcher. VS Code offers its extensions when the folder opens.

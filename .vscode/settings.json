@@ -1,10 +1,18 @@
 {
-  "files.exclude": {
+  "search.exclude": {
     ".cache": true,
+    ".cursor-hook-probe": true,
     ".identity-terms": true,
     "dist": true,
     "site": true,
     "target": true
+  },
+  "files.watcherExclude": {
+    "**/.cache/**": true,
+    "**/.cursor-hook-probe/**": true,
+    "**/dist/**": true,
+    "**/site/**": true,
+    "**/target/**": true
   },
   "rust-analyzer.check.command": "clippy",
   "rust-analyzer.check.extraArgs": ["--", "-D", "warnings"],
