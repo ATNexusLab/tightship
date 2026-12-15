@@ -10,14 +10,14 @@ whoever receives them, whatever language the repository uses. Folder and file na
 
 ```text
 docs/presentation/
-  README.md                overview, for the lay reader (at most 400 words)
-  scope.md                 what is in, what is out and why, and the phase of each part (at most 800 words)
+  README.md                overview, for the lay reader
+  scope.md                 what is in, what is out and why, and the phase of each part
   features.md              what each kind of user can do, with the screens
-  how-it-works.md          the parts, the systems it talks to, and how data is protected (at most 800 words)
+  how-it-works.md          the parts, the systems it talks to, and how data is protected
   technical-sheet.md       for the outside engineer: architecture, technologies, integrations,
-                           infrastructure, security, and personal data (at most 2,000 words)
+                           infrastructure, security, and personal data
   manual/                  written once someone outside the team uses the system (Diátaxis)
-    README.md              index of the manual; the only page exempt from `covers`
+    README.md              index of the manual
     getting-started.md     tutorial: one path from first access to the first task done
     <task>.md              how-to guide: one page per task a user performs
     environments.md        reference: each public environment URL and what it is for
@@ -63,10 +63,9 @@ noted in one line in its parent `README.md`.
 
 ## Templates
 
-Write headings and prose in the presentation docs' language. Every template below except `manual/README.md`
-starts with `covers` listing the repository paths it was written from.
+Write headings and prose in the presentation docs' language.
 
-### `README.md` — overview (at most 400 words)
+### `README.md` — overview
 
 ```markdown
 ---
@@ -97,7 +96,7 @@ covers:
 
 Drop the `Manual` line when `manual/` does not exist yet, and add one line stating why.
 
-### `scope.md` — scope (at most 800 words)
+### `scope.md` — scope
 
 ```markdown
 ---
@@ -153,7 +152,7 @@ covers:
 
 Omit screen images when the project has no user interface.
 
-### `how-it-works.md` — how it works (at most 800 words)
+### `how-it-works.md` — how it works
 
 ```markdown
 ---
@@ -184,7 +183,7 @@ covers:
 technology names or server addresses.>
 ```
 
-### `technical-sheet.md` — technical sheet (at most 2,000 words)
+### `technical-sheet.md` — technical sheet
 
 ```markdown
 ---
@@ -244,7 +243,7 @@ Drop `## APIs` when the project offers no API.
 Written once someone outside the team uses the system. Every page in `manual/` is one of the four Diátaxis
 types (tutorial, how-to guide, reference, or explanation), named in `manual/README.md`.
 
-`manual/README.md` (exempt from `covers`):
+`manual/README.md`:
 
 ```markdown
 # Manual

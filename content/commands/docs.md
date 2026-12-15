@@ -65,8 +65,7 @@ the other two — and complete each through all five steps before the next:
 3. **Apply** — write the group by section 3, and add its folders to the index of `docs/README.md`.
 4. **Validate** — run section 4's checks. Fix every failure before committing; never commit red.
 5. **Commit** — commit that group alone in one Conventional Commit in the repository's commit language
-   (pass the message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}; add no
-   `Co-Authored-By:` trailer).
+   (pass the message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}).
 
 ## 2. Ask
 
@@ -83,12 +82,12 @@ the other two — and complete each through all five steps before the next:
 
 ## 3. Write
 
-- **`system`** — `system/architecture/` by arc42 and C4 and `system/data-model/` by `{{skill:project-docs}}`,
+- **`system`** — `system/architecture/` by arc42 and C4 and `system/data-model/` by `system.md` in `{{skill:project-docs}}`,
   inferred from the architecture `AGENTS.md`, the ADRs, and the code record, never prescribed. Load
   `{{skill:database-design}}` with {{capability:skill-tool}} for `system/data-model/`. Split any single-file
   doc (`docs/architecture.md`, …) into its folder, keeping its content and updating links.
-- **`design`** — `product/design/` by `{{skill:project-docs}}`, from the design tool's exports; when a token
-  changes, `docs/assets/stylesheets/docs-theme.css` changes with it.
+- **`design`** — `product/design/` by `design.md` in `{{skill:project-docs}}`, from the design tool's exports;
+  when a token changes, `docs/assets/stylesheets/docs-theme.css` changes with it.
 - **`presentation`** — `presentation/` and `zensical.client.toml` by `presentation.md`, in the confirmed
   presentation language, with `client-site/` in `.gitignore`.
 - **`guides`** — one folder per subject, each page one Diátaxis type, by `{{skill:technical-writing}}`.
@@ -100,7 +99,7 @@ the other two — and complete each through all five steps before the next:
 - `tightship docs check` exits 0.
 - Every `.drawio.svg` carries its diagram (`grep -c mxfile <file>` is not 0).
 - `zensical build` exits 0, and the served site passes the crawl and both-themes checks in
-  `{{skill:project-docs}}`.
+  `site.md` of `{{skill:project-docs}}`.
 - With presentation docs, `zensical build -f zensical.client.toml` exits 0 and passes the checks in
   `presentation.md`. A client site written for the first time needs its editor task:
   `{{command:bootstrap}} editor` adds it.

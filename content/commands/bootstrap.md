@@ -79,8 +79,8 @@ through all five steps before starting the next:
    `AGENTS.md` or `docs/README.md` (already named in its change list).
 4. **Validate** — run that area's checks. Fix every failure before committing; never commit red.
 5. **Commit** — commit that area alone in one Conventional Commit in the repository's commit language (pass
-   the commit message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}; add no
-   `Co-Authored-By:` trailer). Skip the commit for `project`, which changes no tracked files.
+   the commit message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}).
+   Skip the commit for `project`, which changes no tracked files.
 
 ## 2. Area: `contract`
 
@@ -228,7 +228,7 @@ Check `docs/` (and `client-docs/` if present) against `{{skill:project-docs}}`:
   and the matching pointer in root `AGENTS.md` under **Language**. On a new project, `{{command:requirements}}`
   may have written them already.
 - The site: `docs/README.md` as the home page, `zensical.toml`, the stylesheets and scripts under
-  `docs/assets/`, and `site/` in `.gitignore`, by **Local docs site** in `{{skill:project-docs}}`.
+  `docs/assets/`, and `site/` in `.gitignore`, by `site.md` in `{{skill:project-docs}}`.
 - Drawing tool: whether root `AGENTS.md` records the project's drawing tool under **Conventions**.
 
 ### Ask
@@ -263,7 +263,7 @@ longer matches the code is left for `{{command:docs}}`, named in the output.
 
 - `docs/README.md` as the home page by `{{skill:project-docs}}`: the map of the documentation and how to open
   the local site, with `folders` in its front matter when the docs are not in English.
-- The local site by **Local docs site** in `{{skill:project-docs}}`: `zensical.toml`, the stylesheets and
+- The local site by `site.md` in `{{skill:project-docs}}`: `zensical.toml`, the stylesheets and
   scripts copied to `docs/assets/`, and `site/` in `.gitignore`. The theme takes the values of
   `product/design/tokens.md` when it exists, and the Zensical defaults otherwise.
 - The drawing tool in root `AGENTS.md` under **Conventions** (a diagram type always uses its recorded tool),
@@ -274,7 +274,7 @@ longer matches the code is left for `{{command:docs}}`, named in the output.
 
 - `tightship docs check` exits 0.
 - `zensical build` exits 0, and the served site passes the crawl and both-themes checks in
-  `{{skill:project-docs}}`.
+  `site.md` of `{{skill:project-docs}}`.
 
 ## 6. Area: `editor`
 
