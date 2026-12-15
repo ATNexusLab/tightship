@@ -22,7 +22,7 @@ fn scenario_4_session_start_injects_contract_and_memory_as_inject_steps_json() {
     );
     sandbox.write(
         "vault/notes/tightship/mem-0002-handoff.md",
-        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Handoff\n\n**Goal:** ship plugin\n**Done:** options\n**Next step:** tests\n**Open decisions:** none\n**Repo state:** clean\n",
+        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Ship plugin\n\n## Goal & plan\nShip plugin.\n\n## Done & verified\nOptions.\n\n## Decisions & constraints\nnone\n\n## Context & dead ends\nnone\n\n## Next steps\nTests.\n\n## Open questions & risks\nnone\n\n## Repo & environment state\nclean\n",
     );
     let working_directory = project(&sandbox, "tightship");
     sandbox.write(
@@ -66,7 +66,10 @@ fn scenario_4_session_start_injects_contract_and_memory_as_inject_steps_json() {
         .as_str()
         .expect("the injected message");
     assert!(msg.contains("mem-0001"), "{msg}");
-    assert!(msg.contains("**Goal:** ship plugin"), "{msg}");
+    assert!(
+        msg.contains("Ship plugin — run the handoff command with `claim`"),
+        "{msg}"
+    );
 }
 
 #[test]

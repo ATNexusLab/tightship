@@ -33,8 +33,8 @@ other scopes only when asked for.
 - **A thin result is broadened**, first with other terms, then with `--everywhere` for the other scopes. A miss
   in this scope does not mean the fact was never recorded.
 - **At every session start** the pinned notes are listed, the project's scope before `all`, and the project's
-  latest handoff. Nothing else is listed: an index of every note grows with the vault and crowds out the ones
-  that matter.
+  latest handoff is announced by title for `claim`. Nothing else is listed: an index of every note grows with
+  the vault and crowds out the ones that matter.
 - A search line is a pointer, not the fact. Open the note before acting on it.
 - Never bulk-read the whole vault.
 - Memory is a hint, not truth. Verify a stale-looking fact against the actual repo — `created`, `updated` and
@@ -115,9 +115,10 @@ A note of type `gotcha` or `project` that the user did not state and that is not
 
 ### Handoff
 
-`type: handoff` is what a session leaves for the next one in the same project, on another machine, OS or
-harness. It is the one note that holds session state, and a scope holds at most one. The handoff command
-releases and claims it. Until it is claimed, session start lists it above the pinned notes.
+`type: handoff` is what a session leaves for the next one in the same project — to reset a long session on
+this machine or continue on another machine, OS, or harness. It is the one note that holds session state, and
+a scope holds at most one. The handoff command releases and claims it. Until it is claimed, session start
+announces its title above the pinned notes, and claiming it loads the full body once.
 
 ### Pinning
 

@@ -107,6 +107,8 @@ truth. The session start lists the project's debts and the pinned notes; any oth
 - The harness's per-project `memory/` folder is session state only.
 - **A note tagged `to-repo` in this scope is a debt**: in that repository's work, its content goes where its
   `**Moves to:**` line says, in that work's commit, and the note is deleted.
+- **Handoff carries session state**: use `{{command:handoff}}` to reset a heavy session or switch machine or
+  harness, instead of compacting repeatedly.
 - A project you cite as a reference serves that session only.
 
 ## Billing

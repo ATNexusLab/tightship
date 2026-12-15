@@ -90,11 +90,21 @@ fn start_asks_for_a_lint_until_a_full_one_ran_in_the_last_30_days() {
 }
 
 #[test]
-fn start_shows_the_handoff_apart_from_the_pinned_notes() {
+fn start_announces_the_handoff_without_its_body() {
     let sandbox = Sandbox::new();
+    let big_body = "x".repeat(5000);
     sandbox.write(
         "vault/notes/tightship/mem-0005-handoff.md",
-        "---\nid: mem-0005\ntype: handoff\nproject: tightship\nwhy: the next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Handoff\n\nStep 3 of 5.\n",
+        &format!(
+            "---\nid: mem-0005\ntype: handoff\nproject: tightship\nwhy: the next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Handoff title\n\n## Goal & plan\n{big_body}\n"
+        ),
+    );
+    note(
+        &sandbox,
+        "tightship",
+        "mem-0001",
+        "pinned: true\n",
+        "Pinned note.",
     );
     let working_directory = project(&sandbox, "tightship");
 
@@ -104,11 +114,14 @@ fn start_shows_the_handoff_apart_from_the_pinned_notes() {
     let stdout = stdout_of(&output);
     assert!(
         stdout.contains(
-            "\n\n## Handoff — tightship · mem-0005 · 2026-10-01 → 2026-10-14\n\nClaim it with the handoff command once you pick the work up.\n\n# Handoff\n\nStep 3 of 5.\n"
+            "\n\n## Handoff — tightship · mem-0005 · 2026-10-01 → 2026-10-14\n\nHandoff title — run the handoff command with `claim` to load and pick up this work.\n"
         ),
         "{stdout}"
     );
-    assert!(!stdout.contains("## Scope —"), "{stdout}");
+    assert!(!stdout.contains("## Goal & plan"), "{stdout}");
+    assert!(!stdout.contains("[[mem-0005"), "{stdout}");
+    assert!(stdout.contains("- [[mem-0001-a-note]]"), "{stdout}");
+    assert!(!stdout.contains("pinned notes cut"), "{stdout}");
 }
 
 #[test]

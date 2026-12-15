@@ -36,9 +36,11 @@ followed by `-` or `_`, is used instead, so `tightship-docs` reads the notes of 
 
 ## What the session start lists
 
-Only the pinned notes of the project's scope and of `all`, the project's handoff, and, since M3 (#118), the
-project's debts, within 9,000 characters. A debt is a note of the project's scope tagged `to-repo`, listed
-with the file its `**Moves to:**` line names, ahead of the pinned notes. Every other note is reached by
+Only the pinned notes of the project's scope and of `all`, a one-line notice announcing the project's
+waiting handoff by title, and, since M3 (#118), the project's debts, within 9,000 characters. Keeping the
+handoff body out of session start avoids duplicating it when claimed and leaves the 9,000-character budget
+for debts and pinned notes (#198). A debt is a note of the project's scope tagged `to-repo`, listed with the
+file its `**Moves to:**` line names, ahead of the pinned notes. Every other note is reached by
 `tightship vault search`. The rest of the vault is counted in one line, so the agent knows a search may find
 more. Since #193, a last line asks for a lint when the whole vault was not linted in the last 30 days.
 
@@ -86,15 +88,18 @@ project's scope; only a lint of the whole vault resets the session start's 30-da
 
 ## The handoff
 
-The one note per scope that carries a session's state to the next session, on any machine
+The one note per scope that carries a session's state to a fresh session — to reset a long session on the
+same machine or continue on another machine, OS, or harness
 ([FR-MEM-06](../../../product/requirements/functional/memory.md#fr-mem-06),
-[FR-MEM-07](../../../product/requirements/functional/memory.md#fr-mem-07), M1, #6). The command `handoff
-release` has the agent write its five parts, the goal, what is done, the next step, the open decisions,
-and the repository's state; `tightship vault handoff release` writes it and removes the scope's earlier
-ones, and the sync pushes it. The command `handoff claim` syncs, has `tightship vault handoff claim`
-print and remove every handoff of the scope, syncs again, and has the agent name what the repository
-lacks. The project's repository is only read. With memory off, the command says so and runs nothing; it
-reads the option through `{{option:memory}}`.
+[FR-MEM-07](../../../product/requirements/functional/memory.md#fr-mem-07), M1, #6; revised in #198). The
+command `handoff release` has the agent write its seven Markdown sections (goal and plan, done and verified,
+decisions and constraints, context and dead ends, next steps, open questions and risks, and repo and
+environment state); `tightship vault handoff release` validates them, writes the note, and removes the
+scope's earlier handoffs, and the sync pushes it. The command `handoff claim` syncs, has
+`tightship vault handoff claim` print the full body once and remove every handoff of the scope, syncs again,
+and checks named commits locally (fetching only if one is missing) plus the branch and working tree before
+summarizing and waiting for confirmation. The project's repository is only read. With memory off, the command
+says so and runs nothing; it reads the option through `{{option:memory}}`.
 
 Every rule and message: the [epic #5 spec](../../../specs/memory/keep-the-vault.md), the
 [epic #6 spec](../../../specs/handoff/hand-off-the-session.md), and the

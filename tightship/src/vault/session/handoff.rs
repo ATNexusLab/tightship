@@ -56,24 +56,29 @@ pub(in crate::vault) fn heading(handoff: &Note, scope: &str) -> String {
     )
 }
 
-/// The labels a handoff body needs and does not start a line with.
-pub(in crate::vault) fn missing_labels(body: &str) -> Vec<&'static str> {
-    [
-        "**Goal:**",
-        "**Done:**",
-        "**Next step:**",
-        "**Open decisions:**",
-        "**Repo state:**",
-    ]
-    .into_iter()
-    .filter(|label| !body.lines().any(|line| line.starts_with(label)))
-    .collect()
+/// The `##` section headings every handoff body must hold.
+pub(in crate::vault) const REQUIRED_SECTIONS: [&str; 7] = [
+    "## Goal & plan",
+    "## Done & verified",
+    "## Decisions & constraints",
+    "## Context & dead ends",
+    "## Next steps",
+    "## Open questions & risks",
+    "## Repo & environment state",
+];
+
+/// The section headings a handoff body needs and does not have as a line.
+pub(in crate::vault) fn missing_sections(body: &str) -> Vec<&'static str> {
+    REQUIRED_SECTIONS
+        .into_iter()
+        .filter(|section| !body.lines().any(|line| line.trim_end() == *section))
+        .collect()
 }
 
 fn release(title: &str) -> Result<(), Error> {
     let title = note::title(title)?;
     let body = note_store::read_body()?;
-    let missing = missing_labels(&body);
+    let missing = missing_sections(&body);
     if !missing.is_empty() {
         return Err(Error::HandoffBodyIncomplete(missing));
     }
@@ -93,7 +98,7 @@ fn release(title: &str) -> Result<(), Error> {
             scope: &scope,
             kind: note::HANDOFF_TYPE,
             title: &title,
-            why: "without it the next session, on another machine or harness, starts blind on work already in flight",
+            why: "without it the next session starts blind on work already in flight",
             tags: Vec::new(),
             pinned: false,
             source: "session",

@@ -99,7 +99,7 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
     let budget = CAP - reserve - 1;
 
     if let Some(handoff) = selection.handoff {
-        text += &handoff_section(handoff, scope, &vault.to_string(), length(&text), budget);
+        text += &handoff_section(handoff, scope);
     }
     let mut used = length(&text);
     let (listed_debts, debts_cut) = append_debts(&mut text, &mut used, &selection.debts, budget);
@@ -180,21 +180,12 @@ fn select<'notes>(notes: &'notes [Note], scope: &str) -> Selection<'notes> {
     }
 }
 
-fn handoff_section(handoff: &Note, scope: &str, vault: &str, used: usize, budget: usize) -> String {
-    let heading = format!(
-        "\n\n## {}\n\nClaim it with the handoff command once you pick the work up.\n\n",
-        super::handoff::heading(handoff, scope)
-    );
-    if used + length(&heading) + length(&handoff.body) <= budget {
-        heading + &handoff.body
-    } else {
-        heading
-            + &format!(
-                "The handoff is {} characters, more than the session start holds; read it at {vault}/{}.",
-                length(&handoff.body),
-                handoff.path.display()
-            )
-    }
+fn handoff_section(handoff: &Note, scope: &str) -> String {
+    format!(
+        "\n\n## {}\n\n{} — run the handoff command with `claim` to load and pick up this work.",
+        super::handoff::heading(handoff, scope),
+        handoff.title()
+    )
 }
 
 fn append_debts(

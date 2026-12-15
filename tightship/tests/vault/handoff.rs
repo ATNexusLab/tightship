@@ -8,11 +8,26 @@ use super::common::{
 };
 
 const BODY: &str = "\
-**Goal:** close the spec of epic #6, issue #6
-**Done:** the assumptions are confirmed and the draft is written
-**Next step:** confirm the table of proposed values, then run the closed-spec gate
-**Open decisions:** none
-**Repo state:** branch `feat/6-handoff` · clean · no unpushed commit";
+## Goal & plan
+Close the spec of epic #6, issue #6.
+
+## Done & verified
+Assumptions confirmed and draft written.
+
+## Decisions & constraints
+none
+
+## Context & dead ends
+none
+
+## Next steps
+Confirm the table of proposed values, then run the closed-spec gate.
+
+## Open questions & risks
+none
+
+## Repo & environment state
+branch `feat/6-handoff` · clean · no unpushed commit";
 
 fn project(sandbox: &Sandbox) -> PathBuf {
     let folder = sandbox.path("tightship");
@@ -106,7 +121,7 @@ fn release_replaces_the_scope_handoff() {
             "id: mem-0641",
             "type: handoff",
             "project: tightship",
-            "why: without it the next session, on another machine or harness, starts blind on work already in flight",
+            "why: without it the next session starts blind on work already in flight",
             "source: session",
             &format!("created: {created}"),
             &format!("updated: {created}"),
@@ -177,7 +192,7 @@ fn release_leaves_the_project_repository_as_it_was() {
 }
 
 #[test]
-fn a_body_without_its_five_parts_writes_nothing() {
+fn a_body_without_its_seven_sections_writes_nothing() {
     let sandbox = Sandbox::new();
     let project = project(&sandbox);
     let old = handoff(
@@ -187,12 +202,27 @@ fn a_body_without_its_five_parts_writes_nothing() {
         "2026-10-01",
         "2026-10-01",
     );
-    let body =
-        "**Goal:** a goal\n**Next step:** a step\n**Open decisions:** none\nNo **Done:** here";
+    let body = "\
+## Goal & plan
+A goal.
+
+## Decisions & constraints
+none
+
+## Context & dead ends
+none
+
+## Next steps
+A step.
+
+## Open questions & risks
+none
+
+Not ## Done & verified";
 
     assert_fails_with(
         &release(&sandbox, &project, "Work in flight", body),
-        "error: the handoff's body has no **Done:**, **Repo state:**; each of **Goal:**, **Done:**, **Next step:**, **Open decisions:**, and **Repo state:** starts a line of it",
+        "error: the handoff's body has no ## Done & verified, ## Repo & environment state; each of ## Goal & plan, ## Done & verified, ## Decisions & constraints, ## Context & dead ends, ## Next steps, ## Open questions & risks, ## Repo & environment state must be a line of it",
     );
     assert_eq!(files_under(&sandbox.path("vault/notes")), [old]);
 }

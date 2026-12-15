@@ -517,7 +517,7 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     );
     sandbox.write(
         "home/ai-memory/notes/tightship/mem-0002-handoff.md",
-        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Handoff\n\n**Goal:** ship plugin\n**Done:** options\n**Next step:** tests\n**Open decisions:** none\n**Repo state:** clean\n",
+        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Ship plugin\n\n## Goal & plan\nShip plugin.\n\n## Done & verified\nOptions.\n\n## Decisions & constraints\nnone\n\n## Context & dead ends\nnone\n\n## Next steps\nTests.\n\n## Open questions & risks\nnone\n\n## Repo & environment state\nclean\n",
     );
     sandbox.write("data/options.toml", "vault_folder = \"~/ai-memory\"\n");
 
@@ -554,7 +554,10 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
     assert!(stdout.contains("mem-0001"), "{stdout}");
-    assert!(stdout.contains("**Goal:** ship plugin"), "{stdout}");
+    assert!(
+        stdout.contains("Ship plugin — run the handoff command with `claim`"),
+        "{stdout}"
+    );
 
     let mut claim_cmd = sandbox.tightship(&["vault", "handoff", "claim"]);
     claim_cmd
@@ -565,7 +568,7 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     let output = run(&mut claim_cmd);
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
-    assert!(stdout.contains("**Goal:** ship plugin"), "{stdout}");
+    assert!(stdout.contains("## Goal & plan\nShip plugin."), "{stdout}");
     assert!(
         !sandbox
             .path("home/ai-memory/notes/tightship/mem-0002-handoff.md")

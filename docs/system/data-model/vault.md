@@ -71,18 +71,21 @@ before syncing raise a conflict on it, and the sync keeps the later date without
 
 ## A handoff
 
-A note of type `handoff`, written only by `tightship vault handoff release` (M1, #6). Its front matter is `id`,
-`type: handoff`, `project`, `source: session`, `created`, and `updated`, and its `why` is always "without it the
-next session, on another machine or harness, starts blind on work already in flight". Its body opens with
-`# <title>`, then holds five parts, each label at the start of a line:
+A note of type `handoff`, written only by `tightship vault handoff release` (M1, #6; revised in #198). Its
+front matter is `id`, `type: handoff`, `project`, `source: session`, `created`, and `updated`, and its `why`
+is always "without it the next session starts blind on work already in flight". Its body opens with
+`# <title>`, then holds seven Markdown sections, each heading on its own line (writing `none` when a section
+does not apply):
 
-| Label | Holds |
+| Heading | Holds |
 | --- | --- |
-| `**Goal:**` | What the work is for, with the issue or plan it follows |
-| `**Done:**` | What is finished and verified |
-| `**Next step:**` | The one action the next session starts with |
-| `**Open decisions:**` | What waits for the adopter, or `none` |
-| `**Repo state:**` | The branch, clean or the dirty files, and each unpushed commit as `<short hash> <subject>` |
+| `## Goal & plan` | What the work is for, the issue, spec, or PR it follows, and where it stands in the plan or grilling |
+| `## Done & verified` | What is finished, which tests or gates passed or failed, and what is not yet verified |
+| `## Decisions & constraints` | Decisions settled in the session with their why, plus user rules or constraints |
+| `## Context & dead ends` | Key files and symbols, findings or root causes, and approaches tried and ruled out |
+| `## Next steps` | The exact first action to resume with, followed by the remaining steps |
+| `## Open questions & risks` | What waits for the adopter, blockers, unverified assumptions, or `none` |
+| `## Repo & environment state` | Branch, clean or dirty files, each unpushed commit as `<short hash> <subject>`, plus local state such as stashes or running servers |
 
 A release removes the scope's other handoffs. Two machines that release before syncing leave two until the
 next claim, which removes both and prints them. A claim prints only the handoffs it removed itself, so of

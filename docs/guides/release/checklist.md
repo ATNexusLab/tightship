@@ -96,7 +96,7 @@ On Windows, run every command in Git Bash.
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
 | FR-MEM-01.1 | Manual: a pinned note in the project's scope is listed at session start. Test: `tightship/tests/hook/start.rs` `start_lists_the_pinned_notes_of_the_project_then_all` | | | |
-| FR-MEM-01.2 | Manual: after `/tightship:handoff release`, a new session shows the handoff's body. Test: `tightship/tests/hook/start.rs` `start_shows_the_handoff_apart_from_the_pinned_notes` | | | |
+| FR-MEM-01.2 | Manual: after `/tightship:handoff release`, a new session announces the handoff's title and points to `claim` without printing its body. Test: `tightship/tests/hook/start.rs` `start_announces_the_handoff_without_its_body` | | | |
 | FR-MEM-01.3 | Test: `tightship/tests/hook/start.rs` `start_takes_the_scope_whose_name_prefixes_the_project_folder` | | | |
 | FR-MEM-02.1 | Retired. Manual: 10 prompts of a session show no checkpoint. Test: `tightship/tests/hook/checkpoint.rs` `prompt_is_no_longer_a_subcommand` | | | |
 | FR-MEM-02.2 | Manual: right after `/compact`, the context holds the checkpoint. Test: `tightship/tests/hook/checkpoint.rs` `checkpoint_prints_the_checkpoint_only_with_a_vault` | | | |
@@ -105,7 +105,7 @@ On Windows, run every command in Git Bash.
 | FR-MEM-04.1 | Manual: the agent writes a note with `tightship vault new`, and it lands in its scope's folder with a new id. Test: `tightship/tests/vault/notes.rs` `new_writes_the_note_and_rejects_a_short_why_a_bad_scope_and_no_body` | | | |
 | FR-MEM-05.1 | Test: `tightship/tests/vault/notes.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
 | FR-MEM-05.2 | Manual: `tightship vault lint` on the scratch vault exits 0. Test: `tightship/tests/vault/notes.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
-| FR-MEM-06.1 | Manual: `/tightship:handoff release` twice; the vault holds one handoff for the scope, with its five parts. Test: `tightship/tests/vault/handoff.rs` `release_replaces_the_scope_handoff` | | | |
+| FR-MEM-06.1 | Manual: `/tightship:handoff release` twice; the vault holds one handoff for the scope, with its seven Markdown sections. Test: `tightship/tests/vault/handoff.rs` `release_replaces_the_scope_handoff` | | | |
 | FR-MEM-06.2 | Manual: after the release, `git log`, `git stash list`, and the branch of the scratch repository are unchanged. Test: `tightship/tests/vault/handoff.rs` `release_leaves_the_project_repository_as_it_was` | | | |
 | FR-MEM-07.1 | Manual: `/tightship:handoff claim` shows the next step and the open decisions, and the handoff is gone from the vault. Test: `tightship/tests/vault/handoff.rs` `claim_prints_the_handoff_and_removes_it` | | | |
 | FR-MEM-07.2 | Manual: release a handoff, `git reset --hard HEAD~1` in the scratch repository, then claim; the agent names the missing commit | | | |

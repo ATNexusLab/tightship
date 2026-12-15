@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.1.0] - 2026-12-15
+
+Handoffs had five one-line fields that dropped session decisions, findings, and dead ends, and printing the
+whole handoff at session start and again on claim duplicated context tokens. Adopters also release a handoff
+to reset a heavy session on the same machine instead of compacting repeatedly. Review
+[#198](https://github.com/ATNexusLab/tightship/issues/198).
+
+### Changed
+
+- FR-MEM-01: session start announces the waiting handoff by title and points to `claim` instead of injecting
+  its full body.
+- FR-MEM-06: a handoff holds seven Markdown sections covering plan, verification, settled decisions, context
+  and dead ends, next steps, open questions, and repo or environment state, serving both same-machine session
+  resets and machine or harness switches.
+- FR-MEM-07: claiming checks named commits locally before fetching and treats uncommitted files still present
+  in the local working tree as matching rather than missing.
+
 ## [5.0.1] - 2026-12-14
 
 Replaced the six use case diagrams with `permissions.md` and updated internal links to the reader-based
