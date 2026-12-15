@@ -32,6 +32,11 @@ Since #213, `commands/docs.md` writes and realigns the docs that describe what e
 `site` area keeps only the structure of `docs/` and its local site. `skills/workflow/` holds the sequence of
 commands by situation, what each command needs before it starts, and the `Next:` line each one ends with.
 
+Since #198, a large skill (`architecture-reading`, `database-design`, `project-docs`) keeps a short
+`SKILL.md` and moves what only some tasks need to files it names and reads on demand. A piece that needs
+another tells the agent to load it, and a rule that decides the adopter's project, such as the pagination
+style or the rate-limit keys, is asked of the adopter instead.
+
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
 writes another piece's name literally. Both go through [tokens](../concepts/tokens.md). The build rejects
