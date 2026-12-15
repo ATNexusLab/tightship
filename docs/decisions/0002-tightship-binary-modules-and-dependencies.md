@@ -16,7 +16,7 @@ The forces:
 
 - A hook adds at most 100 ms to a prompt at the 95th percentile
   ([NFR-PERF-02](../product/requirements/non-functional/performance.md#nfr-perf-02)), and a hook that
-  exits with 2 blocks the prompt. The [epic #5 spec](../work/specs/memory/keep-the-vault.md) forbids exit
+  exits with 2 blocks the prompt. The [epic #5 spec](../specs/memory/keep-the-vault.md) forbids exit
   code 2 everywhere.
 - The spec fixes every message, every exit code, and the usage text.
 - Every input and output of the binary has exactly one implementation: the file system, git run as a
@@ -39,18 +39,22 @@ A subcommand reads what it needs at the start (files, git, the environment, stdi
 functions, and writes once at the end. No trait stands for the file system, git, or the clock, because
 each has one implementation. Tests run the built binary over real folders.
 
-**Dependencies.** Amended by the [epic #7 spec](../work/specs/status-line/show-the-status-line.md) with
-`unicode-width`, and by the [epic #59 spec](../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md) with
-`toml`. Each one is pinned to an exact version:
+**Dependencies.** Amended by the [epic #7 spec](../specs/status-line/show-the-status-line.md) with
+`unicode-width`, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) with
+`toml`, and by issue #206 (epic #202) with `zip` and the `typst` crates so `/tightship:share` generates PDF,
+Word, and slides locally without requiring Pandoc or Typst on the adopter's machine. Each one is pinned to an
+exact version:
 
 | Crate | For | Why not the alternative |
 | --- | --- | --- |
 | `clap` 4.6.7, derive | Arguments, subcommands, required flags | Parsing by hand, or with `lexopt`, means about 150 more lines of our own for missing values and unknown flags |
 | `jiff` 0.2.38 | The local date of a note, the age of a note | The standard library has no time zone |
-| `serde_json` 1.0.154 | The JSON a hook reads on stdin | Already in the workspace |
+| `serde_json` 1.0.157 | The JSON a hook reads on stdin | Already in the workspace |
 | `deunicode` 1.6.2 | Folding a title to the ASCII of its slug | Unicode normalization drops what it cannot decompose, where `deunicode` transliterates it |
 | `unicode-width` 0.2.2 | The width a terminal gives the status line's text (M1, #7) | Counting characters overstates nothing for ASCII and gets every wide character, such as CJK or an emoji, wrong |
 | `toml` 1.1.8, preserve_order | Reading `options.toml` (M3, #59) | Parsing by hand gets string escapes wrong, such as the backslashes of a Windows path; already in the workspace through `xtask` |
+| `zip` 9.9.0, `deflate-flate2-zlib-rs` | Reading organization `.docx`/`.pptx` templates and writing OOXML archives (M5, #206) | The standard library has no DEFLATE codec, and `zip` is not pre-installed on minimal Linux; already in the workspace through `xtask` |
+| `typst`, `typst-layout`, `typst-pdf`, `typst-render`, `typst-assets` 0.15.1 | Compiling presentation Markdown and `.typ` templates to PDF and per-page PNG previews (M5, #206) | Keeps adopters free of installing Pandoc or Typst CLI and renders page PNGs with no external rasterizer; pure-Rust layout from scratch would duplicate a full typesetting engine |
 
 `serde_json` runs with its `preserve_order` feature (M1, #7), so rewriting the adopter's settings for the
 status line keeps their keys in order.

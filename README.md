@@ -151,7 +151,7 @@ lists every gate.
 | [Requirements](docs/product/requirements/README.md) | The versioned SRS: every requirement and its acceptance criteria |
 | [Architecture](docs/system/architecture/README.md) | The system map, in arc42 sections with C4 diagrams |
 | [Decisions](docs/decisions/README.md) | The architecture decision records |
-| [Roadmap](docs/work/roadmap/README.md) | Milestones, epics, and requirement coverage |
+| [Roadmap](docs/product/roadmap/README.md) | Milestones, epics, and requirement coverage |
 | [Design](docs/product/design/README.md) | The brand, its voice, and its tokens |
 
 ## Contributing

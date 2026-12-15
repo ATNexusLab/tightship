@@ -31,5 +31,5 @@ runs on a push of a branch or on a pull request, which the [gate pipeline](gate-
 covers; and never commits to the repository.
 
 **To change it safely:** the jobs, the package, and their errors are in the
-[epic #8 spec](../../../work/specs/release-m1/release-the-plugin.md) and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).
+[epic #8 spec](../../../specs/release-m1/release-the-plugin.md) and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

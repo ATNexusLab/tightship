@@ -175,6 +175,7 @@ pub fn git(sandbox: &Sandbox, folder: &Path, arguments: &[&str]) -> String {
         .args(arguments)
         .env("GIT_CONFIG_GLOBAL", sandbox.write(".gitconfig", ""))
         .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_EDITOR", "true")
         .envs(IDENTITY)
         .output()
         .expect("git runs");

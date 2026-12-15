@@ -5,13 +5,14 @@ mod references;
 
 use std::collections::{BTreeSet, HashMap};
 
-use self::links::LinkCheck;
+use self::links::{LinkCheck, exists};
 use self::references::ReferenceCheck;
 
 use super::markdown::{self, Parsed};
 use super::{
     Error,
-    repository::{Doc, Repository},
+    folders::{self, Folders, inside},
+    repository::{DOCS, Doc, Repository},
 };
 
 const MARKERS: [&str; 3] = ["TODO", "FIXME", "TBD"];
@@ -27,6 +28,14 @@ pub(crate) struct Finding {
 pub(crate) struct Report {
     pub(crate) document_count: usize,
     pub(crate) findings: Vec<Finding>,
+}
+
+/// Where the repository keeps the docs that have rules of their own.
+struct Places {
+    presentation: String,
+    manual_index: String,
+    system: String,
+    history: [String; 2],
 }
 
 /// Checks the repository and returns its sorted diagnostics.
@@ -46,9 +55,17 @@ pub(crate) fn run() -> Result<Report, Error> {
             )
         })
         .collect();
-    let mut links = LinkCheck::new(&repository, &parsed);
+    let index = docs.iter().find(|doc| doc.path == folders::INDEX);
+    let names = Folders::read(index.map_or("", |doc| &doc.text));
+    let places = Places {
+        presentation: names.locate("presentation"),
+        manual_index: names.locate("presentation/manual") + "/README.md",
+        system: names.locate("system"),
+        history: ["specs", "product/roadmap/sprints"].map(|path| names.locate(path)),
+    };
+    let mut links = LinkCheck::new(&repository, &parsed, &places.presentation);
     let mut references = ReferenceCheck::new(&repository, &docs)?;
-    let mut findings = Vec::new();
+    let mut findings = check_names(&repository, &names);
     let mut paths = Vec::new();
     for doc in &docs {
         let own = &parsed[doc.path.as_str()];
@@ -57,11 +74,15 @@ pub(crate) fn run() -> Result<Report, Error> {
                 findings.push(found(doc, link.line, problem));
             }
         }
-        if doc.path.starts_with("docs/work/") {
+        if places
+            .history
+            .iter()
+            .any(|folder| inside(&doc.path, folder).is_some())
+        {
             continue;
         }
         markers(doc, own, &mut findings);
-        let covered = check_coverage(&repository, doc, &mut findings);
+        let covered = check_coverage(&repository, doc, &places, &mut findings);
         if !doc.covers.is_empty() {
             let result = references.check(doc, own, &covered)?;
             findings.extend(result.findings);
@@ -84,6 +105,35 @@ pub(crate) fn run() -> Result<Report, Error> {
         document_count: docs.len(),
         findings,
     })
+}
+
+/// The entries of `folders` that name no path of the structure, or nothing the repository has.
+fn check_names(repository: &Repository, names: &Folders) -> Vec<Finding> {
+    names
+        .entries
+        .iter()
+        .filter_map(|entry| {
+            let problem = if !folders::is_known(&entry.path) {
+                format!(
+                    "`folders` has the key `{}`, which is not a path of the docs structure",
+                    entry.path
+                )
+            } else if entry.name.is_empty() || !exists(repository, &format!("{DOCS}{}", entry.name))
+            {
+                format!(
+                    "`folders` names `{}`, which does not exist under `docs/`",
+                    entry.name
+                )
+            } else {
+                return None;
+            };
+            Some(Finding {
+                path: folders::INDEX.to_owned(),
+                line: entry.line,
+                problem,
+            })
+        })
+        .collect()
 }
 
 fn found(doc: &Doc, line: usize, problem: String) -> Finding {
@@ -111,6 +161,7 @@ fn markers(doc: &Doc, parsed: &Parsed, findings: &mut Vec<Finding>) {
 fn check_coverage<'a>(
     repository: &'a Repository,
     doc: &Doc,
+    places: &Places,
     findings: &mut Vec<Finding>,
 ) -> Vec<&'a str> {
     let mut covered = BTreeSet::new();
@@ -130,14 +181,24 @@ fn check_coverage<'a>(
         }
         covered.extend(matching);
     }
-    let is_index = doc.path.ends_with("/README.md");
-    if doc.covers.is_empty() && doc.path.starts_with("docs/system/") && !is_index {
-        findings.push(found(
-            doc,
-            1,
-            "covers no code; list the paths it describes under `covers` in its front matter"
-                .to_owned(),
-        ));
+    if doc.covers.is_empty() {
+        let is_index = doc.path.ends_with("/README.md");
+        if inside(&doc.path, &places.system).is_some() && !is_index {
+            findings.push(found(
+                doc,
+                1,
+                "covers no code; list the paths it describes under `covers` in its front matter"
+                    .to_owned(),
+            ));
+        }
+        if inside(&doc.path, &places.presentation).is_some() && doc.path != places.manual_index {
+            findings.push(found(
+                doc,
+                1,
+                "covers no source; list the docs or code it was written from under `covers` in its front matter"
+                    .to_owned(),
+            ));
+        }
     }
     covered.into_iter().collect()
 }

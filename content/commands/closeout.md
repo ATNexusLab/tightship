@@ -65,19 +65,23 @@ exist at all.
 
 Run `tightship docs affected`. It names every doc whose `covers` front matter matches a file this diff
 changes, staged, unstaged, or untracked; for a branch already committed, pass `--base <integration
-branch>`. Each doc it names gets a decision: `updated at <path>` or `still holds`. `covers` reaches only
-docs that list code, so the checks below still run for what it cannot see:
+branch>`. Each doc it names gets a decision: `updated at <path>` or `still holds`. `covers` reaches docs under
+`system/` and `presentation/` (which list code, requirements, or architecture pages); the checks below still
+run for anything it cannot see:
 
 - Public contract changed (API/CLI/env/schema)? → update `README.md` / `docs/`.
 - Architectural decision made? → `{{command:spec}}` an ADR in `docs/decisions/`.
 - Setup/run commands changed? → update README Quick Start.
 - Architecture or data changed? → `docs/system/architecture/`, `docs/system/data-model/`, and their
-  diagrams match what was built (`{{skill:project-docs}}`).
+  diagrams match what was built (`{{skill:project-docs}}`). A diagram to change → load `{{skill:diagrams}}`
+  with {{capability:skill-tool}} first.
 - A screen, the brand, or a token changed? → `docs/product/design/` matches what was built, and the
   values in `docs/assets/stylesheets/docs-theme.css` match the app's tokens.
-- A use case changed? → its diagram in `docs/product/requirements/diagrams/`.
-- Something a page of `client-docs/` describes changed? → name the page, and update it in the client's
-  language (`{{skill:project-docs}}`, its client docs).
+- A role's actions or a business process changed? → `docs/product/requirements/permissions.md` and
+  `docs/product/processes/`.
+- Something a page of `docs/presentation/` describes changed? → name the page with `updated at <path>` or
+  `still holds`, and update it in the presentation docs' language (`{{skill:project-docs}}`, its
+  `presentation.md`).
 
 ## 3. Traceability — always
 

@@ -69,7 +69,7 @@ install_cursor() {
     if ! run_step "Checking the sha256 of tightship-cursor.zip" [ "$zip_sha256" = "$CURSOR_SHA256" ]; then
       fail "tightship-cursor.zip has sha256 $zip_sha256; $RELEASE_TAG published $CURSOR_SHA256"
     fi
-    unzip -q "$zip_dest" -d "$download_dir/extracted"
+    extract_zip "$zip_dest" "$download_dir/extracted"
     source_dir="$download_dir/extracted"
   fi
 

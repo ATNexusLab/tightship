@@ -1,31 +1,43 @@
 +++
 name = "requirements"
-description = "Elicit, change, or validate the project's requirements (docs/product/requirements/, a versioned SRS)"
+description = "Elicit, change, or validate the project's business processes, permissions, and requirements (docs/product/requirements/, a versioned SRS)"
 argument-hint = "[a change to make, a change-request issue number, or nothing for kickoff]"
 invocation = "user"
 +++
 
-Run requirements engineering on `docs/product/requirements/` for: {{capability:arguments}}
+Run requirements engineering on `docs/product/requirements/` (and `docs/product/processes/`, when the
+project has business processes) for: {{capability:arguments}}
 
-The method — phases, SRS template, requirement IDs and attributes, the quality checklist, versioning, and
-change control — is the `{{skill:requirements-engineering}}` skill. Load it with {{capability:skill-tool}} and
-follow it; this command only picks the path, with me as the stakeholder.
+The method — phases, SRS template, requirement IDs and attributes, `permissions.md`, the quality checklist,
+versioning, and change control — is the `{{skill:requirements-engineering}}` skill. Load it and
+`{{skill:project-docs}}` (for `processes.md` and `folder-names.md`) with {{capability:skill-tool}} first;
+load `{{skill:diagrams}}` with {{capability:skill-tool}} whenever drawing or reviewing a BPMN diagram or a
+decision table. This command only picks the path, with me as the stakeholder.
 
 ## Kickoff — `docs/product/requirements/` does not exist
 
 Run the skill's process, one phase at a time. Read the repo and any existing docs before asking me about
-the problem, stakeholders, scope, needs, and constraints, and never invent an answer: an undecided item
-goes to Open questions. Show me the conflicts, duplicates, and
-dependencies Analysis finds, and settle them before anything is written. The SRS starts at version
-`1.0.0`, every requirement `proposed`. Validation fixes what fails, then walks me through it; what I
-confirm becomes `approved`.
+the problem, stakeholders, business processes, scope, needs, and constraints, and never invent an answer:
+an undecided item goes to Open questions.
+
+1. Check whether work passes from one person or role to another. When it does, write one page per process
+   under `docs/product/processes/` (`processes.md` in `{{skill:project-docs}}`) with its BPMN diagram,
+   and link each page to the requirements it produces. When no one hands work to anyone, do not create
+   `docs/product/processes/`, and write one line in `docs/product/README.md` saying why.
+2. Show me the conflicts, duplicates, and dependencies Analysis finds, and settle them before writing.
+   Write each area's plain-language summary, one-text requirements in the glossary's words (no field
+   types, error codes, or calls between parts), and `permissions.md` when there is more than one role
+   (otherwise one line in `docs/product/requirements/README.md`).
+3. Start the SRS at version `1.0.0`, every requirement `proposed`. Validation fixes what fails, then walks
+   me through it; what I confirm becomes `approved`.
 
 ## Change — the SRS exists
 
 Run the skill's Change control. The request comes from {{capability:arguments}} or a `requirement-change`
-issue; without an issue, open one first. Show me the impact analysis before editing, and apply it only
-with my approval: a changed requirement keeps its ID, and a new one takes the next free ID in its group.
-Then run the skill's Validation.
+issue; without an issue, open one first. Show me the impact analysis — including affected pages in
+`docs/product/processes/` and `permissions.md` — before editing, and apply it only with my approval: a
+changed requirement keeps its ID, a new one takes the next free ID in its group, and existing requirements
+move to the current order and vocabulary only when touched, never in bulk. Then run the skill's Validation.
 
 ## Rules
 
@@ -37,10 +49,12 @@ Then run the skill's Validation.
 
 ```text
 Requirements:
-- Version:   [old → new, and why that bump]
-- Changed:   [IDs added / changed / retired]
-- Impact:    [epics, specs, code affected / none]
-- Checklist: [passed / what failed and was fixed]
-- Open:      [questions still open / none]
-- Request:   [#issue / kickoff]
+- Version:     [old → new, and why that bump]
+- Changed:     [IDs added / changed / retired]
+- Processes:   [pages added or updated / none — one line in product/README.md]
+- Permissions: [permissions.md updated / single role — one line in requirements/README.md / unchanged]
+- Impact:      [epics, specs, code affected / none]
+- Checklist:   [passed / what failed and was fixed]
+- Open:        [questions still open / none]
+- Request:     [#issue / kickoff]
 ```

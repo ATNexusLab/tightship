@@ -35,7 +35,7 @@ install_codex() {
       fail "tightship-codex.zip has sha256 $_checksum; $RELEASE_TAG published $CODEX_SHA256"
     fi
     _source="$WORK_DIR/codex"
-    step "Extracting tightship-codex.zip" unzip -q "$_zip" -d "$_source"
+    step "Extracting tightship-codex.zip" extract_zip "$_zip" "$_source"
   fi
 
   set -- install-local "$_source" "$TIGHTSHIP_CODEX_HOME" --contract "$CONTRACT" \

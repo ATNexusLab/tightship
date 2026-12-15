@@ -1,9 +1,8 @@
-//! Reads coverage declarations and matches them against paths.
+//! Matches coverage declarations against paths.
 
-mod front_matter;
 pub(super) mod glob;
 
-pub(super) use front_matter::{Cover, covers as parse};
+use super::front_matter::Cover;
 
 impl Cover {
     /// Whether this declaration covers the repository path.

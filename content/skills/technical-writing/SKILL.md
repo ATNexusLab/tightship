@@ -9,8 +9,8 @@ A doc is a claim about the code, and it decays the moment the code moves. Write 
 answer real questions, put each fact in exactly one place, and prefer the form that cannot go stale.
 
 **Scope.** This skill decides whether a doc should exist and where each fact lives, and names criteria,
-never tools. The folders, each doc type's standard, the diagrams, and the site are `{{skill:project-docs}}`
-in a repo on this workflow, and the repo's own `AGENTS.md` in any other; the style of the prose is
+never tools. The folders, each doc type's standard, and the site are `{{skill:project-docs}}` in
+a repo on this workflow, and the repo's own `AGENTS.md` in any other; the style of the prose is
 `{{skill:prose-editing}}`. Project docs live in the **repo** — never only in memory.
 
 ## Before writing: should this doc exist?

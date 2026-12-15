@@ -1,6 +1,6 @@
 //! Declares the command line and its help.
 
-use crate::{install, vault};
+use crate::{docs, install, vault};
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
@@ -17,7 +17,7 @@ pub(super) enum Command {
     Vault(VaultCommand),
     #[command(subcommand, about = "Run plugin hooks")]
     Hook(HookCommand),
-    #[command(subcommand, about = "Check docs or find pages affected by changes")]
+    #[command(subcommand, about = "Check, trace, or export repository documentation")]
     Docs(DocsCommand),
     #[command(subcommand, about = "Render the session status line")]
     StatusLine(StatusLineCommand),
@@ -50,6 +50,8 @@ pub(super) enum DocsCommand {
         #[arg(long, value_name = "revision")]
         base: Option<String>,
     },
+    #[command(about = "Export presentation Markdown to PDF, Word, or slides")]
+    Export(docs::ExportArguments),
 }
 
 #[derive(Subcommand)]

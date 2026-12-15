@@ -5,8 +5,8 @@ covers:
 
 # Vault
 
-**Milestone:** M1, epics #5 and #6 · **Spec:** [keep the vault](../../work/specs/memory/keep-the-vault.md),
-[hand off the session](../../work/specs/handoff/hand-off-the-session.md)
+**Milestone:** M1, epics #5 and #6 · **Spec:** [keep the vault](../../specs/memory/keep-the-vault.md),
+[hand off the session](../../specs/handoff/hand-off-the-session.md)
 
 The [Vault](README.md#conceptual-model), [Note](README.md#conceptual-model), and
 [Scope](README.md#conceptual-model) entities as files. The vault is the adopter's git repository, in the

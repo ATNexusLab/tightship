@@ -9,8 +9,8 @@ covers:
 # Status line
 
 **Milestone:** M1, epic #7; M3, epic #59 · **Specs:**
-[show the status line](../../work/specs/status-line/show-the-status-line.md),
-[Antigravity CLI plugin](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
+[show the status line](../../specs/status-line/show-the-status-line.md),
+[Antigravity CLI plugin](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
 
 What the `status_line` [option](options.md) changes, and the record that lets it be undone.
 
@@ -74,7 +74,7 @@ the account.
 
 ## Cursor CLI
 
-**Milestone:** M2, epic #58 · **Spec:** [ship for Cursor](../../work/specs/cursor-plugin/ship-for-cursor.md)
+**Milestone:** M2, epic #58 · **Spec:** [ship for Cursor](../../specs/cursor-plugin/ship-for-cursor.md)
 
 The Cursor editor has no status line. The CLI alone reads `statusLine` from `~/.cursor/cli-config.json`:
 
@@ -87,11 +87,11 @@ The Cursor editor has no status line. The CLI alone reads `statusLine` from `~/.
 `tightship hook status-line` writes that entry while the option is on and saves the adopter's previous value
 in `$HOME/.cursor/tightship/status-line.json`, with the same `state` and `previous` shape as
 `status-line.json` above. FR-STL-01 to FR-STL-03 apply in the CLI only; the editor is out of scope for those
-criteria ([epic #58 spec](../../work/specs/cursor-plugin/ship-for-cursor.md)).
+criteria ([epic #58 spec](../../specs/cursor-plugin/ship-for-cursor.md)).
 
 ## Codex CLI
 
-**Milestone:** M4, epic #142 · **Spec:** [Codex plugin](../../work/specs/codex-plugin/codex-plugin.md)
+**Milestone:** M4, epic #142 · **Spec:** [Codex plugin](../../specs/codex-plugin/codex-plugin.md)
 
 One option controls `tui.status_line` and `tui.terminal_title` in `${CODEX_HOME}/config.toml`.
 The installer writes both presets before the first session. On a fresh install with the option off,

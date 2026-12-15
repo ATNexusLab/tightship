@@ -8,12 +8,12 @@ use std::path::PathBuf;
 
 use super::{
     Error,
-    coverage::{self, Cover},
+    front_matter::{self, Cover},
 };
 use crate::system::git;
 
-/// The folders, from the repository's root, that hold docs.
-pub(super) const FOLDERS: [&str; 2] = ["docs/", "client-docs/"];
+/// The folder, from the repository's root, that holds the docs.
+pub(super) const DOCS: &str = "docs/";
 
 /// The repository a docs command runs in: its root and every file git does not ignore.
 pub(super) struct Repository {
@@ -60,7 +60,7 @@ impl Repository {
         Ok(Self { root, files })
     }
 
-    /// Every doc under `docs/` and `client-docs/`, with its `covers`.
+    /// Every doc under `docs/`, with its `covers`.
     ///
     /// # Errors
     ///
@@ -68,12 +68,10 @@ impl Repository {
     pub(super) fn docs(&self) -> Result<Vec<Doc>, Error> {
         self.files
             .iter()
-            .filter(|file| {
-                file.ends_with(".md") && FOLDERS.iter().any(|folder| file.starts_with(folder))
-            })
+            .filter(|file| file.ends_with(".md") && file.starts_with(DOCS))
             .map(|file| {
                 let text = self.read(file)?;
-                let (covers, body_start) = coverage::parse(&text);
+                let (covers, body_start) = front_matter::covers(&text);
                 Ok(Doc {
                     path: file.clone(),
                     text,

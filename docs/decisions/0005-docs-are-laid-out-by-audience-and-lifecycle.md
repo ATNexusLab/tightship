@@ -1,6 +1,6 @@
 # 0005. Docs are laid out by audience and lifecycle
 
-- Status: accepted
+- Status: superseded by [0006](0006-docs-are-laid-out-by-reader.md)
 - Date: 2026-11-16
 
 ## Context

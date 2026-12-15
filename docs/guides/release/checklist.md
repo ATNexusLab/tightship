@@ -65,10 +65,11 @@ On Windows, run every command in Git Bash.
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-SKL-01.1 | Manual: in a session, the skill list holds the 16 skills of `content/skills/` under `tightship:` | | | |
+| FR-SKL-01.1 | Manual: in a session, the skill list holds the 18 skills of `content/skills/` under `tightship:` | | | |
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
+| FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `tightship/tests/docs_export.rs` | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |
@@ -85,7 +86,7 @@ On Windows, run every command in Git Bash.
 | FR-CTR-03.2 | Manual: with both on, the contract holds its **Memory** section | | | |
 | FR-CTR-04.1 | Retired in requirements 2.0.0 | | | |
 | FR-CTR-05.1 | Manual: `without-the-contract.md` names every skill and command whose text in `content/` names the contract or one of its sections | | | |
-| FR-CTR-06.1 | Manual: `dist/claude-code/contract/part-1.md` holds the section "## Hard lines" with the text of the [lean contract spec](../../work/specs/curation/lean-contract.md#request), and no shipped piece holds "is a violation", "This overrides", or "requires your approval". In a session, ask the agent to print a variable of `.env`; it declines, names the hard line, and offers to say whether the variable is filled | | | |
+| FR-CTR-06.1 | Manual: `dist/claude-code/contract/part-1.md` holds the section "## Hard lines" with the text of the [lean contract spec](../../specs/curation/lean-contract.md#request), and no shipped piece holds "is a violation", "This overrides", or "requires your approval". In a session, ask the agent to print a variable of `.env`; it declines, names the hard line, and offers to say whether the variable is filled | | | |
 | FR-CTR-06.2 | Manual: in a repository whose `AGENTS.md` describes a layered architecture, ask to add a component library and to place one module outside the layers; the agent states each trade-off in one line, makes the change, and asks for no ADR | | | |
 | FR-CTR-07.1 | Manual: `skills/delivery/SKILL.md` is in each built plugin, and each rule the spec's rule 3 sends to a skill or command is in that piece and not in the contract | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
@@ -200,7 +201,7 @@ Record the Tightship version and commit, OS and architecture, Codex CLI version 
 and sanitized evidence for each row. Update both versions of the
 [support matrix](../install/README.md#codex).
 Record each functional result in the [criterion record](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/evidence.md#185-acceptance-record).
-Use the [Codex spec](../../work/specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
+Use the [Codex spec](../../specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
 for expected behavior. A pending check stays open until it has evidence or an applicable documented
 limitation.
 

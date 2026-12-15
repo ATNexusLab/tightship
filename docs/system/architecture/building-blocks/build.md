@@ -27,6 +27,6 @@ each harness adds to it.
 temporary folder and renames it only when every check passed.
 
 **To change it safely:** every rule, error code, and message is in the
-[epic #1 spec](../../../work/specs/canonical-source-and-build/build-the-plugin.md) and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and the tests
+[epic #1 spec](../../../specs/canonical-source-and-build/build-the-plugin.md) and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and the tests
 in `xtask/` lock them.

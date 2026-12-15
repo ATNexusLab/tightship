@@ -14,6 +14,7 @@ fn sync(sandbox: &Sandbox, vault: &Path) -> Output {
     run(sandbox
         .tightship(&["vault", "sync"])
         .env("TIGHTSHIP_VAULT", vault)
+        .env("GIT_EDITOR", "false")
         .envs(IDENTITY))
 }
 
@@ -317,11 +318,7 @@ fn a_conflict_stops_in_the_rebase_and_the_resolution_is_pushed() {
     let resolution = note_text("all", "mem-0001-x", "A's fact. B's fact.");
     fs::write(&conflicting, &resolution).expect("the resolution");
     git(&sandbox, &a, &["add", "notes/all/mem-0001-x.md"]);
-    git(
-        &sandbox,
-        &a,
-        &["-c", "core.editor=true", "rebase", "--continue"],
-    );
+    git(&sandbox, &a, &["rebase", "--continue"]);
 
     let resumed = sync(&sandbox, &a);
 

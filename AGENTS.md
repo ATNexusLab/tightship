@@ -36,6 +36,7 @@ Releases ([ADR 0003](docs/decisions/0003-the-plugin-updates-itself-from-github-r
 ## Conventions
 
 - Prose in `docs/` wraps at ~105 columns; lint stops past 110 outside tables.
+- Diagrams: draw.io.
 - `<a>` is the only HTML allowed in Markdown (requirement ID anchors).
 - Rust comments (replacing the global contract's comment rule):
   - Start each module with a one-line `//!` describing its responsibility.

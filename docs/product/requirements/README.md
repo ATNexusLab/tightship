@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 4.10.1 · **Date:** 2026-12-11 · [Changelog](CHANGELOG.md)
+**Version:** 5.0.1 · **Date:** 2026-12-14 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -43,11 +43,12 @@ Out of scope:
 
 ## Contents
 
-[Overview](overview.md) · [Glossary](glossary.md) · [Business rules](business-rules.md) ·
-[Open questions](open-questions.md) · [Functional](functional/README.md) ·
-[Non-functional](non-functional/README.md)
+[Overview](overview.md) · [Glossary](glossary.md) · [Permissions](permissions.md) ·
+[Business rules](business-rules.md) · [Open questions](open-questions.md) ·
+[Functional](functional/README.md) · [Non-functional](non-functional/README.md)
 
-Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01).
+Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by the
+[roadmap](../roadmap/README.md#m5-docs-for-every-reader).
 
 ## Requirements
 
@@ -70,12 +71,17 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01).
 | [FR-SKL-06](functional/skills.md#fr-skl-06) | A skill edits prose for people | Must | approved | M3 |
 | [FR-SKL-07](functional/skills.md#fr-skl-07) | The bootstrap sets up the editors the project uses | Should | approved | M3 |
 | [FR-SKL-08](functional/skills.md#fr-skl-08) | A skill keeps production artifacts lean | Should | approved | M3 |
-| [FR-SKL-09](functional/skills.md#fr-skl-09) | The docs follow one structure by audience and lifecycle | Should | approved | M4 |
-| [FR-SKL-10](functional/skills.md#fr-skl-10) | The bootstrap writes project docs, client docs, or both | Should | approved | M4 |
+| [FR-SKL-09](functional/skills.md#fr-skl-09) | The docs follow one structure by reader | Should | approved | M5 |
+| [FR-SKL-10](functional/skills.md#fr-skl-10) | The bootstrap writes project docs, client docs, or both | Should | retired | M4 |
 | [FR-SKL-11](functional/skills.md#fr-skl-11) | The docs export to one PDF, whole or by page | Should | approved | M4 |
 | [FR-SKL-12](functional/skills.md#fr-skl-12) | The closeout names the docs a diff affects | Should | approved | M4 |
 | [FR-SKL-13](functional/skills.md#fr-skl-13) | A check reports the docs that drifted from the code | Should | approved | M4 |
 | [FR-SKL-14](functional/skills.md#fr-skl-14) | The sprint is estimated and capped from its own history | Should | approved | M4 |
+| [FR-SKL-15](functional/skills.md#fr-skl-15) | The docs that leave the project are ready to send | Must | approved | M5 |
+| [FR-SKL-16](functional/skills.md#fr-skl-16) | The team validates the docs that are theirs | Must | approved | M5 |
+| [FR-SKL-17](functional/skills.md#fr-skl-17) | A skill picks each diagram by the question it answers | Must | approved | M5 |
+| [FR-SKL-18](functional/skills.md#fr-skl-18) | A command turns the docs into a file to send | Must | approved | M5 |
+| [FR-SKL-19](functional/skills.md#fr-skl-19) | The bootstrap updates one area at a time | Must | approved | M5 |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |

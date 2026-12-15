@@ -66,5 +66,5 @@ zero so Codex can pass the entire payload within Tightship's own limits. Codex o
 error reading the vault leaves the available contract in the response. For manual recovery,
 `$tightship:contract` reads the enabled contract parts through the installed launcher.
 
-Every rule and error message: the [epic #4 spec](../../../work/specs/contract/load-the-contract.md) and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).
+Every rule and error message: the [epic #4 spec](../../../specs/contract/load-the-contract.md) and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

@@ -96,6 +96,6 @@ print and remove every handoff of the scope, syncs again, and has the agent name
 lacks. The project's repository is only read. With memory off, the command says so and runs nothing; it
 reads the option through `{{option:memory}}`.
 
-Every rule and message: the [epic #5 spec](../../../work/specs/memory/keep-the-vault.md), the
-[epic #6 spec](../../../work/specs/handoff/hand-off-the-session.md), and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).
+Every rule and message: the [epic #5 spec](../../../specs/memory/keep-the-vault.md), the
+[epic #6 spec](../../../specs/handoff/hand-off-the-session.md), and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

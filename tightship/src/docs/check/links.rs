@@ -4,6 +4,7 @@ use std::collections::{HashMap, HashSet, hash_map::Entry};
 
 use super::super::{
     Error,
+    folders::inside,
     markdown::{self, Parsed},
     repository::{Doc, Repository},
 };
@@ -12,19 +13,26 @@ use super::super::{
 pub(super) struct LinkCheck<'a> {
     repository: &'a Repository,
     docs: &'a HashMap<&'a str, Parsed>,
+    presentation: &'a str,
     linked_anchors: HashMap<String, HashSet<String>>,
 }
 
 impl<'a> LinkCheck<'a> {
-    pub(super) fn new(repository: &'a Repository, docs: &'a HashMap<&'a str, Parsed>) -> Self {
+    /// Keeps the links of the docs under `presentation` inside that folder.
+    pub(super) fn new(
+        repository: &'a Repository,
+        docs: &'a HashMap<&'a str, Parsed>,
+        presentation: &'a str,
+    ) -> Self {
         Self {
             repository,
             docs,
+            presentation,
             linked_anchors: HashMap::new(),
         }
     }
 
-    /// The problem with a link, if its file or its anchor does not exist.
+    /// The problem with a link, if its file or its anchor does not exist or it leaves the presentation docs.
     ///
     /// # Errors
     ///
@@ -36,12 +44,18 @@ impl<'a> LinkCheck<'a> {
         let (path, anchor) = target.split_once('#').unwrap_or((target, ""));
         let path = path.replace("%20", " ");
         let resolved = if path.is_empty() {
-            doc.path.clone()
+            Some(doc.path.clone())
         } else {
-            let Some(resolved) = resolve(&doc.path, &path) else {
-                return Ok(Some(format!("link to {target} leaves the repository")));
-            };
-            resolved
+            resolve(&doc.path, &path)
+        };
+        let stays = |path: &str| inside(path, self.presentation).is_some();
+        if stays(&doc.path) && !resolved.as_deref().is_some_and(stays) {
+            return Ok(Some(format!(
+                "link to {target}: leaves the presentation docs, which are sent on their own"
+            )));
+        }
+        let Some(resolved) = resolved else {
+            return Ok(Some(format!("link to {target} leaves the repository")));
         };
         if !exists(self.repository, &resolved) {
             return Ok(Some(format!("link to {target}: no such file")));
@@ -84,7 +98,7 @@ pub(super) fn resolve(doc: &str, link: &str) -> Option<String> {
 }
 
 /// Whether the repository holds the path as a file or as a folder of files.
-fn exists(repository: &Repository, path: &str) -> bool {
+pub(super) fn exists(repository: &Repository, path: &str) -> bool {
     let folder = format!("{}/", path.trim_end_matches('/'));
     repository
         .files

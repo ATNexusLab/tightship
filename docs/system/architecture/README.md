@@ -38,6 +38,7 @@ Every element belongs to the milestone in its label.
 | Adopter | Person | Installs the plugin, picks its options, invokes its commands |
 | This repository | External system, GitHub | Holds the canonical source and the catalog each harness installs from |
 | Claude Code, Cursor, Antigravity CLI, Codex | External systems, one milestone each ([BR-01](../../product/requirements/business-rules.md#br-01)) | Load the plugin in its harness's own format |
+| Zed | External system, an editor | Runs a harness in its terminal or its agent panel |
 | Vault | External system, the adopter's git repository | Notes and handoffs the memory layer reads and writes |
 
 Out of scope: [the SRS's list](../../product/requirements/README.md#scope).
