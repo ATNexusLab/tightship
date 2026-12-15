@@ -31,8 +31,8 @@ alone gets the same rigor a team would demand.
 | Piece | What it does |
 | --- | --- |
 | Contract | Rules in every session: how the agent plans, writes code, tests, handles git and secrets, and what counts as done |
-| 10 commands | One per step: `/requirements`, `/bootstrap`, `/sprint`, `/spec`, `/epic`, `/audit`, `/closeout`, `/pr-review`, `/handoff`, `/sync` |
-| 16 skills | Loaded on demand: grilling, delivery, project docs, API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, security audit, testing, performance, production artifacts, prose editing, and technical writing |
+| 12 commands | One per step: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; and for any time: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
+| 19 skills | Loaded on demand: workflow, grilling, delivery, architecture reading, project docs, diagrams, API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, code audit, security audit, testing, performance, production artifacts, prose editing, and technical writing |
 | Verifier | A read-only subagent that tries to disprove a fix, a finding, or a "done" before you trust it |
 | Memory | Optional. Curated notes in a git repository you own, shared across sessions, machines, and harnesses |
 | Status line | Optional. Written to your settings only while you have it turned on |
@@ -40,10 +40,21 @@ alone gets the same rigor a team would demand.
 
 ## How a change moves
 
-```text
-/requirements → /bootstrap → /sprint plan → /spec → /epic
-      →  grilling  → tests → code → gates green → /audit → /closeout → commit → PR
-```
+The situation picks the sequence, and each command ends by naming the next step:
+
+| Situation | Sequence |
+| --- | --- |
+| A new project, with no code | `/requirements` → `/bootstrap` → `/docs` → `/sprint plan` |
+| A repository with code, not on the workflow | `/bootstrap` → `/requirements` → `/docs` → `/sprint plan` |
+| A feature of the sprint | `/spec` → `/epic` → grilling on each issue → tests, code, gates → `/closeout` → commit → PR |
+| A fix or an adjustment | grilling → tests, code, gates → `/closeout` → commit → PR |
+| A requirement changes | `/requirements` with a `requirement-change` issue → `/sprint plan` decides when it enters |
+| The sprint ends | `/sprint close`, then the next `/sprint plan` |
+| A doc no longer matches what it describes | `/docs` with its group |
+
+Each doc has one command that writes it: `/requirements` decides what the product must be, `/sprint` plans,
+`/spec` specifies a feature or a decision, `/docs` describes what exists, and `/bootstrap` prepares the
+repository.
 
 Every requirement has an ID. A spec cites the IDs it covers. An epic and its sub-issues come from the
 spec. Every commit and pull request points back to its issue. Nothing is committed until the gates pass

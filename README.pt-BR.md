@@ -32,8 +32,8 @@ sozinho ganha o mesmo rigor que um time exigiria.
 | Peça | O que faz |
 | --- | --- |
 | Contrato | Regras em toda sessão: como o agente planeja, escreve código, testa, lida com git e segredos, e o que conta como pronto |
-| 10 comandos | Um por etapa: `/requirements`, `/bootstrap`, `/sprint`, `/spec`, `/epic`, `/audit`, `/closeout`, `/pr-review`, `/handoff`, `/sync` |
-| 16 skills | Carregadas sob demanda: grilling, delivery, docs de projeto, arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
+| 12 comandos | Um por etapa: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; e para qualquer momento: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
+| 19 skills | Carregadas sob demanda: workflow, grilling, delivery, leitura de arquitetura, docs de projeto, diagramas, arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de código, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
 | Verificador | Um subagente somente leitura que tenta refutar uma correção, um achado ou um "pronto" antes que você confie nele |
 | Memória | Opcional. Notas curadas num repositório git seu, compartilhadas entre sessões, máquinas e harnesses |
 | Status line | Opcional. Gravada nas suas configurações só enquanto você a deixa ligada |
@@ -41,10 +41,21 @@ sozinho ganha o mesmo rigor que um time exigiria.
 
 ## Como uma mudança anda
 
-```text
-/requirements → /bootstrap → /sprint plan → /spec → /epic
-      → grilling → tests → code → gates green → /audit → /closeout → commit → PR
-```
+A situação escolhe a sequência, e cada comando termina dizendo o próximo passo:
+
+| Situação | Sequência |
+| --- | --- |
+| Projeto novo, sem código | `/requirements` → `/bootstrap` → `/docs` → `/sprint plan` |
+| Repositório com código, fora do workflow | `/bootstrap` → `/requirements` → `/docs` → `/sprint plan` |
+| Feature do sprint | `/spec` → `/epic` → grilling em cada issue → testes, código, gates → `/closeout` → commit → PR |
+| Correção ou ajuste | grilling → testes, código, gates → `/closeout` → commit → PR |
+| Mudança de requisito | `/requirements` com uma issue `requirement-change` → `/sprint plan` decide quando entra |
+| Fim do sprint | `/sprint close`, depois o próximo `/sprint plan` |
+| Doc que não bate mais com o que descreve | `/docs` com o seu grupo |
+
+Cada doc tem um comando que o escreve: `/requirements` decide o que o produto deve ser, `/sprint` planeja,
+`/spec` especifica uma feature ou uma decisão, `/docs` descreve o que existe e `/bootstrap` prepara o
+repositório.
 
 Todo requisito tem um ID. A spec cita os IDs que cobre. O épico e as sub-issues saem da spec. Todo commit e
 todo pull request apontam para a sua issue. Nada é commitado antes de os gates passarem com zero erros e
