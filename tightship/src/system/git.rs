@@ -10,14 +10,16 @@ pub(crate) fn is_installed() -> bool {
     !matches!(probe, Err(error) if error.kind() == io::ErrorKind::NotFound)
 }
 
-/// A `git` command that runs in the folder, never asks for credentials, and prints paths unquoted.
+/// A `git` command that runs in the folder, never asks for credentials or opens an editor, and prints
+/// paths unquoted.
 pub(crate) fn command(folder: &Path) -> Command {
     let mut command = Command::new("git");
     command
         .arg("-C")
         .arg(folder)
         .args(["-c", "core.quotePath=false"])
-        .env("GIT_TERMINAL_PROMPT", "0");
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env("GIT_EDITOR", "true");
     command
 }
 
