@@ -26,6 +26,10 @@ with none of them reads [`layers/html.md`](layers/html.md).
 | UI library | `svelte` | [`layers/svelte.md`](layers/svelte.md) |
 | UI library | `@angular/core`, `angular.json` | [`layers/angular.md`](layers/angular.md) |
 | UI library | none of the above | [`layers/html.md`](layers/html.md) |
+| Framework | `next` | [`layers/next.md`](layers/next.md) |
+| Framework | `nuxt` | [`layers/nuxt.md`](layers/nuxt.md) |
+| Framework | `@sveltejs/kit` | [`layers/sveltekit.md`](layers/sveltekit.md) |
+| Framework | `astro` | [`layers/astro.md`](layers/astro.md) |
 
 ## Components and files
 
