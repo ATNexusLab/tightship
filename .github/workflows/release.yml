@@ -82,6 +82,18 @@ jobs:
       - name: actions/checkout v7.0.1
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
+      # typst's stacker builds psm's assembly with cc, which finds no C compiler for a musl target.
+      - name: Install musl-gcc
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq musl-tools
+          for target in $TARGETS; do
+            echo "CC_${target//-/_}=musl-gcc" >> "$GITHUB_ENV"
+          done
+        env:
+          TARGETS: ${{ matrix.targets }}
+
       - name: Build ${{ matrix.folder }}/${{ matrix.file }}
         env:
           FOLDER: ${{ matrix.folder }}
