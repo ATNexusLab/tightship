@@ -39,6 +39,11 @@ style or the rate-limit keys, is asked of the adopter instead. `api-design` keep
 change what the agent would write without it, and its description fires when a route changes, not only
 when a contract is designed.
 
+The interface skills follow the order of the work: `brand` decides positioning and identity,
+`design-system` turns them into tokens and components, `frontend` builds screens from both, and `pwa` adds
+installation and offline use. `frontend` keeps the rules every stack shares in its `SKILL.md` and one file
+per UI library, framework, and styling layer under `layers/`, read only for the layers the project uses.
+
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
 writes another piece's name literally. Both go through [tokens](../concepts/tokens.md). The build rejects

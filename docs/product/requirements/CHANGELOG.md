@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.1.0] - 2026-12-15
+
+The maintainer corrected the same interface mistakes almost daily, and the frontend skill held only general
+principles. The skill becomes `frontend`, with the finish and the traps of each stack, and three skills join
+it for the brand, the design system, and progressive web apps. Review
+[#198](https://github.com/ATNexusLab/tightship/issues/198).
+
+### Added
+
+- FR-SKL-23: the frontend skill holds the finish of interface work and checks each screen in a browser.
+- FR-SKL-24: the brand skill builds positioning and identity from facts the adopter knows.
+- FR-SKL-25: the design system skill keeps the tokens in one source the adopter chooses.
+- FR-SKL-26: the progressive web app skill covers the level the adopter chooses.
+
 ## [6.0.0] - 2026-12-15
 
 The bootstrap set the repository up and also wrote and realigned every doc, keeping a doc current was spread

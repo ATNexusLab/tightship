@@ -638,3 +638,108 @@ exists, and when something is missing, name it and the command that creates it b
 - **FR-SKL-22.1** — Given a repository missing something a command reads, when the adopter runs that
   command, then it names what is missing and the command that creates it, and asks whether to go on before
   writing anything.
+
+<a id="fr-skl-23"></a>
+
+## FR-SKL-23 — A skill holds the finish of interface work
+
+> As an adopter who is not a frontend specialist, I want the agent to apply the finish a reviewer expects
+> and to check the rendered screen, so that I stop correcting the same interface mistakes.
+
+The system shall ship a frontend skill that holds the rules every stack shares, the traps of each UI
+library, framework, and styling layer the project uses, read on demand, and a verification of each screen
+the work changed at five widths in a browser.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The maintainer corrected the same mistakes almost daily (off-centre controls, misaligned grids, screens waiting on the server, layouts broken on phones), and the rules lived only in the maintainer's notes. |
+| Source | Maintainer, [#198](https://github.com/ATNexusLab/tightship/issues/198) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.1.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-23.1** — Given the built plugin, when the frontend skill is loaded, then it names one file for
+  each of React, Vue, Svelte, Angular, plain HTML, Next.js, Nuxt, SvelteKit, Astro, Tailwind CSS, Sass, and
+  CSS, and each file resolves.
+- **FR-SKL-23.2** — Given a screen the work changed, when the agent reports it done, then the report names
+  the widths and states checked in a browser, or says the screen was not checked and why.
+
+<a id="fr-skl-24"></a>
+
+## FR-SKL-24 — A skill defines a brand
+
+> As an adopter, I want the agent to build my product's brand from facts I know, so that I choose among
+> finished directions instead of inventing a positioning from nothing.
+
+The system shall ship a brand skill that asks the adopter only for facts about the product, its customers,
+and their alternatives, researches the category, and proposes two or three complete brand directions to
+choose from.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Most people cannot state a positioning, so a brand built by questions stalls, and one generated without them takes choices away from the adopter and looks generic. |
+| Source | Maintainer, [#198](https://github.com/ATNexusLab/tightship/issues/198) |
+| Priority | Should |
+| Status | approved |
+| Milestone | — |
+| Since | v6.1.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-24.1** — Given a project with no brand, when the adopter asks for one, then the agent asks one
+  fact per turn, reports its research with sources, and offers two or three directions, each with a
+  positioning statement, voice, palette, type, and a page showing it applied.
+
+<a id="fr-skl-25"></a>
+
+## FR-SKL-25 — A skill turns the brand into a design system
+
+> As an adopter, I want the agent to turn my brand into tokens and components kept in one place, so that
+> every screen takes its colors, sizes, and motion from the same source.
+
+The system shall ship a design system skill that has the adopter choose where the tokens live, from CSS
+custom properties, a DTCG file built by Style Dictionary, or the docs page, and defines the token layers,
+scales, and component set.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Without one source, screens pick their own values, the docs and the code drift, and the result looks like every generated interface. |
+| Source | Maintainer, [#198](https://github.com/ATNexusLab/tightship/issues/198) |
+| Priority | Should |
+| Status | approved |
+| Milestone | — |
+| Since | v6.1.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-25.1** — Given a project with no recorded token source, when the agent creates its design
+  system, then it asks the adopter to choose among the three sources with the cost of each and records the
+  answer in the repository's `AGENTS.md`.
+
+<a id="fr-skl-26"></a>
+
+## FR-SKL-26 — A skill makes a web app installable and offline
+
+> As an adopter, I want the agent to build the progressive web app level my product needs, so that it
+> installs, works offline, or sends notifications without the traps of each platform.
+
+The system shall ship a progressive web app skill with one file for each level, installable, offline
+reading, offline writing, and push, read for the level the adopter chooses and every level it needs.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Service worker caches that never update, missing iPhone install guidance, and offline writes applied twice are mistakes agents repeat. |
+| Source | Maintainer, [#198](https://github.com/ATNexusLab/tightship/issues/198) |
+| Priority | Could |
+| Status | approved |
+| Milestone | — |
+| Since | v6.1.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-26.1** — Given a project with no recorded level, when the agent starts progressive web app
+  work, then it asks the adopter the level with the cost of each, records it in the repository's
+  `AGENTS.md`, and reads only the files of that level and the levels it needs.

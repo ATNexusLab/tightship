@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 6.0.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
+**Version:** 6.1.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -86,6 +86,10 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-SKL-20](functional/skills.md#fr-skl-20) | A command describes what exists | Must | approved | — |
 | [FR-SKL-21](functional/skills.md#fr-skl-21) | Each command names the next step | Must | approved | — |
 | [FR-SKL-22](functional/skills.md#fr-skl-22) | Each command checks what it needs first | Must | approved | — |
+| [FR-SKL-23](functional/skills.md#fr-skl-23) | A skill holds the finish of interface work | Must | approved | — |
+| [FR-SKL-24](functional/skills.md#fr-skl-24) | A skill defines a brand | Should | approved | — |
+| [FR-SKL-25](functional/skills.md#fr-skl-25) | A skill turns the brand into a design system | Should | approved | — |
+| [FR-SKL-26](functional/skills.md#fr-skl-26) | A skill makes a web app installable and offline | Could | approved | — |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |
