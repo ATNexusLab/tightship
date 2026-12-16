@@ -7,9 +7,8 @@ This vault is the single curated memory shared by every coding agent across mach
 private git repo and lives in the folder each machine set; `tightship vault path` prints it. It stores only
 what is NOT derivable from a repo, its git history, or its docs.
 
-There is **one tier**. A durable fact goes straight in here. A harness's own per-project memory holds session
-state only — nothing durable waits there for a later promotion, because that promotion step is what silently
-fails.
+A durable fact goes straight in here, never first to a harness's own memory: the later promotion is the step
+that silently fails.
 
 ## Layout
 
@@ -23,13 +22,10 @@ facts can carry none of them. Scope is the only axis in the filesystem; type and
 
 ## Read protocol
 
-Recall is a search, run when the work calls for it. The current project's scope and `all` are in reach; the
-other scopes only when asked for.
+Recall is a search, run when the work calls for it: `tightship vault search <term> <term>`. It reads each
+note's title, `why`, tags and body, puts the project's scope before `all` and the notes matching more terms
+first, and prints one line per note: its path and its `why`. Other scopes are searched only when asked for.
 
-- **Before non-trivial work** — a plan, a bugfix, a migration, a deploy, a review — search for the subsystem
-  and the kind of task: `tightship vault search <term> <term>`. It reads each note's title, `why`, tags and
-  body, puts the project's scope before `all` and the notes matching more terms first, and prints one line per
-  note: its path and its `why`.
 - **A thin result is broadened**, first with other terms, then with `--everywhere` for the other scopes. A miss
   in this scope does not mean the fact was never recorded.
 - **At every session start** the pinned notes are listed, the project's scope before `all`, and the project's
@@ -81,9 +77,9 @@ session, when half of it is gone.
 and lists it. Open it: when it holds the same fact, rewrite it in place with the new detail; when the new fact
 is another one, run the same command with `--distinct` and link the two.
 
-**Sync before writing.** `tightship vault new` takes the next id from the notes on disk, so a machine that has
-not synced can reuse an id another machine already pushed. `tightship vault sync` gives the local note a new id
-and fixes every `[[wikilink]]` to it.
+**Ids across machines.** `tightship vault new` takes the next id from the notes on disk, so two machines can
+allocate the same one. `tightship vault sync` gives the local note a new id and fixes every `[[wikilink]]` to
+it.
 
 Rules of the write: English only, except a quote, which keeps the speaker's own words. There is no changelog to
 append to; `git log` is the history.
@@ -123,7 +119,8 @@ announces its title above the pinned notes, and claiming it loads the full body 
 ### Pinning
 
 `--pin` lists the note at every session start. It is for a standing fact the work needs before it knows to
-search, and for nothing else: the list holds about thirty lines, and `lint` fails when a scope no longer fits.
+search, and for nothing else: the session start cuts the pinned notes at 9,000 characters, and `lint` fails
+when a scope no longer fits.
 A rule of conduct that applies to every task belongs in the harness's instruction file, not in a pinned note.
 
 ### Frontmatter
@@ -142,9 +139,6 @@ updated: 2026-08-13       # when it was last revised — moving a file is not a 
 ---
 ```
 
-Every note in the vault is live. A note whose situation resolved is deleted; a fact that changed is rewritten
-in place with a new `updated`, never answered by a second note. `git log` keeps what was there before.
-
 ## Lint
 
 `tightship vault lint --scope <project>` runs before each commit, from the closeout. The whole vault is linted
@@ -156,9 +150,10 @@ session start asks for it.
   the session start in every scope, a body over 2,000 characters outside a handoff, a decision or preference
   not revised in 180 days, a note in `all` that names only one project, and two titles alike in one scope.
   Whether the `why` states a cost and not a topic is the writer's check: the tool only counts words.
-- A note whose situation has resolved → delete it. A contradiction → rewrite the note. Two notes alike → merge
-  them, or link them when they hold two facts. A note past review → check it against the repo and the user,
-  then rewrite it with a new `updated` or delete it.
+- Every note is live. A note whose situation has resolved → delete it. A fact that changed → rewrite the note
+  in place with a new `updated`, never answer it with a second note. Two notes alike → merge them, or link
+  them when they hold two facts. A note past review → check it against the repo and the user, then rewrite it
+  with a new `updated` or delete it.
 - Sweep each harness's own per-project memory: anything durable that landed there is a write that went to the
   wrong place — move it in and delete it there.
 

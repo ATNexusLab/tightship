@@ -51,7 +51,8 @@ Each doc belongs to the command whose work produces its facts:
 and ask whether to go on before writing anything.
 
 **Next line.** A command's report ends with one line: `Next: <command or skill> — <why, in one clause>`. When
-two conditions of its Next cell hold, name the first one and why.
+two conditions of its Next cell hold, name the first one and why. The next step is named, never started:
+no command runs the next one by itself.
 
 ## At any time
 
