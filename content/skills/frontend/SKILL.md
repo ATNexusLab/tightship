@@ -30,6 +30,9 @@ with none of them reads [`layers/html.md`](layers/html.md).
 | Framework | `nuxt` | [`layers/nuxt.md`](layers/nuxt.md) |
 | Framework | `@sveltejs/kit` | [`layers/sveltekit.md`](layers/sveltekit.md) |
 | Framework | `astro` | [`layers/astro.md`](layers/astro.md) |
+| Styling | `tailwindcss` | [`layers/tailwind.md`](layers/tailwind.md) and [`layers/css.md`](layers/css.md) |
+| Styling | `sass`, `*.scss` files | [`layers/scss.md`](layers/scss.md) and [`layers/css.md`](layers/css.md) |
+| Styling | any other | [`layers/css.md`](layers/css.md) |
 
 ## Components and files
 
