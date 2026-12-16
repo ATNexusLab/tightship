@@ -61,5 +61,5 @@ Claude Code sends each rate limit window on its own. `render` keeps the last rea
 Code our `statusLine` also carries a `refreshInterval` of 60 seconds, so the gauges move while the session is
 idle (#133).
 
-Every rule and message: the [epic #7 spec](../../../work/specs/status-line/show-the-status-line.md) and the
-[epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md).
+Every rule and message: the [epic #7 spec](../../../specs/status-line/show-the-status-line.md) and the
+[epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md).

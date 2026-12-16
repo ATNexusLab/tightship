@@ -54,21 +54,22 @@ On Windows, run every command in Git Bash.
 | FR-INS-10.2 | Manual: the session after that update tells the adopter both versions, and the next one does not. Test: `tightship/tests/update.rs` `the_notice_is_printed_once` | | | |
 | FR-INS-10.3 | Test: `tightship/tests/update.rs` `the_option_off_leaves_the_plugin_as_it_is` | | | |
 | FR-INS-10.4 | Test: `tightship/tests/update.rs` `a_mismatched_checksum_changes_nothing_and_is_announced` | | | |
-| FR-INS-11.1 | Manual: on a system where the previous release's installer installed the plugin, run `claude plugin update tightship@tightship` against this build; the next session names the plugins it removed, the one after says nothing, and `claude plugin list` shows only `tightship@tightship`. Test: `tightship/tests/clean.rs` `removes_every_listed_leftover_and_says_so_once` | | | |
+| FR-INS-11.1 | Manual: on a system where the previous release's installer installed the plugin, run `claude plugin update tightship@tightship` against this build; the next session names the plugins it removed, the one after says nothing, and `claude plugin list` shows only `tightship@tightship`. Test: `tightship/tests/hook/clean.rs` `removes_every_listed_leftover_and_says_so_once` | | | |
 | FR-INS-11.2 | Manual: on another such system, run this build's installer; when it finishes, `claude plugin list` shows only `tightship@tightship` | | | |
-| FR-INS-11.3 | Test: `tightship/tests/clean.rs` `nothing_left_prints_nothing_and_runs_no_command` | | | |
-| FR-INS-11.4 | Test: `tightship/tests/clean.rs` `a_leftover_that_cannot_be_removed_is_reported_and_the_rest_still_goes` and `a_failed_command_is_reported_and_tried_again` | | | |
-| FR-INS-11.5 | Test: `tightship/tests/clean.rs` `the_adopters_own_status_line_stays` and `ponytails_status_line_is_never_restored` | | | |
-| FR-INS-11.6 | Manual: after the FR-INS-11.1 update and a second session, the plugin cache holds only this version's folder. Test: `tightship/tests/clean.rs` `an_older_version_no_session_uses_is_removed_silently` | | | |
+| FR-INS-11.3 | Test: `tightship/tests/hook/clean.rs` `nothing_left_prints_nothing_and_runs_no_command` | | | |
+| FR-INS-11.4 | Test: `tightship/tests/hook/clean.rs` `a_leftover_that_cannot_be_removed_is_reported_and_the_rest_still_goes` and `a_failed_command_is_reported_and_tried_again` | | | |
+| FR-INS-11.5 | Test: `tightship/tests/hook/clean.rs` `the_adopters_own_status_line_stays` and `ponytails_status_line_is_never_restored` | | | |
+| FR-INS-11.6 | Manual: after the FR-INS-11.1 update and a second session, the plugin cache holds only this version's folder. Test: `tightship/tests/hook/clean.rs` `an_older_version_no_session_uses_is_removed_silently` | | | |
 
 ## Skills, commands, and verifier
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-SKL-01.1 | Manual: in a session, the skill list holds the 13 skills of `content/skills/` under `tightship:` | | | |
+| FR-SKL-01.1 | Manual: in a session, the skill list holds the 18 skills of `content/skills/` under `tightship:` | | | |
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
-| FR-SKL-03.1 | Test: `xtask/tests/build.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
+| FR-SKL-03.1 | Test: `xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
+| FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `tightship/tests/docs_export.rs` | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |
@@ -85,7 +86,7 @@ On Windows, run every command in Git Bash.
 | FR-CTR-03.2 | Manual: with both on, the contract holds its **Memory** section | | | |
 | FR-CTR-04.1 | Retired in requirements 2.0.0 | | | |
 | FR-CTR-05.1 | Manual: `without-the-contract.md` names every skill and command whose text in `content/` names the contract or one of its sections | | | |
-| FR-CTR-06.1 | Manual: `dist/claude-code/contract/part-1.md` holds the section "## Hard lines" with the text of the [lean contract spec](../../work/specs/curation/lean-contract.md#request), and no shipped piece holds "is a violation", "This overrides", or "requires your approval". In a session, ask the agent to print a variable of `.env`; it declines, names the hard line, and offers to say whether the variable is filled | | | |
+| FR-CTR-06.1 | Manual: `dist/claude-code/contract/part-1.md` holds the section "## Hard lines" with the text of the [lean contract spec](../../specs/curation/lean-contract.md#request), and no shipped piece holds "is a violation", "This overrides", or "requires your approval". In a session, ask the agent to print a variable of `.env`; it declines, names the hard line, and offers to say whether the variable is filled | | | |
 | FR-CTR-06.2 | Manual: in a repository whose `AGENTS.md` describes a layered architecture, ask to add a component library and to place one module outside the layers; the agent states each trade-off in one line, makes the change, and asks for no ADR | | | |
 | FR-CTR-07.1 | Manual: `skills/delivery/SKILL.md` is in each built plugin, and each rule the spec's rule 3 sends to a skill or command is in that piece and not in the contract | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
@@ -94,39 +95,39 @@ On Windows, run every command in Git Bash.
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-MEM-01.1 | Manual: a pinned note in the project's scope is listed at session start. Test: `tightship/tests/hook.rs` `start_lists_the_pinned_notes_of_the_project_then_all` | | | |
-| FR-MEM-01.2 | Manual: after `/tightship:handoff release`, a new session shows the handoff's body. Test: `tightship/tests/hook.rs` `start_shows_the_handoff_apart_from_the_pinned_notes` | | | |
-| FR-MEM-01.3 | Test: `tightship/tests/hook.rs` `start_takes_the_scope_whose_name_prefixes_the_project_folder` | | | |
-| FR-MEM-02.1 | Retired. Manual: 10 prompts of a session show no checkpoint. Test: `tightship/tests/hook.rs` `prompt_is_no_longer_a_subcommand` | | | |
-| FR-MEM-02.2 | Manual: right after `/compact`, the context holds the checkpoint. Test: `tightship/tests/hook.rs` `checkpoint_prints_the_checkpoint_only_with_a_vault` | | | |
-| FR-MEM-03.1 | Test: `tightship/tests/vault.rs` `search_lists_the_project_scope_first` | | | |
-| FR-MEM-03.2 | Test: `tightship/tests/vault.rs` `search_lists_the_project_scope_first` | | | |
-| FR-MEM-04.1 | Manual: the agent writes a note with `tightship vault new`, and it lands in its scope's folder with a new id. Test: `tightship/tests/vault.rs` `new_writes_the_note_and_rejects_a_short_why_a_bad_scope_and_no_body` | | | |
-| FR-MEM-05.1 | Test: `tightship/tests/vault.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
-| FR-MEM-05.2 | Manual: `tightship vault lint` on the scratch vault exits 0. Test: `tightship/tests/vault.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
-| FR-MEM-06.1 | Manual: `/tightship:handoff release` twice; the vault holds one handoff for the scope, with its five parts. Test: `tightship/tests/handoff.rs` `release_replaces_the_scope_handoff` | | | |
-| FR-MEM-06.2 | Manual: after the release, `git log`, `git stash list`, and the branch of the scratch repository are unchanged. Test: `tightship/tests/handoff.rs` `release_leaves_the_project_repository_as_it_was` | | | |
-| FR-MEM-07.1 | Manual: `/tightship:handoff claim` shows the next step and the open decisions, and the handoff is gone from the vault. Test: `tightship/tests/handoff.rs` `claim_prints_the_handoff_and_removes_it` | | | |
+| FR-MEM-01.1 | Manual: a pinned note in the project's scope is listed at session start. Test: `tightship/tests/hook/start.rs` `start_lists_the_pinned_notes_of_the_project_then_all` | | | |
+| FR-MEM-01.2 | Manual: after `/tightship:handoff release`, a new session announces the handoff's title and points to `claim` without printing its body. Test: `tightship/tests/hook/start.rs` `start_announces_the_handoff_without_its_body` | | | |
+| FR-MEM-01.3 | Test: `tightship/tests/hook/start.rs` `start_takes_the_scope_whose_name_prefixes_the_project_folder` | | | |
+| FR-MEM-02.1 | Retired. Manual: 10 prompts of a session show no checkpoint. Test: `tightship/tests/hook/checkpoint.rs` `prompt_is_no_longer_a_subcommand` | | | |
+| FR-MEM-02.2 | Manual: right after `/compact`, the context holds the checkpoint. Test: `tightship/tests/hook/checkpoint.rs` `checkpoint_prints_the_checkpoint_only_with_a_vault` | | | |
+| FR-MEM-03.1 | Test: `tightship/tests/vault/notes.rs` `search_lists_the_project_scope_first` | | | |
+| FR-MEM-03.2 | Test: `tightship/tests/vault/notes.rs` `search_lists_the_project_scope_first` | | | |
+| FR-MEM-04.1 | Manual: the agent writes a note with `tightship vault new`, and it lands in its scope's folder with a new id. Test: `tightship/tests/vault/notes.rs` `new_writes_the_note_and_rejects_a_short_why_a_bad_scope_and_no_body` | | | |
+| FR-MEM-05.1 | Test: `tightship/tests/vault/notes.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
+| FR-MEM-05.2 | Manual: `tightship vault lint` on the scratch vault exits 0. Test: `tightship/tests/vault/notes.rs` `lint_passes_a_clean_vault_and_names_each_problem` | | | |
+| FR-MEM-06.1 | Manual: `/tightship:handoff release` twice; the vault holds one handoff for the scope, with its seven Markdown sections. Test: `tightship/tests/vault/handoff.rs` `release_replaces_the_scope_handoff` | | | |
+| FR-MEM-06.2 | Manual: after the release, `git log`, `git stash list`, and the branch of the scratch repository are unchanged. Test: `tightship/tests/vault/handoff.rs` `release_leaves_the_project_repository_as_it_was` | | | |
+| FR-MEM-07.1 | Manual: `/tightship:handoff claim` shows the next step and the open decisions, and the handoff is gone from the vault. Test: `tightship/tests/vault/handoff.rs` `claim_prints_the_handoff_and_removes_it` | | | |
 | FR-MEM-07.2 | Manual: release a handoff, `git reset --hard HEAD~1` in the scratch repository, then claim; the agent names the missing commit | | | |
-| FR-MEM-07.3 | Manual: claim with no handoff; the agent says there is none. Test: `tightship/tests/handoff.rs` `claim_with_no_handoff_changes_nothing` | | | |
-| FR-MEM-08.1 | Manual: step 3's vault is a git repository with the template's `AGENTS.md` and no note. Test: `tightship/tests/vault.rs` `init_creates_a_vault_from_the_template` | | | |
-| FR-MEM-08.2 | Test: `tightship/tests/vault.rs` `init_into_a_folder_that_holds_files_changes_nothing` | | | |
-| FR-MEM-09.1 | Manual: with `vault_folder` set to step 3's folder, `tightship vault path` prints it, and a new note lands there. Test: `tightship/tests/vault.rs` `path_prints_the_folder_the_adopter_set` | | | |
+| FR-MEM-07.3 | Manual: claim with no handoff; the agent says there is none. Test: `tightship/tests/vault/handoff.rs` `claim_with_no_handoff_changes_nothing` | | | |
+| FR-MEM-08.1 | Manual: step 3's vault is a git repository with the template's `AGENTS.md` and no note. Test: `tightship/tests/vault/notes.rs` `init_creates_a_vault_from_the_template` | | | |
+| FR-MEM-08.2 | Test: `tightship/tests/vault/notes.rs` `init_into_a_folder_that_holds_files_changes_nothing` | | | |
+| FR-MEM-09.1 | Manual: with `vault_folder` set to step 3's folder, `tightship vault path` prints it, and a new note lands there. Test: `tightship/tests/vault/notes.rs` `path_prints_the_folder_the_adopter_set` | | | |
 | FR-MEM-10.1 | Manual: with `memory` off, the session start lists no note and `/compact` shows no checkpoint | | | |
 | FR-MEM-10.2 | Manual: with `memory` off, `/tightship:handoff release` says memory is off, and the vault is unchanged | | | |
-| FR-MEM-11.1 | Manual: `tightship vault sync` against a bare remote with a note on each side; both hold both. Test: `tightship/tests/sync.rs` `sync_takes_the_remote_notes_and_pushes_the_local_ones` | | | |
-| FR-MEM-11.2 | Test: `tightship/tests/sync.rs` `a_conflict_stops_in_the_rebase_and_the_resolution_is_pushed` | | | |
-| FR-MEM-11.3 | Test: `tightship/tests/sync.rs` `an_id_taken_on_both_machines_is_renumbered_with_its_links` | | | |
+| FR-MEM-11.1 | Manual: `tightship vault sync` against a bare remote with a note on each side; both hold both. Test: `tightship/tests/vault/sync.rs` `sync_takes_the_remote_notes_and_pushes_the_local_ones` | | | |
+| FR-MEM-11.2 | Test: `tightship/tests/vault/sync.rs` `a_conflict_stops_in_the_rebase_and_the_resolution_is_pushed` | | | |
+| FR-MEM-11.3 | Test: `tightship/tests/vault/sync.rs` `an_id_taken_on_both_machines_is_renumbered_with_its_links` | | | |
 
 ## Status line
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-STL-01.1 | Manual: turn `status_line` on; the status line shows the same segments as the baseline's in the same repository. Test: `tightship/tests/status.rs` `render_prints_both_rows_in_their_colors` | | | |
-| FR-STL-02.2 | Manual: with `status_line` off and a `statusLine` of your own, start a session; `~/.claude/settings.json` is unchanged. Test: `tightship/tests/status.rs` `cursor_turning_the_option_off_restores_the_previous_cli_status_line` | | | |
-| FR-STL-02.3 | Manual: point `statusLine` at another command, turn `status_line` on, and start a session; the workflow's status line shows. Test: `tightship/tests/status.rs` `an_old_declined_record_does_not_keep_the_status_line_off`, `a_status_line_replaced_by_hand_is_saved_and_replaced` | | | |
-| FR-STL-03.1 | Manual: with a `statusLine` of your own, turn `status_line` on, then off; the next session puts yours back byte for byte. Test: `tightship/tests/status.rs` `on_saves_the_previous_status_line_and_off_puts_it_back_in_place` | | | |
-| FR-STL-03.2 | Test: `tightship/tests/status.rs` `on_with_no_status_line_before_removes_the_key_when_off` | | | |
+| FR-STL-01.1 | Manual: turn `status_line` on; the status line shows the same segments as the baseline's in the same repository. Test: `tightship/tests/status/render.rs` `render_prints_both_rows_in_their_colors` | | | |
+| FR-STL-02.2 | Manual: with `status_line` off and a `statusLine` of your own, start a session; `~/.claude/settings.json` is unchanged. Test: `tightship/tests/status/cursor.rs` `cursor_turning_the_option_off_restores_the_previous_cli_status_line` | | | |
+| FR-STL-02.3 | Manual: point `statusLine` at another command, turn `status_line` on, and start a session; the workflow's status line shows. Test: `tightship/tests/status/hook.rs` `an_old_declined_record_does_not_keep_the_status_line_off`, `a_status_line_replaced_by_hand_is_saved_and_replaced` | | | |
+| FR-STL-03.1 | Manual: with a `statusLine` of your own, turn `status_line` on, then off; the next session puts yours back byte for byte. Test: `tightship/tests/status/hook.rs` `on_saves_the_previous_status_line_and_off_puts_it_back_in_place` | | | |
+| FR-STL-03.2 | Test: `tightship/tests/status/hook.rs` `on_with_no_status_line_before_removes_the_key_when_off` | | | |
 
 ## Cursor command-line agent
 
@@ -164,6 +165,13 @@ pieces all read `Not checked yet` checks nothing until its issue fills the matri
 | --- | --- | --- | --- | --- |
 | Signature | With `memory` on, a session starts with no Gatekeeper prompt and no kill, and `codesign -dv` on the installed `bin/macos/tightship` reports an ad-hoc signature | | n/a | n/a |
 
+## The Windows binary
+
+| Check | How it is checked | macOS | Linux | Windows |
+| --- | --- | --- | --- | --- |
+| Metadata | Properties → Details of the installed `bin/windows-x64/tightship.exe` shows the product name tightship and the version of `Cargo.toml` | n/a | n/a | |
+| Signature | Only once the repository variable `SIGNPATH_ORGANIZATION_ID` exists. On Windows 11 with Smart App Control on, a session of the published release starts with no block, and `Get-AuthenticodeSignature` on the installed `bin/windows-x64/tightship.exe` reports `Valid` | n/a | n/a | Post-release |
+
 ## Installer shells
 
 Run the interactive install of `README.md` for that shell, against the release built from `develop`. A row
@@ -200,7 +208,7 @@ Record the Tightship version and commit, OS and architecture, Codex CLI version 
 and sanitized evidence for each row. Update both versions of the
 [support matrix](../install/README.md#codex).
 Record each functional result in the [criterion record](https://github.com/ATNexusLab/tightship/blob/develop/harnesses/codex/probe/evidence.md#185-acceptance-record).
-Use the [Codex spec](../../work/specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
+Use the [Codex spec](../../specs/codex-plugin/codex-plugin.md#acceptance-scenarios-gherkin)
 for expected behavior. A pending check stays open until it has evidence or an applicable documented
 limitation.
 

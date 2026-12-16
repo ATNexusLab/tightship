@@ -31,14 +31,18 @@ express them however the chosen engine does.
    code, and how it is undone.
 7. **State the operational plan** — backup and restore, seeds per environment, what to watch after it ships.
 
+Read `migrations.md` before steps 6 and 7, and `document-stores.md` when the store is a document or
+key-value one.
+
 ## Identity & keys
 
 - **Prefer a surrogate key** for the primary key, and let a natural key be a unique constraint alongside
   it. Natural keys change — the "immutable" business identifier turns out to be editable in year two.
 - **Ordered or random is a performance decision.** A time-ordered key keeps inserts local in the index;
   a fully random one scatters them, and the cost shows only once the table is large. Pick deliberately.
-- **An exposed identifier is part of the contract.** Once a key appears in a URL or a payload, callers
-  depend on it — it must be opaque and non-enumerable, and it cannot be renumbered later.
+- **An exposed identifier is part of the contract.** Once a key appears in a URL or a payload, it follows
+  the identifier rule of `{{skill:api-design}}`, loaded with {{capability:skill-tool}}, and cannot be
+  renumbered later.
 - **A join table's key is the pair.** Make the natural composite the primary key or a unique constraint —
   otherwise the same relation is stored twice and nothing prevents it.
 - **Foreign keys declare their on-delete behavior explicitly.** Cascade, restrict, or nullify is a domain
@@ -91,7 +95,7 @@ express them however the chosen engine does.
   it. Data with no expiry is a permanent liability.
 - **The best handling of sensitive data is not storing it.** For what must be stored: keep it in one
   place, so that erasing it is one operation and not a search — and remember that references, backups,
-  and derived copies are part of what erasure has to reach.
+  and derived copies are part of what erasure has to reach. A secret never goes in a column.
 
 ## Access & isolation
 
@@ -105,8 +109,8 @@ express them however the chosen engine does.
   that yields `NULL`.
 
 When the question stops being how to model the access and becomes how it is attacked — which caller
-defeats the rule, what a leaked credential reaches, what the replicas and exports carry — continue in
-`{{skill:security-audit}}`.
+defeats the rule, what a leaked credential reaches, what the replicas and exports carry — load
+`{{skill:security-audit}}` with {{capability:skill-tool}} and continue there.
 
 ## Indexing & queries
 
@@ -125,8 +129,8 @@ defeats the rule, what a leaked credential reaches, what the replicas and export
   not use on a hot path.
 
 When the question stops being how to model the access and becomes how slow it actually is — counting
-queries, reading a plan at real volume, separating lock and pool waits from query time — continue in
-`{{skill:performance-analysis}}`.
+queries, reading a plan at real volume, separating lock and pool waits from query time — load
+`{{skill:performance-analysis}}` with {{capability:skill-tool}} and continue there.
 
 ## Transactions & concurrency
 
@@ -142,42 +146,6 @@ queries, reading a plan at real volume, separating lock and pool waits from quer
 - **Never hold a transaction open across external I/O.** An HTTP call inside a transaction holds locks
   for as long as someone else's service is slow.
 
-## Migrations & operations
-
-- **Expand → migrate → contract.** Add the new, backfill it, switch reads and then writes, and only then
-  remove the old — never a destructive change in one irreversible step against live data.
-- **Schema and code deploy separately, so version N of the schema must serve version N−1 of the code.**
-  Every migration is written to be compatible with the application currently running against it. This is
-  what makes a rename impossible in one step: add the new column, write both, migrate readers, drop later.
-- **Backfills are batched and interruptible** on large tables, with a way to resume and a way to tell how
-  far they got.
-- **Know what each step locks and for how long.** An operation that is instant on a small table can hold
-  a write lock for minutes on a large one — check before running it against real volume.
-- **Every migration has a rollback plan**, even when the rollback is "restore and replay". State it before
-  running, not after something fails.
-- **An untested backup is not a backup.** A restore is rehearsed before any destructive step ships, and
-  the recovery point and recovery time are known numbers, not assumptions.
-- **Seeds are per environment and idempotent** — the minimum reference data the system needs to boot,
-  never a snapshot of someone's local state.
-
-## Document & key-value stores
-
-The relational sections above still apply to identity, lifecycle, tenancy, and migrations. These are the
-differences that bite.
-
-- **Model by access pattern, not by domain shape.** Without joins, the document's structure *is* the query
-  plan. Design the reads first and let them dictate the layout.
-- **The partition/shard key is effectively permanent** and decides both distribution and which operations
-  stay cheap. A key that concentrates traffic on one partition is a rewrite, not a tuning exercise.
-- **Denormalization is a copy, and copies drift.** For every duplicated field, name what reconciles it and
-  how stale it may be. "It'll be updated together" is not a mechanism.
-- **Atomicity usually stops at the document.** An invariant spanning two documents is not guaranteed —
-  either it fits in one document, or the model must tolerate it being temporarily false, deliberately.
-- **Unbounded growth inside a document is a design error.** Arrays that append forever hit a size limit
-  and make every read of that document more expensive. Split before that.
-- **Schemaless still has a schema** — it just lives in the code. Version it, validate on write, and state
-  how old shapes are read.
-
 ## Validation checklist
 
 - [ ] Access patterns listed before the model; indexes match them and the plan confirms it.
@@ -189,12 +157,3 @@ differences that bite.
 - [ ] Concurrent writes guarded (version or lock); transactions wrap invariants and no external I/O.
 - [ ] Migration is N−1 compatible, staged, batched, lock-aware, with a rollback plan and a rehearsed restore.
 - [ ] Retention stated; sensitive data minimized and erasable in one place.
-
-## Never do
-
-- Run a destructive change against live data without a staged plan and a restore you have actually tested.
-- Ship a guard or row-level rule that can return `NULL` instead of `false`.
-- Concatenate input into a query, or take an identifier from the caller without an allow-list.
-- Rename or drop in the same deploy that changes the code reading it.
-- Store money as a float, a timestamp without its zone, or a secret in a column.
-- Leave a foreign key unindexed on a large table, or a collection growing without a bound.

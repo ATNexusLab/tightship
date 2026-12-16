@@ -2,8 +2,6 @@
 
 The always-on working contract: how it reaches every session, how it is turned off, and what it carries.
 
-![Use cases: contract](../diagrams/use-cases-contract.drawio.svg)
-
 <a id="fr-ctr-01"></a>
 
 ## FR-CTR-01 — Contract in every session
@@ -198,7 +196,7 @@ the shape of the agent's replies.
 | Attribute | Value |
 | --- | --- |
 | Rationale | The companions carried these rules, and the contract left them to them. With the companions gone ([BR-05](../business-rules.md#br-05)), the rules still apply to every task, so they belong in the contract ([FR-CTR-07](#fr-ctr-07)). |
-| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../work/specs/own-the-companions/own-the-companions.md) |
+| Source | Maintainer, change request [#149](https://github.com/ATNexusLab/tightship/issues/149); the [spec of epic #140](../../../specs/own-the-companions/own-the-companions.md) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
@@ -246,3 +244,31 @@ The system shall list paths under the working folder when the adopter or agent r
   they can still obtain it. An empty folder yields no output.
 - **FR-CTR-09.5** — Given an agent reads an unfamiliar codebase before a change, when it follows the
   workflow's reading method, then the method starts from the map.
+
+<a id="fr-ctr-10"></a>
+
+## FR-CTR-10 — Technical terms stay in English
+
+> As an adopter whose repository is not in English, I want the technical terms programming uses worldwide
+> kept as they are, so that my code and docs read as the field writes them.
+
+The system shall state in the contract that a technical term programming uses worldwide, and a name a tool or
+framework fixes, stays in English in names and prose, whatever the repository's language, and that only the
+domain is translated.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | In a repository in Portuguese, the agent translated terms such as controller, router, and db, and names read strangely to anyone who programs. The rule held only for the folder names of the docs. |
+| Source | Maintainer, [#213](https://github.com/ATNexusLab/tightship/issues/213) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.0.0 |
+
+**Acceptance criteria**
+
+- **FR-CTR-10.1** — Given a repository whose language is not English, when the agent names a file, folder,
+  or identifier for a technical role, then it uses the English term, and names the domain in the repository's
+  language.
+- **FR-CTR-10.2** — Given the contract rendered with every option on, when it is measured, then it stays
+  within [NFR-PERF-03](../non-functional/performance.md#nfr-perf-03).

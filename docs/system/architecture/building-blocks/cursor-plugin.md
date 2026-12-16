@@ -24,7 +24,7 @@ hooks run the same binary subcommands as in Claude Code, mapped to `sessionStart
 `beforeSubmitPrompt` carries only the contract since M3 (#118); the `preCompact` checkpoint prints
 `user_message`, the shape of `checkpoint-output.json` (#78). The last `sessionStart` hook runs
 `tightship hook update`, which announces an update and starts the next check
-([auto-update spec](../../../work/specs/auto-update/update-the-plugin.md)).
+([auto-update spec](../../../specs/auto-update/update-the-plugin.md)).
 
 `bin/` holds the [tightship binary](tightship-binary.md), its `.cmd` launcher on Windows, and the four release
 targets. Hook commands call the binary by path, never through `sh`, because Cursor runs hooks through PowerShell

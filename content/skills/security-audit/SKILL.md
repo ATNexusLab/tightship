@@ -6,7 +6,8 @@ description = "Use when auditing code or a diff for vulnerabilities, or hardenin
 # Security Audit
 
 Read-only review method: **enumerate the surfaces a change touches, then check each against its
-required cases.** A surface with a missing case is a finding.
+required cases.** A surface with a missing case is a candidate, kept only if the attempt to refute it
+in `{{skill:code-audit}}` fails.
 
 **Scope.** This skill names failures, never technologies. The language, the framework, the validation
 library, and the scanner belong to the repository's own `AGENTS.md`.
@@ -67,8 +68,8 @@ that is a gap to declare, not silence.
   enforced in one place, never re-derived per query. Sensitive data is minimized before it is
   protected: what is stored is stated, kept in one place, and has a retention that something actually
   executes. What holds for the primary holds for its backups, replicas, exports, and non-production
-  copies. Continue in `{{skill:database-design}}` for the modelling itself — here the question is only how that
-  model is attacked.
+  copies. For the modelling itself, load `{{skill:database-design}}` with {{capability:skill-tool}} — here the
+  question is only how that model is attacked.
 - **Files & uploads** — type decided by content, never by the name or the declared type; size bounded
   before the payload is consumed; the stored path derived from a server-generated name, never from
   caller input; nothing uploaded is ever executed or interpreted by the server, and what is served
@@ -77,25 +78,16 @@ that is a gap to declare, not silence.
   the network is not trusted. Cross-origin access is granted to named origins, never to any origin
   when credentials travel. The response carries the headers that constrain what a browser may do with
   it. Inbound calls from third parties are authenticated by signature, compared in constant time, and
-  bound to a time window so a captured call cannot be replayed. Abusable endpoints are rate-limited by
-  at least two independent keys, never one: the network (IP, IPv6 grouped by prefix) and an identity —
-  the account or e-mail in the body on login and sign-up, the session on an authenticated route, the
-  address on a route that sends e-mail; a route with no identity uses a global ceiling as its second key.
-  On login the account key counts only failures and blocks before the password hash, even with the right
-  password.
+  bound to a time window so a captured call cannot be replayed. An abusable endpoint — login, sign-up,
+  a route that sends e-mail — with no rate limit is a finding. Its keys are the adopter's to choose: ask,
+  citing the common practice of the network (IP, IPv6 grouped by prefix) plus an identity, with login
+  counting only failures and blocking before the password hash.
 - **Crypto & secrets** — randomness for anything security-bearing comes from a cryptographic source,
   never a general random generator. Standard, current algorithms with correct parameters; passwords
   through a slow, salted, purpose-built function, never a plain hash. Nonces and initialization
   vectors are unique per use. Secrets compared in constant time. Secrets are injected from the
   environment or a secret manager, never committed, never logged, never in a URL — and a leaked one
   can be rotated without a code change.
-- **Configuration from the environment** — a compose file takes every value from env, in dev too — user,
-  password, database name, host port — as `${NAME:?}`, and so does any per-machine value of an app, like
-  the host and port it listens on. No default at the point a variable is read, in any environment. No env
-  validation file by default: a schema or boot-time check exists only for a value whose wrong shape would
-  fail late or silently. A value that needs configuring is first asked whether it belongs in env at all; if
-  it does, its **name** goes to the example file, with at most one comment line giving its format, and
-  the adopter supplies the value.
 - **Dependencies & what runs in CI** — the lockfile is committed and the tree is free of known
   high-severity advisories; a newly added package is checked for a name that imitates another. What
   the pipeline runs is as privileged as the code: a workflow triggered by untrusted input must not
@@ -117,31 +109,11 @@ alone inflates every finding; a level with no stated precondition is a level wit
 | **Medium** | A specific role, or a chained condition | Limited exposure or damage, bounded by scope |
 | **Low** | An unlikely position or a narrow window | Marginal effect, or hardening that is genuinely absent |
 
-Each finding: `surface · scenario · precondition · concrete fix · severity`, with `path:line`. The
-scenario says in plain words who does what and what goes wrong; a risk that cannot be written as one is
-not a finding.
+Critical and High are promoted, never parked. Each finding: `surface · scenario · precondition · concrete
+fix · severity`, with `path:line`. The scenario says in plain words who does what and what goes wrong; a
+risk that cannot be written as one is not a finding.
 
 ## What is not a finding
 
-- **Intended behavior.** What a requirement, an ADR, the spec, or the issue states as intended. If the
-  decision itself looks risky, raise it as a decision to review, citing its source — never as a bug.
-- **A documented trade-off**, when the weakness is a deliberate decision with its mitigations written
-  down: an architectural one in an ADR, any other in the doc it concerns or the repository's `AGENTS.md`.
-  `security-debt` is for what should be fixed and was not.
-- **A missing second layer** where the first one genuinely closes the hole. Say the depth is thin;
-  do not rank it as an exposure.
-- **A theoretical weakness with no path to it.** No path, no finding.
-
-## Deferral rule
-
-Only what the work under audit did not build may be deferred; what it built is fixed. A deferred
-finding is **never dropped**: it is reported, and becomes a GitHub issue labeled `security-debt`
-(surface · risk · fix · severity) when the user says so. Critical and High are promoted, not parked.
-
-## Never do
-
-- Treat "no obvious bug" as secure — check the full case list of every surface you enumerated, and
-  declare the ones you did not. Zero findings after checking every case is a valid result.
-- Rank a severity without stating its precondition.
-- Modify code during an audit — report only.
-- Drop a finding: each one is fixed, or reported as deferred.
+Besides what `{{skill:code-audit}}` leaves out, **a missing second layer** where the first one genuinely
+closes the hole is not a finding. Say the depth is thin; do not rank it as an exposure.

@@ -143,8 +143,9 @@ impl std::fmt::Display for Error {
             }
             Self::HandoffBodyIncomplete(missing) => write!(
                 formatter,
-                "the handoff's body has no {}; each of **Goal:**, **Done:**, **Next step:**, **Open decisions:**, and **Repo state:** starts a line of it",
-                missing.join(", ")
+                "the handoff's body has no {}; each of {} must be a line of it",
+                missing.join(", "),
+                session::REQUIRED_SECTIONS.join(", ")
             ),
             Self::LintFailed => write!(formatter, "the lint found problems in the vault"),
             Self::SyncUnfinished(vault) => write!(

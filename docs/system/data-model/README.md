@@ -18,7 +18,7 @@ handoff's body in #6 ([vault](vault.md#a-handoff)), the status line's record in 
 | Note | One curated fact: title, type, the line stating why it matters, a body | M1 |
 | Scope | The folder a note belongs to: one project's name, or `all` | M1 |
 | Handoff | The note that carries one project's session state to the next session | M1 |
-| Option | The contract, the memory layer, the status line, or auto-update, each enabled or disabled | M1 |
+| Option | The contract, the memory layer, the status line, auto-update, or subscription billing, each enabled or disabled | M1 |
 
 ## Invariants
 

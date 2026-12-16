@@ -6,8 +6,12 @@ description = "Use when structuring an app with real domain logic into modules, 
 # Hexagonal Architecture (module-sliced)
 
 Organize the code by **business module**, and inside each module apply the hexagon (domain / application
-/ infrastructure). The top level reads as the business; the inside enforces the dependency rule. Compose
-with `{{skill:architecture-reading}}` — map an existing codebase before restructuring it.
+/ infrastructure). The top level reads as the business; the inside enforces the dependency rule.
+
+Apply it when the repository's `AGENTS.md` chooses this structure, or when the adopter chooses it when asked;
+otherwise follow the `AGENTS.md`. It is a strong default with trade-offs, never the one true structure.
+Before restructuring an existing codebase, load `{{skill:architecture-reading}}` with
+{{capability:skill-tool}} and map it.
 
 **Scope.** This skill names roles, never technologies. The language, the framework, the ORM, the
 validation library, and the file-extension convention belong to the repository's own `AGENTS.md`.
@@ -89,7 +93,7 @@ A hexagon is not "a repository interface." Everything the application needs from
 - **External capability** — `payment-gateway.port`, `notifier.port`, `file-storage.port`.
 
 Rules: **name the port after the capability, never after the technology** (`clock.port`, not
-`system-time.port`); no `I` prefix. And a port whose single implementation has no plausible second —
+`system-time.port`). And a port whose single implementation has no plausible second —
 not even a test double you actually need — is not a port, it's indirection. Delete it.
 
 ## Direction: the two sides
@@ -132,7 +136,6 @@ Shared domain types belong in `shared/kernel`.
 
 - **No folder for a single file.** Start flat in `domain/`; promote to a subfolder (e.g. `value-objects/`,
   or `outbound/persistence/`) only at ~3+ of a kind. The tree grows into structure; it doesn't start there.
-- **Tests co-located** (`<verb>-<name>.use-case` and its test side by side). No parallel test tree.
 - **No empty placeholder files** for symmetry. A module without a value object has no such file.
 - The per-module composition root keeps wiring out of one giant central file — but it's one small file,
   not a framework.
@@ -147,13 +150,3 @@ Shared domain types belong in `shared/kernel`.
 - [ ] Every inbound adapter goes through a use case — none reaches the domain directly.
 - [ ] You can name where a new entry point, its logic, its data access, and its test go.
 - [ ] No single-file folders; structure matches current volume.
-
-## Never do
-
-- Apply the full hexagon to thin CRUD — that's ceremony, not maintainability.
-- Name a port after the technology behind it, or prefix it with `I`.
-- Invent a port for a need with one implementation and no plausible second.
-- Let an inbound adapter call the domain directly, or an adapter type appear in a use case signature.
-- Put transport/validation shapes in `application`, or business rules in an adapter.
-- Import another module's internals, or reference its entity instead of its ID.
-- Sell this as the one true structure — it's a strong default with trade-offs, not a law.

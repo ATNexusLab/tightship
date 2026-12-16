@@ -13,6 +13,7 @@ Build first with `cargo xtask build`; each command loads what `dist/` holds.
 | Claude Code, installed | `claude plugin marketplace add ./dist/claude-code`, then `claude plugin install tightship@tightship` |
 | Cursor | `agent --plugin-dir dist/cursor`, an interactive CLI session |
 | Antigravity CLI | `agy plugin validate dist/antigravity-cli --strict` |
+| Codex | `sh dist/install.sh --harness codex --from-dir dist/codex --yes` into a throwaway `CODEX_HOME`, then `codex` |
 
 ## Setup per harness
 
@@ -22,6 +23,9 @@ Build first with `cargo xtask build`; each command loads what `dist/` holds.
 - **Cursor**'s `agent` runs from PowerShell with `$env:SHELL = $null`.
 - **Antigravity CLI**: `agy plugin install` writes into the adopter's own config, and on Windows needs
   `hooks.windows.json` moved over `hooks.json` first, as `install.ps1` does.
+- **Codex**: set `CODEX_HOME` to a throwaway folder before installing, review the two user hooks in
+  `/hooks`, and start a new session after approval. See `harnesses/codex/probe/README.md` for loopback
+  fixtures.
 
 ## The leftover clean-up
 

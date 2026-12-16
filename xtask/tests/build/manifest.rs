@@ -137,7 +137,7 @@ fn both_harnesses_build_from_canonical_content_and_pass_validation() {
     let skill_names = [
         "architecture-reading",
         "spec-writing",
-        "frontend-architecture",
+        "frontend",
         "technical-writing",
         "hexagonal-architecture",
         "requirements-engineering",

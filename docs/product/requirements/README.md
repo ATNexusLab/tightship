@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 4.10.0 · **Date:** 2026-12-09 · [Changelog](CHANGELOG.md)
+**Version:** 6.1.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -8,9 +8,9 @@ The workflow is a way of working with coding agents. It has an always-on working
 agent loads on demand, a command for each step of the development loop, a read-only verifier subagent,
 a curated memory layer, and a status line.
 
-Today it lives in one person's private Claude Code user directory and is installed by a guided script
-that merges files into that directory. In that form it reaches one harness, cannot be installed piece by
-piece, and is edited in a place nobody else can install from.
+Before this product, it lived in one person's private Claude Code user directory and was installed by a
+guided script that merged files into that directory. In that form it reached one harness, could not be
+installed piece by piece, and was edited in a place nobody else could install from.
 
 This product packages the workflow as a native plugin for four agent harnesses, built from one canonical
 source in this repository. Anyone installs it with the harness's own plugin mechanism and chooses which
@@ -43,11 +43,12 @@ Out of scope:
 
 ## Contents
 
-[Overview](overview.md) · [Glossary](glossary.md) · [Business rules](business-rules.md) ·
-[Open questions](open-questions.md) · [Functional](functional/README.md) ·
-[Non-functional](non-functional/README.md)
+[Overview](overview.md) · [Glossary](glossary.md) · [Permissions](permissions.md) ·
+[Business rules](business-rules.md) · [Open questions](open-questions.md) ·
+[Functional](functional/README.md) · [Non-functional](non-functional/README.md)
 
-Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01).
+Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by the
+[roadmap](../roadmap/README.md#m5-docs-for-every-reader).
 
 ## Requirements
 
@@ -62,6 +63,7 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01).
 | [FR-CTR-07](functional/contract.md#fr-ctr-07) | The contract holds only what every task needs | Must | approved | M3 |
 | [FR-CTR-08](functional/contract.md#fr-ctr-08) | The contract carries the code and reply rules | Must | approved | M3 |
 | [FR-CTR-09](functional/contract.md#fr-ctr-09) | A codebase map on demand | Must | approved | M3 |
+| [FR-CTR-10](functional/contract.md#fr-ctr-10) | Technical terms stay in English | Must | approved | — |
 | [FR-SKL-01](functional/skills.md#fr-skl-01) | Skills available | Must | approved | M1 |
 | [FR-SKL-02](functional/skills.md#fr-skl-02) | Commands invocable | Must | approved | M1 |
 | [FR-SKL-03](functional/skills.md#fr-skl-03) | References resolve | Must | approved | M1 |
@@ -70,12 +72,24 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01).
 | [FR-SKL-06](functional/skills.md#fr-skl-06) | A skill edits prose for people | Must | approved | M3 |
 | [FR-SKL-07](functional/skills.md#fr-skl-07) | The bootstrap sets up the editors the project uses | Should | approved | M3 |
 | [FR-SKL-08](functional/skills.md#fr-skl-08) | A skill keeps production artifacts lean | Should | approved | M3 |
-| [FR-SKL-09](functional/skills.md#fr-skl-09) | The docs follow one structure by audience and lifecycle | Should | approved | M4 |
-| [FR-SKL-10](functional/skills.md#fr-skl-10) | The bootstrap writes project docs, client docs, or both | Should | approved | M4 |
+| [FR-SKL-09](functional/skills.md#fr-skl-09) | The docs follow one structure by reader | Should | approved | M5 |
+| [FR-SKL-10](functional/skills.md#fr-skl-10) | The bootstrap writes project docs, client docs, or both | Should | retired | M4 |
 | [FR-SKL-11](functional/skills.md#fr-skl-11) | The docs export to one PDF, whole or by page | Should | approved | M4 |
 | [FR-SKL-12](functional/skills.md#fr-skl-12) | The closeout names the docs a diff affects | Should | approved | M4 |
 | [FR-SKL-13](functional/skills.md#fr-skl-13) | A check reports the docs that drifted from the code | Should | approved | M4 |
 | [FR-SKL-14](functional/skills.md#fr-skl-14) | The sprint is estimated and capped from its own history | Should | approved | M4 |
+| [FR-SKL-15](functional/skills.md#fr-skl-15) | The docs that leave the project are ready to send | Must | approved | M5 |
+| [FR-SKL-16](functional/skills.md#fr-skl-16) | The team validates the docs that are theirs | Must | approved | M5 |
+| [FR-SKL-17](functional/skills.md#fr-skl-17) | A skill picks each diagram by the question it answers | Must | approved | M5 |
+| [FR-SKL-18](functional/skills.md#fr-skl-18) | A command turns the docs into a file to send | Must | approved | M5 |
+| [FR-SKL-19](functional/skills.md#fr-skl-19) | The bootstrap updates one area at a time | Must | approved | M5 |
+| [FR-SKL-20](functional/skills.md#fr-skl-20) | A command describes what exists | Must | approved | — |
+| [FR-SKL-21](functional/skills.md#fr-skl-21) | Each command names the next step | Must | approved | — |
+| [FR-SKL-22](functional/skills.md#fr-skl-22) | Each command checks what it needs first | Must | approved | — |
+| [FR-SKL-23](functional/skills.md#fr-skl-23) | A skill holds the finish of interface work | Must | approved | — |
+| [FR-SKL-24](functional/skills.md#fr-skl-24) | A skill defines a brand | Should | approved | — |
+| [FR-SKL-25](functional/skills.md#fr-skl-25) | A skill turns the brand into a design system | Should | approved | — |
+| [FR-SKL-26](functional/skills.md#fr-skl-26) | A skill makes a web app installable and offline | Could | approved | — |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |

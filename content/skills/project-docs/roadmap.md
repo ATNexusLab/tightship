@@ -1,6 +1,6 @@
 # The roadmap folder
 
-The templates of `docs/work/roadmap/`, which holds the plan and its history; status stays on GitHub.
+The templates of `docs/product/roadmap/`, which holds the plan and its history; status stays on GitHub.
 
 `README.md`:
 

@@ -1,15 +1,115 @@
 # Changelog
 
-## [Unreleased]
+## [6.1.0] - 2026-12-15
 
-The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) settles OQ-04, OQ-06, and OQ-08.
-It sets CLI 0.174.0 as the minimum for M4, uses a user-level session hook for the contract, and groups
-the native CLI footer and terminal title under the existing status-line option.
+The maintainer corrected the same interface mistakes almost daily, and the frontend skill held only general
+principles. The skill becomes `frontend`, with the finish and the traps of each stack, and three skills join
+it for the brand, the design system, and progressive web apps. Review
+[#198](https://github.com/ATNexusLab/tightship/issues/198).
+
+### Added
+
+- FR-SKL-23: the frontend skill holds the finish of interface work and checks each screen in a browser.
+- FR-SKL-24: the brand skill builds positioning and identity from facts the adopter knows.
+- FR-SKL-25: the design system skill keeps the tokens in one source the adopter chooses.
+- FR-SKL-26: the progressive web app skill covers the level the adopter chooses.
+
+## [6.0.0] - 2026-12-15
+
+The bootstrap set the repository up and also wrote and realigned every doc, keeping a doc current was spread
+over four commands, the workflow showed one fixed order while the starting point changes with the situation,
+and repositories not in English got their technical terms translated. Each doc now belongs to the command
+whose work produces its facts, each command checks what it needs and names the next step, and the contract
+keeps technical terms in English. The docs that leave the project move from the bootstrap to the docs
+command, which changes FR-SKL-15 incompatibly. Request [#213](https://github.com/ATNexusLab/tightship/issues/213).
+
+### Added
+
+- FR-SKL-20: the docs command writes and realigns the docs that describe what exists.
+- FR-SKL-21: each command of the development loop ends with the next step for the repository's situation.
+- FR-SKL-22: each command of the development loop checks what it reads before it starts.
+- FR-SKL-09.4: on a repository with no docs, the requirements command asks the docs' language and folder
+  names, and the bootstrap does not ask them again.
+- FR-CTR-10: a technical term programming uses worldwide stays in English, and only the domain is translated.
+
+### Changed
+
+- FR-SKL-09: the bootstrap creates the docs structure, and FR-SKL-09.1 checks it when the bootstrap ends.
+- FR-SKL-15: the docs command writes the docs that leave the project, in place of the bootstrap.
+- FR-SKL-19: the bootstrap's docs area covers the docs structure and site.
+
+## [5.1.0] - 2026-12-15
+
+Handoffs had five one-line fields that dropped session decisions, findings, and dead ends, and printing the
+whole handoff at session start and again on claim duplicated context tokens. Adopters also release a handoff
+to reset a heavy session on the same machine instead of compacting repeatedly. Review
+[#198](https://github.com/ATNexusLab/tightship/issues/198).
+
+### Changed
+
+- FR-MEM-01: session start announces the waiting handoff by title and points to `claim` instead of injecting
+  its full body.
+- FR-MEM-06: a handoff holds seven Markdown sections covering plan, verification, settled decisions, context
+  and dead ends, next steps, open questions, and repo or environment state, serving both same-machine session
+  resets and machine or harness switches.
+- FR-MEM-07: claiming checks named commits locally before fetching and treats uncommitted files still present
+  in the local working tree as matching rather than missing.
+
+## [5.0.1] - 2026-12-14
+
+Replaced the six use case diagrams with `permissions.md` and updated internal links to the reader-based
+layout of [ADR 0006](../../decisions/0006-docs-are-laid-out-by-reader.md), with no change to requirement
+behavior.
+
+### Changed
+
+- Replaced `diagrams/use-cases-*.drawio.svg` and their embeds across `functional/*.md` with
+  [permissions.md](permissions.md).
+- Updated SRS links from `docs/work/` to `docs/product/roadmap/` and `docs/specs/`.
+
+## [5.0.0] - 2026-12-14
+
+The docs the workflow writes served whoever programs the project: a process team could not validate them,
+and none could be sent outside without being written again. The
+[spec](../../specs/docs-for-every-reader/docs-for-every-reader.md) of epic
+[#202](https://github.com/ATNexusLab/tightship/issues/202) gives each reader docs of their own, and takes
+over [#174](https://github.com/ATNexusLab/tightship/issues/174).
+
+### Added
+
+- FR-SKL-15: docs that present the project to a lay reader and to an engineer from outside, ready to send.
+- FR-SKL-16: a page per business process, one requirement text for the team and the developer, and a table
+  of who can do what.
+- FR-SKL-17: one skill picks each diagram by the question it answers.
+- FR-SKL-18: a command turns the presentation docs into a PDF, a Word document, or slides.
+- FR-SKL-19: the bootstrap shows what is out of date and updates one area at a time.
+
+### Changed
+
+- FR-SKL-07: an editor extension enters only when the project misses something without it, and configured.
+- FR-SKL-09: the docs are grouped by reader, all under `docs/`, with folder names in the docs' language.
+- FR-SKL-11: the export of the client docs site is the presentation docs site's.
+- FR-SKL-12 and FR-SKL-13: the presentation docs are covered, and folders may have names of their own.
+- FR-SKL-14: the estimation history moves with the roadmap to `docs/product/roadmap/`.
+
+### Removed
+
+- FR-SKL-10: retired, since FR-SKL-15 replaces the client docs.
+
+## [4.10.1] - 2026-12-11
+
+Closed the unreleased entry and aligned the SRS prose and operating environment with v1.6.0. Change
+request [#201](https://github.com/ATNexusLab/tightship/issues/201). The
+[Codex plugin spec](../../specs/codex-plugin/codex-plugin.md) settled OQ-04, OQ-06, and OQ-08, set
+CLI 0.174.0 as the minimum for M4, used a user-level session hook for the contract, and grouped the native
+CLI footer and terminal title under the status-line option.
 
 ### Changed
 
 - BR-03: `CONTRIBUTING.md`, `SECURITY.md`, and `CODE_OF_CONDUCT.md` and their translations live in
   `.github/`, which GitHub reads as it reads the root.
+- Purpose and Overview: updated pre-release wording in `README.md` and aligned adopter prerequisites and
+  network constraints in `overview.md` with Cursor, Codex, auto-update, and the verifier.
 
 ## [4.10.0] - 2026-12-09
 
@@ -119,7 +219,7 @@ docs a delivered project needs.
 ## [4.1.0] - 2026-11-11
 
 Adopters work in Zed as well as in VS Code, and in two projects the production image carried the development
-dependencies. The [spec of epic #158](../../work/specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md)
+dependencies. The [spec of epic #158](../../specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md)
 adds the requirements for both.
 
 ### Added
@@ -134,7 +234,7 @@ The workflow required ponytail, i-have-adhd, and humanizer, and installed them w
 epic [#140](https://github.com/ATNexusLab/tightship/issues/140) found that it used a few of their rules
 and functions, small enough to carry, and that each plugin could change them at any release. Change
 request [#149](https://github.com/ATNexusLab/tightship/issues/149) brings the epic's
-[spec](../../work/specs/own-the-companions/own-the-companions.md) into the SRS: tightship carries each of those
+[spec](../../specs/own-the-companions/own-the-companions.md) into the SRS: tightship carries each of those
 functions itself and removes the three plugins.
 
 ### Added
@@ -180,7 +280,7 @@ part of the open questions, but the SRS still asked about Cursor.
 - FR-CTR-06, FR-CTR-07, FR-SKL-04, FR-SKL-05, FR-MEM-12, FR-MEM-13, NFR-PERF-03, and FR-INS-10 move from M4
   to M3.
 - OQ-04, OQ-05, OQ-06, and OQ-08 ask about Codex only. For Cursor, the
-  [spec of epic #58](../../work/specs/cursor-plugin/ship-for-cursor.md) settles them.
+  [spec of epic #58](../../specs/cursor-plugin/ship-for-cursor.md) settles them.
 
 ### Removed
 
@@ -306,7 +406,7 @@ status line off with the option on.
 
 ## [1.8.1] - 2026-10-16
 
-Editorial. The [spec of epic #59](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles OQ-04,
+Editorial. The [spec of epic #59](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles OQ-04,
 OQ-05, OQ-06, and OQ-08 for Antigravity CLI.
 
 ### Changed
@@ -315,7 +415,7 @@ OQ-05, OQ-06, and OQ-08 for Antigravity CLI.
   FR-MEM-02.2 as the only criterion Antigravity CLI 1.4.0 cannot fire automatically because `SessionStart`
   runs only once at conversation start.
 - OQ-04, OQ-05, OQ-06, and OQ-08 now ask about Cursor and Codex only. For Antigravity CLI, the
-  [spec of epic #59](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles them: minimum
+  [spec of epic #59](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) settles them: minimum
   version 1.4.0; companions and options installed by the one-command interactive installer (`install.sh` /
   `install.ps1`) or the install guide's commands; contract injected by `SessionStart` hooks in
   `injectSteps` JSON format with a `contract` skill for reload after `/compact`; status line written to
@@ -370,7 +470,7 @@ line. Change request [#31](https://github.com/ATNexusLab/tightship/issues/31).
 
 ## [1.5.1] - 2026-10-15
 
-Editorial. The [spec of epic #8](../../work/specs/release-m1/release-the-plugin.md) settles OQ-04 for Claude Code.
+Editorial. The [spec of epic #8](../../specs/release-m1/release-the-plugin.md) settles OQ-04 for Claude Code.
 
 ### Changed
 
@@ -424,7 +524,7 @@ during the implementation of epic #5, which takes it into sprint 3.
 FR-MEM-02 asks for a checkpoint before a compaction. Claude Code can't add text to the context before a
 compaction, and the baseline never did: its checkpoint came right after. Change request
 [#22](https://github.com/ATNexusLab/tightship/issues/22), approved during the
-[spec of epic #5](../../work/specs/memory/keep-the-vault.md).
+[spec of epic #5](../../specs/memory/keep-the-vault.md).
 
 ### Changed
 
@@ -438,7 +538,7 @@ compaction, and the baseline never did: its checkpoint came right after. Change 
 The baseline contract quotes ponytail 4.9.0, and the plugin installs ponytail 5.2.0, whose comment marker,
 self-check rule, and comment default differ. One clause of the baseline also repeats ponytail. Change request
 [#20](https://github.com/ATNexusLab/tightship/issues/20), approved after the comparison of scenario 18 of the
-[spec of epic #4](../../work/specs/contract/load-the-contract.md).
+[spec of epic #4](../../specs/contract/load-the-contract.md).
 
 ### Changed
 
@@ -453,7 +553,7 @@ Editorial. No requirement changes meaning. The spec of epic #4 settles OQ-06 for
 ### Changed
 
 - OQ-06 now asks about Cursor, Antigravity CLI, and Codex only. For Claude Code, the
-  [spec of epic #4](../../work/specs/contract/load-the-contract.md) settles it: the contract reaches the session
+  [spec of epic #4](../../specs/contract/load-the-contract.md) settles it: the contract reaches the session
   through `SessionStart` hooks, one per part of at most 10,000 characters, fired again after each compaction.
 
 ## [1.1.0] - 2026-10-14
@@ -472,7 +572,7 @@ epic #2.
   harness and changes files only through its shell, in a private copy. FR-VER-02.1 says the harness refuses
   its file-editing tool.
 - OQ-05 now asks about Cursor, Antigravity CLI, and Codex only. For Claude Code, the
-  [spec of epic #2](../../work/specs/install-with-skills-commands-and-verifier/install-the-plugin.md)
+  [spec of epic #2](../../specs/install-with-skills-commands-and-verifier/install-the-plugin.md)
   settles it: the companions are dependencies of the plugin, each installed from its own catalog.
 
 ## [1.0.2] - 2026-10-14

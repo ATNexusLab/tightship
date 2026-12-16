@@ -9,8 +9,8 @@ covers:
 
 # Options
 
-**Milestone:** M1, epic #3; M3, epic #59 · **Specs:** [choose the options](../../work/specs/options/choose-the-options.md),
-[Antigravity CLI plugin](../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
+**Milestone:** M1, epic #3; M3, epic #59 · **Specs:** [choose the options](../../specs/options/choose-the-options.md),
+[Antigravity CLI plugin](../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
 
 The [Option](README.md#conceptual-model) entity as each harness stores it.
 
@@ -87,7 +87,7 @@ read state only from `$HOME/.cursor/tightship/options.json`, which `tightship op
 
 ## Codex (M4, #142)
 
-The installer writes the four boolean choices and the optional `vault_folder` to
+The installer writes the five boolean choices and the optional `vault_folder` to
 `${CODEX_HOME}/tightship/options.toml`. The default Codex home is `~/.codex`. Reinstalling preserves
 the saved values for options the adopter leaves unspecified.
 

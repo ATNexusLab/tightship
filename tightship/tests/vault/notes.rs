@@ -461,6 +461,44 @@ fn new_waits_for_a_note_being_written_and_takes_the_next_id() {
 }
 
 #[test]
+fn new_stops_on_a_note_alike_written_while_it_waited() {
+    let sandbox = Sandbox::new();
+    fs::create_dir_all(sandbox.path("vault")).expect("the vault");
+    // A first run, so that the binary's launch does not eat the wait below.
+    run(&mut sandbox.tightship(&[]));
+    let lock = fs::File::create(sandbox.path("vault/.tightship-new.lock")).expect("the lock file");
+    lock.lock().expect("the lock");
+    let mut child = new_note(&sandbox, ("--title", "Bravo too"))
+        .stdin(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("vault new starts");
+    child
+        .stdin
+        .take()
+        .expect("a stdin")
+        .write_all(NOTE_BODY.as_bytes())
+        .expect("the body");
+    thread::sleep(Duration::from_millis(500));
+
+    note(
+        &sandbox,
+        "tightship",
+        "mem-0001",
+        "",
+        "Written while new waited.",
+    );
+    drop(lock);
+
+    let output = child.wait_with_output().expect("vault new ends");
+    assert_fails_with(
+        &output,
+        "error: nothing written; these notes have a title alike:",
+    );
+    assert_eq!(files_of(&sandbox.path("vault/notes")).len(), 1);
+}
+
+#[test]
 fn a_bad_argument_of_new_or_search_writes_nothing() {
     let sandbox = Sandbox::new();
     note(&sandbox, "all", "mem-0631", "", "The highest id.");
@@ -517,7 +555,7 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     );
     sandbox.write(
         "home/ai-memory/notes/tightship/mem-0002-handoff.md",
-        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Handoff\n\n**Goal:** ship plugin\n**Done:** options\n**Next step:** tests\n**Open decisions:** none\n**Repo state:** clean\n",
+        "---\nid: mem-0002\ntype: handoff\nproject: tightship\nwhy: next session picks up here\npinned: true\nsource: session\ncreated: 2026-10-01\nupdated: 2026-10-14\n---\n\n# Ship plugin\n\n## Goal & plan\nShip plugin.\n\n## Done & verified\nOptions.\n\n## Decisions & constraints\nnone\n\n## Context & dead ends\nnone\n\n## Next steps\nTests.\n\n## Open questions & risks\nnone\n\n## Repo & environment state\nclean\n",
     );
     sandbox.write("data/options.toml", "vault_folder = \"~/ai-memory\"\n");
 
@@ -554,7 +592,10 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
     assert!(stdout.contains("mem-0001"), "{stdout}");
-    assert!(stdout.contains("**Goal:** ship plugin"), "{stdout}");
+    assert!(
+        stdout.contains("Ship plugin — run the handoff command with `claim`"),
+        "{stdout}"
+    );
 
     let mut claim_cmd = sandbox.tightship(&["vault", "handoff", "claim"]);
     claim_cmd
@@ -565,7 +606,7 @@ fn scenario_8_tightship_vault_reads_vault_folder_from_options_toml() {
     let output = run(&mut claim_cmd);
     assert_succeeds(&output);
     let stdout = stdout_of(&output);
-    assert!(stdout.contains("**Goal:** ship plugin"), "{stdout}");
+    assert!(stdout.contains("## Goal & plan\nShip plugin."), "{stdout}");
     assert!(
         !sandbox
             .path("home/ai-memory/notes/tightship/mem-0002-handoff.md")
@@ -591,7 +632,7 @@ fn new_stops_on_a_note_alike_until_it_is_told_the_fact_is_distinct() {
          - notes/tightship/mem-0001-a-note.md — the mem-0001 why costs real time\n\
          update one of them in place, or, when this is another fact, run the same command with --distinct\n"
     );
-    assert_eq!(files_of(&sandbox.path("vault")).len(), 2);
+    assert_eq!(files_of(&sandbox.path("vault/notes")).len(), 2);
 
     let mut distinct = new_note(&sandbox, ("--title", "Bravo too"));
     distinct.arg("--distinct");

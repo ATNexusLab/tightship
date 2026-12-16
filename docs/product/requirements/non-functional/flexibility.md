@@ -11,7 +11,7 @@ The system shall pass every M1 acceptance criterion in Claude Code, from version
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | Claude Code is the first harness ([BR-01](../business-rules.md#br-01)). 2.1.295 is the first version whose `SessionStart` hooks' exported variables reach the Bash tool after an in-app `/resume` or `/branch` ([epic #8 spec](../../../work/specs/release-m1/release-the-plugin.md)). |
+| Rationale | Claude Code is the first harness ([BR-01](../business-rules.md#br-01)). 2.1.295 is the first version whose `SessionStart` hooks' exported variables reach the Bash tool after an in-app `/resume` or `/branch` ([epic #8 spec](../../../specs/release-m1/release-the-plugin.md)). |
 | Source | Maintainer, elicitation 2026-10-14 |
 | Priority | Must |
 | Status | approved |
@@ -28,12 +28,12 @@ The system shall pass every M1 acceptance criterion in Claude Code, from version
 
 The system shall pass every functional acceptance criterion in Cursor's editor from version 3.25.6 and in its
 command-line agent from version 2026.10.14, except the status-line criteria in the editor, which the harness
-cannot meet ([epic #58 spec](../../../work/specs/cursor-plugin/ship-for-cursor.md)).
+cannot meet ([epic #58 spec](../../../specs/cursor-plugin/ship-for-cursor.md)).
 
 | Attribute | Value |
 | --- | --- |
 | Rationale | The maintainer uses both. 3.25.6 and 2026.10.14 are the versions probed when epic #58 closed. |
-| Source | Maintainer, elicitation 2026-10-14; minimum versions by [epic #58](../../../work/specs/cursor-plugin/ship-for-cursor.md) |
+| Source | Maintainer, elicitation 2026-10-14; minimum versions by [epic #58](../../../specs/cursor-plugin/ship-for-cursor.md) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M2 |
@@ -45,7 +45,7 @@ cannot meet ([epic #58 spec](../../../work/specs/cursor-plugin/ship-for-cursor.m
   except FR-STL-01.1, FR-STL-02.3, and FR-STL-03.1, which pass in the command-line agent at 2026.10.14 or
   later only.
 - **NFR-FLEX-02.2** — Hooks are not required under `agent -p`; criteria that need hooks are verified in the
-  editor or in an interactive CLI session ([epic #58](../../../work/specs/cursor-plugin/ship-for-cursor.md)).
+  editor or in an interactive CLI session ([epic #58](../../../specs/cursor-plugin/ship-for-cursor.md)).
 
 <a id="nfr-flex-03"></a>
 
@@ -55,7 +55,7 @@ The system shall pass every functional acceptance criterion in Antigravity CLI, 
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | Third harness in [BR-01](../business-rules.md#br-01). 1.4.0 is the version verified for `plugin.json` / `hooks.json` validation, `injectSteps` hook output, and `statusLine` support ([epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md)). |
+| Rationale | Third harness in [BR-01](../business-rules.md#br-01). 1.4.0 is the version verified for `plugin.json` / `hooks.json` validation, `injectSteps` hook output, and `statusLine` support ([epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md)). |
 | Source | Maintainer, elicitation 2026-10-14 |
 | Priority | Must |
 | Status | approved |
@@ -65,7 +65,7 @@ The system shall pass every functional acceptance criterion in Antigravity CLI, 
 **Acceptance criteria**
 
 - **NFR-FLEX-03.1** — 100% of the functional acceptance criteria pass in Antigravity CLI 1.4.0, except
-  [FR-MEM-02.2](../functional/memory.md#fr-mem-02), which [epic #59 spec](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
+  [FR-MEM-02.2](../functional/memory.md#fr-mem-02), which [epic #59 spec](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md)
   records as impossible in Antigravity CLI 1.4.0 because `SessionStart` fires only once at conversation
   start and no post-compaction hook event exists.
 
@@ -88,7 +88,7 @@ The system shall pass every functional acceptance criterion in Codex.
 
 - **NFR-FLEX-04.1** — 100% of the functional acceptance criteria pass in Codex at its minimum supported
   version (CLI 0.174.0), except those its
-  [spec](../../../work/specs/codex-plugin/codex-plugin.md) records as impossible in that harness,
+  [spec](../../../specs/codex-plugin/codex-plugin.md) records as impossible in that harness,
   each with its reason.
 
 <a id="nfr-flex-05"></a>
@@ -162,7 +162,7 @@ harness's install guide which pieces load in the agent panel.
 | Attribute | Value |
 | --- | --- |
 | Rationale | Adopters work in Zed as well as in VS Code. Zed's agent panel runs a harness through its adapter for the Agent Client Protocol, and the adopter needs to know what loads there. |
-| Source | Maintainer, [#156](https://github.com/ATNexusLab/tightship/issues/156); the [spec of epic #158](../../../work/specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
+| Source | Maintainer, [#156](https://github.com/ATNexusLab/tightship/issues/156); the [spec of epic #158](../../../specs/zed-and-lean-artifacts/zed-and-lean-artifacts.md) |
 | Priority | Should |
 | Status | approved |
 | Milestone | M3 |
@@ -187,7 +187,7 @@ surface the plugin reaches.
 | Attribute | Value |
 | --- | --- |
 | Rationale | Each harness runs in a CLI, a desktop app, an IDE, and Zed. An adopter on a surface nobody checked cannot tell whether the plugin installs there or which of its pieces run. |
-| Source | Maintainer, [#134](https://github.com/ATNexusLab/tightship/issues/134); the [spec of epic #134](../../../work/specs/every-surface/every-surface.md) |
+| Source | Maintainer, [#134](https://github.com/ATNexusLab/tightship/issues/134); the [spec of epic #134](../../../specs/every-surface/every-surface.md) |
 | Priority | Should |
 | Status | approved |
 | Milestone | M3 |

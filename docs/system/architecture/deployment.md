@@ -10,13 +10,11 @@ covers:
 
 ![C4 deployment](diagrams/deployment.drawio.svg)
 
-Dashed boxes are not built yet; each belongs to the epic in its label.
-
 | Environment | Runs | Milestone |
 | --- | --- | --- |
-| Maintainer's machine, macOS, Linux, or Windows | The build, `cargo xtask build` and `cargo xtask scan`, and the gates. The plugins are tried with `claude --plugin-dir dist/claude-code` and `agy plugin validate dist/antigravity-cli --strict` | M1, #1; M3, #59 |
-| GitHub | GitHub Actions runs the gates on the three systems at each pull request, and at a tag builds every target; a GitHub Release holds each harness's archive, the catalog, and `install.sh` / `install.ps1` | M1, #8; M3, #59 |
-| Adopter's machine | Claude Code, Cursor, and Antigravity, each in its CLI, desktop app, or IDE (M3, #134), the installed plugin, and the `tightship` binary its hooks run. The [support matrix](../../guides/install/README.md) says which pieces load on each surface | M1, #2 and #5; M3, #59 |
+| Maintainer's machine, macOS, Linux, or Windows | The build, `cargo xtask build` and `cargo xtask scan`, and the gates. The plugins are tried with `claude --plugin-dir dist/claude-code`, `agent --plugin-dir dist/cursor`, `agy plugin validate dist/antigravity-cli --strict`, and a throwaway `CODEX_HOME` install | M1, #1; M2, #58; M3, #59; M4, #142 |
+| GitHub | GitHub Actions runs the gates on the three systems at each pull request, and at each push to `main` builds every target; a GitHub Release holds each harness's archive, the catalogs, `latest.json`, and `install.sh` / `install.ps1` | M1, #8; M2, #58; M3, #59; M4, #142 |
+| Adopter's machine | Claude Code, Cursor, Antigravity, and Codex, each in its supported CLI, desktop app, or IDE, the installed plugin, and the `tightship` binary its hooks run. The [support matrix](../../guides/install/README.md) says which pieces load on each surface | M1, #2 and #5; M2, #58; M3, #59; M4, #142 |
 | Zed, on the adopter's machine | Each harness in Zed's terminal, as in any terminal. Zed's agent panel runs the harness through its adapter for the Agent Client Protocol, installed from Zed's registry; the pieces it loads are not checked yet, and the harness's install guide says so | M3, #158 and #163 |
 
 ## Packaging
@@ -34,19 +32,21 @@ The archive of a harness holds its generated plugin and the `tightship` binary f
 batch launcher that every plugin ships, for PowerShell, cmd, and hooks run under `cmd /c` (M3, #59, #116).
 Until epic #8, `cargo xtask build` compiles only the target of the machine that builds (M1, #5). On macOS, the
 binary carries the linker's ad-hoc signature only; epic #8 tests that it runs from an archive Claude Code
-downloaded.
+downloaded. On Windows, `tightship/build.rs` embeds the product name and the version in `tightship.exe`, and
+the release signs it through SignPath once the repository is configured for it (#176).
 
-`cargo xtask package` writes the Claude Code archive (`tightship-claude-code.zip`) and the Antigravity CLI
-archive (`tightship-antigravity-cli.zip`, M3, #59), with mode `0755` on the launchers and the binaries, and the
-catalog `marketplace.json`, with an `archive` source naming the Claude Code zip's URL for the tag and its
-`sha256` (M1, #8).
+`cargo xtask package` writes the release archives `tightship-claude-code.zip`, `tightship-cursor.zip`,
+`tightship-antigravity-cli.zip`, and `tightship-codex.zip`, with mode `0755` on the launchers and binaries,
+the catalogs `marketplace.json` and `cursor-marketplace.json`, `latest.json`, and the stamped installers
+`install.sh` and `install.ps1`.
 
 ## Installing
 
-An adopter can install for Claude Code, Antigravity CLI, or both in one command with `install.sh` (`curl -fsSL
-.../install.sh | sh`) on macOS, Linux, and Git Bash or `install.ps1` (`irm .../install.ps1 | iex`) on Windows
-PowerShell, which prompts interactively for the harnesses and the [options](concepts/options.md) (or takes CLI
-flags), removes what the companion plugins left (#140), installs `tightship`, and writes the options (M3, #59).
+An adopter can install for Claude Code, Cursor, Antigravity CLI, Codex, or any combination in one command
+with `install.sh` (`curl -fsSL .../install.sh | sh`) on macOS, Linux, and Git Bash or `install.ps1`
+(`irm .../install.ps1 | iex`) on Windows PowerShell, which prompts interactively for the harnesses and the
+[options](concepts/options.md) (or takes CLI flags), removes what the companion plugins left (#140),
+installs `tightship`, and writes the options.
 
 **Claude Code** (M1, #2, #3, #8): the adopter (or `install.sh` / `install.ps1`) adds the plugin's
 catalog and runs `claude plugin install tightship@tightship`. The catalog committed at the repository root,
@@ -72,10 +72,11 @@ With `auto_update` on, the plugin updates itself from the latest release; a reru
 
 ## Adopter prerequisites
 
-Claude Code 2.1.295 or later (M1, #8) or Antigravity CLI 1.4.0 or later (M3, #59). Nothing else on macOS and
-Linux. Git for Windows on Windows for Claude Code, because Claude Code runs hooks under Git Bash and falls back
-to PowerShell without it (Antigravity CLI on Windows runs `bin/tightship.cmd` under `cmd /c`, M3, #59). Git on
-every system when the memory option is on.
+Claude Code 2.1.295 or later (M1, #8), Cursor 3.25.6 / `agent` 2026.10.14 or later (M2, #58), Antigravity
+CLI 1.4.0 or later (M3, #59), or Codex CLI 0.174.0 or later (M4, #142). Nothing else on macOS and Linux.
+Git for Windows on Windows for Claude Code, because Claude Code runs hooks under Git Bash and falls back
+to PowerShell without it (Antigravity CLI and Codex run native launchers). Git on every system when the
+memory option is on.
 
 ## Delivery
 
@@ -88,7 +89,7 @@ Windows (M1, #8; M3, #59).
 
 ## Codex deployment (M4, #142)
 
-The [Codex plugin spec](../../work/specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
+The [Codex plugin spec](../../specs/codex-plugin/codex-plugin.md) defines a native local marketplace,
 a stable user-reviewed session hook, a versioned release store, and an independent sandboxed verifier.
 The release artifact and local CLI and desktop checks join the existing release flow.
 

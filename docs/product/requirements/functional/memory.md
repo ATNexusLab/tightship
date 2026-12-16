@@ -3,8 +3,6 @@
 The optional memory layer: a vault of curated notes, what reaches the session from it, and how notes and
 handoffs are written.
 
-![Use cases: memory](../diagrams/use-cases-memory.drawio.svg)
-
 <a id="fr-mem-01"></a>
 
 ## FR-MEM-01 — Memory context at session start
@@ -13,24 +11,25 @@ handoffs are written.
 > agent begins with them without my asking.
 
 The system shall place in the agent's context, at session start, the pinned notes of the project's scope
-and of `all`, the project's handoff when one exists, the project's notes waiting to move into a
-repository, and a notice when the whole vault was not linted in the last 30 days.
+and of `all`, a notice announcing the project's handoff when one exists, the project's notes waiting to move
+into a repository, and a notice when the whole vault was not linted in the last 30 days.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A pinned note or a handoff is useful only if the session sees it before it starts working. A note waiting to move into a repository is a debt that stays in the vault until a session in that project sees it: the maintainer's vault held 41 of them, the oldest from July 2026. The vault's monthly lint was a rule nothing triggered. |
-| Source | Maintainer, elicitation 2026-10-14; baseline; change requests [#118](https://github.com/ATNexusLab/tightship/issues/118) and [#193](https://github.com/ATNexusLab/tightship/issues/193) |
+| Rationale | A pinned note is useful only if the session sees it before it starts working. Announcing a handoff by title instead of injecting its full body avoids paying its tokens twice when claimed and keeps large handoffs from cutting debts or pinned notes at the session-start cap. A note waiting to move into a repository is a debt that stays in the vault until a session in that project sees it: the maintainer's vault held 41 of them, the oldest from July 2026. The vault's monthly lint was a rule nothing triggered. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; change requests [#118](https://github.com/ATNexusLab/tightship/issues/118), [#193](https://github.com/ATNexusLab/tightship/issues/193), and [#198](https://github.com/ATNexusLab/tightship/issues/198) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
-| Since | v1.0.0, changed in v1.11.0 |
+| Since | v1.0.0, changed in v1.11.0 and v5.1.0 |
 
 **Acceptance criteria**
 
 - **FR-MEM-01.1** — Given memory is enabled and the vault holds a pinned note in the project's scope, when
   a session starts in that project, then the agent's context lists that note.
 - **FR-MEM-01.2** — Given memory is enabled and the project has a handoff, when a session starts, then
-  the agent's context holds the handoff's body.
+  the agent's context announces the handoff by title and tells the session to claim it, without injecting
+  its body.
 - **FR-MEM-01.3** — Given memory is enabled and a note is in another project's scope, when a session
   starts, then the agent's context does not list it.
 - **FR-MEM-01.4** — Given memory is enabled and a note in the project's scope is tagged to move into a
@@ -155,25 +154,26 @@ whole vault or for one scope.
 
 ## FR-MEM-06 — Release a handoff
 
-> As an adopter stopping work midway, I want the session's state released as a handoff, so that the next
-> session continues from it on any machine or harness.
+> As an adopter stopping work midway or resetting a heavy session, I want the session's state released as a
+> handoff, so that the next session continues from it on this machine or on another machine or harness.
 
-The system shall write the project's handoff to the vault, replacing the previous one, from the goal,
-what is done, the next step, the open decisions, and the repository's state.
+The system shall write the project's handoff to the vault, replacing the previous one, with seven Markdown
+sections covering goal and plan, what is done and verified, settled decisions and constraints, context and
+dead ends, next steps, open questions and risks, and repository and environment state.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | Switching machine, operating system, or harness mid-task loses the session's state otherwise. |
-| Source | Maintainer, elicitation 2026-10-14; baseline |
+| Rationale | Switching machine, OS, or harness — or starting a fresh session to avoid repeated compactions — loses decisions, findings, dead ends, and verification state unless the handoff captures them explicitly. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; review [#198](https://github.com/ATNexusLab/tightship/issues/198) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
-| Since | v1.0.0 |
+| Since | v1.0.0, changed in v5.1.0 |
 
 **Acceptance criteria**
 
 - **FR-MEM-06.1** — Given memory is enabled, when the adopter releases a handoff, then the vault holds
-  exactly one handoff for the project's scope, with the five parts of its body.
+  exactly one handoff for the project's scope, with all seven required Markdown sections.
 - **FR-MEM-06.2** — Given a handoff is released, when it finishes, then the project's repository has no
   new commit, push, stash, or checkout made by it.
 
@@ -184,23 +184,26 @@ what is done, the next step, the open decisions, and the repository's state.
 > As an adopter resuming work, I want to claim the waiting handoff, so that I continue from where the
 > last session stopped.
 
-The system shall move the project's handoff from the vault into the session.
+The system shall move the project's handoff from the vault into the session, loading its body once and
+checking repository differences against the current checkout.
 
 | Attribute | Value |
 | --- | --- |
-| Rationale | A handoff left in place after it is picked up misleads the next session. |
-| Source | Maintainer, elicitation 2026-10-14; baseline |
+| Rationale | A handoff left in place after it is picked up misleads the next session, and local uncommitted changes that are still present on the same machine should not be reported as missing. |
+| Source | Maintainer, elicitation 2026-10-14; baseline; review [#198](https://github.com/ATNexusLab/tightship/issues/198) |
 | Priority | Must |
 | Status | approved |
 | Milestone | M1 |
-| Since | v1.0.0 |
+| Since | v1.0.0, changed in v5.1.0 |
 
 **Acceptance criteria**
 
 - **FR-MEM-07.1** — Given a handoff exists for the project, when the adopter claims it, then the agent
-  shows its next step and its open decisions, and the vault no longer holds it.
-- **FR-MEM-07.2** — Given the handoff names a commit the repository does not have, when the adopter claims
-  it, then the agent names that difference.
+  loads its body, summarizes where work stopped, the next step, and open questions or risks, waits before
+  acting, and the vault no longer holds the handoff.
+- **FR-MEM-07.2** — Given the handoff names a commit, branch, or uncommitted file that does not match the
+  current repository checkout, when the adopter claims it, then the agent names each difference; commits are
+  checked locally before fetching, and uncommitted files still modified locally are not reported as missing.
 - **FR-MEM-07.3** — Given no handoff exists for the project, when the adopter claims one, then the agent
   says so and changes nothing.
 

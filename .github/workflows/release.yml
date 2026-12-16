@@ -72,6 +72,9 @@ jobs:
             targets: x86_64-pc-windows-msvc
             file: tightship.exe
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      actions: read
     defaults:
       run:
         shell: bash
@@ -105,11 +108,46 @@ jobs:
             cp "${built[0]}" "binaries/$FOLDER/$FILE"
           fi
 
+      - name: Upload tightship.exe for signing
+        id: unsigned
+        if: matrix.folder == 'windows-x64' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows-x64-unsigned
+          path: binaries/windows-x64/tightship.exe
+          if-no-files-found: error
+
+      - name: signpath/github-action-submit-signing-request v2
+        id: sign
+        if: steps.unsigned.outcome == 'success'
+        continue-on-error: true
+        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+
+      - name: Use the signed tightship.exe
+        if: steps.sign.conclusion == 'success'
+        env:
+          SIGN_OUTCOME: ${{ steps.sign.outcome }}
+        run: |
+          if [ "$SIGN_OUTCOME" = success ] && [ -f signed/tightship.exe ]; then
+            cp signed/tightship.exe binaries/windows-x64/tightship.exe
+          else
+            echo "::warning::SignPath did not sign tightship.exe; this release ships it unsigned"
+            touch binaries/windows-x64/unsigned
+          fi
+
       - name: actions/upload-artifact v7.0.2
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ matrix.folder }}
-          path: binaries/${{ matrix.folder }}/${{ matrix.file }}
+          path: binaries/${{ matrix.folder }}
           if-no-files-found: error
 
   pack:
@@ -152,8 +190,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          notes="Code signing policy: https://github.com/$GITHUB_REPOSITORY#code-signing-policy"
+          if [ -f binaries/windows-x64/unsigned ]; then
+            notes="$notes"$'\n\n'"The Windows binary of this release is not signed."
+          fi
           gh release create "$TAG" --verify-tag --latest \
-            --title "tightship $TAG" --generate-notes \
+            --title "tightship $TAG" --notes "$notes" --generate-notes \
             dist/tightship-claude-code.zip dist/tightship-antigravity-cli.zip dist/tightship-cursor.zip \
             dist/tightship-codex.zip \
             dist/marketplace.json dist/cursor-marketplace.json dist/latest.json dist/install.sh dist/install.ps1

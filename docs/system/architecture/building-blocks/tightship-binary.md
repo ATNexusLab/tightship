@@ -24,8 +24,12 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | `tightship hook clean` | The session-start hook at `startup`, and the installer | Removes every leftover `clean.json` lists that still exists, and every older version folder of the plugin no session uses (#140) |
 | `tightship hook marketplace-auto-update` | Claude Code's hook, at `startup` | Writes `autoUpdate` on the plugin's entry in `extraKnownMarketplaces`, following the `auto_update` option |
 | `tightship options set\|list\|reset\|disabled` | The adopter | Edits `${TIGHTSHIP_DATA}/options.json`; `disabled` exits 0 when the option is `false`, and rejects `vault_folder`, which is no on/off option (#99) |
-| `tightship docs check\|affected` | The agent, through the commands `closeout` and `sprint close`; CI | `check` reports where `docs/` and `client-docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160) |
+| `tightship docs check\|affected\|export` | The agent, through the commands `closeout`, `sprint close`, and `share`; CI | `check` reports where `docs/` drifted from the code and exits 1 on a finding; `affected` names the docs whose `covers` match the files a diff changes (M4, #160); `export` turns presentation Markdown into PDF (with optional per-page PNG previews), Word (`.docx`), or slides (`.pptx`), with optional organization templates (M5, #206) |
 | `tightship verifier` | The Codex skill `$tightship:adversarial-verifier` | Reads one claim from stdin and returns a structured verdict from an independent, ephemeral session (M4, #182) |
+
+The docs check reads the repository's own names for the docs folders from `folders` in `docs/README.md`, and
+keeps the presentation docs from linking into the rest (M5, #203,
+[ADR 0006](../../../decisions/0006-docs-are-laid-out-by-reader.md)).
 
 The binary reads `TIGHTSHIP_*` variables, which the hook lines or the launcher of each harness set from
 that harness's own, and falls back to `${TIGHTSHIP_DATA}/options.toml` when an option variable is unset
@@ -49,7 +53,8 @@ machine that builds. From epic #8, Windows on arm64 runs the `windows-x64` binar
 status line run the launcher through `sh`, and the launcher restores the executable bit of the binary and its
 own when an install dropped it. On Windows, a binary that fails and then cannot print its usage either was
 blocked by Windows, as Smart App Control blocks an unsigned one: both launchers then print where to read
-about it on stderr and exit 0, so a hook does not fail at every session.
+about it on stderr and exit 0, so a hook does not fail at every session. A signed release keeps that path,
+since Smart App Control can block a newly signed binary until it builds reputation (#176).
 
 In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
 maps their results to exit codes. The command declarations generate help for each level of the CLI.
@@ -72,7 +77,7 @@ lists. Command failures leave the session running
 ([NFR-REL-01](../../../product/requirements/non-functional/reliability.md#nfr-rel-01)).
 
 **To change it safely:** the original rules, messages, and exit codes are in the specs of
-[epic #5](../../../work/specs/memory/keep-the-vault.md), [epic #6](../../../work/specs/handoff/hand-off-the-session.md),
-[epic #7](../../../work/specs/status-line/show-the-status-line.md),
-[epic #59](../../../work/specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
-[auto-update](../../../work/specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.
+[epic #5](../../../specs/memory/keep-the-vault.md), [epic #6](../../../specs/handoff/hand-off-the-session.md),
+[epic #7](../../../specs/status-line/show-the-status-line.md),
+[epic #59](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
+[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.

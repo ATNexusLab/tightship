@@ -29,7 +29,7 @@ description: Use before a commit or a pull request, or when CI fails — every g
 | Type checking | `cargo check --workspace --all-targets` | The Rust workspace |
 | Formatting | `cargo fmt --all --check` | rustfmt defaults |
 | Build | `uvx zensical==0.0.70 build` | The docs site into `site/`, configured in `zensical.toml` |
-| Build | `cargo xtask build` | The plugins, with the `tightship` binary for this machine, into `dist/claude-code/`, `dist/cursor/`, and `dist/antigravity-cli/`, and the installers into `dist/install.sh` and `dist/install.ps1` |
+| Build | `cargo xtask build` | The plugins, with the `tightship` binary for this machine, into `dist/claude-code/`, `dist/cursor/`, `dist/antigravity-cli/`, and `dist/codex/`, and the installers into `dist/install.sh` and `dist/install.ps1` |
 | Tests | `cargo test --workspace` | The build's, the package's, the scan's, the installers', and the binary's scenarios, over fixtures in a temporary folder, each installer scenario against both `install.sh` and `install.ps1` |
 
 ## Run

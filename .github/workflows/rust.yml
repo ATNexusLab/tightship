@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -51,11 +55,15 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code != 'true' && needs.changes.outputs.content == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       USER: ""
     steps:
       - name: actions/checkout v7.0.1
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Swatinem/rust-cache v2.9.3
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Install gitleaks 8.30.1
         run: |
@@ -88,10 +96,11 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
     env:
       USER: ""
     defaults:
@@ -100,6 +109,9 @@ jobs:
     steps:
       - name: actions/checkout v7.0.1
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Swatinem/rust-cache v2.9.3
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Install gitleaks 8.30.1
         run: |
@@ -125,7 +137,16 @@ jobs:
           curl -fsSL -o "$folder/$asset" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$asset"
           (cd "$folder" && echo "$sha256  $asset" | $checksum -c -)
           case "$asset" in
-          *.zip) unzip -q "$folder/$asset" -d "$folder" ;;
+          *.zip)
+            zip_src="$folder/$asset"
+            zip_dst="$folder"
+            if command -v cygpath >/dev/null 2>&1; then
+              zip_src=$(cygpath -w "$zip_src")
+              zip_dst=$(cygpath -w "$zip_dst")
+            fi
+            GITLEAKS_ZIP="$zip_src" GITLEAKS_DST="$zip_dst" \
+              pwsh -NoProfile -NonInteractive -Command '$ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; Expand-Archive -LiteralPath $env:GITLEAKS_ZIP -DestinationPath $env:GITLEAKS_DST -Force'
+            ;;
           *) tar -xzf "$folder/$asset" -C "$folder" ;;
           esac
           echo "$folder" >> "$GITHUB_PATH"
@@ -141,14 +162,14 @@ jobs:
         run: |
           [ -z "$IDENTITY_TERMS" ] || printf '%s\n' "$IDENTITY_TERMS" > .identity-terms
 
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
       - name: cargo clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: cargo check
         run: cargo check --workspace --all-targets
-
-      - name: cargo fmt
-        run: cargo fmt --all --check
 
       - name: cargo xtask build
         run: cargo xtask build

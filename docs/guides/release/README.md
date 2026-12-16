@@ -1,7 +1,7 @@
 # Release
 
 How a version of the plugin reaches adopters. The maintainer cuts every release; nothing here runs without
-their word. The pipeline is in the [release spec](../../work/specs/release-m1/release-the-plugin.md).
+their word. The pipeline is in the [release spec](../../specs/release-m1/release-the-plugin.md).
 
 ## Steps
 
@@ -19,9 +19,10 @@ their word. The pipeline is in the [release spec](../../work/specs/release-m1/re
    `tightship-claude-code.zip`, `tightship-cursor.zip`, `tightship-antigravity-cli.zip`, `tightship-codex.zip`,
    `marketplace.json`,
    `cursor-marketplace.json`, `latest.json`, `install.sh`, and `install.ps1`. Adopters install and update to
-   it from then on.
+   it from then on. Once SignPath signing is on, approve the signing request in SignPath within the hour
+   the Windows job waits; past it, the release ships `tightship.exe` unsigned and its notes say so.
 5. **Close the milestone** the release completes, and mark it released in the
-   [roadmap](../../work/roadmap/README.md) with the version and the date.
+   [roadmap](../../product/roadmap/README.md) with the version and the date.
 
 ## When a row fails
 

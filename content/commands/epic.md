@@ -1,109 +1,150 @@
 +++
 name = "epic"
-description = "Turn a closed spec into a GitHub epic issue with native sub-issues"
+description = "Publish a closed spec to GitHub as one issue or an epic with linearly ordered sub-issues"
 argument-hint = "[path to the closed spec]"
 invocation = "user"
 +++
 
-Publish the spec at {{capability:arguments}} as a GitHub epic plus one sub-issue per task.
+Publish the closed spec at {{capability:arguments}} to GitHub.
 
-This command does **not** design. If the spec is not closed, it stops — writing the missing detail is
-`{{command:spec}}`'s job, not something to improvise at publish time.
+Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
+anything else; the report ends with its `Next:` line.
 
-## 1. Gate — refuse an open spec
+This command does not design. If the spec is not `closed`, stop and tell the user what `{{command:spec}}`
+must finish first.
 
-Load `{{skill:spec-writing}}` with {{capability:skill-tool}}, read the spec, and check, in this order.
-The spec is in the repo's doc language, so each section and status is recognized by its role in the
-skill's `templates.md`, never by a literal string. Any failure stops the command with the exact reason:
+## 1. Gate — refuse an open or messy spec
 
-- The header's status is `closed`.
-- The skill's closed-spec gate passes on placeholders and hedges.
-- The Task Breakdown exists, is non-empty, and every row has a title, a scope, and an acceptance
-  criterion.
-- Every Depends on value names a task number that exists in the table.
-- The skill's Validation checklist passes on scenarios mapped to tasks.
-- Every task whose scope deletes or moves something states the count of its consumers.
+Load `{{skill:spec-writing}}` with {{capability:skill-tool}}, read the spec, and verify in this order. Match
+headings and status values by their role in `templates.md` in the repository's doc language. Stop on any
+failure with the exact reason and do not partially publish:
 
-Report which check failed and what to fix. Do not partially publish.
+- `Status` is `closed` and the closed-spec gate passes (no placeholders, hedges, or open questions).
+- `Execution plan` exists: either a single issue or a non-empty ordered table where every row has `Step`,
+  `Title`, `Scope`, `Done when`, and `After`.
+- When split into sub-issues: `Step` is numbered `1..N` in linear order, every `After` entry names only
+  earlier step numbers (never forward, never prose), every step deleting or moving existing code states its
+  consumer count, and every acceptance scenario is covered.
 
-## 2. Discover the repo's conventions
+## 2. Discover the repository's GitHub setup
 
-- `gh repo view` — confirm the target repo, and confirm I meant this one.
-- `gh label list` — reuse the labels that exist. Apply `epic` to the parent if the repo has it; map each
-  task to the repo's `area:*` / type labels. Never create a label without asking.
-- The epic issue already exists — `{{command:sprint}} plan` created it from the roadmap. Find it on
-  `docs/work/roadmap/` and reuse it: its body gains the spec path and the scope below. Create one only
-  when the repo has no roadmap, and say so.
-- The repo's GitHub Project, its `Sprint` iteration field, and the current iteration.
+- `gh repo view` — confirm the target repository.
+- `gh label list` — reuse existing labels (apply `epic` only when publishing a parent epic with sub-issues,
+  plus matching `area:*` or type labels). Never create a label without asking.
+- Existing issue: check the spec header, `docs/product/roadmap/` (when present), and open issues. Reuse an
+  existing issue for this feature if one exists; otherwise create a new one.
+- GitHub Project (optional): check whether the repository is linked to a Project and inspect its `Status` and
+  `Sprint` iteration fields. If there is no Project, skip Project placement without failing.
 
-## 3. Build the bodies
+## 3. Build lean issue bodies
 
-Both bodies are written in the repo's doc language, headings included; the templates below name their
-parts in English. When the repo already has epics, their wording of each heading is the one to reuse.
+The spec is the single source of truth — never copy full Gherkin scenarios or field tables into GitHub. Write
+bodies in the repository's doc language, reusing existing heading wording when the repository already has
+issues. Titles are plain imperatives with no `[EPIC]` or `[1/3]` prefixes.
 
-A title is only the name of the work. Hierarchy is the native parent and grouping is the label, so no
-title carries a prefix like `[EPIC]` that repeats them — even where older issues in the repo do.
-
-**Epic (parent):**
+**Mode A — Single issue (default, no sub-issues):**
 
 ```markdown
-<One sentence: what the feature delivers and to whom.>
+<One sentence: what this delivers and to whom.>
 
-**Spec:** `<path of the file in the repo>`
+**Spec:** `<path>`
 
 ## Scope
-<The 3–6 behaviors the spec closes.>
+- <What goes in.>
 
 ## Out of scope
-<Copied from the spec's section.>
+- <Copied concisely from the spec.>
 
-## Tasks
-<Left empty — GitHub's native sub-issues fill this list on their own.>
+## Steps
+1. <Linear step — omit section when there is only one step.>
+2. <...>
+
+## Done when
+<Concise verification summary citing the spec's acceptance criteria.>
 ```
 
-**Each sub-issue** is one delivery — reviewed in one sitting, never a micro-task.
-Its sections mirror what the epic's PR will ask for, so the PR body is already written by the time the
-code is:
+**Mode B — Epic + ordered sub-issues (only when `Execution plan` splits into sub-issues):**
+
+Parent epic:
 
 ```markdown
-## Context
-<The spec's business rule(s) this task implements, with their number.> — spec: `<path>`
+<One sentence: what this delivers and to whom.>
+
+**Spec:** `<path>`
 
 ## Scope
-<What goes in. Files/layer the task touches.>
+- <Short summary of what the epic delivers.>
 
-## Acceptance criterion
-<The spec's Gherkin scenario(s), copied in full.>
+## Out of scope
+- <Copied concisely from the spec.>
 
-## Possible impacts
-<What else in the system this change touches.>
-
-## How to test
-1. <step>
-2. <step>
+## Execution order
+1. <Step 1 title>
+2. <Step 2 title>
 ```
 
-## 4. Show me everything, then wait
+Each sub-issue:
 
-Print the epic body and every sub-issue body in full, plus the labels each will get. Wait for my approval.
-Nothing is created before I say so — approving the plan is not approving the publish.
+```markdown
+**Step <k> of <N>** · <After #<prev> / First step> · **Spec:** `<path>`
 
-## 5. Publish
+## Scope
+<2–4 lines: what this step builds and the files/area it touches.>
 
-1. Update the existing epic's body: `gh issue edit <epic-number> --body-file ...`.
-2. For each task, **in dependency order**:
-   `gh issue create --title ... --body-file ... --parent <epic-number> --label ... --project "<project title>"`
-   `--parent` creates a real GitHub sub-issue — do not fake the link with a checklist.
-3. Set each task's `Sprint` to the current iteration and its Status to Todo:
-   `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --iteration-id <iteration-id>`,
-   and `--single-select-option-id` for Status.
-4. If a `gh` call fails, stop immediately and report which issues already exist. Never retry blindly and
-   never leave duplicates behind.
+## Done when
+<Observable check that proves this step is green, citing the spec's scenario or rule numbers.>
+```
+
+Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the drafted issue bodies through it.
+
+## 4. Preview everything and wait
+
+Show the target repository, mode (single issue vs. epic + `N` sub-issues), every title, labels, full bodies,
+and planned Project/board placement and order. Wait for explicit approval — nothing is created or edited on
+GitHub before the user says so.
+
+## 5. Publish in strict linear order
+
+If any `gh` call fails, stop immediately and report what already exists. Never retry blindly or leave
+duplicates behind.
+
+**Mode A — Single issue:**
+
+1. Update the existing issue (`gh issue edit <n> --body-file ...`) or create it
+   (`gh issue create --title ... --body-file ... --label ...`).
+2. When the repository has a Project: add the issue with
+   `gh project item-add <project-number> --owner <owner> --url <issue-url> --format json`, set `Status` to
+   `Todo`, and set `Sprint` to the current iteration when the Project has one.
+
+**Mode B — Epic + sub-issues:**
+
+1. Update the existing epic (`gh issue edit <epic> --body-file ...`) or create it
+   (`gh issue create --title ... --body-file ... --label ...`). Leave the parent epic in `Backlog` (or out of
+   `Todo`) when it has sub-issues, so only the actionable sub-issues appear in `Todo`.
+2. Create each sub-issue strictly in order `1 → 2 → … → N`:
+   `gh issue create --title ... --body-file ... --parent <epic> [--blocked-by <after-issue-numbers>] --label ...`
+   `--parent` attaches real GitHub sub-issues in top-to-bottom order `1 → N`; `--blocked-by` records the
+   sequential dependency whenever `After` names one or more earlier steps.
+3. When the repository has a Project, place every sub-issue on the board in the same top-to-bottom visual
+   order (`1 → N`):
+   - Add each sub-issue in order with
+     `gh project item-add <project-number> --owner <owner> --url <issue-url> --format json` and capture its
+     Project item node ID (`item_1`..`item_N`).
+   - Set each item's `Status` to `Todo` (and `Sprint` to the current iteration when present) via
+     `gh project item-edit`.
+   - Position the cards top-to-bottom using `gh api graphql` with `updateProjectV2ItemPosition`:
+     - Move `item_1` to the top of the column (omit `afterId`, or pass an existing item's ID if placing below
+       existing work).
+     - For each `k` from `2` to `N`, call `updateProjectV2ItemPosition(input: { projectId, itemId: item_k,
+       afterId: item_{k-1} })` so Step `k` sits directly below Step `k-1`.
+   - Note that manual board order governs the column visually; if the Project view has an automatic sort
+     active, mention it in the summary.
 
 ## 6. Close the loop
 
-Update the spec in place: the status to `published`, `Epic: #N`, and one column in the Task Breakdown carrying
-each task's issue number. Report what changed and apply the contract's authorization rule before committing.
+Update the spec in place: set `Status` to `published`, fill `Issue: #<n>`, and when split into sub-issues, add
+an `Issue` column to the `Execution plan` table with each sub-issue number. Apply the contract's authorization
+rule before committing.
 
-Then print the epic URL and the task numbers in dependency order. The epic's branch, commits, and PR
-follow the Commits and pull requests section of `{{skill:delivery}}`, loaded with {{capability:skill-tool}}.
+Print the created or updated issue URL(s) in exact execution order (`1 → N`). Branch, commits, and PR follow
+`{{skill:delivery}}`, loaded with {{capability:skill-tool}}.

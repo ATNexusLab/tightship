@@ -22,6 +22,28 @@ Since #140, `skills/prose-editing/` edits prose written for people, the pass hum
 Since #158 (M3), `skills/production-artifact/` keeps every production artifact to what runs in production,
 and the bootstrap writes `.zed/` next to `.vscode/` for the editors the adopter confirms.
 
+Since #174 (M5), `skills/diagrams/` picks each notation by the question it answers, with one file per notation
+and per drawing tool ([ADR 0007](../../../decisions/0007-a-diagram-is-picked-by-the-question-it-answers.md)).
+
+Since #206 (M5), `commands/share.md` turns the presentation docs into a PDF, Word document, or slides cut for
+one recipient through `tightship docs export`.
+
+Since #213, `commands/docs.md` writes and realigns the docs that describe what exists, and the bootstrap's
+`site` area keeps only the structure of `docs/` and its local site. `skills/workflow/` holds the sequence of
+commands by situation, what each command needs before it starts, and the `Next:` line each one ends with.
+
+Since #198, a large skill (`architecture-reading`, `database-design`, `project-docs`) keeps a short
+`SKILL.md` and moves what only some tasks need to files it names and reads on demand. A piece that needs
+another tells the agent to load it, and a rule that decides the adopter's project, such as the pagination
+style or the rate-limit keys, is asked of the adopter instead. `api-design` keeps only the rules that
+change what the agent would write without it, and its description fires when a route changes, not only
+when a contract is designed.
+
+The interface skills follow the order of the work: `brand` decides positioning and identity,
+`design-system` turns them into tokens and components, `frontend` builds screens from both, and `pwa` adds
+installation and offline use. `frontend` keeps the rules every stack shares in its `SKILL.md` and one file
+per UI library, framework, and styling layer under `layers/`, read only for the layers the project uses.
+
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
 writes another piece's name literally. Both go through [tokens](../concepts/tokens.md). The build rejects
@@ -29,4 +51,4 @@ a symbolic link in it, so no file from outside the repository ships. `.gitattrib
 out with LF line endings.
 
 **To change it safely:** edit the one file, run `cargo xtask build`, and read the errors it lists. The
-front matter keys and every rule the build enforces are in the [epic #1 spec](../../../work/specs/canonical-source-and-build/build-the-plugin.md).
+front matter keys and every rule the build enforces are in the [epic #1 spec](../../../specs/canonical-source-and-build/build-the-plugin.md).

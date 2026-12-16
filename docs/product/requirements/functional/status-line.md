@@ -2,8 +2,6 @@
 
 The optional status line, and the option that is the adopter's consent to change the harness's settings.
 
-![Use cases: status line](../diagrams/use-cases-status-line.drawio.svg)
-
 <a id="fr-stl-01"></a>
 
 ## FR-STL-01 — Status line on opt-in

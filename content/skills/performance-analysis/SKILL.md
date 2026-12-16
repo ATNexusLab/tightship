@@ -13,7 +13,7 @@ simplicity for speed on a path that isn't proven hot.
 **Scope.** This skill decides **evidence** — where the time actually goes, and whether a change helped.
 *Shape* belongs to its neighbours: the model and its indexes to `{{skill:database-design}}`, contract
 caching and payload shape to `{{skill:api-design}}`, component structure and state to
-`{{skill:frontend-architecture}}`. Which profiler, which budget threshold, and which load tool are the
+`{{skill:frontend}}`. Which profiler, which budget threshold, and which load tool are the
 repository's decisions.
 
 ## What "slow" means
@@ -78,12 +78,12 @@ separates them is utilization, not latency. Latency alone cannot tell you which 
 - **The waterfall is the diagnosis.** Read it before touching code: requests chained that could have
   been parallel, render-blocking resources, a font that delays text, a redirect nobody knew about.
 - **Layout shift is a performance bug with a visual symptom.** CLS above zero means the reserved space
-  is wrong — the fix is the loading state occupying the final content's box (`{{skill:frontend-architecture}}`),
+  is wrong — the fix is the loading state occupying the final content's box (`{{skill:frontend}}`),
   not smoothing the movement.
 - **Shipped is not the same as used.** Measure what parses and executes on the critical path, not total
   transfer size. Duplicated dependency, no code-splitting, a polyfill for browsers you don't support.
 - **Render count is a number — get it before memoizing.** Memoization has a cost, and with unstable
-  dependencies it is pure loss. Structure decisions live in `{{skill:frontend-architecture}}`; proving
+  dependencies it is pure loss. Structure decisions live in `{{skill:frontend}}`; proving
   the need is here.
 
 ## Backend
@@ -111,8 +111,8 @@ separates them is utilization, not latency. Latency alone cannot tell you which 
   engine picks a scan because the table is small, and the index you added is never used where it counts.
 - **The slow query log is the cheapest instrument that exists.** Turn it on before profiling application
   code — the answer is usually already sitting in it.
-- **An unused index is pure write cost.** Check usage statistics, not existence. The reverse is a finding
-  too: a hot filter with nothing supporting it.
+- **An unused index is pure write cost.** Check usage statistics, not existence. The reverse is a candidate
+  finding too: a hot filter with nothing supporting it.
 - **Pool exhaustion looks like a slow database.** The request is waiting for a *connection*, not for the
   query. Measure wait-for-connection separately from query time — one is capacity, the other is the
   query, and they have nothing to do with each other.
@@ -139,13 +139,3 @@ separates them is utilization, not latency. Latency alone cannot tell you which 
 - [ ] A before/after number on the same baseline proves the improvement.
 - [ ] The gain is locked by a budget or a shape-based regression test.
 - [ ] Simplicity preserved — the fix didn't add magic for a marginal gain.
-
-## Never do
-
-- Optimize without a measurement, or micro-optimize a cold path.
-- Benchmark on toy data, or measure on your own machine and call it the user's experience.
-- Propose a fix before naming which bucket the time is in.
-- Reach for caching before checking whether the work can be deleted or deferred.
-- Add caching or complexity the data doesn't justify — invalidation is a permanent cost.
-- Ship an improvement with nothing locking it against regression.
-- Report "it feels faster" as a result.

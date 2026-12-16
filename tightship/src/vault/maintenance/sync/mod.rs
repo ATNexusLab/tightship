@@ -104,7 +104,7 @@ fn rebase(vault: &Path) -> Result<(String, HashSet<PathBuf>), Error> {
         if !paths.is_empty() {
             return Err(Error::SyncConflict(vault.to_path_buf(), paths));
         }
-        outcome = git::run(vault, &["-c", "core.editor=true", "rebase", "--continue"]);
+        outcome = git::run(vault, &["rebase", "--continue"]);
     }
     Ok((pulled, local))
 }
