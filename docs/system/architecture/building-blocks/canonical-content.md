@@ -35,7 +35,9 @@ commands by situation, what each command needs before it starts, and the `Next:`
 Since #198, a large skill (`architecture-reading`, `database-design`, `project-docs`) keeps a short
 `SKILL.md` and moves what only some tasks need to files it names and reads on demand. A piece that needs
 another tells the agent to load it, and a rule that decides the adopter's project, such as the pagination
-style or the rate-limit keys, is asked of the adopter instead.
+style or the rate-limit keys, is asked of the adopter instead. `api-design` keeps only the rules that
+change what the agent would write without it, and its description fires when a route changes, not only
+when a contract is designed.
 
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
