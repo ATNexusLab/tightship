@@ -32,7 +32,8 @@ The archive of a harness holds its generated plugin and the `tightship` binary f
 batch launcher that every plugin ships, for PowerShell, cmd, and hooks run under `cmd /c` (M3, #59, #116).
 Until epic #8, `cargo xtask build` compiles only the target of the machine that builds (M1, #5). On macOS, the
 binary carries the linker's ad-hoc signature only; epic #8 tests that it runs from an archive Claude Code
-downloaded.
+downloaded. On Windows, `tightship/build.rs` embeds the product name and the version in `tightship.exe`, and
+the release signs it through SignPath once the repository is configured for it (#176).
 
 `cargo xtask package` writes the release archives `tightship-claude-code.zip`, `tightship-cursor.zip`,
 `tightship-antigravity-cli.zip`, and `tightship-codex.zip`, with mode `0755` on the launchers and binaries,

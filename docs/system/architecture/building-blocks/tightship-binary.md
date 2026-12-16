@@ -53,7 +53,8 @@ machine that builds. From epic #8, Windows on arm64 runs the `windows-x64` binar
 status line run the launcher through `sh`, and the launcher restores the executable bit of the binary and its
 own when an install dropped it. On Windows, a binary that fails and then cannot print its usage either was
 blocked by Windows, as Smart App Control blocks an unsigned one: both launchers then print where to read
-about it on stderr and exit 0, so a hook does not fail at every session.
+about it on stderr and exit 0, so a hook does not fail at every session. A signed release keeps that path,
+since Smart App Control can block a newly signed binary until it builds reputation (#176).
 
 In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
 maps their results to exit codes. The command declarations generate help for each level of the CLI.

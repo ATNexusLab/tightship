@@ -77,10 +77,18 @@ CLI results use Codex CLI **0.174.0**. Desktop rows are for local Codex sessions
 
 ## Windows and Smart App Control
 
-`tightship.exe` has no code signature yet, and Smart App Control in Windows 11 blocks unsigned programs.
-While it is on, the hooks and the status line do nothing: since 1.4.1 they end quietly, where 1.4.0 showed
-`SessionStart:startup hook failed` at every session. To run tightship, turn Smart App Control off in
+Smart App Control in Windows 11 blocks unsigned programs, and `tightship.exe` is not signed yet. While it
+blocks the binary, the hooks and the status line do nothing: since 1.4.1 they end quietly, where 1.4.0
+showed `SessionStart:startup hook failed` at every session. To run tightship, turn Smart App Control off in
 Windows Security → App & browser control → Smart App Control settings.
+
+Releases will be signed once SignPath approves the project, with SignPath Foundation as the publisher; the
+[code signing policy](https://github.com/ATNexusLab/tightship#code-signing-policy) says how they are
+signed. To check a release, run `Get-AuthenticodeSignature` on `bin\windows-x64\tightship.exe` in the
+plugin folder: a signed binary reports `Valid`. Smart App Control can still block a newly signed binary
+until it builds reputation, and a release whose signing failed says so in its notes. `tightship update`
+cannot bring a release to a machine that blocks the binary, since it runs that binary: update through the
+harness's plugin update or the installer.
 
 Install guides: [Claude Code](claude-code/README.md) · [Cursor](cursor/README.md) ·
 [Antigravity CLI](antigravity-cli/README.md) · [Codex](codex/README.md).

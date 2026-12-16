@@ -165,6 +165,13 @@ pieces all read `Not checked yet` checks nothing until its issue fills the matri
 | --- | --- | --- | --- | --- |
 | Signature | With `memory` on, a session starts with no Gatekeeper prompt and no kill, and `codesign -dv` on the installed `bin/macos/tightship` reports an ad-hoc signature | | n/a | n/a |
 
+## The Windows binary
+
+| Check | How it is checked | macOS | Linux | Windows |
+| --- | --- | --- | --- | --- |
+| Metadata | Properties → Details of the installed `bin/windows-x64/tightship.exe` shows the product name tightship and the version of `Cargo.toml` | n/a | n/a | |
+| Signature | Only once the repository variable `SIGNPATH_ORGANIZATION_ID` exists. On Windows 11 with Smart App Control on, a session of the published release starts with no block, and `Get-AuthenticodeSignature` on the installed `bin/windows-x64/tightship.exe` reports `Valid` | n/a | n/a | Post-release |
+
 ## Installer shells
 
 Run the interactive install of `README.md` for that shell, against the release built from `develop`. A row

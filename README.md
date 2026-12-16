@@ -171,6 +171,31 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](.github/CONTRIBUTIN
 vulnerabilities as [SECURITY.md](.github/SECURITY.md) says, never in a public issue. Everyone follows the
 [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+The release workflow signs `tightship.exe` only when it builds it from this repository on GitHub Actions,
+and only after a maintainer approves the request. A signature proves that the binary came from that build;
+it does not review the code.
+
+| Role | Members |
+| --- | --- |
+| Committers and reviewers | [TheoOdawara](https://github.com/TheoOdawara) |
+| Approvers | [TheoOdawara](https://github.com/TheoOdawara) |
+
+**Privacy.** tightship has no telemetry. It reaches the network in three cases:
+
+- `tightship update`, and the check that runs on its own while `auto_update` is on (the
+  default), download from GitHub Releases, and GitHub sees the request under the
+  [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+  Set `auto_update` to `false` to stop the automatic check.
+- `tightship vault sync` sends your notes only when you or your agent run it, and only to
+  the Git remote you set for your vault.
+- When your agent asks for an independent verification, tightship starts your harness's own
+  model CLI, which sends what it reads to that harness's model provider, as the harness itself does.
+
 ## License
 
 [MIT](LICENSE) © ATNexusLab

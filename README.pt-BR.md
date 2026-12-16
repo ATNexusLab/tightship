@@ -176,6 +176,31 @@ Issues e pull requests são bem-vindos. Leia o [CONTRIBUTING.pt-BR.md](.github/C
 Reporte vulnerabilidades como o [SECURITY.pt-BR.md](.github/SECURITY.pt-BR.md) indica, nunca numa issue pública.
 Todos seguem o [Código de Conduta](.github/CODE_OF_CONDUCT.pt-BR.md).
 
+## Política de assinatura de código
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+O workflow de release assina o `tightship.exe` só quando o gera a partir deste repositório no GitHub Actions,
+e só depois que um mantenedor aprova o pedido. A assinatura prova que o binário saiu desse build; ela não
+revisa o código.
+
+| Papel | Membros |
+| --- | --- |
+| Committers e revisores | [TheoOdawara](https://github.com/TheoOdawara) |
+| Aprovadores | [TheoOdawara](https://github.com/TheoOdawara) |
+
+**Privacidade.** O tightship não tem telemetria. Ele acessa a rede em três casos:
+
+- O `tightship update`, e a checagem que roda sozinha enquanto `auto_update` está ligado
+  (o padrão), baixam do GitHub Releases, e o GitHub vê o pedido nos termos da
+  [Declaração de Privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+  Ponha `auto_update` como `false` para desligar a checagem automática.
+- O `tightship vault sync` envia suas notas só quando você ou seu agente o
+  rodam, e só para o remote Git que você configurou no vault.
+- Quando seu agente pede uma verificação independente, o tightship abre a CLI de modelo do
+  seu próprio harness, que envia o que lê ao provedor de modelo desse harness, como o próprio harness faz.
+
 ## Licença
 
 [MIT](LICENSE) © ATNexusLab
