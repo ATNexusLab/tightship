@@ -13,6 +13,20 @@ code before changing component boundaries, rendering, or navigation, and use the
 [`verification.md`](verification.md) before calling the work done. A screen is designed at phone width
 first; a desktop-only screen is a bug unless the project says it supports desktop only.
 
+## The project's layers
+
+The rules below hold for every stack. The traps of each one sit in a file per layer: read the file of each
+layer the project uses, found in its `package.json` and its config files, before writing code. A project
+with none of them reads [`layers/html.md`](layers/html.md).
+
+| Layer | The project has | Read |
+| --- | --- | --- |
+| UI library | `react` | [`layers/react.md`](layers/react.md) |
+| UI library | `vue` | [`layers/vue.md`](layers/vue.md) |
+| UI library | `svelte` | [`layers/svelte.md`](layers/svelte.md) |
+| UI library | `@angular/core`, `angular.json` | [`layers/angular.md`](layers/angular.md) |
+| UI library | none of the above | [`layers/html.md`](layers/html.md) |
+
 ## Components and files
 
 - **A screen is born split by block.** A large form or screen is one component per block of the screen,
