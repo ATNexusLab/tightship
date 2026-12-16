@@ -42,8 +42,8 @@ each has one implementation. Tests run the built binary over real folders.
 **Dependencies.** Amended by the [epic #7 spec](../specs/status-line/show-the-status-line.md) with
 `unicode-width`, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md) with
 `toml`, and by issue #206 (epic #202) with `zip` and the `typst` crates so `/tightship:share` generates PDF,
-Word, and slides locally without requiring Pandoc or Typst on the adopter's machine. Each one is pinned to an
-exact version:
+Word, and slides locally without requiring Pandoc or Typst on the adopter's machine, and by issue #176 with the
+build dependency `winresource`. Each one is pinned to an exact version:
 
 | Crate | For | Why not the alternative |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ exact version:
 | `toml` 1.1.8, preserve_order | Reading `options.toml` (M3, #59) | Parsing by hand gets string escapes wrong, such as the backslashes of a Windows path; already in the workspace through `xtask` |
 | `zip` 9.9.0, `deflate-flate2-zlib-rs` | Reading organization `.docx`/`.pptx` templates and writing OOXML archives (M5, #206) | The standard library has no DEFLATE codec, and `zip` is not pre-installed on minimal Linux; already in the workspace through `xtask` |
 | `typst`, `typst-layout`, `typst-pdf`, `typst-render`, `typst-assets` 0.15.1 | Compiling presentation Markdown and `.typ` templates to PDF and per-page PNG previews (M5, #206) | Keeps adopters free of installing Pandoc or Typst CLI and renders page PNGs with no external rasterizer; pure-Rust layout from scratch would duplicate a full typesetting engine |
+| `winresource` 0.1.34, build only, no default features | The product name and version in the `VERSIONINFO` of `tightship.exe`, which SignPath checks before it signs (#176) | `embed-resource` takes a hand-written `.rc` file that repeats the version; calling `rc.exe` from `build.rs` means finding the Windows SDK ourselves; it never reaches the binary |
 
 `serde_json` runs with its `preserve_order` feature (M1, #7), so rewriting the adopter's settings for the
 status line keeps their keys in order.
