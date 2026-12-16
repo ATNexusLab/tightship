@@ -120,5 +120,7 @@ with none of them reads [`layers/html.md`](layers/html.md).
 
 ## Neighbours
 
-When loading or interaction cost matters, load `{{skill:performance-analysis}}` with
-{{capability:skill-tool}} and measure it.
+Colors, type, spacing, motion, and the component set come from the design system: when the project has
+none, or a screen needs a value or a component it lacks, load `{{skill:design-system}}` with
+{{capability:skill-tool}} and add it there first. When loading or interaction cost matters, load
+`{{skill:performance-analysis}}` with {{capability:skill-tool}} and measure it.
