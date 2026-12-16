@@ -12,7 +12,9 @@ Every push to `main` runs `release.yml`: its first job tags the commit `v<versio
 `Cargo.toml`, and stops there when that version already has a release. Then it builds the binary for the
 four platforms, then the two commands below, and publishes the zips, catalogs, and installers as the
 latest release. It is the only workflow with
-`contents: write`, on its tag and pack jobs.
+`contents: write`, on its tag and pack jobs. Once the variable `SIGNPATH_ORGANIZATION_ID` exists, the
+Windows build waits up to an hour for the maintainer to approve the SignPath signing request, and ships
+`tightship.exe` unsigned, with a line in the release notes, when it is not approved in time.
 
 | Command | Does |
 | --- | --- |
