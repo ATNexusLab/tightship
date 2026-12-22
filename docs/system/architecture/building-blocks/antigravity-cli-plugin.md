@@ -1,8 +1,8 @@
 ---
 covers:
-  - harnesses/antigravity-cli/**
-  - xtask/src/build/harnesses/antigravity_cli.rs
-  - xtask/src/build/harnesses/**
+  - plugin/harnesses/antigravity-cli/**
+  - crates/xtask/src/build/harnesses/antigravity_cli.rs
+  - crates/xtask/src/build/harnesses/**
 ---
 
 # Antigravity CLI plugin

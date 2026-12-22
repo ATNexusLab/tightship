@@ -1,9 +1,9 @@
 ---
 covers:
-  - harnesses/claude-code/**
-  - xtask/src/build/harnesses/claude_code.rs
-  - tightship/src/hook/**
-  - installer/**
+  - plugin/harnesses/claude-code/**
+  - crates/xtask/src/build/harnesses/claude_code.rs
+  - crates/tightship/src/hook/**
+  - plugin/installer/**
 ---
 
 # Claude Code plugin

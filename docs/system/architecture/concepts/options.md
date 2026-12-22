@@ -1,8 +1,8 @@
 ---
 covers:
-  - content/options.toml
-  - tightship/src/options/**
-  - xtask/src/build/harnesses/**
+  - plugin/content/options.toml
+  - crates/tightship/src/options/**
+  - crates/xtask/src/build/harnesses/**
 ---
 
 # Options
@@ -11,7 +11,7 @@ covers:
 
 The contract, the memory layer, the status line, auto-update, and subscription billing are options the
 adopter turns on or off ([FR-INS-03](../../../product/requirements/functional/install.md#fr-ins-03)).
-`content/options.toml` lists them, and each harness stores the adopter's choices:
+`plugin/content/options.toml` lists them, and each harness stores the adopter's choices:
 
 - **Claude Code** (M1, #3): the manifest's `userConfig`. Claude Code asks for each option, stores it in the
   adopter's user settings, keeps it across an update, and deletes it on uninstall.
@@ -44,7 +44,7 @@ option the adopter never set reaches no piece
 
 ## The vault folder
 
-Next to the five boolean options, `content/options.toml` declares `vault_folder`, a setting of type
+Next to the five boolean options, `plugin/content/options.toml` declares `vault_folder`, a setting of type
 `directory` that belongs to the memory layer (M1, #5). Each entry names its `type`, `boolean` or
 `directory`. A `boolean` renders with the default `true`; a `directory` renders with no default, so a
 folder the adopter never set reaches `tightship` as an absent variable or key, and memory then has no

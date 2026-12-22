@@ -47,10 +47,10 @@ Out of scope: [the SRS's list](../../product/requirements/README.md#scope).
 
 From [ADR 0001](../../decisions/0001-rust-build-and-tokenized-canonical-content.md):
 
-- **One authored copy, many plugins.** Every piece is one Markdown file under `content/`; a build renders
+- **One authored copy, many plugins.** Every piece is one Markdown file under `plugin/content/`; a build renders
   it into each harness's plugin under `dist/`, which is never committed.
 - **Harness-neutral content.** A piece refers to another piece, or to a harness capability, through a
-  [token](concepts/tokens.md). Harness names, paths, and tools live only in `harnesses/<harness>/`.
+  [token](concepts/tokens.md). Harness names, paths, and tools live only in `plugin/harnesses/<harness>/`.
 - **A rule lives where its step reaches it** (M3, #118). The contract keeps only the hard lines and what every
   task needs; a rule of one step is in that step's skill or command, and a repository's procedures are project
   skills in `.agents/skills/`.

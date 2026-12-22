@@ -1,10 +1,10 @@
 ---
 covers:
-  - content/contract.md
-  - tightship/src/hook/session/contract_part.rs
-  - tightship/src/hook/session/context.rs
-  - tightship/src/hook/output.rs
-  - xtask/src/build/harnesses/**
+  - plugin/content/contract.md
+  - crates/tightship/src/hook/session/contract_part.rs
+  - crates/tightship/src/hook/session/context.rs
+  - crates/tightship/src/hook/output.rs
+  - crates/xtask/src/build/harnesses/**
 ---
 
 # Contract
@@ -13,7 +13,7 @@ covers:
 
 The contract is the always-on text that tells the agent how to work
 ([FR-CTR-01](../../../product/requirements/functional/contract.md#fr-ctr-01)). It has one authored copy,
-`content/contract.md`, and each harness renders it into whatever puts text in a session's context.
+`plugin/content/contract.md`, and each harness renders it into whatever puts text in a session's context.
 Since #140 it also carries the rules the companion plugins held: the smallest change that fully works, in
 **Code**, and the shape of a reply, in **Replies**.
 
@@ -26,9 +26,9 @@ the contract renders past 8,000 characters with every option on
 part plus its memory section:
 
 1. It resolves the tokens, then packs the preamble and the sections, in file order, into parts of at most
-   `[contract] limit` characters, the value in `harnesses/claude-code/harness.toml`. Each part opens with the
-   contract's title and its number, such as `(1/3)`, because hooks run in parallel and their text arrives in
-   the order they finish.
+   `[contract] limit` characters, the value in `plugin/harnesses/claude-code/harness.toml`. Each part
+   opens with the contract's title and its number, such as `(1/3)`, because hooks run in parallel and their
+   text arrives in the order they finish.
 2. A section the front matter's `[gated]` table names goes to a file of its own option instead, such as
    `contract/memory.md` or `contract/subscription_billing.md`. That file is never split: over the limit,
    the build fails.

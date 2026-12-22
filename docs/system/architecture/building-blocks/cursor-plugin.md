@@ -1,8 +1,8 @@
 ---
 covers:
-  - harnesses/cursor/**
-  - xtask/src/build/harnesses/cursor.rs
-  - tightship/src/hook/**
+  - plugin/harnesses/cursor/**
+  - crates/xtask/src/build/harnesses/cursor.rs
+  - crates/tightship/src/hook/**
 ---
 
 # Cursor plugin
@@ -39,8 +39,8 @@ hands the binary that command, with `${CURSOR_PLUGIN_ROOT}` left for the CLI to 
 The plugin depends on no other plugin (#140). Its session-start hook runs `tightship hook clean`, which
 removes the companion plugins the installer of M2 copied into `~/.cursor/plugins/local/<name>/`.
 
-**It never** gets edited. Every change goes to the canonical content or `harnesses/cursor/harness.toml`, then
-through the build.
+**It never** gets edited. Every change goes to the canonical content or `plugin/harnesses/cursor/harness.toml`,
+then through the build.
 
 **To try it:** copy `dist/cursor/` to `~/.cursor/plugins/local/tightship/` and reload the window, or
 `agent --plugin-dir dist/cursor`. **To install it:** follow `docs/guides/install/cursor/`.

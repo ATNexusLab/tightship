@@ -1,11 +1,11 @@
 ---
 covers:
-  - content/**
+  - plugin/content/**
 ---
 
 # Canonical content
 
-**Lives in:** `content/` · **Milestone:** M1, epics #1, #3, #4, #5, and #6
+**Lives in:** `plugin/content/` · **Milestone:** M1, epics #1, #3, #4, #5, and #6
 
 The only authored copy of every workflow piece
 ([NFR-MNT-01](../../../product/requirements/non-functional/maintainability.md#nfr-mnt-01)): `skills/<name>/SKILL.md`

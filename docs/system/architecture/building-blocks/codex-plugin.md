@@ -1,9 +1,9 @@
 ---
 covers:
-  - harnesses/codex/**
-  - xtask/src/build/harnesses/codex.rs
-  - tightship/src/install/**
-  - tightship/src/verifier/**
+  - plugin/harnesses/codex/**
+  - crates/xtask/src/build/harnesses/codex.rs
+  - crates/tightship/src/install/**
+  - crates/tightship/src/verifier/**
 ---
 
 # Codex plugin
@@ -33,7 +33,7 @@ With `auto_update` on, a background check verifies and stages a newer release; t
 start activates it once prior sessions release the active version, keeping the previous version available
 until then.
 
-**It never** gets edited. Every change goes to the canonical content or `harnesses/codex/harness.toml`,
+**It never** gets edited. Every change goes to the canonical content or `plugin/harnesses/codex/harness.toml`,
 then through the build.
 
 **To install it:** follow `docs/guides/install/codex/`.

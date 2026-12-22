@@ -1,8 +1,8 @@
 ---
 covers:
-  - xtask/src/build/render.rs
-  - xtask/src/build/render/**
-  - harnesses/*/harness.toml
+  - crates/xtask/src/build/render.rs
+  - crates/xtask/src/build/render/**
+  - plugin/harnesses/*/harness.toml
 ---
 
 # Tokens
@@ -21,8 +21,8 @@ and the build replaces it per harness from that harness's definition.
 | `{{option:memory}}` (M1, #6) | `${user_config.memory}`, which Claude Code fills in with the option's value |
 
 A token that names no piece, a capability a harness does not define, or an option that is not a boolean of
-`content/options.toml`, fails the build. An option token works only in a skill, a command, or an agent, whose
-text the harness fills in; the contract is gated by sections instead. That check is how
+`plugin/content/options.toml`, fails the build. An option token works only in a skill, a command, or an agent,
+whose text the harness fills in; the contract is gated by sections instead. That check is how
 every reference resolves ([FR-SKL-03](../../../product/requirements/functional/skills.md#fr-skl-03)). A literal
 reference to a known piece fails too, so the check cannot be bypassed by writing the name directly.
 
