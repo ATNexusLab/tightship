@@ -51,8 +51,8 @@ E2E probe) or from the editor under Customize → Plugins. Every documented sour
 - **CLI only:** `agent --plugin-dir <folder>`.
 - **Non-interactive:** `agent -p --trust "<prompt>"`. `-p` skips some hooks (below), so confirm a hook's
   behavior in an interactive session too.
-- **Hook probe kit:** `harnesses/cursor/probe/` (issue #65). Same `${CURSOR_PLUGIN_ROOT}/bin/…` command
-  shape as tightship; logs under `.cursor-hook-probe/` in the workspace.
+- **Hook probe kit:** `plugin/harnesses/cursor/probe/` (issue #65). Same `${CURSOR_PLUGIN_ROOT}/bin/…`
+  command shape as tightship; logs under `.cursor-hook-probe/` in the workspace.
 
 ## What each piece does
 
@@ -142,8 +142,8 @@ Uninstall: turn `status_line` off, run one session or `hook status-line`, then r
 
 ## Probing a behavior
 
-1. Prefer `harnesses/cursor/probe/` for hook shell, JSON stdout, 10 000-character `additional_context`,
-   and `workspace_roots` shape (issue #65).
+1. Prefer `plugin/harnesses/cursor/probe/` for hook shell, JSON stdout, 10 000-character
+   `additional_context`, and `workspace_roots` shape (issue #65).
 2. For other markers, build a throwaway plugin with one distinctive marker per piece and per hook, such as
    `RULE-MARK-2W`.
 3. Ask the agent, in a new chat, which markers its context holds, and read `.cursor-hook-probe/` or your logs.

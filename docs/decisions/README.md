@@ -12,3 +12,4 @@ link to the one that replaced it.
 | [0005](0005-docs-are-laid-out-by-audience-and-lifecycle.md) | Docs are laid out by audience and lifecycle | superseded by 0006 |
 | [0006](0006-docs-are-laid-out-by-reader.md) | Docs are laid out by reader, in the repository's language | accepted |
 | [0007](0007-a-diagram-is-picked-by-the-question-it-answers.md) | A diagram is picked by the question it answers | accepted |
+| [0008](0008-the-repository-root-is-grouped-by-subject.md) | The repository root is grouped into plugin/, crates/, and docs/ | accepted |

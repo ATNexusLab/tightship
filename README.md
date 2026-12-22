@@ -131,7 +131,7 @@ unzip -q -o /tmp/tightship.zip -d ~/.cursor/plugins/local/tightship
 | Antigravity CLI | Available | M3 |
 | Codex | Available | M4 |
 
-Every piece is written once in `content/`, which names no harness. A Rust build turns it into each
+Every piece is written once in `plugin/content/`, which names no harness. A Rust build turns it into each
 harness's native plugin format ([ADR 0001](docs/decisions/0001-rust-build-and-tokenized-canonical-content.md)).
 It runs on macOS, Linux, and Windows.
 
