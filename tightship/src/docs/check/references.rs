@@ -1,6 +1,6 @@
 //! Checks documentation paths, command names, and references to code symbols.
 
-use std::collections::{HashMap, HashSet, hash_map::Entry};
+use std::collections::{BTreeSet, HashMap, HashSet, hash_map::Entry};
 
 use super::super::{
     Error,
@@ -67,20 +67,17 @@ impl<'a> ReferenceCheck<'a> {
         parsed: &Parsed,
         covered: &[&'a str],
     ) -> Result<ReferenceFindings, Error> {
-        let programs: HashSet<&str> = doc
+        let programs: BTreeSet<&str> = doc
             .covers
             .iter()
-            .filter_map(|cover| cover.pattern.split('/').next())
+            .flat_map(|cover| program_folders(&cover.pattern))
             .collect();
         let program_files: Vec<&str> = self
             .repository
             .files
             .iter()
             .map(String::as_str)
-            .filter(|file| {
-                file.split_once('/')
-                    .is_some_and(|(top, _)| programs.contains(top))
-            })
+            .filter(|file| programs.iter().any(|folder| inside_folder(file, folder)))
             .collect();
         for &file in covered.iter().chain(&program_files) {
             if let Entry::Vacant(entry) = self.known.entry(file) {
@@ -103,13 +100,13 @@ impl<'a> ReferenceCheck<'a> {
                     });
                 }
             } else if text.contains(char::is_whitespace) {
-                if let Some((program, word)) =
+                if let Some((folder, word)) =
                     missing_command_word(text, &programs, &program_files, &self.known)
                 {
                     result.findings.push(found(
                         doc,
                         span.line,
-                        format!("`{text}`: `{word}` is in none of the code under `{program}/`"),
+                        format!("`{text}`: `{word}` is in none of the code under `{folder}/`"),
                     ));
                 }
             } else if let Some(name) = identifier(text)
@@ -216,24 +213,43 @@ fn path_holds(repository: &Repository, doc: &Doc, path: &str, corpus: &str) -> b
     }) || corpus.contains(trimmed)
 }
 
-/// The program a command runs, when it is the top folder of a path the doc covers, and the first word
-/// after it that none of that program's code names.
+/// The folders a covered path can keep a program in: its top folder and, for a workspace that groups its
+/// packages as in `crates/<program>/`, the one below. Below a top `src` are modules, not programs.
+fn program_folders(pattern: &str) -> impl Iterator<Item = &str> {
+    let mut ends = pattern.match_indices('/').map(|(end, _)| end);
+    let top = ends.next().map_or(pattern, |end| &pattern[..end]);
+    let below = ends
+        .next()
+        .filter(|_| top != "src")
+        .map(|end| &pattern[..end]);
+    std::iter::once(top).chain(below)
+}
+
+fn inside_folder(file: &str, folder: &str) -> bool {
+    file.strip_prefix(folder)
+        .is_some_and(|rest| rest.starts_with('/'))
+}
+
+/// The folder of the program a command runs, when the doc covers it, and the first word after the program
+/// that none of its code names.
 fn missing_command_word<'a>(
-    text: &'a str,
-    programs: &HashSet<&str>,
+    text: &str,
+    programs: &BTreeSet<&'a str>,
     program_files: &[&str],
     known: &HashMap<&str, Known>,
 ) -> Option<(&'a str, String)> {
     let tokens: Vec<&str> = text.split_whitespace().collect();
-    let start = tokens
-        .iter()
-        .take(2)
-        .position(|token| programs.contains(token))?;
-    let program = tokens[start];
-    let folder = format!("{program}/");
+    let (start, folders) = tokens.iter().take(2).enumerate().find_map(|(at, token)| {
+        let folders: Vec<&'a str> = programs
+            .iter()
+            .copied()
+            .filter(|folder| folder.rsplit('/').next() == Some(*token))
+            .collect();
+        (!folders.is_empty()).then_some((at, folders))
+    })?;
     let sources: Vec<&Known> = program_files
         .iter()
-        .filter(|file| file.starts_with(&folder))
+        .filter(|file| folders.iter().any(|folder| inside_folder(file, folder)))
         .map(|file| &known[*file])
         .collect();
     for token in &tokens[start + 1..] {
@@ -248,7 +264,7 @@ fn missing_command_word<'a>(
         for alternative in plain.split('|') {
             let word = normalize(alternative);
             if !word.is_empty() && !sources.iter().any(|source| source.words.contains(&word)) {
-                return Some((program, alternative.to_owned()));
+                return Some((folders[0], alternative.to_owned()));
             }
         }
     }

@@ -88,9 +88,18 @@ fn reports_references_the_covered_code_dropped() {
         "project/docs/system/vault.md",
         "---\ncovers:\n  - tool/src/vault/**\n  - tool/src/gone/**\n---\n\n# Vault\n\n`tool/src/vault/lint.rs` holds `lint_notes`.\n\n`tool vault prune` runs it.\n",
     );
+    sandbox.write(
+        "project/crates/ship/src/main.rs",
+        "enum Command { Launch }\n",
+    );
+    sandbox.write(
+        "project/docs/system/ship.md",
+        "---\ncovers: [crates/ship/src/**]\n---\n\n# Ship\n\n`ship launch` replaced `ship moor`.\n",
+    );
     assert_findings(
         &docs(&sandbox, &["docs", "check"]),
         &[
+            "docs/system/ship.md:7 — `ship moor`: `moor` is in none of the code under `crates/ship/`",
             "docs/system/vault.md:4 — covers `tool/src/gone/**`, which matches no file",
             "docs/system/vault.md:9 — `lint_notes` is in none of the code the doc covers",
             "docs/system/vault.md:9 — `tool/src/vault/lint.rs` names no file in the repository",
