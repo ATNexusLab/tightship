@@ -302,3 +302,34 @@ that one needs, and nothing after it.
 | Status | approved |
 | Milestone | — |
 | Since | v6.2.0 |
+
+<a id="fr-ctr-12"></a>
+
+## FR-CTR-12 — Gates run once, at the end
+
+> As an adopter, I want the agent to test what it changed and run every gate once, so that a delivery is
+> verified without paying for the same check twice.
+
+The system shall instruct the agent to run every gate once, after the last change of a delivery, and to
+repeat a gate only when something it covers changed since.
+
+**Acceptance criteria**
+
+- **FR-CTR-12.1** — Given a delivery with several edits, when the agent is still building, then it runs only
+  the tests that cover what changed.
+- **FR-CTR-12.2** — Given a delivery with several edits, when the agent finishes it, then the session's record
+  shows one run of every gate after the last change, and a gate runs again only when something it covers
+  changed.
+- **FR-CTR-12.3** — Given a delivery in stages, when a stage ends, then the agent runs only the gates that
+  cover that stage's files.
+- **FR-CTR-12.4** — Given a data migration, a change to authorization or to money, or a release, when the agent
+  hands it over, then it names the check it ran beyond the gates and what the check showed.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Current models check their own work more than earlier ones did, and with no rule on how often, the full suite runs again over code that did not change. |
+| Source | Maintainer, [#226](https://github.com/ATNexusLab/tightship/issues/226) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.5.0 |

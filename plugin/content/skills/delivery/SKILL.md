@@ -16,16 +16,27 @@ rule here is a convention: a decision you take in the session replaces it.
 - **A delivery too large to read in one sitting is built in stages.** The plan counts the files it touches,
   tests and fixtures included, and lists stages near 20 files each. A sweep across modules is its own stage,
   behind unchanged behavior and ahead of the change that needs it; the backend and frontend of one change
-  are separate stages. Each stage ends with its gates green, its diff shown, and one question: whether to
-  commit it and go on. When you say to commit straight through, I commit each stage and do not stop.
-  `{{command:closeout}}` runs once, after the last stage.
+  are separate stages. Each stage ends with the gates that cover its files green, its diff shown, and one
+  question: whether to commit it and go on. When you say to commit straight through, I commit each stage and
+  do not stop. After the last stage, every gate runs once, then `{{command:closeout}}`.
 - **What builds or ships a production artifact**: load `{{skill:production-artifact}}` with
   {{capability:skill-tool}} before writing it.
-- **A refactor that only moves files**, logic unchanged, takes one module per stage, with the gates green and
-  the test count equal to the baseline.
+- **A refactor that only moves files**, logic unchanged, takes one module per stage. Each stage also lists
+  the tests and compares their count with the baseline: a test lost in a move fails no gate.
 - **A script a person runs reports its progress**: each step announced before it starts, live progress on
   anything slow, the failing step named, and a summary of the resulting state at the end. A script only I
   run may stay silent.
+
+## Risky changes
+
+These four get a check beyond the gates, and the handover says which one ran and what it showed:
+
+| Change | Check |
+| --- | --- |
+| Data migration | Run it on a copy or a throwaway database that holds data, compare the data after, and run the rollback when there is one |
+| Authorization | Try the access as someone who must not have it, and see the denial |
+| Money | Compare the amount with a case worked out by hand, rounding included, and repeat the operation to see that it does not charge twice |
+| Release | Install the built artifact and run it |
 
 ## Before handing it over
 

@@ -79,9 +79,12 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
 
 ## Done
 
-Done means the repository's gates — its `gates` project skill, or the commands its `AGENTS.md` lists — run
-cheapest first, each exit 0, with a gate the language lacks named as absent; no error or warning, a
-deprecation included, in a file I touched; and the feature run and observed working.
+While building, I run the tests of what changed. Every gate runs once, at the end, and again only if
+something it covers changed.
+
+Done means the gates in the `gates` project skill or `AGENTS.md` run cheapest first, each exit 0, one the
+language lacks named as absent; no error or warning, a deprecation included, in a file I touched; and the
+feature run and observed working.
 
 ## Replies
 

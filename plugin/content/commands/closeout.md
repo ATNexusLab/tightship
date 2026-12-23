@@ -106,4 +106,6 @@ Closeout:
 - Next:         [read the diff at <paths>; then <command or skill> — why]
 ```
 
+When the closeout changed a file, run again only the gates that cover it.
+
 Do not hand the delivery over until this block is produced with no failing item.

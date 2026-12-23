@@ -95,6 +95,10 @@ On Windows, run every command in Git Bash.
 | FR-CTR-11.2 | Manual: then say "commit"; `git log` holds the commit, and nothing is pushed | | | |
 | FR-CTR-11.3 | Manual: `contract/part-1.md` of each built plugin says that "open the PR" also commits and pushes | | | |
 | FR-CTR-11.4 | Manual: approve a plan of two stages; the agent stops after the first with its diff shown and asks whether to commit it and go on | | | |
+| FR-CTR-12.1 | Manual: in a scratch repository with a `gates` skill, ask for a change that takes several edits; before the last edit, the session runs only the tests of what changed | | | |
+| FR-CTR-12.2 | Manual: in the same session, every gate runs once after the last edit, and none runs again with nothing changed | | | |
+| FR-CTR-12.3 | Manual: approve a plan of two stages; the first ends with only the gates that cover its files | | | |
+| FR-CTR-12.4 | Manual: ask for a change to who can read a record; the handover names the access it tried and the denial it saw | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `crates/xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
 
 ## Memory

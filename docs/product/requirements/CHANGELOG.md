@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.5.0] - 2026-12-23
+
+The contract said which gates a delivery passes and not how often they run, so an agent could repeat the full
+suite over code that had not changed. Issue [#226](https://github.com/ATNexusLab/tightship/issues/226).
+
+### Added
+
+- FR-CTR-12: every gate runs once, at the end of a delivery, and a risky change gets a check of its own.
+
 ## [6.4.0] - 2026-12-22
 
 The grilling told the agent to confirm every fact the repository shows, and the bootstrap and docs commands

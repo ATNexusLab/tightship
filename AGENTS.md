@@ -69,7 +69,8 @@ Brazilian Portuguese `<file>.pt-BR.md` updated in the same commit.
 
 ## Project skills
 
-- `gates`: before a commit or PR, or when CI fails — every gate, prerequisites, and CI.
+- `gates`: picking the gates of a change, the full run at the end, or when CI fails —
+  every gate, prerequisites, and CI.
 - `release`: cutting a release.
 - `installers`: changing `plugin/installer/` or a harness's `install.*`.
 - `session-check`: loading a built plugin in a harness session.

@@ -162,8 +162,9 @@ Each skill is `<name>/SKILL.md` in {{capability:project-skills-folder}}, with `<
 joined by `-`, opening with `name` and `description` front matter stating when to use it:
 
 - **`gates`** (for any repo with something to run) — every gate as its exact invocation from the repo's
-  config and task runner, cheapest first: static analysis, type checking, formatting, build, tests, and how
-  to run the app. Mark any gate the language lacks `n/a` with its reason.
+  config and task runner, cheapest first, with the files it covers: static analysis, type checking,
+  formatting, build, tests with the command that runs only some of them, and how to run the app. Mark any
+  gate the language lacks `n/a` with its reason.
 - **Procedure skills** — one skill per procedure of an area or step discovered or agreed.
 - {{capability:project-skill-pointer}}
 - Update root `AGENTS.md` → **Project skills** in the same change list and commit.

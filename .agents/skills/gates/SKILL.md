@@ -1,6 +1,6 @@
 ---
 name: gates
-description: Use before a commit or a pull request, or when CI fails — every gate of this repository as its exact command, cheapest first, its prerequisites, and what CI runs.
+description: Use to pick the gates of a change, to run them all at the end of a delivery, or when CI fails — every gate of this repository as its exact command, cheapest first, its prerequisites, and what CI runs.
 ---
 
 # Gates
@@ -19,6 +19,10 @@ description: Use before a commit or a pull request, or when CI fails — every g
   and handle of the maintainer.
 
 ## Gates, cheapest first
+
+While building, run the gates that cover what changed, and only the tests of that part, such as
+`cargo test -p xtask --test contract`. Run every gate once, at the end, and one again only when something it
+covers changed since.
 
 | Gate | Command | Covers |
 | --- | --- | --- |
