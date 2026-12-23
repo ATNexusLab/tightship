@@ -119,6 +119,7 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-CTR-10 | #213 | — |
 | FR-CTR-11 | #218 | — |
 | FR-CTR-12 | #226 | — |
+| FR-CTR-13 | #219 | — |
 | FR-SKL-01 | #2 | M1 |
 | FR-SKL-02 | #2 | M1 |
 | FR-SKL-03 | #1 | M1 |

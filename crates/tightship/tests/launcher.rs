@@ -1,3 +1,5 @@
+//! The launcher: the binary it picks for the machine, and how it fails.
+
 #[allow(dead_code)]
 mod common;
 

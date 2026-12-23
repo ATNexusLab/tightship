@@ -333,3 +333,35 @@ repeat a gate only when something it covers changed since.
 | Status | approved |
 | Milestone | — |
 | Since | v6.5.0 |
+
+<a id="fr-ctr-13"></a>
+
+## FR-CTR-13 — One standard for code comments
+
+> As an adopter, I want the agent to comment code by one standard, so that the code explains itself the same
+> way in every harness, with neither missing nor excessive comments.
+
+The system shall instruct the agent to document each module and each public function or class in one line, in
+the form its language uses, and to write any other comment only to explain why.
+
+**Acceptance criteria**
+
+- **FR-CTR-13.1** — Given a project that records no comment rule, when the agent writes a module with a public
+  function, then each has a one-line doc comment in the language's form, longer only for what a caller needs
+  and the signature does not show.
+- **FR-CTR-13.2** — Given the same project, when the agent writes any other comment, then it explains a reason,
+  and holds no history, date, or ticket number.
+- **FR-CTR-13.3** — Given a project whose `AGENTS.md` sets its own comment rule, when the agent writes code
+  there, then it follows that rule.
+- **FR-CTR-13.4** — Given a change with a comment that contradicts the code and others outside the standard,
+  when the adopter audits it, then the report has one Medium finding for the contradiction and counts one Low
+  finding for all the others.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | With no rule recorded, the result ranged from no comment at all to paragraphs that repeat the code. |
+| Source | Maintainer, change request [#219](https://github.com/ATNexusLab/tightship/issues/219) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.7.0 |

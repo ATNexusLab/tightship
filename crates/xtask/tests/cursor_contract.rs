@@ -1,3 +1,5 @@
+//! The contract hooks of the built Cursor plugin.
+
 mod common;
 mod contract_fixtures;
 

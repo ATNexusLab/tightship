@@ -1,3 +1,5 @@
+//! Creating a vault, finding it, and writing, searching, and linting its notes.
+
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};

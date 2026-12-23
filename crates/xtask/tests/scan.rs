@@ -1,3 +1,5 @@
+//! What `cargo xtask scan` accepts and rejects.
+
 mod common;
 
 use common::{Repository, assert_fails_with, assert_succeeds, stderr_of};

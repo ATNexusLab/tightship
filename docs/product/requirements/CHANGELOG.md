@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.7.0] - 2026-12-23
+
+The contract left code comments to each project's conventions, so in a project that records none, each harness
+decided alone how much to comment. Issue [#219](https://github.com/ATNexusLab/tightship/issues/219).
+
+### Added
+
+- FR-CTR-13: code comments follow one standard, which a project can replace and an audit checks.
+
 ## [6.6.0] - 2026-12-23
 
 A harness could change only a phrase of a canonical piece, and the harnesses now differ in whole rules. Issue

@@ -43,11 +43,9 @@ Releases ([ADR 0003](docs/decisions/0003-the-plugin-updates-itself-from-github-r
 - Prose in `docs/` wraps at ~105 columns; lint stops past 110 outside tables.
 - Diagrams: draw.io.
 - `<a>` is the only HTML allowed in Markdown (requirement ID anchors).
-- Rust comments (replacing the global contract's comment rule):
-  - Start each module with a one-line `//!` describing its responsibility.
-  - Use `///` on entry points and cross-domain interfaces; document failure conditions under `# Errors` on
-    `Result` functions.
-  - Document an internal helper when a guarantee matters to callers; use `//` for non-obvious decisions.
+- Rust comments: `//!` on each module, test files included, and `///` on each `pub` or `pub(crate)` item,
+  with `# Errors` when it returns `Result`. A `pub(super)` or `pub(in …)` item gets one only for a guarantee
+  its callers need.
 
 ## Branches
 

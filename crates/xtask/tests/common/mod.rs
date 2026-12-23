@@ -1,3 +1,5 @@
+//! The fixture repository the tests run `cargo xtask` in.
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

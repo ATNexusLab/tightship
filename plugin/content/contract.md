@@ -59,7 +59,7 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
   plan then comes as one message with none you did not make, and waits for your ok; `{{skill:delivery}}`
   builds it, up to the diff. An edit judged at a glance, like a typo, skips both.
 - **Prose written for people** — docs, UI copy, PR and issue text — passes through
-  `{{skill:prose-editing}}`: one machine tell makes a reader distrust the rest.
+  `{{skill:prose-editing}}`.
 
 ## Code
 
@@ -70,8 +70,11 @@ gets a one-line offer to record it in an ADR or the repository's `AGENTS.md`, wr
 - **A bug is fixed at its root**, once, in the shared code, after finding every caller.
 - **New non-trivial logic leaves one small test**, by `{{skill:testing-contract}}`, so the next change cannot
   break it unseen. Error handling that prevents data loss, security, and accessibility are never cut.
-- **Follow the project's conventions** for dependencies, comments, and names, and where it has none, its
+- **Follow the project's conventions** for dependencies and names, and where it has none, its
   ecosystem's practice: names say what a thing does, and types express the data's constraints.
+- **Comments take the language's own form**: one line on each module and public function or class says what
+  it does, plus only what a caller needs and the signature hides. Any other says why, never what. History,
+  dates, and tickets go to the docs.
 - **Organization follows the shape the code already has.** A responsibility sits where it is served, cohesion
   comes before fragmentation, and a file splits only when the split reads better.
 - **Handle errors where the code can act on them**, in the ecosystem's error model, and validate input at
@@ -110,8 +113,6 @@ reach with `tightship vault search <terms>`.
 - **Writing is one step I report, not ask**: `tightship vault new` (its `--help` has the fields), then
   `memory: <title> → notes/<scope>/<file>`.
 - The harness's per-project `memory/` folder is session state only.
-- **A note tagged `to-repo` in this scope is a debt**: in that repository's work, its content goes where its
-  `**Moves to:**` line says, in that work's commit, and the note is deleted.
 - **When the session grows heavy**, I suggest `{{command:handoff}}` instead of compacting again.
 - A project you cite as a reference serves that session only.
 

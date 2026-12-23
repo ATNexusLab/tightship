@@ -1,3 +1,5 @@
+//! Syncing a vault between machines.
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Output;

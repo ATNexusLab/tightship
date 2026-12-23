@@ -44,7 +44,11 @@ No lens. Concrete hazards that hurt the next change:
 - dead code the work left behind;
 - a hidden side effect, or a name that contradicts what the code does;
 - an abstraction with one caller, added by the work;
-- a type-safety escape that breaks an invariant.
+- a type-safety escape that breaks an invariant;
+- a comment that contradicts the code, at Medium, because it misleads whoever changes the code next.
+
+Comments are also checked against the comment rule in the repository's `AGENTS.md`, or the contract's when it
+has none. Everything outside that rule goes into one Low finding for the whole audit, with each `path:line`.
 
 ## Conditional lenses
 

@@ -1,3 +1,5 @@
+//! What `tightship docs check` and `docs affected` report about a repository's docs.
+
 #[allow(dead_code)]
 mod common;
 

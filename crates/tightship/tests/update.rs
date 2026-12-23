@@ -1,3 +1,5 @@
+//! Updating an installed plugin from a release.
+
 #[allow(dead_code)]
 mod common;
 

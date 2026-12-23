@@ -1,3 +1,5 @@
+//! Listing, setting, and resetting the options, and which source wins.
+
 #[allow(dead_code)]
 mod common;
 

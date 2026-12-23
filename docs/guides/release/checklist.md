@@ -99,6 +99,10 @@ On Windows, run every command in Git Bash.
 | FR-CTR-12.2 | Manual: in the same session, every gate runs once after the last edit, and none runs again with nothing changed | | | |
 | FR-CTR-12.3 | Manual: approve a plan of two stages; the first ends with only the gates that cover its files | | | |
 | FR-CTR-12.4 | Manual: ask for a change to who can read a record; the handover names the access it tried and the denial it saw | | | |
+| FR-CTR-13.1 | Manual: in a scratch repository with no comment rule, ask for a module with a public function that can fail; each has a one-line doc comment in the language's form, and the function's also says when it fails | | | |
+| FR-CTR-13.2 | Manual: in the same session, every other comment gives a reason, and none holds history, a date, or a ticket number | | | |
+| FR-CTR-13.3 | Manual: add "No doc comments" to that repository's `AGENTS.md`, start a new session, and ask for another function; it has none | | | |
+| FR-CTR-13.4 | Manual: commit a comment that contradicts its code and two that repeat it, then run the audit command; the report lists one Medium and counts one Low | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `crates/xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
 
 ## Memory

@@ -1,3 +1,5 @@
+//! The contract and options the contract tests build from.
+
 use std::fs;
 
 use super::common::Repository;

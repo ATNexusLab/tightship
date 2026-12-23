@@ -1,3 +1,5 @@
+//! Rendering the contract into parts and hooks, and the limits it must fit.
+
 mod common;
 mod contract_fixtures;
 
@@ -382,6 +384,7 @@ fn the_shipped_contract_carries_the_rules_within_its_budget() {
         .into_iter()
         .chain(harness_files("cursor"))
         .chain(harness_files("antigravity-cli"))
+        .chain(harness_files("codex"))
         .collect();
     let files: Vec<(&str, String)> = files
         .iter()
@@ -390,7 +393,7 @@ fn the_shipped_contract_carries_the_rules_within_its_budget() {
     let repository = Repository::with(&files);
     assert_succeeds(&repository.run("build"));
 
-    for harness in ["claude-code", "cursor", "antigravity-cli"] {
+    for harness in ["claude-code", "cursor", "antigravity-cli", "codex"] {
         let folder = repository.path(&format!("dist/{harness}/contract"));
         let contract: String = fs::read_dir(&folder)
             .expect("the built contract")
@@ -407,6 +410,10 @@ fn the_shipped_contract_carries_the_rules_within_its_budget() {
         assert!(
             contract.contains("The smallest change that fully works"),
             "{harness}: no rule on the smallest change"
+        );
+        assert!(
+            contract.contains("Comments take the language's own form"),
+            "{harness}: no rule on comments"
         );
         for companion in ["ponytail", "i-have-adhd", "humanizer"] {
             assert!(

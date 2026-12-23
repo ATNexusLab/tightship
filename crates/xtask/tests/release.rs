@@ -1,3 +1,5 @@
+//! Building with prebuilt binaries and packaging a release.
+
 mod common;
 
 use std::collections::BTreeMap;

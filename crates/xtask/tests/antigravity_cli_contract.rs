@@ -1,3 +1,5 @@
+//! The contract hooks of the built Antigravity CLI plugin.
+
 mod common;
 
 use std::fs;

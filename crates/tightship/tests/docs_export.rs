@@ -1,3 +1,5 @@
+//! Exporting the docs to PDF, Word, and slides.
+
 #[allow(dead_code)]
 mod common;
 
