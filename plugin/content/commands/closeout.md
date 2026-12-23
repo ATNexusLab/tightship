@@ -9,23 +9,32 @@ gates are green and it has been run and observed, and before its diff is handed 
 gates and run-to-verify, so neither repeats here. The closeout commits nothing. Report each item that applies
 as done at a path or deferred to the issue that owns it; leave out any item that does not apply.
 
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
+It needs a diff to close; with none, say so and stop.
 
 Discover the repository's tooling, commands, and conventions from its own config instead of assuming a stack
 or a workflow layout.
 
+## What to load
+
+Read the diff and run `tightship docs affected` first: they show which items below apply. Load a skill with
+{{capability:skill-tool}} only in its case, when its item is reached, and never one whose text is already in
+the session:
+
+| Skill | Loaded when |
+| --- | --- |
+| `{{skill:technical-writing}}` | the closeout itself is about to create or edit a doc, such as `README.md` |
+| `{{skill:delivery}}` | the repository uses an issue tracker |
+| `{{skill:prose-editing}}` | the delivery wrote text for people beyond a one-line commit message |
+| `{{skill:workflow}}` | always, at the end, for the `Next:` line |
+
 ## 1. Docs upkeep — always
 
-Load `{{skill:technical-writing}}` with {{capability:skill-tool}} and use it as the lens, including its
-first question: whether a doc should exist at all.
-
-Run `tightship docs affected`. It names every doc whose `covers` front matter matches a file this diff
-changes (staged, unstaged, or untracked); for a branch already committed, pass
-`--base <integration branch>`. Record `still holds` or `outdated` for each doc it names. An outdated doc
-under `system/`, `presentation/`, `product/design/`, or `guides/` is realigned now: run `{{command:docs}}` with
-its group, loaded with {{capability:skill-tool}}. It asks for approval before writing, and its changes stay in
-this delivery's diff.
+`tightship docs affected` names every doc whose `covers` front matter matches a file this diff changes
+(staged, unstaged, or untracked); for a branch already committed, pass `--base <integration branch>`. Compare
+each doc it names with the diff and record `still holds` or `outdated`. An outdated doc under `system/`,
+`presentation/`, `product/design/`, or `guides/` is realigned now: run `{{command:docs}}` with its group,
+loaded with {{capability:skill-tool}}. It asks for approval before writing, and its changes stay in this
+delivery's diff.
 
 Check what `covers` cannot see, limited to paths that exist in this repository:
 
@@ -38,7 +47,7 @@ Check what `covers` cannot see, limited to paths that exist in this repository:
 
 ## 2. Traceability
 
-Load `{{skill:delivery}}` with {{capability:skill-tool}} to check its naming and sizing rules.
+Check the naming and sizing rules of `{{skill:delivery}}`.
 
 - The work links to an issue, and the chain holds: spec → issue (or epic → sub-issue when split) → branch and
   any commits made, citing requirement IDs when the repository has an SRS.
@@ -73,17 +82,19 @@ that nothing durable from the session went unwritten:
 
 - Read the vault's `AGENTS.md`, walk the session through its Write gate, and write what qualifies with
   `tightship vault new`.
-- Sweep the harness's own per-project memory as that file's Lint section says.
 - Run `tightship vault lint --scope <scope>`, using the project's scope from session start, and fix what it
   reports; a delete waits for the user's ok.
 
-## 5. Prose — always
+## 5. Prose
 
-Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass through it every text this delivery
-wrote for people: docs, READMEs, skill or command text, UI copy, and any commit message or PR body the user
-asked for. Leave this item out when the delivery wrote no such text.
+Pass through `{{skill:prose-editing}}` every text this delivery wrote for people: docs, READMEs, skill or
+command text, UI copy, and any PR or issue body the user asked for. A text that already went through it and
+has not changed since is not passed again. Leave this item out when the delivery wrote no such text, or only
+a one-line commit message.
 
 ## Output
+
+The block ends with the `Next:` line of `{{skill:workflow}}`.
 
 ```text
 Closeout:

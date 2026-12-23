@@ -46,7 +46,7 @@ Each doc belongs to the command whose work produces its facts:
 | `{{command:sprint}}` | a Project with the six-option Status, a `Sprint` iteration field, and an `Estimate` number field (`{{command:bootstrap}} project`); the SRS (`{{command:requirements}}`) | the sprint's first item: `{{command:spec}}` when it is a feature with no closed spec, otherwise `{{skill:grilling}}` |
 | `{{command:spec}}` | the SRS, when the feature cites requirements (`{{command:requirements}}`) | `{{command:epic}}` |
 | `{{command:epic}}` | a closed spec (`{{command:spec}}`) | `{{skill:grilling}}` on the first issue |
-| `{{command:closeout}}` | a diff to close | the user reads the diff; then the sprint's next item |
+| `{{command:closeout}}` | stated in the command itself | the user reads the diff; then the sprint's next item |
 
 **Entry check.** When something a command needs is missing, say what it is and the command that creates it,
 and ask whether to go on before writing anything.

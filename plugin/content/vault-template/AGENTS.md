@@ -154,8 +154,6 @@ session start asks for it.
   in place with a new `updated`, never answer it with a second note. Two notes alike → merge them, or link
   them when they hold two facts. A note past review → check it against the repo and the user, then rewrite it
   with a new `updated` or delete it.
-- Sweep each harness's own per-project memory: anything durable that landed there is a write that went to the
-  wrong place — move it in and delete it there.
 
 Delete for real, and only with the user's ok. Never archive junk.
 
