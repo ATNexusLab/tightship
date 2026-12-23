@@ -1,6 +1,6 @@
-# Cursor hook probe (issue #65)
+# Cursor hook probe
 
-Maintainer-only plugin. It exercises the same hook command shape tightship will ship:
+Maintainer-only plugin. It exercises the same hook command shape tightship ships:
 `${CURSOR_PLUGIN_ROOT}/bin/cursor-probe-hook <event>`. Logs land in `.cursor-hook-probe/` at the workspace
 root. The first `beforeSubmitPrompt` prints the one-line payload in `payloads/limit-10000.json` (10 000
 characters inside `additional_context`) so you can see whether Cursor accepts or truncates it.
@@ -24,7 +24,7 @@ chmod +x ~/.cursor/plugins/local/cursor-hook-probe/bin/cursor-probe-hook
 On Windows (PowerShell):
 
 ```powershell
-Copy-Item -Recurse harnesses\cursor\probe $env:USERPROFILE\.cursor\plugins\local\cursor-hook-probe
+Copy-Item -Recurse plugin\harnesses\cursor\probe $env:USERPROFILE\.cursor\plugins\local\cursor-hook-probe
 ```
 
 Reload the editor window. Under Customize → Plugins, **cursor-hook-probe** should appear as **Local**.
@@ -50,18 +50,17 @@ Run once on your dev machine (Linux is enough; CI covers macOS/Windows for Rust,
 5. On the first prompt, the kit fires the 10 000-character `additional_context` line. Note truncation,
    errors, or silence if you ask the agent what it received.
 6. Optional: trigger a compaction and confirm `preCompact` logs and that `sessionStart` does not run again.
-7. Copy results into `.claude/skills/cursor-plugin/SKILL.md` (probe checklist).
+7. Record each result in the section of `.agents/skills/cursor-plugin/SKILL.md` it belongs to, with the date,
+   the system, and the Cursor version.
 
 Optional: `agent --plugin-dir plugin/harnesses/cursor/probe` in an interactive CLI session when `agent` is
 installed.
 
 ## Windows notes
 
-Expect `parent_comm` to involve PowerShell 7 (probed 2026-10-15). Git marketplace install E2E is tracked in
-`docs/guides/install/cursor/`, not issue #65.
+Expect `parent_comm` to involve PowerShell 7 (probed 2026-10-15).
 
 ## After production
 
-- If the 10 000-character `additional_context` is rejected or truncated below 10 000, open a change request
-  against `docs/specs/cursor-plugin/ship-for-cursor.md` before lowering `[contract] limit`.
-- Close GitHub issue #65 when the skill checklist is **Done** for Windows and your Unix dev platform.
+If the 10 000-character `additional_context` is rejected or truncated below 10 000, open a change request
+against `docs/specs/cursor-plugin/ship-for-cursor.md` before lowering `[contract] limit`.
