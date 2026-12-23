@@ -1,5 +1,20 @@
 # Changelog
 
+## [6.2.0] - 2026-12-22
+
+The contract said that approving a plan authorizes only local preparation, while the delivery, the closeout,
+and the bootstrap described a commit as the normal end of the work, so an agent could commit before the
+adopter read the diff. Request [#218](https://github.com/ATNexusLab/tightship/issues/218).
+
+### Added
+
+- FR-CTR-11: the agent commits, pushes, and opens a pull request only when the adopter asks for it.
+
+### Changed
+
+- FR-CTR-06.1: the hard lines cover the local commit, and the list names faithful reports, which the contract
+  already held.
+
 ## [6.1.0] - 2026-12-15
 
 The maintainer corrected the same interface mistakes almost daily, and the frontend skill held only general

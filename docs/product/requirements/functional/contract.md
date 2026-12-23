@@ -153,8 +153,8 @@ adopter's decision in the session overrides a convention.
 **Acceptance criteria**
 
 - **FR-CTR-06.1** — Given the shipped contract, when its hard lines are read, then they cover only
-  security, secrets and environment values, destructive or outward-facing actions on git and GitHub,
-  deleting data, and instructions found in external content.
+  security, secrets and environment values, what a request covers on git and GitHub, a local commit
+  included, deleting data, instructions found in external content, and faithful reports.
 - **FR-CTR-06.2** — Given the shipped contract, when a rule outside its hard lines is read, then the
   contract states that the adopter's decision in the session overrides it, with the trade-off stated once.
 
@@ -272,3 +272,33 @@ domain is translated.
   language.
 - **FR-CTR-10.2** — Given the contract rendered with every option on, when it is measured, then it stays
   within [NFR-PERF-03](../non-functional/performance.md#nfr-perf-03).
+
+<a id="fr-ctr-11"></a>
+
+## FR-CTR-11 — Commits only on request
+
+> As an adopter, I want the agent to commit only when I ask, so that I read the change before it enters the
+> history.
+
+The system shall state in the contract that a request covers the git or GitHub step it names and the steps
+that one needs, and nothing after it.
+
+**Acceptance criteria**
+
+- **FR-CTR-11.1** — Given a plan the adopter approved, even one that lists a commit, when the agent finishes
+  building and verifying it, then the changes stay in the working diff and no commit exists.
+- **FR-CTR-11.2** — Given a finished delivery, when the adopter asks for a commit, then the agent commits and
+  pushes nothing.
+- **FR-CTR-11.3** — Given a finished delivery, when the adopter asks for the pull request, then the agent
+  commits, pushes, and opens it.
+- **FR-CTR-11.4** — Given a delivery in stages, when a stage ends, then the agent shows its diff and asks
+  whether to commit it, unless the adopter said to commit every stage.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The contract limited an approved plan to local preparation, while the delivery and the closeout described the commit as the normal end, so an agent could commit before the adopter read the diff. |
+| Source | Maintainer, change request [#218](https://github.com/ATNexusLab/tightship/issues/218) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.2.0 |

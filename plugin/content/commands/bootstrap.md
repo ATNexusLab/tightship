@@ -77,10 +77,11 @@ through all five steps before starting the next:
    delete listed apart from additions and edits. Wait for approval.
 3. **Apply** — write or update the area's files, including any narrow pointer line that area owns in root
    `AGENTS.md` or `docs/README.md` (already named in its change list).
-4. **Validate** — run that area's checks. Fix every failure before committing; never commit red.
-5. **Commit** — commit that area alone in one Conventional Commit in the repository's commit language (pass
-   the commit message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}).
-   Skip the commit for `project`, which changes no tracked files.
+4. **Validate** — run that area's checks. Fix every failure before going on; never commit red.
+5. **Offer the commit** — show the area's diff and ask whether to commit it and go on. On a yes, commit that
+   area alone in one Conventional Commit in the repository's commit language (pass the commit message through
+   `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}). When the user says to commit straight
+   through, commit each area without asking again. `project` changes no tracked files, so it asks nothing.
 
 ## 2. Area: `contract`
 
@@ -360,7 +361,7 @@ Report the path and only the areas that ran:
 ```text
 Bootstrap:
 - Path:     [evolution / detection / decision — reason]
-- Areas:    [each area run · commit hash or no repo files · validation ok]
+- Areas:    [each area run · commit hash, left in the diff, or no repo files · validation ok]
 - Contract: [paths written/changed · ≤ 4,000 chars]
 - Skills:   [project skills written · each gate with exit code]
 - Project:  [url · Status ok · Sprint <length> · Estimate · labels created/reused · workflows for you to set]

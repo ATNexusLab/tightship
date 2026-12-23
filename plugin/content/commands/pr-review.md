@@ -9,8 +9,8 @@ Review the PR: {{capability:arguments}}
 
 This command **explains the PR before judging it** and **never publishes anything on GitHub**. The output
 is a briefing in the chat, in the chat's language, for me to read and then act on myself.
-`gh pr review`, `gh pr comment`, `gh pr merge`, `gh pr edit` and `git push` are forbidden here, even if the
-output seems to call for them.
+`gh pr review`, `gh pr comment`, `gh pr merge`, and `gh pr edit` are forbidden here, even if the output seems
+to call for them. So is `git push`, except for the fixes I approve in section 6.
 
 ## 1. Prepare
 
@@ -78,9 +78,11 @@ On demand, beyond what `{{skill:code-audit}}` serves:
 
 ## 6. Where each finding goes
 
-- **In the PR:** `fix` → a commit on top of the PR's branch, in the repository directory, never a force
-  push or a rewritten description; or `comment` → added to one review text ready to paste, in the language
-  the repository uses for reviews. A finding I give no destination goes to the comment.
+- **In the PR:** `fix` → a change on top of the PR's branch, in the repository directory. Apply every finding
+  marked `fix` together, run the gates, show the diff, and ask one question that names both the commit and
+  the push to the PR's branch. Never force-push or rewrite the description.
+- **In the review text:** `comment` → added to one text ready to paste, in the language the repository uses
+  for reviews. A finding I give no destination goes there.
 - **Pre-existing:** an issue, only after I approve the list, as `{{skill:code-audit}}` files it.
 
 ## 7. End

@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 6.1.0 · **Date:** 2026-12-15 · [Changelog](CHANGELOG.md)
+**Version:** 6.2.0 · **Date:** 2026-12-22 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -64,6 +64,7 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-CTR-08](functional/contract.md#fr-ctr-08) | The contract carries the code and reply rules | Must | approved | M3 |
 | [FR-CTR-09](functional/contract.md#fr-ctr-09) | A codebase map on demand | Must | approved | M3 |
 | [FR-CTR-10](functional/contract.md#fr-ctr-10) | Technical terms stay in English | Must | approved | — |
+| [FR-CTR-11](functional/contract.md#fr-ctr-11) | Commits only on request | Must | approved | — |
 | [FR-SKL-01](functional/skills.md#fr-skl-01) | Skills available | Must | approved | M1 |
 | [FR-SKL-02](functional/skills.md#fr-skl-02) | Commands invocable | Must | approved | M1 |
 | [FR-SKL-03](functional/skills.md#fr-skl-03) | References resolve | Must | approved | M1 |

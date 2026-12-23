@@ -12,6 +12,7 @@ Who starts or carries out each capability of the plugin, grouped by functional a
 | Read what changes without the contract | [FR-CTR-05](functional/contract.md#fr-ctr-05) | Yes | — | — | — |
 | Override a convention for the session | [FR-CTR-06](functional/contract.md#fr-ctr-06) | Yes | — | — | — |
 | Apply hard lines, code, reply, and language rules | [FR-CTR-07](functional/contract.md#fr-ctr-07), [FR-CTR-08](functional/contract.md#fr-ctr-08), [FR-CTR-10](functional/contract.md#fr-ctr-10) | — | When enabled | — | — |
+| Commit, push, or open a pull request | [FR-CTR-11](functional/contract.md#fr-ctr-11) | Requests | On request | — | — |
 | Request a codebase map on demand | [FR-CTR-09](functional/contract.md#fr-ctr-09) | Yes | On request | — | — |
 
 ## Skills and commands

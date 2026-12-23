@@ -1,13 +1,13 @@
 +++
 name = "closeout"
-description = "Before a commit, check what gates do not: docs, traceability, deferred work, memory, and prose"
+description = "Before a delivery is handed over, check what gates do not: docs, traceability, deferred work, memory, and prose"
 argument-hint = "[optional scope note]"
 +++
 
 Run the closeout for the delivery in progress (scope note, when given: {{capability:arguments}}), after its
-gates are green and it has been run and observed, and before it is handed over for the commit. The delivery
-owns the gates and run-to-verify, so neither repeats here. Report each item that applies as done at a path
-or deferred to the issue that owns it; leave out any item that does not apply.
+gates are green and it has been run and observed, and before its diff is handed over. The delivery owns the
+gates and run-to-verify, so neither repeats here. The closeout commits nothing. Report each item that applies
+as done at a path or deferred to the issue that owns it; leave out any item that does not apply.
 
 Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
 anything else; the report ends with its `Next:` line.
@@ -24,7 +24,7 @@ Run `tightship docs affected`. It names every doc whose `covers` front matter ma
 changes (staged, unstaged, or untracked); for a branch already committed, pass
 `--base <integration branch>`. Record `still holds` or `outdated` for each doc it names. An outdated doc
 under `system/`, `presentation/`, `product/design/`, or `guides/` is realigned by `{{command:docs}}` with its
-group, in this delivery's commit; name the command and the group.
+group, in this delivery's diff; name the command and the group.
 
 Check what `covers` cannot see, limited to paths that exist in this repository:
 
@@ -39,7 +39,7 @@ Check what `covers` cannot see, limited to paths that exist in this repository:
 Load `{{skill:delivery}}` with {{capability:skill-tool}} to check its naming and sizing rules.
 
 - The work links to an issue, and the chain holds: spec → issue (or epic → sub-issue when split) → branch and
-  commits, citing requirement IDs when the repository has an SRS.
+  any commits made, citing requirement IDs when the repository has an SRS.
 - When this repository tracks work in a Project, the issue's Status matches reality and it sits in the
   current `Sprint`.
 
@@ -78,19 +78,19 @@ that nothing durable from the session went unwritten:
 ## 5. Prose — always
 
 Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass through it every text this delivery
-wrote for people: docs, READMEs, skill or command text, UI copy, and the commit message and PR body about to
-be proposed. Leave this item out when the delivery wrote no such text.
+wrote for people: docs, READMEs, skill or command text, UI copy, and any commit message or PR body the user
+asked for. Leave this item out when the delivery wrote no such text.
 
 ## Output
 
 ```text
 Closeout:
 - Docs:         [per doc `docs affected` named: still holds / realigned by docs <group>; others: <command> run]
-- Traceability: [issue #n · branch · commits · Project Status/Sprint ok]
+- Traceability: [issue #n · branch · commits, if any · Project Status/Sprint ok]
 - Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item>]
 - Memory:       [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]
 - Prose:        [done at <paths>]
-- Next:         [<command or skill> — why]
+- Next:         [read the diff at <paths>; then <command or skill> — why]
 ```
 
-Do not hand the delivery over for the commit until this block is produced with no failing item.
+Do not hand the delivery over until this block is produced with no failing item.

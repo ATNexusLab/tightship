@@ -46,8 +46,8 @@ The situation picks the sequence, and each command ends by naming the next step:
 | --- | --- |
 | A new project, with no code | `/requirements` → `/bootstrap` → `/docs` → `/sprint plan` |
 | A repository with code, not on the workflow | `/bootstrap` → `/requirements` → `/docs` → `/sprint plan` |
-| A feature of the sprint | `/spec` → `/epic` → grilling on each issue → tests, code, gates → `/closeout` → commit → PR |
-| A fix or an adjustment | grilling → tests, code, gates → `/closeout` → commit → PR |
+| A feature of the sprint | `/spec` → `/epic` → grilling on each issue → tests, code, gates → `/closeout` → you read the diff → commit and PR when you ask |
+| A fix or an adjustment | grilling → tests, code, gates → `/closeout` → you read the diff → commit and PR when you ask |
 | A requirement changes | `/requirements` with a `requirement-change` issue → `/sprint plan` decides when it enters |
 | The sprint ends | `/sprint close`, then the next `/sprint plan` |
 | A doc no longer matches what it describes | `/docs` with its group |
@@ -57,8 +57,8 @@ Each doc has one command that writes it: `/requirements` decides what the produc
 repository.
 
 Every requirement has an ID. A spec cites the IDs it covers. An epic and its sub-issues come from the
-spec. Every commit and pull request points back to its issue. Nothing is committed until the gates pass
-with zero errors and zero warnings and you have read the change.
+spec. Every commit and pull request points back to its issue. Nothing is committed until you
+ask, after the gates pass with zero errors and zero warnings and you have read the change.
 
 ## Quickstart
 
