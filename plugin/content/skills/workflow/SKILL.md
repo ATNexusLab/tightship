@@ -53,7 +53,12 @@ and ask whether to go on before writing anything.
 
 **Next line.** A command's report ends with one line: `Next: <command or skill> — <why, in one clause>`. When
 two conditions of its Next cell hold, name the first one and why. The next step is named, never started:
-no command runs the next one by itself.
+no command runs the next one by itself. `{{command:docs}}` run by `{{command:closeout}}` is not a next step: it
+is part of the delivery being closed. The same holds for `{{command:sync}}` inside `{{command:handoff}}`.
+
+**Who starts it.** The agent can start `{{command:audit}}`, `{{command:spec}}`, `{{command:closeout}}`,
+`{{command:docs}}`, and `{{command:sync}}`, the last one only as its text says. Only the user starts the
+others: the agent reports why one is needed and names it.
 
 ## At any time
 

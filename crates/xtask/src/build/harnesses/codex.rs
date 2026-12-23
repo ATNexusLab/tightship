@@ -15,6 +15,8 @@ const LAUNCHER: &str = "Use the absolute path to `../../bin/tightship` on macOS 
      `../../bin/tightship.cmd` on Windows, relative to this skill file. Quote the launcher path and \
      keep the command's working directory.";
 const VERIFIER: &str = "adversarial-verifier";
+// Codex keeps the skill out of its own choices, and the adopter still calls it with `$`.
+const USER_ONLY: &str = "policy:\n  allow_implicit_invocation: false\n";
 
 /// Renders a Codex plugin into staging and returns its path and file count.
 ///
@@ -68,6 +70,12 @@ pub fn render(
         .any(|piece| piece.kind == Kind::Agent && piece.name == VERIFIER)
     {
         extra.push((format!("skills/{VERIFIER}/SKILL.md"), verifier_skill()));
+    }
+    for piece in content.pieces.iter().filter(|piece| piece.is_user_only()) {
+        extra.push((
+            format!("skills/{}/agents/openai.yaml", piece.name),
+            USER_ONLY.to_owned(),
+        ));
     }
     let layout = render::Layout {
         manifest,

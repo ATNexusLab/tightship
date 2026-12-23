@@ -120,6 +120,27 @@ fn a_command_only_the_adopter_starts_leaves_the_claude_code_listing() {
 }
 
 #[test]
+fn codex_never_picks_a_command_only_the_adopter_starts() {
+    let mut files: Vec<(String, String)> = harness_files("codex");
+    files.extend(content_files());
+    let files: Vec<(&str, String)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.clone()))
+        .collect();
+    let repository = Repository::with(&files);
+
+    assert_succeeds(&repository.run("build"));
+    let policy =
+        |name: &str| repository.path(&format!("dist/codex/skills/{name}/agents/openai.yaml"));
+    assert_eq!(
+        fs::read_to_string(policy("sprint")).expect("the policy of a user-only command"),
+        "policy:\n  allow_implicit_invocation: false\n"
+    );
+    assert!(!policy("closeout").exists());
+    assert!(!policy("docs").exists());
+}
+
+#[test]
 fn an_invocation_other_than_user_fails() {
     let repository = Repository::with(&[(
         "plugin/content/commands/sprint.md",

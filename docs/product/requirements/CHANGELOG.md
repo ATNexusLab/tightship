@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.3.0] - 2026-12-22
+
+The closeout told the agent to run the docs command, which only the adopter could start, and the command
+committed each group while a delivery keeps its changes in the diff. Issue
+[#224](https://github.com/ATNexusLab/tightship/issues/224).
+
+### Added
+
+- FR-SKL-20.6: a delivery can run the docs command, which then leaves its change in the diff.
+- Permissions: the agent invokes the commands not reserved to the adopter.
+
 ## [6.2.0] - 2026-12-22
 
 The contract said that approving a plan authorizes only local preparation, while the delivery, the closeout,

@@ -23,8 +23,9 @@ first question: whether a doc should exist at all.
 Run `tightship docs affected`. It names every doc whose `covers` front matter matches a file this diff
 changes (staged, unstaged, or untracked); for a branch already committed, pass
 `--base <integration branch>`. Record `still holds` or `outdated` for each doc it names. An outdated doc
-under `system/`, `presentation/`, `product/design/`, or `guides/` is realigned by `{{command:docs}}` with its
-group, in this delivery's diff; name the command and the group.
+under `system/`, `presentation/`, `product/design/`, or `guides/` is realigned now: run `{{command:docs}}` with
+its group, loaded with {{capability:skill-tool}}. It asks for approval before writing, and its changes stay in
+this delivery's diff.
 
 Check what `covers` cannot see, limited to paths that exist in this repository:
 
@@ -32,7 +33,8 @@ Check what `covers` cannot see, limited to paths that exist in this repository:
   `{{command:docs}}` with `guides` or `system`.
 - Architectural decision made? → `{{command:spec}}` an ADR in `docs/decisions/`.
 - Screen, brand, or design token changed? → `{{command:docs}}` with `design`.
-- Role actions or a business process changed? → `{{command:requirements}}`.
+- Role actions or a business process changed? → report what changed and name `{{command:requirements}}` for
+  the user to run; only the user starts it.
 
 ## 2. Traceability
 
@@ -85,7 +87,7 @@ asked for. Leave this item out when the delivery wrote no such text.
 
 ```text
 Closeout:
-- Docs:         [per doc `docs affected` named: still holds / realigned by docs <group>; others: <command> run]
+- Docs:         [per doc `docs affected` named: still holds / realigned by docs <group>; others: <command> run, or named for the user]
 - Traceability: [issue #n · branch · commits, if any · Project Status/Sprint ok]
 - Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item>]
 - Memory:       [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]

@@ -585,6 +585,9 @@ the project, the design, and the user guides.
   decisions.
 - **FR-SKL-20.5** — Given a doc the closeout or the sprint review finds out of date, when either reports it,
   then the report names the docs command.
+- **FR-SKL-20.6** — Given a delivery whose closeout finds a doc out of date, when the agent runs the docs
+  command, then it asks for approval before writing and leaves the change uncommitted next to the code; run by
+  the adopter, the command commits each group.
 
 <a id="fr-skl-21"></a>
 

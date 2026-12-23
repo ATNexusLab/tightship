@@ -1,10 +1,10 @@
 +++
 name = "sync"
-description = "Sync the memory vault with its git remote, and resolve what git hands back"
-invocation = "user"
+description = "Sync the memory vault with its git remote, and resolve what git hands back. Only when the user asks for it or inside a handoff"
 +++
 
-Sync the memory vault. `<vault>` below is what `tightship vault path` prints.
+Sync the memory vault. This runs only when the user asks for it, or inside `{{command:handoff}}`. `<vault>`
+below is what `tightship vault path` prints.
 
 1. Run `tightship vault sync`. On exit 0, tell the adopter its last line, and stop.
 2. When it fails with `these notes conflict with the remote` or `a rebase or merge is under way`, list the

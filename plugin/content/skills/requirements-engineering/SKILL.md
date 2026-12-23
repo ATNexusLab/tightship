@@ -177,8 +177,8 @@ sprint bumps the version; it enters the running sprint only by the user's decisi
 2. **Impact analysis** — the requirements, `permissions.md`, and `docs/product/processes/` pages affected,
    and through `docs/product/roadmap/` the epics, specs, and shipped code that depend on them.
 3. **Decision** — the stakeholder approves or rejects it; the decision is written on the issue.
-4. **Apply** — `{{command:requirements}}` edits the SRS (plus `permissions.md` and affected process pages),
-   bumps the version, writes `CHANGELOG.md`, and updates the roadmap's coverage. The PR closes the request
-   issue.
+4. **Apply** — the user runs `{{command:requirements}}`, which edits the SRS (plus `permissions.md` and
+   affected process pages), bumps the version, writes `CHANGELOG.md`, and updates the roadmap's coverage. The
+   PR closes the request issue.
 
 Backlog refinement in `{{command:sprint}}` is where pending change requests get decided.

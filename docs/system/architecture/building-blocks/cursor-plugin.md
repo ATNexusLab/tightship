@@ -13,6 +13,13 @@ The `tightship` plugin as Cursor loads it: `.cursor-plugin/plugin.json`, `skills
 and `agents/<name>.md`. Skills and commands are separate folders; nothing is prefixed with the plugin name in
 the UI.
 
+The agent can start any command here, the ones Claude Code and Codex reserve to the adopter included (#224).
+Cursor documents `disable-model-invocation` for skills, and this plugin ships commands as command files. Moving
+them to skills would not help: in March 2026 Cursor confirmed a bug that hides a plugin's skill with that key
+from the `/` menu
+([report](https://forum.cursor.com/t/disable-model-invocation-true-completely-hides-plugin-delivered-skills-from-command-palette/155748)),
+and no fix was confirmed as of 2026-12-22.
+
 The manifest declares [options](../concepts/options.md) as `variables` for Customize → Configure. Hooks and
 the binary read option state only from `$HOME/.cursor/tightship/options.json`, which `tightship options`
 maintains (M2, #58).

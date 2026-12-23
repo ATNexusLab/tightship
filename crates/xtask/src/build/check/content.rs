@@ -52,6 +52,16 @@ pub struct Piece {
     pub body_line: usize,
 }
 
+impl Piece {
+    /// Whether only the adopter starts this command, by `invocation = "user"`.
+    pub fn is_user_only(&self) -> bool {
+        self.front_matter
+            .as_ref()
+            .and_then(|front_matter| front_matter.invocation.as_deref())
+            == Some("user")
+    }
+}
+
 /// A supporting file's body: Markdown that tokens fill, or bytes copied as they are.
 pub enum SupportingBody {
     Markdown(String),

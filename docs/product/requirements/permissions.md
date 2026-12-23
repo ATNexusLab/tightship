@@ -20,11 +20,11 @@ Who starts or carries out each capability of the plugin, grouped by functional a
 | Action | Requirement | Adopter | Agent | Harness | Maintainer |
 | --- | --- | --- | --- | --- | --- |
 | Load a workflow skill on demand | [FR-SKL-01](functional/skills.md#fr-skl-01) | — | Yes | — | — |
-| Invoke a workflow command | [FR-SKL-02](functional/skills.md#fr-skl-02) | Yes | — | — | — |
+| Invoke a workflow command | [FR-SKL-02](functional/skills.md#fr-skl-02) | Yes | Except those only the adopter starts | — | — |
 | Resolve cross-piece references | [FR-SKL-03](functional/skills.md#fr-skl-03) | — | Automatic | — | — |
 | Bootstrap or update repository areas | [FR-SKL-04](functional/skills.md#fr-skl-04), [FR-SKL-05](functional/skills.md#fr-skl-05), [FR-SKL-07](functional/skills.md#fr-skl-07), [FR-SKL-19](functional/skills.md#fr-skl-19) | Starts | On approval | — | — |
 | Edit prose and check production artifacts | [FR-SKL-06](functional/skills.md#fr-skl-06), [FR-SKL-08](functional/skills.md#fr-skl-08) | — | Yes | — | — |
-| Write or realign the docs that describe what exists | [FR-SKL-20](functional/skills.md#fr-skl-20) | Starts | On approval | — | — |
+| Write or realign the docs that describe what exists | [FR-SKL-20](functional/skills.md#fr-skl-20) | Starts | Starts in a delivery; writes on approval | — | — |
 | Name the next step and check what a command needs | [FR-SKL-21](functional/skills.md#fr-skl-21), [FR-SKL-22](functional/skills.md#fr-skl-22) | — | Automatic | — | — |
 | Write docs by reader and pick diagrams | [FR-SKL-09](functional/skills.md#fr-skl-09), [FR-SKL-15](functional/skills.md#fr-skl-15), [FR-SKL-16](functional/skills.md#fr-skl-16), [FR-SKL-17](functional/skills.md#fr-skl-17) | Approves | Yes | — | — |
 | Export docs site pages to PDF | [FR-SKL-11](functional/skills.md#fr-skl-11) | Yes | — | — | — |

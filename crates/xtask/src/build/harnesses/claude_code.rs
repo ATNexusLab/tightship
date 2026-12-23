@@ -38,12 +38,7 @@ pub fn render(
 
 // A command only the adopter starts leaves the model's skill listing, which every session pays for.
 fn document(piece: &Piece, harness: &Harness) -> io::Result<String> {
-    let user_only = piece
-        .front_matter
-        .as_ref()
-        .and_then(|front_matter| front_matter.invocation.as_deref())
-        == Some("user");
-    let fields: &[(&str, serde_json::Value)] = if user_only {
+    let fields: &[(&str, serde_json::Value)] = if piece.is_user_only() {
         &[("disable-model-invocation", serde_json::Value::Bool(true))]
     } else {
         &[]

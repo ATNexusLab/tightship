@@ -47,9 +47,10 @@ anything else; the report ends with its `Next:` line.
 
 ### 2. Refinement
 
-Every open `requirement-change` issue gets decided before the sprint is picked: approved ones go through
-`{{command:requirements}}`, rejected ones are closed with the reason. The sprint then plans against the resulting
-version of `docs/product/requirements/` — its **baseline**.
+Every open `requirement-change` issue gets decided before the sprint is picked. Rejected ones are closed with
+the reason. For the approved ones, name `{{command:requirements}}` with each issue number for the user to run,
+since only the user starts it, and wait for the new version. The sprint then plans against that version of
+`docs/product/requirements/`, its **baseline**.
 
 ### 3. The sprint
 
@@ -63,8 +64,8 @@ version of `docs/product/requirements/` — its **baseline**.
   With no sprint there yet, say the plan has no cap. Items past the cap are cut, or kept by my explicit
   decision, which the sprint's plan records with its reason.
 - An item whose epic has no closed spec gets one before any code — list those specs as the sprint's
-  first work, each a `{{command:spec}}` followed by `{{command:epic}}` to publish the issue (and sub-issues
-  only when the spec splits).
+  first work, each a `{{command:spec}}` followed by `{{command:epic}}`, which the user runs to publish the issue
+  (and sub-issues only when the spec splits).
 - Agree the Sprint Goal, the items, and their estimates with me. Then set each item's `Sprint` to the
   iteration, its `Estimate` (`gh project item-edit --number`), and its Status to Todo, write
   `docs/product/roadmap/sprints/sprint-NN.md` with its requirements baseline and its estimate, and link it
@@ -88,7 +89,8 @@ Only this sprint is planned in detail. The next one is planned when this one clo
 5. Run `tightship docs check`, and read each doc under `docs/system/` against the code its `covers` lists:
    does it still hold? Each finding, and each doc that no longer holds, is proposed as an item of the next
    sprint, to be realigned by `{{command:docs}}` with its group; it becomes one at my word.
-6. A requirement or architecture change the sprint revealed → `{{command:requirements}}` or an ADR, named here.
+6. A requirement or architecture change the sprint revealed → report it here, naming
+   `{{command:requirements}}` for the user to run, or the ADR to write.
 7. Then run `plan` for the next sprint.
 
 ## Output

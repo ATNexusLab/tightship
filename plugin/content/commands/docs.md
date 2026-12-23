@@ -1,8 +1,7 @@
 +++
 name = "docs"
-description = "Write the docs that describe what exists, or realign the ones that fell behind: system, presentation, design, and guides"
+description = "Write or realign a group of docs that describe what exists (system, presentation, design, or guides), when the user asks or a closeout finds one outdated. Not for a one-line doc fix"
 argument-hint = "[system|presentation|design|guides | optional notes]"
-invocation = "user"
 +++
 
 Write or realign the docs that describe what the project is and how it is built, for: {{capability:arguments}}
@@ -64,8 +63,11 @@ the other two — and complete each through all five steps before the next:
    deletions listed apart. Wait for approval.
 3. **Apply** — write the group by section 3, and add its folders to the index of `docs/README.md`.
 4. **Validate** — run section 4's checks. Fix every failure before committing; never commit red.
-5. **Commit** — commit that group alone in one Conventional Commit in the repository's commit language
-   (pass the message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}).
+5. **Commit, or leave it in the diff** — by who started the command:
+   - **The user ran it:** commit that group alone in one Conventional Commit in the repository's commit
+     language (pass the message through `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}).
+   - **A delivery ran it**, through `{{command:closeout}}`: commit nothing. The group stays in the delivery's
+     diff, next to the code it describes, and the work goes back to the closeout.
 
 ## 2. Ask
 
@@ -102,13 +104,13 @@ the other two — and complete each through all five steps before the next:
   `site.md` of `{{skill:project-docs}}`.
 - With presentation docs, `zensical build -f zensical.client.toml` exits 0 and passes the checks in
   `presentation.md`. A client site written for the first time needs its editor task:
-  `{{command:bootstrap}} editor` adds it.
+  name `{{command:bootstrap}} editor`, which adds it, for the user to run.
 
 ## Output
 
 ```text
 Docs:
-- Groups:   [each group run · commit hash · validation ok]
+- Groups:   [each group run · commit hash, or left in the delivery's diff · validation ok]
 - Readers:  [confirmed readers · presentation language]
 - Realigned: [docs rewritten and why / none]
 - Elsewhere: [gaps for requirements, sprint, or spec / none]

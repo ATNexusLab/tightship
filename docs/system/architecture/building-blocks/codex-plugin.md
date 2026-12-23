@@ -14,6 +14,10 @@ The `tightship` plugin as Codex loads it: `.codex-plugin/plugin.json`, `skills/<
 as skills, `contract`, and `adversarial-verifier`), `contract/`, `terminal-displays.toml`, `verifier.toml`,
 and `bin/`. Codex discovers commands and skills under `$tightship:<name>`.
 
+A command only the adopter starts also gets `skills/<name>/agents/openai.yaml` with
+`policy.allow_implicit_invocation: false`, so Codex does not pick it by itself and the adopter still calls it
+with `$` ([Codex docs](https://learn.chatgpt.com/docs/build-skills), #224).
+
 The installer verifies `tightship-codex.zip`, unpacks it into a versioned release store under
 `${CODEX_HOME}/tightship/releases/<version>/`, registers a local marketplace in `${CODEX_HOME}/tightship/`,
 enables `tightship@tightship` through `codex plugin add`, and registers two user-level hooks (session start
