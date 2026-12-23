@@ -26,8 +26,7 @@ an undecided item goes to Open questions.
 0. **Language — only when `docs/` does not exist.** Ask word for word: "Docs in \<language\>. Confirm, or
    say what changes.", starting from the chat's language. When it is not English, propose the folder names
    by `folder-names.md` and confirm them. Write `docs/README.md` with `folders` in its front matter, so every
-   path below takes its confirmed name; `{{command:bootstrap}}`'s `site` area completes that file and does
-   not ask again.
+   path below takes its confirmed name; `{{command:bootstrap}}`'s `site` area completes that file.
 1. Check whether work passes from one person or role to another. When it does, write one page per process
    under `docs/product/processes/` (`processes.md` in `{{skill:project-docs}}`) with its BPMN diagram,
    and link each page to the requirements it produces. When no one hands work to anyone, do not create

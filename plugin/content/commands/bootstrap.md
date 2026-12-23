@@ -70,9 +70,9 @@ Run the selected areas — or all five on a first run (`detection` or `decision`
 `skills` → `project` → `site` → `editor`, since the editor's tasks serve the site. Complete each area
 through all five steps before starting the next:
 
-1. **Ask** — load `{{skill:grilling}}` with {{capability:skill-tool}} and ask, one decision at a time, only
-   what is new or what the repository contradicts. Never re-ask what `AGENTS.md` or the repository files
-   already settle. Any decision the adopter leaves open goes to `Open` and is never filled in.
+1. **Ask** — load `{{skill:grilling}}` with {{capability:skill-tool}} and ask this area's
+   decisions, one at a time. It says which facts of the repository to confirm. Any decision the adopter
+   leaves open goes to `Open` and is never filled in.
 2. **Approve** — show that area's change list before writing or mutating anything, with files or folders to
    delete listed apart from additions and edits. Wait for approval.
 3. **Apply** — write or update the area's files, including any narrow pointer line that area owns in root
@@ -104,9 +104,9 @@ and mirrors).
 
 ### Ask
 
-- **Evolution and detection:** confirm detected stack, architecture as code shows it (and intended
-  architecture when code does not reveal it), branches (including convention-only protection), and languages
-  (when mixed), asking only what is new or contradicted.
+- **Evolution and detection:** the facts of this area are the stack, the architecture as the code shows it
+  (and the intended one when the code does not reveal it), the branches (including convention-only
+  protection), and the languages. `{{skill:grilling}}` says which to confirm.
 - **Decision:** settle stack, programming languages and scripts, repo shape, architecture, branches, and
   languages one at a time.
 
@@ -180,9 +180,9 @@ confirm no placeholder or TODO remains, and confirm every skill is listed under 
 ### Diagnose and ask
 
 Look before creating: `gh project list --owner <owner>`, the repo's linked projects, `gh label list`, and
-`git branch -r`. Never create a second project when one already serves this repo. Settle only what is not
-yet agreed: the branch model (an integration branch plus `main`, or `main` alone), the sprint length, and
-the label set.
+`git branch -r`. Never create a second project when one already serves this repo. The decisions
+here are the branch model (an integration branch plus `main`, or `main` alone), the sprint length, and the
+label set; `{{skill:grilling}}` says which of those already in place to confirm.
 
 ### Apply
 
@@ -234,7 +234,7 @@ Check `docs/` (and `client-docs/` if present) against `{{skill:project-docs}}`:
 
 ### Ask
 
-Ask only what is new or contradicted, one decision at a time:
+One decision at a time, confirming what is already recorded only when `{{skill:grilling}}` calls for it:
 
 1. **Folder names:** when the docs' language is not English and `docs/README.md` has no `folders`, propose
    names by `folder-names.md` (its Portuguese table for Portuguese, or names to confirm for any other
@@ -284,10 +284,11 @@ longer matches the code is left for `{{command:docs}}`, named in the output.
 Inspect `.vscode/`, `.zed/`, any root `*.code-workspace`, `.gitignore`, and `docs/README.md` (`Editor`
 section) against the stack, gates, drawing tool, active docs sites, and generated folders.
 
-1. **Editors:** ask, word for word: "Editors: \<editors\> — writes \<folders\>. Confirm, or say what
-   changes." `\<editors\>` is `VS Code`, `Zed`, or `VS Code and Zed`, matching `.vscode/`, `.zed/`, or
-   `.vscode/ and .zed/` (default from existing folders, or both if neither exists). A correction replaces the
-   set within those two; in evolution, a removed editor's folder goes under deletions.
+1. **Editors:** when `{{skill:grilling}}` calls for it, or no editor folder exists, ask, word for
+   word: "Editors: \<editors\> — writes \<folders\>. Confirm, or say what changes." `\<editors\>` is
+   `VS Code`, `Zed`, or `VS Code and Zed`, matching `.vscode/`, `.zed/`, or `.vscode/ and .zed/` (default
+   from existing folders, or both if neither exists). A correction replaces the set within those two; in
+   evolution, a removed editor's folder goes under deletions.
 2. **Extensions:** evaluate for a contributor cloning from scratch — never omit an extension because it is
    already installed locally:
    - **Include** when something stops working or goes unnoticed without it, or it corrects or guides while

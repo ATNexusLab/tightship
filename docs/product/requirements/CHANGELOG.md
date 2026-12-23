@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.4.0] - 2026-12-22
+
+The grilling told the agent to confirm every fact the repository shows, and the bootstrap and docs commands
+told it to ask none of them again. Whether to ask now depends on the situation. Issue
+[#223](https://github.com/ATNexusLab/tightship/issues/223).
+
+### Added
+
+- FR-SKL-19.4: the bootstrap confirms a fact that is questioned, contradicted, or about to change.
+
+### Changed
+
+- FR-SKL-19.3: a recorded decision is not asked again when there is no reason to doubt it.
+
 ## [6.3.0] - 2026-12-22
 
 The closeout told the agent to run the docs command, which only the adopter could start, and the command

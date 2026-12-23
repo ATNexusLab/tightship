@@ -17,7 +17,7 @@ This command designs and closes the spec; it does not write code. Load `{{skill:
 Find every fact the repository can answer before asking the user a single question:
 
 - Relevant source code, `AGENTS.md`, and open issues (when the repository uses GitHub) to avoid duplicating
-  existing work or asking facts the code already states.
+  existing work.
 - Existing specs under `docs/specs/` — match their folder layout, as `{{skill:spec-writing}}` places them, and
   doc language.
 - When present in the repository: `docs/product/requirements/` (relevant requirement IDs, `permissions.md`,

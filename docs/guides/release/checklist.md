@@ -68,6 +68,7 @@ On Windows, run every command in Git Bash.
 | FR-SKL-01.1 | Manual: in a session, the skill list holds the 18 skills of `plugin/content/skills/` under `tightship:` | | | |
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-20.6 | Manual: in a scratch repository, close a delivery that makes a doc outdated; the agent runs the docs command with its group, asks for approval, and leaves the doc uncommitted next to the code | | | |
+| FR-SKL-19.3, FR-SKL-19.4 | Manual: in a repository on the workflow, run `/tightship:bootstrap contract`; it does not ask the stack, the branches, or the languages again. Run it with a complaint about the architecture; it asks to confirm the architecture before writing | | | |
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `crates/xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
 | FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `crates/tightship/tests/docs_export.rs` | | | |

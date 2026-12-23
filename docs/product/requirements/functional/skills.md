@@ -540,7 +540,7 @@ docs structure and site, and update only the areas the adopter picks.
 | Priority | Must |
 | Status | approved |
 | Milestone | M5 |
-| Since | v5.0.0, changed in v6.0.0 |
+| Since | v5.0.0, changed in v6.0.0 and v6.4.0 |
 
 **Acceptance criteria**
 
@@ -548,8 +548,11 @@ docs structure and site, and update only the areas the adopter picks.
   state of each area and changes nothing until the adopter picks.
 - **FR-SKL-19.2** — Given an area named in the command, when it runs, then only that area is compared,
   approved, and changed.
-- **FR-SKL-19.3** — Given a decision the repository already records and nothing contradicts, when the
-  bootstrap runs, then it is not asked again.
+- **FR-SKL-19.3** — Given a decision the repository already records and no reason to doubt it, when the
+  bootstrap updates an area, then it is not asked again.
+- **FR-SKL-19.4** — Given a recorded or detected fact that the adopter questions, that the code contradicts,
+  or that the work is about to change, when the bootstrap runs the area it belongs to, then the adopter
+  confirms it before anything is written.
 
 <a id="fr-skl-20"></a>
 

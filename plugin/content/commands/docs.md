@@ -56,9 +56,9 @@ Compare each group with what it describes before changing any file:
 Run the selected groups in order — `system` → `design` → `presentation` → `guides`, since presentation reads
 the other two — and complete each through all five steps before the next:
 
-1. **Ask** — load `{{skill:grilling}}` with {{capability:skill-tool}} and ask, one decision at a time, only
-   what is new or what the repository contradicts (section 2). Any decision the adopter leaves open is named
-   in the output and never filled in.
+1. **Ask** — load `{{skill:grilling}}` with {{capability:skill-tool}} and ask this group's
+   decisions (section 2), one at a time. It says which facts of the repository to confirm. Any decision the
+   adopter leaves open is named in the output and never filled in.
 2. **Approve** — show the group's change list before writing: every path created, rewritten, or deleted,
    deletions listed apart. Wait for approval.
 3. **Apply** — write the group by section 3, and add its folders to the index of `docs/README.md`.
@@ -77,8 +77,9 @@ the other two — and complete each through all five steps before the next:
    it (for example, omit component, class, state, Chen, and crow's foot diagrams on a single-block project with
    no database). Ask word for word: "Docs for: \<readers\> — writes \<documents\>. Confirm, or say what
    changes." Record the confirmed readers in `docs/README.md`, and why any reader is left out.
-2. **Presentation language** (`presentation`): ask word for word: "Presentation docs in \<language\>.
-   Confirm, or say what changes.", starting from the repository's docs language.
+2. **Presentation language** (`presentation`, when no presentation docs exist or `{{skill:grilling}}` calls
+   for it): ask word for word: "Presentation docs in \<language\>. Confirm, or say what changes.", starting
+   from the repository's docs language.
 3. **Design tool** (`design`, when the project has an interface and root `AGENTS.md` records none): ask which
    tool the team uses to document screens, and record it under **Conventions**.
 

@@ -14,10 +14,27 @@ the work.
 
 Anything that changes what gets built, its size, or its structure: a tool, a library, a service, a standard
 or a format, where data lives, a limit or a retention, an architectural boundary, what a user sees, the
-scope, and the stages. What the repository already answers is a decision too: the stack, the tooling, the
-branches, and the languages are shown as detected and confirmed, never recorded as settled.
+scope, and the stages.
 
 The agent decides alone only names and wording.
+
+## What the repository already answers
+
+A fact the repository shows or records, such as the stack, the architecture, the branches, or the languages,
+is confirmed when there is a reason to doubt it, or when the work changes it or rests on it enough that a
+mistake costs rework: much of the work improves code whose current state is not to be trusted, and a wrong
+choice taken as settled passes without the user seeing it. Otherwise the work follows it and asks nothing.
+The situation decides, and the table gives examples, not the whole list:
+
+| Confirm it | Follow it |
+| --- | --- |
+| The user complains about the current state or questions it | An update of what exists, with nothing questioned |
+| A refactor, a migration, or an improvement touches it | A fix or a feature only follows the existing pattern |
+| The repository enters the workflow for the first time, and the user has not confirmed the fact yet | The user already answered it, in this session or in another command |
+| The record and the code disagree, or the code holds two patterns | The record and the code agree |
+| It was inferred, no record states it, and the work rests on it | It does not affect this work |
+
+One reason to confirm outweighs every reason to follow. When it is still unclear, ask.
 
 ## Before the first question
 
@@ -53,7 +70,7 @@ dialog hides the chat above it and squeezes the options into previews too narrow
 - every number or term a reader might not know, explained;
 - how many decisions remain after this one.
 
-A detected fact is asked the same way: "Detected: \<fact\>. Confirm, or say what changes."
+A fact to confirm is asked the same way: "Detected: \<fact\>. Confirm, or say what changes."
 
 **Routine values** that leave the shape of the work as it is, such as lengths, lifetimes, quotas, and error
 codes, come in one table instead, each with its value and its reason, to confirm or correct in one pass. A
