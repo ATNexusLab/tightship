@@ -5,7 +5,7 @@ use serde::Deserialize;
 use crate::diagnostics::Diagnostic;
 
 /// One option as declared.
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct UserOption {
     pub name: String,
@@ -23,6 +23,7 @@ impl UserOption {
 }
 
 /// The options file and the options it declares when it is valid.
+#[derive(Clone)]
 pub struct OptionsFile {
     pub path: String,
     pub text: String,

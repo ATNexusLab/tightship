@@ -5,6 +5,7 @@ use std::io;
 use std::path::Path;
 
 use crate::build::check::content::Content;
+use crate::build::check::overrides::Override;
 use crate::build::check::words::is_part_of_a_word;
 use crate::build::harness::Harness;
 use crate::diagnostics::{Diagnostic, with_path};
@@ -19,6 +20,34 @@ pub fn check(content: &Content, harnesses: &[Harness], diagnostics: &mut Vec<Dia
                 "use a {{{{capability:…}}}} token defined in plugin/harnesses/{harness}/harness.toml"
             )
         });
+    }
+}
+
+/// Reports each line of a harness's overrides that names another harness.
+pub fn check_overrides(
+    overrides: &[Override],
+    own: &Harness,
+    harnesses: &[Harness],
+    diagnostics: &mut Vec<Diagnostic>,
+) {
+    for file in overrides {
+        for (index, line) in file.text.split('\n').enumerate() {
+            let allowed = matches(line, own);
+            for harness in harnesses.iter().filter(|other| other.name != own.name) {
+                let foreign = matches(line, harness).into_iter().filter(|found| {
+                    !allowed
+                        .iter()
+                        .any(|own| own.0 <= found.0 && found.1 <= own.1)
+                });
+                for (_, _, term) in foreign {
+                    let message = format!(
+                        "\"{term}\" belongs to {}; an override names only its own harness",
+                        harness.name
+                    );
+                    diagnostics.push(Diagnostic::at_line(&file.path, index + 1, message));
+                }
+            }
+        }
     }
 }
 
@@ -56,7 +85,7 @@ fn report_harness_terms(
 ) {
     for (index, line) in text.split('\n').enumerate() {
         for harness in harnesses {
-            for term in terms_found(line, harness) {
+            for (_, _, term) in matches(line, harness) {
                 let message = format!(
                     "\"{term}\" belongs to {harness}; {remedy}",
                     harness = harness.name,
@@ -68,7 +97,8 @@ fn report_harness_terms(
     }
 }
 
-fn terms_found<'harness>(line: &str, harness: &'harness Harness) -> Vec<&'harness str> {
+/// The terms of a harness in a line, with where each starts and ends, without one inside a longer one.
+fn matches<'harness>(line: &str, harness: &'harness Harness) -> Vec<(usize, usize, &'harness str)> {
     let matches: Vec<(usize, usize, &str)> = harness
         .neutrality
         .terms()
@@ -85,6 +115,6 @@ fn terms_found<'harness>(line: &str, harness: &'harness Harness) -> Vec<&'harnes
                 other_start <= start && end <= other_end && other_end - other_start > end - start
             })
         })
-        .map(|(_, _, term)| *term)
+        .copied()
         .collect()
 }

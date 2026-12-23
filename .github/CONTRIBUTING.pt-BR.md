@@ -45,7 +45,8 @@ identidade nunca vaza para o plugin. O build também exige que o arquivo exista.
    - `plugin/content/` guarda a única cópia de cada peça e não cita harness, nem caminho ou ferramenta de
      um. Uma referência a outra peça, a uma capacidade de harness ou a uma opção é um token
      `{{<kind>:<name>}}`.
-   - `plugin/harnesses/<harness>/` é o único lugar onde um harness é citado.
+   - `plugin/harnesses/<harness>/` é o único lugar onde um harness é citado. A pasta `content/` dele guarda o
+     que esse harness muda em uma peça ([overrides](../docs/system/architecture/concepts/overrides.md)).
    - `dist/` é gerado pelo `cargo xtask build`. Nunca o edite nem o commite.
 3. Escreva o código em Rust e as docs em inglês. A prosa em `docs/` quebra em cerca de 105 colunas. Quando
    mudar o `README.md`, o `CONTRIBUTING.md`, o `SECURITY.md`, o `CODE_OF_CONDUCT.md` ou uma página de

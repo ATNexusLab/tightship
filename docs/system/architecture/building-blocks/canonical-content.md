@@ -45,6 +45,9 @@ The interface skills follow the order of the work: `brand` decides positioning a
 installation and offline use. `frontend` keeps the rules every stack shares in its `SKILL.md` and one file
 per UI library, framework, and styling layer under `layers/`, read only for the layers the project uses.
 
+A text that has to differ in one harness is changed by that harness's
+[override](../concepts/overrides.md), and the canonical file stays as it is for the others (#222).
+
 **It never** names a harness, a harness path, or a harness tool
 ([NFR-FLEX-06](../../../product/requirements/non-functional/flexibility.md#nfr-flex-06)), and never
 writes another piece's name literally. Both go through [tokens](../concepts/tokens.md). The build rejects
@@ -53,3 +56,4 @@ out with LF line endings.
 
 **To change it safely:** edit the one file, run `cargo xtask build`, and read the errors it lists. The
 front matter keys and every rule the build enforces are in the [epic #1 spec](../../../specs/canonical-source-and-build/build-the-plugin.md).
+When a harness overrides the text you changed, the build asks for a review of that override.

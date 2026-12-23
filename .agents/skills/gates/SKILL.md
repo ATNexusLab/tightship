@@ -14,7 +14,8 @@ description: Use to pick the gates of a change, to run them all at the end of a 
   them, as Homebrew puts `codex` and `pwsh` in `/opt/homebrew/bin`, needs a link in a folder of its own.
 - No `TIGHTSHIP_VAULT` in the environment: a tightship session exports it, and the Codex installer tests then
   read the real vault. Run them with `env -u TIGHTSHIP_VAULT cargo test --workspace`.
-- No `.DS_Store` under `plugin/content/`: `cargo xtask build` reads the folder, not git, and rejects it.
+- No `.DS_Store` under `plugin/content/` or a harness's `content/`: `cargo xtask build` reads the folder, not
+  git, and rejects it.
 - `.identity-terms` at the root of the clone, ignored by git: one line per name, email address, user name,
   and handle of the maintainer.
 

@@ -1,6 +1,9 @@
 //! Checks every token and every literal reference to a piece in `plugin/content/`.
 
+use std::slice;
+
 use crate::build::check::content::{Content, Kind, SupportingBody};
+use crate::build::check::overrides::Override;
 use crate::build::harness::Harness;
 use crate::build::render::tokens::{self, Form, Token};
 use crate::diagnostics::Diagnostic;
@@ -14,6 +17,34 @@ struct Text<'content> {
 
 /// Reports each malformed or unknown token, and each piece named without one.
 pub fn check(content: &Content, harnesses: &[Harness], diagnostics: &mut Vec<Diagnostic>) {
+    check_texts(&texts(content), content, harnesses, diagnostics);
+}
+
+/// The same check over a harness's overrides, whose capabilities only that harness needs.
+pub fn check_overrides(
+    overrides: &[Override],
+    content: &Content,
+    harness: &Harness,
+    diagnostics: &mut Vec<Diagnostic>,
+) {
+    let texts: Vec<Text<'_>> = overrides
+        .iter()
+        .map(|file| Text {
+            path: &file.path,
+            text: &file.body,
+            first_line: file.body_line,
+            in_piece: file.in_piece,
+        })
+        .collect();
+    check_texts(&texts, content, slice::from_ref(harness), diagnostics);
+}
+
+fn check_texts(
+    texts: &[Text<'_>],
+    content: &Content,
+    harnesses: &[Harness],
+    diagnostics: &mut Vec<Diagnostic>,
+) {
     let pieces: Vec<(Kind, &str)> = content
         .pieces
         .iter()
@@ -27,7 +58,7 @@ pub fn check(content: &Content, harnesses: &[Harness], diagnostics: &mut Vec<Dia
         .map(|option| option.name.as_str())
         .collect();
     let forms = literal_forms(&pieces);
-    for text in texts(content) {
+    for text in texts {
         let report = |line: usize, message: String| {
             Diagnostic::at_line(text.path, text.first_line + line - 1, message)
         };

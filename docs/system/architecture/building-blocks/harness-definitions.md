@@ -34,8 +34,11 @@ may name a harness. Each one holds:
   loads. The build fails on a skill whose rendered body passes it; Antigravity CLI loads only the first
   24000 (#162).
 
-**It never** holds a piece's text. A sentence that only one harness needs is a capability, and its text
-lives here.
+Next to it, `content/` holds the harness's [overrides](../concepts/overrides.md) of the canonical content,
+each at the path of the file it changes (#222). A harness with nothing to change has no such folder.
+
+**It never** holds a copy of a canonical text. A phrase that varies by harness is a capability in
+`harness.toml`, and a rule that varies is an override of its section.
 
 **To change it safely:** a capability added to the content needs an entry in every harness's file, or the
 build fails. So does a `[plugin] repository` that differs from another harness's, since the installers take

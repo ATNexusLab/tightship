@@ -33,7 +33,7 @@ impl Kind {
 }
 
 /// The front matter a piece declares.
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct FrontMatter {
     pub description: String,
     #[serde(rename = "argument-hint")]
@@ -43,6 +43,7 @@ pub struct FrontMatter {
 }
 
 /// A skill, command, or agent, with where its body starts in its file.
+#[derive(Clone)]
 pub struct Piece {
     pub kind: Kind,
     pub name: String,
@@ -63,12 +64,14 @@ impl Piece {
 }
 
 /// A supporting file's body: Markdown that tokens fill, or bytes copied as they are.
+#[derive(Clone)]
 pub enum SupportingBody {
     Markdown(String),
     Copied(Vec<u8>),
 }
 
 /// A file a skill carries next to its `SKILL.md`.
+#[derive(Clone)]
 pub struct SupportingFile {
     pub skill: String,
     pub relative: String,
@@ -77,13 +80,14 @@ pub struct SupportingFile {
 }
 
 /// A file of `plugin/content/` as read from disk.
+#[derive(Clone)]
 pub struct SourceFile {
     pub path: String,
     pub bytes: Vec<u8>,
 }
 
 /// Everything read from `plugin/content/`.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Content {
     pub files: Vec<SourceFile>,
     pub pieces: Vec<Piece>,
@@ -120,7 +124,7 @@ pub fn read(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<Conten
     let contract_file = content
         .files
         .iter()
-        .find(|file| file.path == "plugin/content/contract.md");
+        .find(|file| file.path == contract::PATH);
     if let Some(file) = contract_file
         && let Some(text) = utf8(&file.path, &file.bytes, diagnostics)
     {
@@ -222,7 +226,8 @@ fn add_file(
         .push(parse_piece(kind, name, path, text, diagnostics));
 }
 
-fn utf8<'bytes>(
+/// The bytes as text, reporting a file that is not UTF-8.
+pub fn utf8<'bytes>(
     path: &str,
     bytes: &'bytes [u8],
     diagnostics: &mut Vec<Diagnostic>,
@@ -356,16 +361,22 @@ fn validate(
     }
 }
 
+/// Whether a text can be a piece's description: one line of at most 1024 characters.
+pub fn is_description(text: &str) -> bool {
+    fits_one_line(text, 1024)
+}
+
+fn fits_one_line(text: &str, maximum: usize) -> bool {
+    !text.is_empty() && text.chars().count() <= maximum && !text.contains(['\n', '\r'])
+}
+
 fn is_in_domain(key: &str, value: &toml::Value) -> bool {
-    let fits_one_line = |text: &str, maximum: usize| {
-        !text.is_empty() && text.chars().count() <= maximum && !text.contains(['\n', '\r'])
-    };
     let Some(text) = value.as_str() else {
         return false;
     };
     match key {
         "name" => is_valid_name(text),
-        "description" => fits_one_line(text, 1024),
+        "description" => is_description(text),
         "argument-hint" => fits_one_line(text, 200),
         "access" => text == "read-only",
         "invocation" => text == "user",

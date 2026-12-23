@@ -87,8 +87,13 @@ impl Repository {
     }
 }
 
+/// A harness's real files, without its overrides: a fixture's content is not the one they change.
 pub fn harness_files(harness: &str) -> Vec<(String, String)> {
-    files_under(&format!("plugin/harnesses/{harness}"))
+    let folder = format!("plugin/harnesses/{harness}");
+    let overrides = format!("{folder}/content/");
+    let mut files = files_under(&folder);
+    files.retain(|(path, _)| !path.starts_with(&overrides));
+    files
 }
 
 #[allow(dead_code)]

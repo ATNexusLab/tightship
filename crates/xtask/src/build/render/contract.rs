@@ -1,18 +1,25 @@
 //! Packs the working contract into parts that fit each harness's limit per session-start hook.
 
 use crate::build::check::content::{after_front_matter_opening, split_front_matter};
+use crate::build::check::headings::Fence;
 use crate::build::check::options::OptionsFile;
 use crate::build::harness::{ContractLimits, Harness};
 use crate::build::render::tokens;
 use crate::diagnostics::Diagnostic;
 
+/// Where the canonical contract lives.
+pub const PATH: &str = "plugin/content/contract.md";
+
 /// The contract file, with its outline when it parsed with no problem.
+#[derive(Clone)]
 pub struct Contract {
     pub path: String,
     pub text: String,
+    is_overridden: bool,
     outline: Option<Outline>,
 }
 
+#[derive(Clone)]
 struct Outline {
     title: String,
     title_line: usize,
@@ -21,6 +28,7 @@ struct Outline {
     gated: Vec<(String, String)>,
 }
 
+#[derive(Clone)]
 struct Section {
     heading: String,
     line: usize,
@@ -46,8 +54,44 @@ pub fn read(
     let outline = outline(path, &text, options, diagnostics);
     Contract {
         path: path.to_owned(),
+        is_overridden: false,
         outline: outline.filter(|_| diagnostics.len() == found_before),
         text,
+    }
+}
+
+/// Reads a contract merged with the override at `path`, whose problems have no line of their own.
+pub fn read_overridden(
+    path: &str,
+    text: &str,
+    options: Option<&OptionsFile>,
+    diagnostics: &mut Vec<Diagnostic>,
+) -> Contract {
+    Contract {
+        is_overridden: true,
+        ..read(path, text, options, diagnostics)
+    }
+}
+
+impl Contract {
+    /// Whether the file parsed with no problem.
+    pub fn is_valid(&self) -> bool {
+        self.outline.is_some()
+    }
+
+    /// Each section an option turns off, with that option.
+    pub fn gated(&self) -> &[(String, String)] {
+        self.outline
+            .as_ref()
+            .map_or(&[], |outline| outline.gated.as_slice())
+    }
+
+    fn problem_at(&self, line: usize, message: String) -> Diagnostic {
+        if self.is_overridden {
+            Diagnostic::in_file(&self.path, message)
+        } else {
+            Diagnostic::at_line(&self.path, line, message)
+        }
     }
 }
 
@@ -86,19 +130,9 @@ fn scan_body(body: &str, body_line: usize) -> Option<Outline> {
     let mut title = None;
     let mut preamble = Vec::new();
     let mut sections: Vec<Section> = Vec::new();
-    let mut fence: Option<&str> = None;
+    let mut fence = Fence::default();
     for (index, line) in body.split('\n').enumerate() {
-        let marker = ["```", "~~~"]
-            .into_iter()
-            .find(|marker| line.trim_start().starts_with(marker));
-        if let Some(marker) = marker {
-            fence = match fence {
-                Some(open) if open == marker => None,
-                None => Some(marker),
-                open => open,
-            };
-        }
-        let is_text = fence.is_none() && marker.is_none();
+        let is_text = fence.is_text(line);
         if title.is_none() {
             if line.trim().is_empty() {
                 continue;
@@ -339,8 +373,7 @@ fn ungated_parts(
         let count = length(&text);
         if count > table.limit {
             let block = group[0];
-            diagnostics.push(Diagnostic::at_line(
-                &contract.path,
+            diagnostics.push(contract.problem_at(
                 block.line,
                 format!(
                     "{} renders to {count} characters with its title; {} takes at most {} per hook",

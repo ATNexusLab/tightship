@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 6.5.0 · **Date:** 2026-12-23 · [Changelog](CHANGELOG.md)
+**Version:** 6.6.0 · **Date:** 2026-12-23 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -133,7 +133,7 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [NFR-COMP-01](non-functional/compatibility.md#nfr-comp-01) | One vault across harnesses | Must | approved | M2 |
 | [NFR-SEC-01](non-functional/security.md#nfr-sec-01) | No personal identity in shipped content | Must | approved | M1 |
 | [NFR-SEC-02](non-functional/security.md#nfr-sec-02) | No secret and no vault content in the repository | Must | approved | M1 |
-| [NFR-MNT-01](non-functional/maintainability.md#nfr-mnt-01) | One authored copy per piece | Must | approved | M1 |
+| [NFR-MNT-01](non-functional/maintainability.md#nfr-mnt-01) | One canonical copy per piece | Must | approved | M1 |
 | [NFR-REL-01](non-functional/reliability.md#nfr-rel-01) | A plugin failure never blocks the session | Must | approved | M1 |
 | [NFR-PERF-01](non-functional/performance.md#nfr-perf-01) | Session-start overhead | Should | approved | M1 |
 | [NFR-PERF-02](non-functional/performance.md#nfr-perf-02) | Per-prompt overhead | Should | approved | M1 |

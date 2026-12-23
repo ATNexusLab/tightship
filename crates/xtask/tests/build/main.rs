@@ -17,6 +17,7 @@ mod cursor;
 mod manifest;
 mod neutrality;
 mod options;
+mod overrides;
 mod references;
 
 fn piece<'path>(path: &'path str, body: &str) -> (&'path str, String) {

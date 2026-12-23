@@ -1,5 +1,20 @@
 # Changelog
 
+## [6.6.0] - 2026-12-23
+
+A harness could change only a phrase of a canonical piece, and the harnesses now differ in whole rules. Issue
+[#222](https://github.com/ATNexusLab/tightship/issues/222).
+
+### Added
+
+- NFR-MNT-01.2 and NFR-MNT-01.3: an override is reviewed when the canonical text changes, and states its reason.
+- NFR-FLEX-06.2: an override names no harness but its own.
+
+### Changed
+
+- NFR-MNT-01: each piece has one canonical copy, and a harness holds only its differences from it.
+- NFR-FLEX-06: a harness's overrides are one of the places that may name it.
+
 ## [6.5.0] - 2026-12-23
 
 The contract said which gates a delivery passes and not how often they run, so an agent could repeat the full

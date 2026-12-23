@@ -12,7 +12,8 @@ use std::path::{Path, PathBuf};
 use crate::diagnostics::{Diagnostic, with_path};
 use crate::diagnostics::{Failure, stop_on_errors};
 use check::content::{Content, Kind};
-use check::{content, identity, neutrality, references, skill_body};
+use check::overrides::Overridden;
+use check::{content, identity, neutrality, overrides, references, skill_body};
 use harnesses::{antigravity_cli, claude_code, codex, cursor};
 use render::{binary, contract, installer, staging};
 
@@ -44,7 +45,7 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
         binary::check_prebuilt(folder, &mut diagnostics);
         stop_on_errors(&mut diagnostics)?;
     }
-    let (content, harnesses, contract_parts) = read_inputs(root, &mut diagnostics)?;
+    let (harnesses, inputs) = read_inputs(root, &mut diagnostics)?;
     stop_on_errors(&mut diagnostics)?;
 
     let binaries = match prebuilt {
@@ -61,10 +62,14 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
 
     let terms = identity::terms(root, &mut diagnostics)?;
     let mut rendered = Vec::new();
-    for (harness, parts) in harnesses.iter().zip(&contract_parts) {
+    for (harness, (overridden, parts)) in harnesses.iter().zip(&inputs) {
+        let content = &overridden.content;
         println!("> Rendering {} into dist/{}/", harness.name, harness.name);
-        let (staging, files) = render_harness(root, harness, &content, parts, &binaries)?;
-        skill_body::check_folder(&staging, harness, &content, &mut diagnostics)?;
+        for change in &overridden.applied {
+            println!("  {change}");
+        }
+        let (staging, files) = render_harness(root, harness, content, parts, &binaries)?;
+        skill_body::check_folder(&staging, harness, content, &mut diagnostics)?;
         if let Some(terms) = &terms {
             println!("> Scanning dist/{}/ for identity terms", harness.name);
             identity::check_folder(
@@ -74,7 +79,7 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
                 &mut diagnostics,
             )?;
         }
-        rendered.push((harness, staging, files));
+        rendered.push((harness, content, staging, files));
     }
     println!("> Assembling the installers");
     let installers = installer::assemble(root, &harnesses)?;
@@ -87,11 +92,11 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
     stop_on_errors(&mut diagnostics)?;
 
     let mut summaries = Vec::new();
-    for (harness, staging, files) in &rendered {
+    for (harness, content, staging, files) in &rendered {
         staging::publish(root, staging, &harness.name)?;
         summaries.push(format!(
             "{}\nTry it: {}",
-            summary(&content, &harness.name, *files),
+            summary(content, &harness.name, *files),
             harness.dist.try_it
         ));
     }
@@ -105,7 +110,10 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
     Ok(summaries.join("\n"))
 }
 
-type Inputs = (Content, Vec<harness::Harness>, Vec<Vec<contract::Part>>);
+type Inputs = (
+    Vec<harness::Harness>,
+    Vec<(Overridden, Vec<contract::Part>)>,
+);
 
 fn read_inputs(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<Inputs> {
     println!("> Reading plugin/content/");
@@ -122,16 +130,22 @@ fn read_inputs(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<Inp
     neutrality::check(&content, &harnesses, diagnostics);
     neutrality::check_binary_sources(root, &harnesses, diagnostics)?;
 
-    let contract_parts = harnesses
-        .iter()
-        .map(|harness| {
-            content.contract.as_ref().map_or_else(Vec::new, |contract| {
+    let mut inputs = Vec::new();
+    for harness in &harnesses {
+        let overridden = overrides::apply(root, harness, &content, diagnostics)?;
+        references::check_overrides(&overridden.overrides, &content, harness, diagnostics);
+        neutrality::check_overrides(&overridden.overrides, harness, &harnesses, diagnostics);
+        let parts = overridden
+            .content
+            .contract
+            .as_ref()
+            .map_or_else(Vec::new, |contract| {
                 println!("> Packing the contract for {}", harness.name);
                 contract::pack(contract, harness, diagnostics)
-            })
-        })
-        .collect();
-    Ok((content, harnesses, contract_parts))
+            });
+        inputs.push((overridden, parts));
+    }
+    Ok((harnesses, inputs))
 }
 
 fn render_harness(
