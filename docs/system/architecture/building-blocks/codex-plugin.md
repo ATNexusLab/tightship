@@ -37,7 +37,12 @@ With `auto_update` on, a background check verifies and stages a newer release; t
 start activates it once prior sessions release the active version, keeping the previous version available
 until then.
 
-**It never** gets edited. Every change goes to the canonical content or `plugin/harnesses/codex/harness.toml`,
-then through the build.
+Codex has two [overrides](../concepts/overrides.md), each adding one section (#227). Both answer what Codex did
+with `gpt-6.3-astra` in December 2026. `closeout` asks for its block in the final message, because Codex
+summarized the closeout in prose in 5 of 5 runs. `grilling` gives every option a line for what it costs,
+because Codex left the cost out of 14 of 15 options.
+
+**It never** gets edited. Every change goes to the canonical content or to `plugin/harnesses/codex/`, then
+through the build.
 
 **To install it:** follow `docs/guides/install/codex/`.
