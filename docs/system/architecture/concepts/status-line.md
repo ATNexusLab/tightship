@@ -1,10 +1,10 @@
 ---
 covers:
-  - tightship/src/install/provider/status_line.rs
-  - tightship/src/install/lifecycle/session.rs
-  - tightship/src/hook/session/event.rs
-  - tightship/src/status/**
-  - tightship/src/hook/integrations/status_line.rs
+  - crates/tightship/src/install/provider/status_line.rs
+  - crates/tightship/src/install/lifecycle/session.rs
+  - crates/tightship/src/hook/session/event.rs
+  - crates/tightship/src/status/**
+  - crates/tightship/src/hook/integrations/status_line.rs
 ---
 
 # Status line

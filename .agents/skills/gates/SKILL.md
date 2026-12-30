@@ -1,6 +1,6 @@
 ---
 name: gates
-description: Use before a commit or a pull request, or when CI fails — every gate of this repository as its exact command, cheapest first, its prerequisites, and what CI runs.
+description: Use to pick the gates of a change, to run them all at the end of a delivery, or when CI fails — every gate of this repository as its exact command, cheapest first, its prerequisites, and what CI runs.
 ---
 
 # Gates
@@ -14,11 +14,16 @@ description: Use before a commit or a pull request, or when CI fails — every g
   them, as Homebrew puts `codex` and `pwsh` in `/opt/homebrew/bin`, needs a link in a folder of its own.
 - No `TIGHTSHIP_VAULT` in the environment: a tightship session exports it, and the Codex installer tests then
   read the real vault. Run them with `env -u TIGHTSHIP_VAULT cargo test --workspace`.
-- No `.DS_Store` under `content/`: `cargo xtask build` reads the folder, not git, and rejects it.
+- No `.DS_Store` under `plugin/content/` or a harness's `content/`: `cargo xtask build` reads the folder, not
+  git, and rejects it.
 - `.identity-terms` at the root of the clone, ignored by git: one line per name, email address, user name,
   and handle of the maintainer.
 
 ## Gates, cheapest first
+
+While building, run the gates that cover what changed, and only the tests of that part, such as
+`cargo test -p xtask --test contract`. Run every gate once, at the end, and one again only when something it
+covers changed since.
 
 | Gate | Command | Covers |
 | --- | --- | --- |
@@ -41,12 +46,12 @@ description: Use before a commit or a pull request, or when CI fails — every g
 
 ## CI
 
-At each pull request into `develop` or `main`, `.github/workflows/` runs only the gates its files call for:
-`rust.yml` the Rust gates on `ubuntu-latest`, `macos-latest`, and `windows-latest` (in Git Bash) when the
-workspace, `harnesses/`, or `installer/` changes, and only the build and the tests on Linux when `content/`
-alone changes; `docs.yml` markdownlint on Linux when Markdown changes, plus the docs build when `docs/` or
-`zensical.toml` changes; `scan.yml` the scan and the docs check on Linux every time. Each reads the pull
-request's files from the GitHub API to pick its jobs and steps.
+At each pull request into `develop` or `main`, `.github/workflows/` runs only the gates its files call
+for: `rust.yml` the Rust gates on `ubuntu-latest`, `macos-latest`, and `windows-latest` (in Git Bash)
+when the workspace, `plugin/harnesses/`, or `plugin/installer/` changes, and only the build and the tests
+on Linux when `plugin/content/` alone changes; `docs.yml` markdownlint on Linux when Markdown changes,
+plus the docs build when `docs/` or `zensical.toml` changes; `scan.yml` the scan and the docs check on
+Linux every time. Each reads the pull request's files from the GitHub API to pick its jobs and steps.
 
 `rust.yml` writes `.identity-terms` from the repository secret `IDENTITY_TERMS`, so a change to the file is
 copied there with `gh secret set IDENTITY_TERMS < .identity-terms`. It clears `USER`: the build counts the

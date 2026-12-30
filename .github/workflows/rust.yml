@@ -4,11 +4,8 @@ on:
   pull_request:
     branches: [develop, main]
     paths:
-      - xtask/**
-      - tightship/**
-      - content/**
-      - harnesses/**
-      - installer/**
+      - crates/**
+      - plugin/**
       - Cargo.toml
       - Cargo.lock
       - rust-toolchain.toml
@@ -42,9 +39,9 @@ jobs:
           content=false
           while IFS= read -r path; do
             case "$path" in
-            xtask/* | tightship/* | installer/* | harnesses/* | Cargo.toml | Cargo.lock | rust-toolchain.toml \
+            plugin/content/*) content=true ;;
+            crates/* | plugin/* | Cargo.toml | Cargo.lock | rust-toolchain.toml \
               | .github/workflows/rust.yml) code=true ;;
-            content/*) content=true ;;
             esac
           done <<< "$files"
           echo "code=$code" >> "$GITHUB_OUTPUT"

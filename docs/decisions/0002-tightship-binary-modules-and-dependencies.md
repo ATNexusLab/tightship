@@ -2,6 +2,8 @@
 
 - Status: accepted
 - Date: 2026-10-15
+- Amended: 2026-12-22, by [ADR 0008](0008-the-repository-root-is-grouped-by-subject.md): the
+  folders move under `plugin/` and `crates/`
 
 ## Context
 

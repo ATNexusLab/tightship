@@ -1,5 +1,94 @@
 # Changelog
 
+## [6.8.0] - 2026-12-30
+
+Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left
+GitLab, merging, and received review comments uncovered. Issue
+[#220](https://github.com/ATNexusLab/tightship/issues/220).
+
+### Added
+
+- FR-SKL-27: one skill handles GitHub, GitLab Free, and GitLab Premium natively on demand, covering
+  boards, epics, sprints, estimates, dependencies, PR/MR reviews, received review comments, and merging.
+
+### Changed
+
+- FR-CTR-06.1 and FR-CTR-11: the hard line on git and host actions is host-neutral and covers moving the
+  board card as part of the requested step.
+
+## [6.7.0] - 2026-12-23
+
+The contract left code comments to each project's conventions, so in a project that records none, each harness
+decided alone how much to comment. Issue [#219](https://github.com/ATNexusLab/tightship/issues/219).
+
+### Added
+
+- FR-CTR-13: code comments follow one standard, which a project can replace and an audit checks.
+
+## [6.6.0] - 2026-12-23
+
+A harness could change only a phrase of a canonical piece, and the harnesses now differ in whole rules. Issue
+[#222](https://github.com/ATNexusLab/tightship/issues/222).
+
+### Added
+
+- NFR-MNT-01.2 and NFR-MNT-01.3: an override is reviewed when the canonical text changes, and states its reason.
+- NFR-FLEX-06.2: an override names no harness but its own.
+
+### Changed
+
+- NFR-MNT-01: each piece has one canonical copy, and a harness holds only its differences from it.
+- NFR-FLEX-06: a harness's overrides are one of the places that may name it.
+
+## [6.5.0] - 2026-12-23
+
+The contract said which gates a delivery passes and not how often they run, so an agent could repeat the full
+suite over code that had not changed. Issue [#226](https://github.com/ATNexusLab/tightship/issues/226).
+
+### Added
+
+- FR-CTR-12: every gate runs once, at the end of a delivery, and a risky change gets a check of its own.
+
+## [6.4.0] - 2026-12-22
+
+The grilling told the agent to confirm every fact the repository shows, and the bootstrap and docs commands
+told it to ask none of them again. Whether to ask now depends on the situation. Issue
+[#223](https://github.com/ATNexusLab/tightship/issues/223).
+
+### Added
+
+- FR-SKL-19.4: the bootstrap confirms a fact that is questioned, contradicted, or about to change.
+
+### Changed
+
+- FR-SKL-19.3: a recorded decision is not asked again when there is no reason to doubt it.
+
+## [6.3.0] - 2026-12-22
+
+The closeout told the agent to run the docs command, which only the adopter could start, and the command
+committed each group while a delivery keeps its changes in the diff. Issue
+[#224](https://github.com/ATNexusLab/tightship/issues/224).
+
+### Added
+
+- FR-SKL-20.6: a delivery can run the docs command, which then leaves its change in the diff.
+- Permissions: the agent invokes the commands not reserved to the adopter.
+
+## [6.2.0] - 2026-12-22
+
+The contract said that approving a plan authorizes only local preparation, while the delivery, the closeout,
+and the bootstrap described a commit as the normal end of the work, so an agent could commit before the
+adopter read the diff. Request [#218](https://github.com/ATNexusLab/tightship/issues/218).
+
+### Added
+
+- FR-CTR-11: the agent commits, pushes, and opens a pull request only when the adopter asks for it.
+
+### Changed
+
+- FR-CTR-06.1: the hard lines cover the local commit, and the list names faithful reports, which the contract
+  already held.
+
 ## [6.1.0] - 2026-12-15
 
 The maintainer corrected the same interface mistakes almost daily, and the frontend skill held only general

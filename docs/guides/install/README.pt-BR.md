@@ -26,17 +26,19 @@ a mesma CLI, então a linha dele repete a da CLI. Nenhum teste roda um app deskt
 do Zed: ali, um `Sim` vem de uma sessão em uso, e uma célula ainda não checada aponta para a issue que a
 acompanha.
 
-1. Claude Code: `xtask/tests/contract.rs` gera o contrato e seus hooks e os roda;
-   `xtask/tests/build/references.rs` gera as skills e os comandos; `xtask/tests/install/claude_code.rs`
-   instala o plugin, aplica a status line e cria o vault.
-2. Cursor: `xtask/tests/cursor_contract.rs` confere os hooks e roda o contrato;
-   `xtask/tests/build/cursor.rs` gera as skills, os comandos e o hook da status line;
-   `xtask/tests/install/cursor.rs` instala em `~/.cursor/plugins/local/`;
-   `tightship/tests/hook/start.rs` lê o vault. Nenhum teste roda os hooks do vault a partir do plugin gerado.
-3. Antigravity: `xtask/tests/antigravity_cli_contract.rs` roda os hooks do contrato;
-   `xtask/tests/build/manifest.rs` gera as skills e os comandos; `xtask/tests/install/antigravity_cli.rs`
-   instala e grava a status line; `tightship/tests/hook/contract_part.rs` injeta as notas do vault. Nenhum
-   teste desenha a status line a partir da pasta de configurações do Antigravity.
+1. Claude Code: `crates/xtask/tests/contract.rs` gera o contrato e seus hooks e os roda;
+   `crates/xtask/tests/build/references.rs` gera as skills e os comandos;
+   `crates/xtask/tests/install/claude_code.rs` instala o plugin, aplica a status line e cria o vault.
+2. Cursor: `crates/xtask/tests/cursor_contract.rs` confere os hooks e roda o contrato;
+   `crates/xtask/tests/build/cursor.rs` gera as skills, os comandos e o hook da status line;
+   `crates/xtask/tests/install/cursor.rs` instala em `~/.cursor/plugins/local/`;
+   `crates/tightship/tests/hook/start.rs` lê o vault. Nenhum teste roda os hooks do vault a partir do
+   plugin gerado.
+3. Antigravity: `crates/xtask/tests/antigravity_cli_contract.rs` roda os hooks do contrato;
+   `crates/xtask/tests/build/manifest.rs` gera as skills e os comandos;
+   `crates/xtask/tests/install/antigravity_cli.rs` instala e grava a status line;
+   `crates/tightship/tests/hook/contract_part.rs` injeta as notas do vault. Nenhum teste desenha a status
+   line a partir da pasta de configurações do Antigravity.
 4. O app desktop do Claude Code não desenha status line: a aba Code dele substitui o terminal.
 5. O editor do Cursor não tem status line: só a CLI `agent` lê `statusLine` em `~/.cursor/cli-config.json`.
 6. O Antigravity documenta `statusLine` [só para a CLI](https://antigravity.google/docs/settings); a IDE e o

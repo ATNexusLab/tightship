@@ -1,11 +1,11 @@
 ---
 covers:
-  - tightship/**
+  - crates/tightship/**
 ---
 
 # tightship binary
 
-**Lives in:** `tightship/` · **Technology:** Rust · **Milestone:** M1, from epic #5; epic #6 adds the handoff;
+**Lives in:** `crates/tightship/` · **Technology:** Rust · **Milestone:** M1, from epic #5; epic #6 adds the handoff;
 M3, epic #59 adds `options.toml` and `injectSteps` output
 
 The one program the plugin ships, with a subcommand per function. Epic #5 builds the first two:
@@ -42,7 +42,7 @@ harness folder ships that file (M3, #59). The memory checkpoint takes its shape 
 version, and repository from the manifest `TIGHTSHIP_MANIFEST` names, and picks its archive by
 `TIGHTSHIP_HARNESS`. `TIGHTSHIP_STATUS_LINE_COMMAND` replaces the status line command the binary writes
 into the settings, and `status-line render` strips `TIGHTSHIP_MODEL_PREFIX` from the model's name (#78).
-`cargo xtask build` fails when a harness's neutrality term appears in `tightship/src/`.
+`cargo xtask build` fails when a harness's neutrality term appears in `crates/tightship/src/`.
 
 `bin/tightship` is a `sh` launcher (and `bin/tightship.cmd` is a Windows batch launcher that PowerShell, cmd,
 and hooks under `cmd /c` find, M3, #59, #116) that runs `bin/<platform>/tightship` for the machine, among
@@ -56,7 +56,7 @@ blocked by Windows, as Smart App Control blocks an unsigned one: both launchers 
 about it on stderr and exit 0, so a hook does not fail at every session. A signed release keeps that path,
 since Smart App Control can block a newly signed binary until it builds reputation (#176).
 
-In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
+In `crates/tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
 maps their results to exit codes. The command declarations generate help for each level of the CLI.
 For example, `tightship vault new --help` shows the flags for creating a note. An invocation error
 prints the Tightship diagnostic and the root help on stderr, then exits with code 1.
@@ -80,4 +80,4 @@ lists. Command failures leave the session running
 [epic #5](../../../specs/memory/keep-the-vault.md), [epic #6](../../../specs/handoff/hand-off-the-session.md),
 [epic #7](../../../specs/status-line/show-the-status-line.md),
 [epic #59](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
-[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.
+[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `crates/tightship/` lock them.

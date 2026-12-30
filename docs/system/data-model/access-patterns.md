@@ -1,6 +1,6 @@
 ---
 covers:
-  - tightship/src/**
+  - crates/tightship/src/**
 ---
 
 # Access patterns

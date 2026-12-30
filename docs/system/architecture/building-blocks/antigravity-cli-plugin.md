@@ -1,8 +1,8 @@
 ---
 covers:
-  - harnesses/antigravity-cli/**
-  - xtask/src/build/harnesses/antigravity_cli.rs
-  - xtask/src/build/harnesses/**
+  - plugin/harnesses/antigravity-cli/**
+  - crates/xtask/src/build/harnesses/antigravity_cli.rs
+  - crates/xtask/src/build/harnesses/**
 ---
 
 # Antigravity CLI plugin
@@ -14,6 +14,10 @@ root, one `skills/<name>/SKILL.md` per skill and per command, `skills/contract/S
 contract after compaction, and `agents/adversarial-verifier.md` for the read-only subagent. Commands ship as
 skills, because Antigravity CLI has no `commands/` folder and exposes every skill in `skills/<name>/SKILL.md`
 as a `/<name>` slash command.
+
+The agent can start any command here, the ones Claude Code and Codex reserve to the adopter included (#224).
+The [skills page](https://antigravity.google/docs/skills) does not mention `disable-model-invocation`. Some
+skills bundled with the CLI use it, and it is untested in a plugin as of 2026-12-22.
 
 Antigravity CLI rejects `userConfig` in `plugin.json` under `agy plugin validate --strict` and sets no
 per-option environment variables, so the adopter's [options](../concepts/options.md) live in

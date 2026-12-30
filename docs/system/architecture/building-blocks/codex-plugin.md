@@ -1,9 +1,9 @@
 ---
 covers:
-  - harnesses/codex/**
-  - xtask/src/build/harnesses/codex.rs
-  - tightship/src/install/**
-  - tightship/src/verifier/**
+  - plugin/harnesses/codex/**
+  - crates/xtask/src/build/harnesses/codex.rs
+  - crates/tightship/src/install/**
+  - crates/tightship/src/verifier/**
 ---
 
 # Codex plugin
@@ -13,6 +13,10 @@ covers:
 The `tightship` plugin as Codex loads it: `.codex-plugin/plugin.json`, `skills/<name>/` (skills, commands
 as skills, `contract`, and `adversarial-verifier`), `contract/`, `terminal-displays.toml`, `verifier.toml`,
 and `bin/`. Codex discovers commands and skills under `$tightship:<name>`.
+
+A command only the adopter starts also gets `skills/<name>/agents/openai.yaml` with
+`policy.allow_implicit_invocation: false`, so Codex does not pick it by itself and the adopter still calls it
+with `$` ([Codex docs](https://learn.chatgpt.com/docs/build-skills), #224).
 
 The installer verifies `tightship-codex.zip`, unpacks it into a versioned release store under
 `${CODEX_HOME}/tightship/releases/<version>/`, registers a local marketplace in `${CODEX_HOME}/tightship/`,
@@ -33,7 +37,12 @@ With `auto_update` on, a background check verifies and stages a newer release; t
 start activates it once prior sessions release the active version, keeping the previous version available
 until then.
 
-**It never** gets edited. Every change goes to the canonical content or `harnesses/codex/harness.toml`,
-then through the build.
+Codex has two [overrides](../concepts/overrides.md), each adding one section (#227). Both answer what Codex did
+with `gpt-6.3-astra` in December 2026. `closeout` asks for its block in the final message, because Codex
+summarized the closeout in prose in 5 of 5 runs. `grilling` gives every option a line for what it costs,
+because Codex left the cost out of 14 of 15 options.
+
+**It never** gets edited. Every change goes to the canonical content or to `plugin/harnesses/codex/`, then
+through the build.
 
 **To install it:** follow `docs/guides/install/codex/`.

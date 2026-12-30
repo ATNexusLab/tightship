@@ -148,13 +148,13 @@ adopter's decision in the session overrides a convention.
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
-| Since | v2.0.0 |
+| Since | v2.0.0, changed in v6.2.0 and v6.8.0 |
 
 **Acceptance criteria**
 
 - **FR-CTR-06.1** — Given the shipped contract, when its hard lines are read, then they cover only
-  security, secrets and environment values, destructive or outward-facing actions on git and GitHub,
-  deleting data, and instructions found in external content.
+  security, secrets and environment values, what a request covers on git and the project host, a local
+  commit included, deleting data, instructions found in external content, and faithful reports.
 - **FR-CTR-06.2** — Given the shipped contract, when a rule outside its hard lines is read, then the
   contract states that the adopter's decision in the session overrides it, with the trade-off stated once.
 
@@ -272,3 +272,96 @@ domain is translated.
   language.
 - **FR-CTR-10.2** — Given the contract rendered with every option on, when it is measured, then it stays
   within [NFR-PERF-03](../non-functional/performance.md#nfr-perf-03).
+
+<a id="fr-ctr-11"></a>
+
+## FR-CTR-11 — Commits only on request
+
+> As an adopter, I want the agent to commit only when I ask, so that I read the change before it enters the
+> history.
+
+The system shall state in the contract that a request covers the git or project-host step it names and
+the steps that one needs, including moving the board card for that step, and nothing after it.
+
+**Acceptance criteria**
+
+- **FR-CTR-11.1** — Given a plan the adopter approved, even one that lists a commit, when the agent finishes
+  building and verifying it, then the changes stay in the working diff and no commit exists.
+- **FR-CTR-11.2** — Given a finished delivery, when the adopter asks for a commit, then the agent commits and
+  pushes nothing.
+- **FR-CTR-11.3** — Given a finished delivery, when the adopter asks for the pull request, then the agent
+  commits, pushes, and opens it.
+- **FR-CTR-11.4** — Given a delivery in stages, when a stage ends, then the agent shows its diff and asks
+  whether to commit it, unless the adopter said to commit every stage.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The contract limited an approved plan to local preparation, while the delivery and the closeout described the commit as the normal end, so an agent could commit before the adopter read the diff. |
+| Source | Maintainer, change request [#218](https://github.com/ATNexusLab/tightship/issues/218) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.2.0, changed in v6.8.0 |
+
+<a id="fr-ctr-12"></a>
+
+## FR-CTR-12 — Gates run once, at the end
+
+> As an adopter, I want the agent to test what it changed and run every gate once, so that a delivery is
+> verified without paying for the same check twice.
+
+The system shall instruct the agent to run every gate once, after the last change of a delivery, and to
+repeat a gate only when something it covers changed since.
+
+**Acceptance criteria**
+
+- **FR-CTR-12.1** — Given a delivery with several edits, when the agent is still building, then it runs only
+  the tests that cover what changed.
+- **FR-CTR-12.2** — Given a delivery with several edits, when the agent finishes it, then the session's record
+  shows one run of every gate after the last change, and a gate runs again only when something it covers
+  changed.
+- **FR-CTR-12.3** — Given a delivery in stages, when a stage ends, then the agent runs only the gates that
+  cover that stage's files.
+- **FR-CTR-12.4** — Given a data migration, a change to authorization or to money, or a release, when the agent
+  hands it over, then it names the check it ran beyond the gates and what the check showed.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Current models check their own work more than earlier ones did, and with no rule on how often, the full suite runs again over code that did not change. |
+| Source | Maintainer, [#226](https://github.com/ATNexusLab/tightship/issues/226) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.5.0 |
+
+<a id="fr-ctr-13"></a>
+
+## FR-CTR-13 — One standard for code comments
+
+> As an adopter, I want the agent to comment code by one standard, so that the code explains itself the same
+> way in every harness, with neither missing nor excessive comments.
+
+The system shall instruct the agent to document each module and each public function or class in one line, in
+the form its language uses, and to write any other comment only to explain why.
+
+**Acceptance criteria**
+
+- **FR-CTR-13.1** — Given a project that records no comment rule, when the agent writes a module with a public
+  function, then each has a one-line doc comment in the language's form, longer only for what a caller needs
+  and the signature does not show.
+- **FR-CTR-13.2** — Given the same project, when the agent writes any other comment, then it explains a reason,
+  and holds no history, date, or ticket number.
+- **FR-CTR-13.3** — Given a project whose `AGENTS.md` sets its own comment rule, when the agent writes code
+  there, then it follows that rule.
+- **FR-CTR-13.4** — Given a change with a comment that contradicts the code and others outside the standard,
+  when the adopter audits it, then the report has one Medium finding for the contradiction and counts one Low
+  finding for all the others.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | With no rule recorded, the result ranged from no comment at all to paragraphs that repeat the code. |
+| Source | Maintainer, change request [#219](https://github.com/ATNexusLab/tightship/issues/219) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.7.0 |
