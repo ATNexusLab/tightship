@@ -135,7 +135,7 @@ is said to the adopter.
 | `system/architecture/` | The map: what exists, how it talks, which milestone builds it | The checkable import rules — `AGENTS.md` → Architecture |
 | `system/data-model/` | Entities, relations, invariants, storage | Feature behavior |
 | `decisions/` | Why an architectural choice was made | The current map |
-| `product/roadmap/` | Milestones → epics, requirement coverage, each sprint's plan and dated result, the velocity history | Item status — issues, the GitHub Project, and GitHub Milestones own it |
+| `product/roadmap/` | Milestones → epics, requirement coverage, each sprint's plan and dated result, the velocity history | Item status — the project host (issues, board, sprints, and native milestones) owns it |
 | `specs/` | One feature in depth | Anything global |
 | `guides/` | What a user follows to install, use, or operate the product | How the system is built |
 
@@ -159,9 +159,10 @@ The brand, the tokens, and every screen: read [`design.md`](design.md) before wr
 
 ## `product/roadmap/`
 
-Status lives on GitHub, never here: each issue's Status and `Sprint` in the Project, and each milestone
-as a **GitHub Milestone** holding its epics and tasks. This folder holds the plan and its history.
-Its templates, the velocity history included: [`roadmap.md`](roadmap.md).
+Status lives on the project host, never here: each item's stage and sprint on the host, and each product
+milestone on the host where supported (on GitLab Free, milestones serve sprints, so product milestones live
+here). This folder holds the plan and its history. Its templates, the velocity history included:
+[`roadmap.md`](roadmap.md).
 
 ## Diagrams
 

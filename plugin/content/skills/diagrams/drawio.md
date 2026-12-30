@@ -5,9 +5,9 @@ the notation's file. Every style was exported and looked at in draw.io 32.8.
 
 ## The file
 
-A diagram is one `<topic>.drawio.svg`: a valid SVG with the diagram inside. GitHub, the docs site, and Zed's
-preview render it, and draw.io desktop or the `hediet.vscode-drawio` extension in VS Code edits it. Zed has
-no editor for it: its extension API has no webview.
+A diagram is one `<topic>.drawio.svg`: a valid SVG with the diagram inside. GitHub, GitLab, the docs site,
+and Zed's preview render it, and draw.io desktop or the `hediet.vscode-drawio` extension in VS Code edits it.
+Zed has no editor for it: its extension API has no webview.
 
 1. Write the diagram as draw.io XML (`<mxfile>`) in the scratchpad, with `background="#ffffff"` on the
    `mxGraphModel` and `whiteSpace=wrap` in every shape's style. A cell has `html=0`, and a line break in its

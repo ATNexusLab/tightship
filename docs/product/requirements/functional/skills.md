@@ -749,3 +749,45 @@ reading, offline writing, and push, read for the level the adopter chooses and e
 - **FR-SKL-26.1** — Given a project with no recorded level, when the agent starts progressive web app
   work, then it asks the adopter the level with the cost of each, records it in the repository's
   `AGENTS.md`, and reads only the files of that level and the levels it needs.
+
+<a id="fr-skl-27"></a>
+
+## FR-SKL-27 — A skill handles the project host natively
+
+> As an adopter working on GitHub or GitLab, I want the workflow to use each host's native resources
+> without my repeating CLI commands or moving board cards by hand, so that planning, delivery, reviews,
+> and merges work cleanly on every plan.
+
+The system shall ship one skill, loaded on demand from one file per scenario, that handles project-host
+operations natively for GitHub, GitLab Free, and GitLab Premium — boards, epics, sprints, estimates,
+dependencies, pull or merge requests, review publishing, received review comments, and merging — while
+commands and other skills stay host-neutral.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left GitLab, merging, and received review comments uncovered. |
+| Source | Maintainer, [#220](https://github.com/ATNexusLab/tightship/issues/220) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.8.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-27.1** — Given a repository with no `Project host` line in its `AGENTS.md`, when `bootstrap`
+  runs, then it detects the host and plan, confirms them with the adopter, and records the line; outside
+  `bootstrap`, the agent detects on the spot and suggests recording it, and whenever a feature fails
+  because of the plan, it stops and states that the recorded line is outdated.
+- **FR-SKL-27.2** — Given a recorded scenario (GitHub, GitLab Free, or GitLab Premium), when an epic,
+  sprint, delivery, or review step runs, then the agent uses that scenario's native resources and loads
+  only the files that scenario needs.
+- **FR-SKL-27.3** — Given a requested delivery or sprint step that changes an issue's stage, when the
+  agent carries it out, then it moves the board card as part of the step without an extra question and
+  fixes cards left behind by merges made on the site.
+- **FR-SKL-27.4** — Given a review of another person's pull or merge request, when the adopter asks to
+  publish it, then the agent shows the briefing and the exact text for approval first, and submits a
+  formal approval or change request only when the adopter asks for it explicitly.
+- **FR-SKL-27.5** — Given comments on the adopter's own pull or merge request or a request to merge it,
+  when `delivery` handles them, then it triages comments and gets approval before replying or resolving
+  threads, and before merging it checks the pipeline, approvals, and conflicts, uses the repository's
+  configured merge method, and stops on a failing pipeline or missing approval.

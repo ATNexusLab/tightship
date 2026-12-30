@@ -1,5 +1,21 @@
 # Changelog
 
+## [6.8.0] - 2026-12-30
+
+Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left
+GitLab, merging, and received review comments uncovered. Issue
+[#220](https://github.com/ATNexusLab/tightship/issues/220).
+
+### Added
+
+- FR-SKL-27: one skill handles GitHub, GitLab Free, and GitLab Premium natively on demand, covering
+  boards, epics, sprints, estimates, dependencies, PR/MR reviews, received review comments, and merging.
+
+### Changed
+
+- FR-CTR-06.1 and FR-CTR-11: the hard line on git and host actions is host-neutral and covers moving the
+  board card as part of the requested step.
+
 ## [6.7.0] - 2026-12-23
 
 The contract left code comments to each project's conventions, so in a project that records none, each harness

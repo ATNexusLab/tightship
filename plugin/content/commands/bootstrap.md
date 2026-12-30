@@ -17,7 +17,8 @@ This command manages five areas, each created on first run and updated alone on 
    the root's sections, scoped to the area, and never repeat or contradict the root.
 2. **`skills`** — project skills in {{capability:project-skills-folder}}: `gates` and one skill per procedure
    of an area or step.
-3. **`project`** — the repo's GitHub Project, labels, and integration branch.
+3. **`project`** — the project host (`GitHub`, `GitLab Free`, or `GitLab Premium`), its board, sprint setup,
+   labels, and integration branch.
 4. **`site`** — the structure of `docs/` and its local docs site: `docs/README.md` with its folder map, the
    site's config and theme, and the drawing tool. The content of the docs is `{{command:docs}}`'s.
 5. **`editor`** — `.vscode/` for VS Code, `.zed/` for Zed, or both.
@@ -81,7 +82,8 @@ through all five steps before starting the next:
 5. **Offer the commit** — show the area's diff and ask whether to commit it and go on. On a yes, commit that
    area alone in one Conventional Commit in the repository's commit language (pass the commit message through
    `{{skill:prose-editing}}`, loaded with {{capability:skill-tool}}). When the user says to commit straight
-   through, commit each area without asking again. `project` changes no tracked files, so it asks nothing.
+   through, commit each area without asking again. `project` asks to commit only when it writes or updates
+   the `Project host:` line in root `AGENTS.md`.
 
 ## 2. Area: `contract`
 
@@ -97,7 +99,8 @@ and mirrors).
 - **Detection:** inspect dependency manifests and lockfiles, toolchain, formatter, and type-checker config,
   container and orchestration files, CI workflows, migrations, and top-level source layout without assuming
   ecosystem names. Read any existing `AGENTS.md` or {{capability:harness-instructions-file}} as a source.
-  Check branches (`git branch -r`, protection via `gh api`) and languages (README, code, commit subjects).
+  Check branches (`git branch -r`, protection via `{{skill:project-host}}`) and languages (README, code,
+  commit subjects).
   Read the architecture with `{{skill:architecture-reading}}` (loaded with {{capability:skill-tool}}) in its
   pass order; on a codebase large enough that parallel reading repays its cost, propose
   {{capability:explore-agent}} with that lens, its model, effort, and token estimate, and wait for approval.
@@ -178,40 +181,37 @@ confirm no placeholder or TODO remains, and confirm every skill is listed under 
 
 ## 4. Area: `project`
 
+Load `{{skill:project-host}}` with {{capability:skill-tool}} before diagnosing or applying this area.
+
 ### Diagnose and ask
 
-Look before creating: `gh project list --owner <owner>`, the repo's linked projects, `gh label list`, and
-`git branch -r`. Never create a second project when one already serves this repo. The decisions
-here are the branch model (an integration branch plus `main`, or `main` alone), the sprint length, and the
-label set; `{{skill:grilling}}` says which of those already in place to confirm.
+Detect the host and plan (`GitHub`, `GitLab Free`, or `GitLab Premium`) by `{{skill:project-host}}`, and
+look before creating: existing boards or Projects, labels, and `git branch -r`. Never create a second board
+or Project when one already serves this repo. The decisions here are the project host scenario, the branch
+model (an integration branch plus `main`, or `main` alone), the sprint length, and the label set;
+`{{skill:grilling}}` says which of those already in place to confirm.
 
 ### Apply
 
-- **Project** — titled after the repo and linked (`gh project create`, `gh project link`).
-- **Status** — exactly Backlog (GRAY) · Todo (GREEN) · In Progress (YELLOW) · In Review (BLUE) · Staging
-  (ORANGE) · Done (PURPLE), matching `{{command:sprint}}`. Read existing options with GraphQL
-  (`options { id name color description }`). If all six match, leave the field alone. Otherwise call
-  `updateProjectV2Field` passing every existing option's `id`, because `singleSelectOptions` replaces the
-  whole list and drops Status from items whose option lost its `id`.
-- **Sprint** — an Iteration field via `createProjectV2Field` (`dataType: ITERATION`) with the agreed sprint
-  length.
-- **Estimate** — a Number field via `gh project field-create --data-type NUMBER` holding 1, 2, 3, 5, or 8
-  points; reuse if present.
-- **Labels** — `epic`, one per commit change type (`feat`, `fix`, `chore`, `docs`, …), `security-debt`,
-  `tech-debt`, `requirement-change`, and one `area:<module>` per module in Architecture. Reuse what exists
-  and create only what was agreed.
+- **Host record** — write or update `Project host: <GitHub | GitLab Free | GitLab Premium>` in root
+  `AGENTS.md` under **Branches** (in this area's change list).
+- **Board, sprint, and estimate** — set up the native resources of the confirmed scenario per
+  `{{skill:project-host}}` (GitHub: linked Project with six-option `Status`, `Sprint` iteration, and
+  `Estimate` number field; GitLab Premium: native statuses, iterations, epics, weight; GitLab Free: board
+  with label `In progress` and sprint milestones). Never improvise with labels what the plan provides
+  natively.
+- **Labels** — `epic` (when used by the scenario), one per commit change type (`feat`, `fix`, `chore`,
+  `docs`, …), `security-debt`, `tech-debt`, `requirement-change`, and one `area:<module>` per module in
+  Architecture. Reuse what exists and create only what was agreed.
 - **Branches** — create the integration branch from `main` if missing, and push it.
 
-Report the GitHub workflow settings the API cannot edit: "Item closed" → Done, and "Auto-archive items" with
-filter `is:closed`. Add "Pull request linked to issue" → In Review only when `main` is the sole branch;
-with an integration branch, PRs rarely auto-link closing keywords and `gh project item-edit` sets In Review
-and Staging.
+Report any host workflow settings the API cannot edit (per `{{skill:project-host}}`).
 
 ### Validate
 
-Check that `gh project field-list` shows Status with its six options, `Sprint`, and `Estimate`, that
-`gh label list` holds the agreed labels, and that the integration branch exists on the remote. No commit is
-made for this area.
+Confirm via `{{skill:project-host}}` that the board, sprint setup, agreed labels, and remote integration
+branch are in place, and that root `AGENTS.md` records `Project host: <scenario>`. Commit only if root
+`AGENTS.md` changed.
 
 ## 5. Area: `site`
 
@@ -366,7 +366,7 @@ Bootstrap:
 - Areas:    [each area run · commit hash, left in the diff, or no repo files · validation ok]
 - Contract: [paths written/changed · ≤ 4,000 chars]
 - Skills:   [project skills written · each gate with exit code]
-- Project:  [url · Status ok · Sprint <length> · Estimate · labels created/reused · workflows for you to set]
+- Project:  [host & scenario · url · board/sprint/estimate ok · labels created/reused · UI settings to check]
 - Site:     [folder map or English · drawing tool · layout moved · site checked]
 - Editor:   [editors · .vscode/, .zed/, and .code-workspace files written or removed · extensions removed]
 - Open:     [what is declared pending / none]

@@ -34,7 +34,7 @@ Each doc belongs to the command whose work produces its facts:
 | Plan | `{{command:sprint}}` | `product/roadmap/` |
 | Specify a feature or a decision | `{{command:spec}}` | `specs/`, `decisions/` |
 | Describe what exists | `{{command:docs}}` | `system/`, `presentation/`, `product/design/`, `guides/` |
-| Prepare the repository | `{{command:bootstrap}}` | `AGENTS.md`, project skills, the Project, `docs/README.md` and the site, the editor |
+| Prepare the repository | `{{command:bootstrap}}` | `AGENTS.md`, project skills, the project host setup, `docs/README.md` and the site, the editor |
 
 ## Entry check and next step, per command
 
@@ -43,7 +43,7 @@ Each doc belongs to the command whose work produces its facts:
 | `{{command:requirements}}` | nothing; on a repository with no `docs/`, it asks the docs' language first | no `gates` project skill → `{{command:bootstrap}}`; no `system/` or `presentation/` → `{{command:docs}}`; a change → `{{command:sprint}} plan` |
 | `{{command:bootstrap}}` | nothing | no SRS → `{{command:requirements}}`; otherwise → `{{command:docs}}` |
 | `{{command:docs}}` | `docs/README.md` (`{{command:bootstrap}} site`); for `presentation`, the SRS (`{{command:requirements}}`) | no `product/roadmap/` or no sprint running → `{{command:sprint}} plan`; otherwise the work in progress |
-| `{{command:sprint}}` | a Project with the six-option Status, a `Sprint` iteration field, and an `Estimate` number field (`{{command:bootstrap}} project`); the SRS (`{{command:requirements}}`) | the sprint's first item: `{{command:spec}}` when it is a feature with no closed spec, otherwise `{{skill:grilling}}` |
+| `{{command:sprint}}` | the project host board and sprint setup (`{{command:bootstrap}} project`); the SRS (`{{command:requirements}}`) | the sprint's first item: `{{command:spec}}` when it is a feature with no closed spec, otherwise `{{skill:grilling}}` |
 | `{{command:spec}}` | the SRS, when the feature cites requirements (`{{command:requirements}}`) | `{{command:epic}}` |
 | `{{command:epic}}` | a closed spec (`{{command:spec}}`) | `{{skill:grilling}}` on the first issue |
 | `{{command:closeout}}` | stated in the command itself | the user reads the diff; then the sprint's next item |
@@ -66,7 +66,7 @@ These are not steps of a sequence:
 
 - `{{command:audit}}` — a path or the working diff, for security, performance, architecture, and
   maintainability.
-- `{{command:pr-review}}` — someone else's pull request.
+- `{{command:pr-review}}` — someone else's pull or merge request.
 - `{{command:handoff}}` — moving the work to another session, machine, or harness.
 - `{{command:sync}}` — the memory vault and its remote.
 - `{{command:share}}` — the presentation docs as a file to send.

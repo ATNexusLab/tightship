@@ -148,13 +148,13 @@ adopter's decision in the session overrides a convention.
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
-| Since | v2.0.0 |
+| Since | v2.0.0, changed in v6.2.0 and v6.8.0 |
 
 **Acceptance criteria**
 
 - **FR-CTR-06.1** — Given the shipped contract, when its hard lines are read, then they cover only
-  security, secrets and environment values, what a request covers on git and GitHub, a local commit
-  included, deleting data, instructions found in external content, and faithful reports.
+  security, secrets and environment values, what a request covers on git and the project host, a local
+  commit included, deleting data, instructions found in external content, and faithful reports.
 - **FR-CTR-06.2** — Given the shipped contract, when a rule outside its hard lines is read, then the
   contract states that the adopter's decision in the session overrides it, with the trade-off stated once.
 
@@ -280,8 +280,8 @@ domain is translated.
 > As an adopter, I want the agent to commit only when I ask, so that I read the change before it enters the
 > history.
 
-The system shall state in the contract that a request covers the git or GitHub step it names and the steps
-that one needs, and nothing after it.
+The system shall state in the contract that a request covers the git or project-host step it names and
+the steps that one needs, including moving the board card for that step, and nothing after it.
 
 **Acceptance criteria**
 
@@ -301,7 +301,7 @@ that one needs, and nothing after it.
 | Priority | Must |
 | Status | approved |
 | Milestone | — |
-| Since | v6.2.0 |
+| Since | v6.2.0, changed in v6.8.0 |
 
 <a id="fr-ctr-12"></a>
 

@@ -7,18 +7,15 @@ invocation = "user"
 
 Run the sprint step for this repo: {{capability:arguments}}
 
-The backlog lives in the repo's GitHub Project (created by `{{command:bootstrap}}`); the plan and its
-history live in `docs/product/roadmap/`, written with the templates of `{{skill:project-docs}}`'s
-`roadmap.md`, loaded with {{capability:skill-tool}}. Status is never mirrored into the docs — the Project
-and the GitHub Milestones own it.
+The backlog lives on the project host (configured by `{{command:bootstrap}}`); the plan and its history
+live in `docs/product/roadmap/`, written with the templates of `{{skill:project-docs}}`'s `roadmap.md`,
+loaded with {{capability:skill-tool}}. Status is never mirrored into the docs — the host owns it.
 
-Status runs Backlog · Todo · In Progress · In Review · Staging · Done, and the `Sprint` iteration field says
-when. Staging is merged into the integration branch; the release to `main` closes the issue, which moves it
-to Done and archives it. Only the current sprint is planned in detail; the next one is planned when it
+Load `{{skill:workflow}}` and `{{skill:project-host}}` with {{capability:skill-tool}} and run the entry check
+for this command before anything else; the report ends with `{{skill:workflow}}`'s `Next:` line. Board
+stages, sprint fields, product milestones, and estimates follow the repository's scenario in
+`{{skill:project-host}}`. Only the current sprint is planned in detail; the next one is planned when it
 closes.
-
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
 
 ## `plan`
 
@@ -30,10 +27,11 @@ anything else; the report ends with its `Next:` line.
   epic, or with two, is fixed first.
 - Run a `{{skill:grilling}}` session over the split: the epics, their order, and what each covers. Nothing is
   created before it closes.
-- Create the milestone as a GitHub Milestone `M<N> — <name>` if it does not exist
-  (`gh api repos/<owner>/<repo>/milestones -f title=... -f description=...`).
-- Create each epic as an issue: label `epic` and its `area:*`, the milestone's GitHub Milestone, added to
-  the Project in Backlog. Body:
+- On scenarios with native product milestones (GitHub, GitLab Premium), create the milestone `M<N> — <name>`
+  on the host if it does not exist. On GitLab Free, milestones serve sprints, so product milestones live only
+  in `docs/product/roadmap/`.
+- Create each epic on the host via `{{skill:project-host}}` (in Backlog, with its `area:*` label, and the
+  product milestone when native). Body:
 
   ```markdown
   <One sentence: what the user can do when this epic is done.>
@@ -42,8 +40,8 @@ anything else; the report ends with its `Next:` line.
   **Spec:** pending — written when the epic enters a sprint.
   ```
 
-- Write `docs/product/roadmap/README.md`: the milestone with its GitHub Milestone link, its epics with issue
-  numbers, and the requirement coverage table.
+- Write `docs/product/roadmap/README.md`: the milestone (with its host link when native), its epics with
+  issue/epic numbers, and the requirement coverage table.
 
 ### 2. Refinement
 
@@ -54,20 +52,22 @@ since only the user starts it, and wait for the new version. The sprint then pla
 
 ### 3. The sprint
 
+- First check for stale board cards (merges made on the site) and fix them via `{{skill:project-host}}`.
 - Pick the Sprint Goal: one sentence a user could observe when it ends. Then the items that reach it,
   in dependency order: an epic whole, or the part of one that the Sprint Goal needs.
 - Estimate each item from `docs/product/roadmap/estimation.md` and the items that already closed: propose 1,
-  2, 3, 5, or 8 points, citing the closed item it resembles and its `Estimate`. An epic with sub-issues
-  gets none, as `roadmap.md` says.
+  2, 3, 5, or 8 points, citing the closed item it resembles and its estimate. An epic with child items gets
+  none, as `roadmap.md` says.
 - Ask each person assigned to the sprint how many days they have for it. The cap is the average points per
   person-day of the last three sprints in `estimation.md`, or of those there are, times the person-days.
   With no sprint there yet, say the plan has no cap. Items past the cap are cut, or kept by my explicit
   decision, which the sprint's plan records with its reason.
 - An item whose epic has no closed spec gets one before any code — list those specs as the sprint's
   first work, each a `{{command:spec}}` followed by `{{command:epic}}`, which the user runs to publish the issue
-  (and sub-issues only when the spec splits).
-- Agree the Sprint Goal, the items, and their estimates with me. Then set each item's `Sprint` to the
-  iteration, its `Estimate` (`gh project item-edit --number`), and its Status to Todo, write
+  (and child items only when the spec splits).
+- Agree the Sprint Goal, the items, and their estimates with me. Then assign each item to the sprint, record
+  its estimate (native field on GitHub/GitLab Premium, or the item × points table in `sprints/sprint-NN.md`
+  on GitLab Free), and move it to `Todo` via `{{skill:project-host}}`. Write
   `docs/product/roadmap/sprints/sprint-NN.md` with its requirements baseline and its estimate, and link it
   from the roadmap's `README.md`.
 
@@ -75,12 +75,15 @@ Only this sprint is planned in detail. The next one is planned when this one clo
 
 ## `close`
 
-1. List the sprint's items from the Project: done — Staging or Done — and not done. An item in Staging
-   is done for the sprint; the release closes it.
+1. Check for stale board cards (merges made on the site) and fix them via `{{skill:project-host}}`. List the
+   sprint's items from the host: done — Staging or Done (on GitLab with an integration branch, read Staging
+   from MRs already merged into it) — and not done. An item in Staging is done for the sprint; the release
+   closes it.
 2. For each item not done: why, and whether it carries over to the next sprint or returns to Backlog —
    I decide.
-3. Write the dated result into `docs/product/roadmap/sprints/sprint-NN.md`.
-   Every issue of a milestone closed → close its GitHub Milestone.
+3. Write the dated result into `docs/product/roadmap/sprints/sprint-NN.md`. On scenarios with native product
+   milestones, close the host milestone once every issue in it is closed; on GitLab Free, close the sprint
+   milestone.
 4. Measure the estimates. Sum the points planned, delivered, and carried. For each item, propose its
    actual size in points from its diff and its days in progress, and I confirm it. Each item whose actual
    size is more than half over or under its estimate gets one line with its cause: scope grew, a

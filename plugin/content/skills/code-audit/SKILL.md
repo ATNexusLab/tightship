@@ -100,9 +100,9 @@ to wait for a call on each finding.
 
 - **A finding inside the work is fixed now**, on any axis: never dropped, never filed. The fix follows
   `{{skill:delivery}}`, loaded with {{capability:skill-tool}}.
-- **A finding outside the work becomes an issue**, only after the user approves the list. Search the open
-  issues with `gh` first to avoid duplicates; label `security-debt` for `sec`, `tech-debt` for the rest
-  (surface · risk · fix · severity).
+- **A finding outside the work becomes an issue**, only after the user approves the list. Load
+  `{{skill:project-host}}` with {{capability:skill-tool}} and search open issues first to avoid duplicates;
+  label `security-debt` for `sec`, `tech-debt` for the rest (surface · risk · fix · severity).
 - **A deliberate trade-off** with its mitigations goes to an ADR via `{{command:spec}}` (architectural) or
   to `AGENTS.md` or the governing doc, never to debt.
 

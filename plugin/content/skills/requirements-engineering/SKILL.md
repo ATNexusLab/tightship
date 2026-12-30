@@ -173,7 +173,7 @@ sprint bumps the version; it enters the running sprint only by the user's decisi
 
 ## Change control
 
-1. **Request** — a GitHub issue labelled `requirement-change`: what should change, and why.
+1. **Request** — a host issue labelled `requirement-change`: what should change, and why.
 2. **Impact analysis** — the requirements, `permissions.md`, and `docs/product/processes/` pages affected,
    and through `docs/product/roadmap/` the epics, specs, and shipped code that depend on them.
 3. **Decision** — the stakeholder approves or rejects it; the decision is written on the issue.

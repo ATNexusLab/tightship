@@ -1,18 +1,19 @@
 # The roadmap folder
 
-The templates of `docs/product/roadmap/`, which holds the plan and its history; status stays on GitHub.
+The templates of `docs/product/roadmap/`, which holds the plan and its history; status stays on the project
+host.
 
 `README.md`:
 
 ```markdown
 # Roadmap
 
-Live status: the GitHub Project (<url>) and the milestones (<repo url>/milestones).
+Live status: the board (<url>) and the milestones (<repo url>/milestones).
 
 **Product Goal:** <the future state of the product the milestones move toward>
 
 ## M<N> — <name>
-<Goal in one sentence.> GitHub Milestone: [M<N>](<milestone url>).
+<Goal in one sentence.> Host Milestone: [M<N>](<milestone url>). (Omit the link on GitLab Free, where milestones serve sprints.)
 
 | Epic | Issue | Covers |
 | --- | --- | --- |
@@ -42,13 +43,19 @@ Velocity and estimate misses: [estimation.md](estimation.md).
 **Estimate:** <points> points · capacity <person-days> person-days · cap <points> — <within the cap / over
 the cap, by <name>'s decision: <reason>>
 
+<!-- On GitLab Free (no native Weight field), include the item × points table below: -->
+| Item | Points |
+| --- | --- |
+| #<n> <title> | <points> |
+
 ## Result — <close date>
 Done: #… · Carried over: #… → Sprint <N+1>, because <reason> · Back to backlog: #…
 Points: <planned> planned · <delivered> delivered · <carried> carried
 ```
 
 `estimation.md`, read by every sprint plan and appended to at every close. A sprint's points are the sum of
-its items' `Estimate`; an epic with sub-issues carries none, so nothing counts twice.
+its items' estimates (`Estimate` on GitHub, `Weight` on GitLab Premium, or the table in `sprint-NN.md` on
+GitLab Free); an epic with child items carries none, so nothing counts twice.
 
 ```markdown
 # Estimation

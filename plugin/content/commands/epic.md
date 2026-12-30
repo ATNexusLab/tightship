@@ -1,14 +1,14 @@
 +++
 name = "epic"
-description = "Publish a closed spec to GitHub as one issue or an epic with linearly ordered sub-issues"
+description = "Publish a closed spec to the project host as one issue or an epic with linearly ordered sub-issues"
 argument-hint = "[path to the closed spec]"
 invocation = "user"
 +++
 
-Publish the closed spec at {{capability:arguments}} to GitHub.
+Publish the closed spec at {{capability:arguments}} to the project host.
 
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
+Load `{{skill:workflow}}` and `{{skill:project-host}}` with {{capability:skill-tool}} and run the entry check
+for this command before anything else; the report ends with `{{skill:workflow}}`'s `Next:` line.
 
 This command does not design. If the spec is not `closed`, stop and tell the user what `{{command:spec}}`
 must finish first.
@@ -26,21 +26,23 @@ failure with the exact reason and do not partially publish:
   earlier step numbers (never forward, never prose), every step deleting or moving existing code states its
   consumer count, and every acceptance scenario is covered.
 
-## 2. Discover the repository's GitHub setup
+## 2. Discover the repository's host setup
 
-- `gh repo view` — confirm the target repository.
-- `gh label list` — reuse existing labels (apply `epic` only when publishing a parent epic with sub-issues,
-  plus matching `area:*` or type labels). Never create a label without asking.
+Use `{{skill:project-host}}` for the repository's scenario:
+
+- Confirm the target repository and scenario (`GitHub`, `GitLab Free`, or `GitLab Premium`).
+- Inspect existing labels and reuse them (apply `epic` when the scenario uses it for parent epics, plus
+  matching `area:*` or type labels). Never create a label without asking.
 - Existing issue: check the spec header, `docs/product/roadmap/` (when present), and open issues. Reuse an
   existing issue for this feature if one exists; otherwise create a new one.
-- GitHub Project (optional): check whether the repository is linked to a Project and inspect its `Status` and
-  `Sprint` iteration fields. If there is no Project, skip Project placement without failing.
+- Board and sprint setup (optional): inspect the board and current sprint when configured. If none is set up,
+  skip board placement without failing.
 
 ## 3. Build lean issue bodies
 
-The spec is the single source of truth — never copy full Gherkin scenarios or field tables into GitHub. Write
-bodies in the repository's doc language, reusing existing heading wording when the repository already has
-issues. Titles are plain imperatives with no `[EPIC]` or `[1/3]` prefixes.
+The spec is the single source of truth — never copy full Gherkin scenarios or field tables into the host.
+Write bodies in the repository's doc language, reusing existing heading wording when the repository already
+has issues. Titles are plain imperatives with no `[EPIC]` or `[1/3]` prefixes.
 
 **Mode A — Single issue (default, no sub-issues):**
 
@@ -99,46 +101,32 @@ Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the draft
 
 ## 4. Preview everything and wait
 
-Show the target repository, mode (single issue vs. epic + `N` sub-issues), every title, labels, full bodies,
-and planned Project/board placement and order. Wait for explicit approval — nothing is created or edited on
-GitHub before the user says so.
+Show the target repository, host scenario, mode (single issue vs. epic + `N` child items), every title,
+labels, full bodies, and planned board placement and order. Wait for explicit approval — nothing is created
+or edited on the host before the user says so.
 
 ## 5. Publish in strict linear order
 
-If any `gh` call fails, stop immediately and report what already exists. Never retry blindly or leave
-duplicates behind.
+Execute every host call by `{{skill:project-host}}`. If any call fails, stop immediately and report what
+already exists. Never retry blindly or leave duplicates behind.
 
 **Mode A — Single issue:**
 
-1. Update the existing issue (`gh issue edit <n> --body-file ...`) or create it
-   (`gh issue create --title ... --body-file ... --label ...`).
-2. When the repository has a Project: add the issue with
-   `gh project item-add <project-number> --owner <owner> --url <issue-url> --format json`, set `Status` to
-   `Todo`, and set `Sprint` to the current iteration when the Project has one.
+1. Update the existing issue or create it with its labels.
+2. When a board and sprint are configured: add the issue to the board in `Todo` and assign it to the current
+   sprint per `{{skill:project-host}}`.
 
-**Mode B — Epic + sub-issues:**
+**Mode B — Epic + child items:**
 
-1. Update the existing epic (`gh issue edit <epic> --body-file ...`) or create it
-   (`gh issue create --title ... --body-file ... --label ...`). Leave the parent epic in `Backlog` (or out of
-   `Todo`) when it has sub-issues, so only the actionable sub-issues appear in `Todo`.
-2. Create each sub-issue strictly in order `1 → 2 → … → N`:
-   `gh issue create --title ... --body-file ... --parent <epic> [--blocked-by <after-issue-numbers>] --label ...`
-   `--parent` attaches real GitHub sub-issues in top-to-bottom order `1 → N`; `--blocked-by` records the
-   sequential dependency whenever `After` names one or more earlier steps.
-3. When the repository has a Project, place every sub-issue on the board in the same top-to-bottom visual
-   order (`1 → N`):
-   - Add each sub-issue in order with
-     `gh project item-add <project-number> --owner <owner> --url <issue-url> --format json` and capture its
-     Project item node ID (`item_1`..`item_N`).
-   - Set each item's `Status` to `Todo` (and `Sprint` to the current iteration when present) via
-     `gh project item-edit`.
-   - Position the cards top-to-bottom using `gh api graphql` with `updateProjectV2ItemPosition`:
-     - Move `item_1` to the top of the column (omit `afterId`, or pass an existing item's ID if placing below
-       existing work).
-     - For each `k` from `2` to `N`, call `updateProjectV2ItemPosition(input: { projectId, itemId: item_k,
-       afterId: item_{k-1} })` so Step `k` sits directly below Step `k-1`.
-   - Note that manual board order governs the column visually; if the Project view has an automatic sort
-     active, mention it in the summary.
+1. Update or create the parent epic using the scenario's native type (GitHub Issue, GitLab Premium Epic, or
+   GitLab Free Issue). Leave the parent out of `Todo` when it has child items so only actionable items appear
+   in `Todo` (on GitLab Free, note that child Tasks have no board card).
+2. Create each child item strictly in order `1 → 2 → … → N`, attaching the native parent link and native
+   dependency link (`--blocked-by` on GitHub, `blocked by` on GitLab Premium, `relates to` + order in text on
+   GitLab Free).
+3. When a board is configured, place each actionable child item in `Todo` and the current sprint, and order
+   cards top-to-bottom (`1 → N`) where the host supports manual board positioning (note if an automatic sort
+   overrides manual order).
 
 ## 6. Close the loop
 

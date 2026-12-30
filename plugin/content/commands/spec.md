@@ -1,6 +1,6 @@
 +++
 name = "spec"
-description = "Write and close a lean feature spec before code, ready to implement or publish to GitHub"
+description = "Write and close a lean feature spec before code, ready to implement or publish to the project host"
 argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 +++
 
@@ -16,8 +16,8 @@ This command designs and closes the spec; it does not write code. Load `{{skill:
 
 Find every fact the repository can answer before asking the user a single question:
 
-- Relevant source code, `AGENTS.md`, and open issues (when the repository uses GitHub) to avoid duplicating
-  existing work.
+- Relevant source code, `AGENTS.md`, and open issues (via `{{skill:project-host}}`, when the repository uses
+  one) to avoid duplicating existing work.
 - Existing specs under `docs/specs/` — match their folder layout, as `{{skill:spec-writing}}` places them, and
   doc language.
 - When present in the repository: `docs/product/requirements/` (relevant requirement IDs, `permissions.md`,
@@ -55,8 +55,8 @@ When the gate passes:
 
 1. Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the spec text through it.
 2. Set `Status` to `closed`.
-3. Stop with the closed spec on disk; publishing it to GitHub is `{{command:epic}}`'s, named in the `Next:`
-   line.
+3. Stop with the closed spec on disk; publishing it to the project host is `{{command:epic}}`'s, named in
+   the `Next:` line.
 
 ## Also handles — ADR
 

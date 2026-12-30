@@ -12,7 +12,7 @@ description = "Use for the template of a feature spec or an ADR, the execution p
 | **Feature spec** | A feature designed before code, ending in a linear execution plan. → `templates.md` |
 | **ADR** | An architectural decision. → template below |
 
-`{{command:spec}}` writes and closes the spec; `{{command:epic}}` publishes a closed spec to GitHub.
+`{{command:spec}}` writes and closes the spec; `{{command:epic}}` publishes a closed spec to the project host.
 
 ## Core rule — a spec is closed or it is not ready to publish
 
