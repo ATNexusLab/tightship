@@ -25,6 +25,9 @@ and mirrors).
   protection), and the languages. `{{skill:grilling}}` says which to confirm.
 - **The pattern new code follows:** when the code holds two, or none that meets the contract's "Where code
   goes", ask which one counts, and recommend the one of the language or the framework.
+- **The backend's default architecture:** when the project has a backend and no record of its default, load
+  `{{skill:backend-architecture}}` with {{capability:skill-tool}} and ask for it, with the recommendation and
+  the signs behind it. Code that already follows one is recorded as it is.
 - **Decision:** settle stack, programming languages and scripts, repo shape, architecture, branches, and
   languages one at a time.
 
@@ -36,11 +39,11 @@ sections in order:
 - **Stack** — languages, frameworks, package manager, as confirmed; never versions the manifest states.
 - **Programming languages & scripts** — required, never inferred from another repo: the language for
   application code and the language for new scripts.
-- **Architecture** — modules, the pattern new code follows, what departs from it, data flow, and ADRs behind
-  it. Records reality or the adopter's choice; no pattern is a default, and it describes rather than commands.
-  The pattern takes a few lines and never the whole tree: "Each module in `src/modules/<module>/` has
-  `router.py`, `service.py`, and `repository.py`. `src/legacy/` predates this and is not a reference for new
-  code."
+- **Architecture** — modules, the backend's default architecture, the pattern new code follows, what departs
+  from either, data flow, and ADRs behind it. Records reality or the adopter's choice, never a pattern imposed,
+  and it describes rather than commands. The pattern takes a few lines and never the whole tree: "Each module
+  in `src/modules/<module>/` has `router.py`, `service.py`, and `repository.py`. `src/legacy/` predates this
+  and is not a reference for new code."
 - **Conventions** — repo-wide practices not shown by config (entry-point wiring, dev stack composition);
   never carried over from another project, never a lint rule, and never a single-area procedure.
 - **Branches** — the integration branch every PR targets, and what reaches `main`.

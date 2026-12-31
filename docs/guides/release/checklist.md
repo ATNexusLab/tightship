@@ -65,7 +65,7 @@ On Windows, run every command in Git Bash.
 
 | Criterion | How it is checked | macOS | Linux | Windows |
 | --- | --- | --- | --- | --- |
-| FR-SKL-01.1 | Manual: in a session, the skill list holds the 18 skills of `plugin/content/skills/` under `tightship:` | | | |
+| FR-SKL-01.1 | Manual: in a session, the skill list holds the 23 skills of `plugin/content/skills/` under `tightship:` | | | |
 | FR-SKL-01.2 | Manual: ask for `tightship:project-docs`; the agent reads `docs-theme.css` and `image-viewer.js` from the skill's folder | | | |
 | FR-SKL-20.6 | Manual: in a scratch repository, close a delivery that makes a doc outdated; the agent runs the docs command with its group, asks for approval, and leaves the doc uncommitted next to the code | | | |
 | FR-SKL-19.3, FR-SKL-19.4 | Manual: in a repository on the workflow, run `/tightship:bootstrap contract`; it does not ask the stack, the branches, or the languages again. Run it with a complaint about the architecture; it asks to confirm the architecture before writing | | | |
@@ -83,6 +83,11 @@ On Windows, run every command in Git Bash.
 | FR-SKL-31.1, FR-SKL-31.5 | Manual: plan a feature of several files; the plan has one table with each file and each new name. Ask for a typo to be fixed; no table appears | | | |
 | FR-SKL-31.2, FR-SKL-31.3 | Manual: plan a change to a file of thousands of lines that covers several subjects; the plan proposes its split as the first stage. Refuse it; the file is not split and the new code is in its own file beside it | | | |
 | FR-SKL-31.4 | Manual: ask for a small change to the same file with no plan; the handover names the point that fails and proposes the split | | | |
+| FR-SKL-32.1, FR-SKL-32.3 | Manual: in a scratch repository with a framework and no architecture in its `AGENTS.md`, plan the records of customers and products; the agent recommends layered with its signs, and the plan has no file that only passes a call along | | | |
+| FR-SKL-32.2, FR-SKL-32.4 | Manual: in a repository whose `AGENTS.md` records layered as the default, plan a payroll module with many rules that combine; the plan's table shows hexagonal for that module alone, with the reason, and the `AGENTS.md` records it at the handover | | | |
+| FR-SKL-32.5, FR-SKL-32.7 | Manual: in the same repository, ask for a new field in a layered module and for one module to read another's data; the first keeps its architecture, and the second calls only what the other exposes | | | |
+| FR-SKL-32.6 | Manual: plan a feature in a new Laravel application; its files go in the framework's folders | | | |
+| FR-SKL-33.1–33.5 | Manual: in a scratch repository with a database, plan an e-mail sent after an order, then a sign-in for a web app and a mobile app, then the first route of a new backend; each plan starts from the recommendation, names the signs, and follows a different choice when given one. The session reads only the file of the case at hand | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

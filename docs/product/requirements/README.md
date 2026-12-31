@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 6.14.0 · **Date:** 2026-12-31 · [Changelog](CHANGELOG.md)
+**Version:** 6.15.0 · **Date:** 2026-12-31 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -100,6 +100,8 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-SKL-29](functional/skills.md#fr-skl-29) | The adopter confirms the names that structure the system | Must | approved | — |
 | [FR-SKL-30](functional/skills.md#fr-skl-30) | A run loads only the part it works on | Must | approved | — |
 | [FR-SKL-31](functional/skills.md#fr-skl-31) | The plan shows where the code goes | Must | approved | — |
+| [FR-SKL-32](functional/skills.md#fr-skl-32) | Each part of a backend gets the architecture it needs | Must | approved | — |
+| [FR-SKL-33](functional/skills.md#fr-skl-33) | Background work, sign-in, and observability start from a recommendation | Must | approved | — |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |

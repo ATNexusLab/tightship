@@ -33,7 +33,7 @@ sozinho ganha o mesmo rigor que um time exigiria.
 | --- | --- |
 | Contrato | Regras em toda sessão: como o agente planeja, escreve código, testa, lida com git e segredos, e o que conta como pronto |
 | 12 comandos | Um por etapa: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; e para qualquer momento: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
-| 19 skills | Carregadas sob demanda: workflow, grilling, delivery, leitura de arquitetura, docs de projeto, diagramas, arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de código, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
+| 23 skills | Carregadas sob demanda: workflow, grilling, delivery, host do projeto, leitura de arquitetura, docs de projeto, diagramas, arquitetura de backend, design de API e de banco de dados, frontend, marca, design system, apps web instaláveis, engenharia de requisitos, escrita de spec, auditoria de código, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
 | Verificador | Um subagente somente leitura que tenta refutar uma correção, um achado ou um "pronto" antes que você confie nele |
 | Memória | Opcional. Notas curadas num repositório git seu, compartilhadas entre sessões, máquinas e harnesses |
 | Status line | Opcional. Gravada nas suas configurações só enquanto você a deixa ligada |

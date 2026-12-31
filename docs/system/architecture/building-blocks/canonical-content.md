@@ -48,6 +48,11 @@ The interface skills follow the order of the work: `brand` decides positioning a
 installation and offline use. `frontend` keeps the rules every stack shares in its `SKILL.md` and one file
 per UI library, framework, and styling layer under `layers/`, read only for the layers the project uses.
 
+Since #236, `backend-architecture` replaces `hexagonal-architecture`. Its `SKILL.md` weighs the layered and the
+hexagonal architecture for the project and for each module, and one file per case holds the rules of each one,
+messaging, authentication, and observability. The bootstrap, `grilling`, `architecture-reading`, and
+`code-audit` load it when the architecture is being decided.
+
 Since #242, a command keeps the text of a single case in a supporting file it links, such as
 `commands/bootstrap/site.md`, and the agent reads it only in that case. The file opens with a `#` title, always
 is Markdown, and never holds `{{capability:arguments}}`, which a harness fills only in the command itself.

@@ -140,7 +140,7 @@ fn both_harnesses_build_from_canonical_content_and_pass_validation() {
         "spec-writing",
         "frontend",
         "technical-writing",
-        "hexagonal-architecture",
+        "backend-architecture",
         "requirements-engineering",
         "grilling",
         "security-audit",

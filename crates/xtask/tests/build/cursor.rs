@@ -133,10 +133,17 @@ fn cursor_manifest_lists_variables_from_options() {
 #[test]
 fn cursor_grilling_skill_holds_no_claude_code_literals() {
     let grilling = canonical_content("plugin/content/skills/grilling/SKILL.md");
-    let repository = cursor_repository(vec![(
-        "plugin/content/skills/grilling/SKILL.md".to_owned(),
-        grilling,
-    )]);
+    let repository = cursor_repository(vec![
+        (
+            "plugin/content/skills/grilling/SKILL.md".to_owned(),
+            grilling,
+        ),
+        (
+            "plugin/content/skills/backend-architecture/SKILL.md".to_owned(),
+            "+++\nname = \"backend-architecture\"\ndescription = \"The skill grilling loads\"\n+++\nBody.\n"
+                .to_owned(),
+        ),
+    ]);
 
     assert_succeeds(&repository.run("build"));
     let rendered = fs::read_to_string(repository.path("dist/cursor/skills/grilling/SKILL.md"))

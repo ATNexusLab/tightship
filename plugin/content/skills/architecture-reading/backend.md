@@ -20,5 +20,6 @@ How the domain shape becomes behavior and a contract.
 
 **Hand off:** the layer map, the one traced path, the conventions to match, and the contract's surface.
 When this pass stops being a reading and becomes a structural decision — where a new module or layer
-belongs — follow the repo `AGENTS.md` Architecture section; where it does not cover the case, the
-decision goes back to the user.
+belongs — follow the repo `AGENTS.md` Architecture section. Where it does not cover the case, load
+`{{skill:backend-architecture}}` with {{capability:skill-tool}} and take its recommendation to the user, who
+decides.

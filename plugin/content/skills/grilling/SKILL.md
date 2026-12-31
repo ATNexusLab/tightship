@@ -74,6 +74,9 @@ One reason to confirm outweighs every reason to follow. When it is still unclear
   large to read in one sitting makes the stages a decision of their own.
 - **Read in full the files and folders the work touches**, and weigh by the contract's "Where code goes" where
   each piece of the change belongs and whether what is there already fails it.
+- **A backend module created, or one whose architecture changes:** load `{{skill:backend-architecture}}` with
+  {{capability:skill-tool}} before the first question about it. A module that departs from the project's default
+  shows the reason in its row of the plan's table.
 - **Order the decisions** so that an answer able to remove others comes first.
 
 ## One question per turn

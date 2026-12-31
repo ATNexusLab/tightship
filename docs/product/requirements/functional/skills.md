@@ -935,3 +935,72 @@ what it does, together with the new names to confirm.
 - **FR-SKL-31.4** — Given such a file found during the work, or in work with no plan, when the work is handed
   over, then the handover reports it with a proposed split.
 - **FR-SKL-31.5** — Given an edit judged at a glance, when the agent makes it, then it shows no table.
+
+<a id="fr-skl-32"></a>
+
+## FR-SKL-32 — Each part of a backend gets the architecture it needs
+
+> As an adopter, I want the agent to weigh which architecture my backend and each of its modules need, so that
+> a simple part stays simple and a part full of rules is protected.
+
+The system shall recommend the layered or the hexagonal architecture for a backend by weighing the signs of the
+case, take the one most of the system calls for as the project's default, and let a module depart from it.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The skill imposed one tree, born in one language, on every stack, and turned a simple application away with no architecture. |
+| Source | Maintainer, change request [#236](https://github.com/ATNexusLab/tightship/issues/236) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.15.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-32.1** — Given a backend whose modules only create, read, update, and delete records, when the agent
+  plans it, then it recommends the layered architecture, and no file only passes a call along.
+- **FR-SKL-32.2** — Given a project with a recorded default, when a new module calls for the other architecture,
+  then the plan's table of files shows the departure and its reason, and the adopter's ok confirms it.
+- **FR-SKL-32.3** — Given a backend with no recorded default, when the bootstrap runs or the first backend work
+  is planned, then the agent asks for the default once, with its recommendation and the signs behind it.
+- **FR-SKL-32.4** — Given a default or a departure the adopter confirmed, when the work is handed over, then
+  the `AGENTS.md` records it.
+- **FR-SKL-32.5** — Given a change inside an existing module, when the agent makes it, then the module keeps
+  its architecture. If the module no longer fits it, the plan proposes the switch as a stage of its own.
+- **FR-SKL-32.6** — Given a framework with a structure of its own, when the agent organizes the backend, then
+  it keeps the framework's folders and file names.
+- **FR-SKL-32.7** — Given a module that needs another, in either architecture, when the agent writes the call,
+  then it uses only what the other module exposes.
+
+<a id="fr-skl-33"></a>
+
+## FR-SKL-33 — Background work, sign-in, and observability start from a recommendation
+
+> As an adopter, I want the agent to recommend where to start with background work, sign-in, and observability,
+> so that my project takes on a new service only when the case calls for it.
+
+The system shall recommend a starting point for background work, for sign-in, and for observability, with the
+signs that call for something else, and leave the choice to the adopter.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | No piece said where to start, so the agent chose a message service or a sign-in mechanism with no criterion the adopter could see. |
+| Source | Maintainer, change request [#236](https://github.com/ATNexusLab/tightship/issues/236) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.15.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-33.1** — Given a project with a database and no message service, when it needs background work, then
+  the agent recommends a queue in that database, or names the signs that call for a message service.
+- **FR-SKL-33.2** — Given a system people use in a browser, when the agent plans its sign-in, then it recommends
+  a session for the browser and tokens for the other clients.
+- **FR-SKL-33.3** — Given a project with no sign-in, when the agent plans one, then it recommends the
+  framework's own accounts, or names the signs that call for an external provider.
+- **FR-SKL-33.4** — Given a new backend, when the agent writes its first request, then the log is structured and
+  each entry carries the identifier of the request, and metrics and traces are recommended only with a sign that
+  calls for them.
+- **FR-SKL-33.5** — Given a recommendation of this requirement, when the adopter chooses otherwise, then the
+  agent follows the choice.

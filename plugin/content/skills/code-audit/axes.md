@@ -67,5 +67,7 @@ Loaded only when the area touches the surface, for the cases they hold:
 
 - an API contract (HTTP, RPC, GraphQL, webhooks, events) → `{{skill:api-design}}`;
 - a schema, a migration, or a query → `{{skill:database-design}}`;
+- a backend module created or restructured, or a queue, a scheduled job, login, or logging →
+  `{{skill:backend-architecture}}`;
 - screens, components, forms, or client routing → `{{skill:frontend}}`;
 - containers, build or release workflows, deploy config, or packaging → `{{skill:production-artifact}}`.

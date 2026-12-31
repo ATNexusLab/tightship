@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.15.0] - 2026-12-31
+
+The architecture skill imposed one tree on every language and turned a simple application away. Issue
+[#236](https://github.com/ATNexusLab/tightship/issues/236).
+
+### Added
+
+- FR-SKL-32: the agent weighs the layered and the hexagonal architecture case by case, with a default for the
+  project and modules that may depart from it.
+- FR-SKL-33: background work, sign-in, and observability each have a recommended starting point and the signs
+  that call for something else.
+
 ## [6.14.0] - 2026-12-31
 
 The agent added to a file until it was huge, or created files with nothing to put in them, because two rules
