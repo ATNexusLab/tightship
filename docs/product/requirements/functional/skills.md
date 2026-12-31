@@ -866,3 +866,31 @@ new name that data or people outside the code depend on and that leaves a doubt.
 - **FR-SKL-29.6** — Given work that changes something whose structural name has a defect, when the agent
   presents the plan, then the plan shows the current name, the proposed one, and how many files the rename
   touches, and nothing is renamed without the adopter's agreement.
+
+<a id="fr-skl-30"></a>
+
+## FR-SKL-30 — A run loads only the part it works on
+
+> As an adopter, I want each command and skill to load only what the work at hand uses, so that a session
+> spends its context and its cost on my work.
+
+The system shall keep the text of a command or a skill that serves a single case apart from the rest, and
+have the agent read it only when that case applies.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | A bootstrap of one area loaded the text of all five, about three times what the run used. |
+| Source | Maintainer, [#242](https://github.com/ATNexusLab/tightship/issues/242) and [#234](https://github.com/ATNexusLab/tightship/issues/234) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.11.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-30.1** — Given a harness that reads a command's parts apart, when the adopter runs the bootstrap on
+  one area, then the agent loads that area's text and the common part, and no other area's.
+- **FR-SKL-30.2** — Given a harness that reads a command as one file, when the plugin is built, then that file
+  holds every part.
+- **FR-SKL-30.3** — Given the bootstrap with no area, when it runs, then it goes through the five areas in the
+  same order and with the same approvals as before.

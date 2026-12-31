@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.11.0] - 2026-12-31
+
+A bootstrap of one area loaded the text of the five, and the command was close to the size one harness stops
+reading at. Issue [#242](https://github.com/ATNexusLab/tightship/issues/242).
+
+### Added
+
+- FR-SKL-30: a command or a skill loads the text of one case only when that case applies.
+
 ## [6.10.0] - 2026-12-30
 
 The agent picked unclear names, above all in Portuguese, and nobody checked a module or a table name before

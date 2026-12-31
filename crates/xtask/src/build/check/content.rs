@@ -70,10 +70,11 @@ pub enum SupportingBody {
     Copied(Vec<u8>),
 }
 
-/// A file a skill carries next to its `SKILL.md`.
+/// A file a skill or a command carries for the agent to read on demand.
 #[derive(Clone)]
 pub struct SupportingFile {
-    pub skill: String,
+    pub owner: Kind,
+    pub owner_name: String,
     pub relative: String,
     pub path: String,
     pub body: SupportingBody,
@@ -132,18 +133,19 @@ pub fn read(root: &Path, diagnostics: &mut Vec<Diagnostic>) -> io::Result<Conten
         content.contract = Some(contract);
     }
     for supporting in &content.supporting {
-        let has_skill = content
+        let has_owner = content
             .pieces
             .iter()
-            .any(|piece| piece.kind == Kind::Skill && piece.name == supporting.skill);
-        if !has_skill {
-            diagnostics.push(Diagnostic::in_file(
-                &supporting.path,
-                format!(
-                    "plugin/content/skills/{}/ has no SKILL.md",
-                    supporting.skill
-                ),
-            ));
+            .any(|piece| piece.kind == supporting.owner && piece.name == supporting.owner_name);
+        if !has_owner {
+            let name = &supporting.owner_name;
+            let message = match supporting.owner {
+                Kind::Command => format!("plugin/content/commands/{name}.md is missing"),
+                Kind::Skill | Kind::Agent => {
+                    format!("plugin/content/skills/{name}/ has no SKILL.md")
+                }
+            };
+            diagnostics.push(Diagnostic::in_file(&supporting.path, message));
         }
     }
     check_names_are_unique(&content.pieces, diagnostics);
@@ -199,17 +201,30 @@ fn add_file(
                 SupportingBody::Copied(bytes.to_vec())
             };
             content.supporting.push(SupportingFile {
-                skill: (*skill).to_owned(),
+                owner: Kind::Skill,
+                owner_name: (*skill).to_owned(),
                 relative,
                 path: path.to_owned(),
                 body,
             });
             None
         }
+        ["commands", command, file] if file.ends_with(".md") => {
+            if let Some(text) = utf8(path, bytes, diagnostics) {
+                content.supporting.push(SupportingFile {
+                    owner: Kind::Command,
+                    owner_name: (*command).to_owned(),
+                    relative: (*file).to_owned(),
+                    path: path.to_owned(),
+                    body: SupportingBody::Markdown(text.replace("\r\n", "\n")),
+                });
+            }
+            None
+        }
         _ => {
             diagnostics.push(Diagnostic::in_file(
                 path,
-                "not a piece; plugin/content/ holds skills/<name>/, commands/<name>.md, agents/<name>.md, options.toml, contract.md and vault-template/AGENTS.md"
+                "not a piece; plugin/content/ holds skills/<name>/, commands/<name>.md, commands/<name>/<file>.md, agents/<name>.md, options.toml, contract.md and vault-template/AGENTS.md"
                     .to_owned(),
             ));
             None

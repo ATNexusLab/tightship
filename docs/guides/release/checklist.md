@@ -75,6 +75,8 @@ On Windows, run every command in Git Bash.
 | FR-SKL-29.1, FR-SKL-29.2, FR-SKL-29.5 | Manual: in a scratch repository with a glossary, plan a feature with a new table and route; one table asks for both names before the plan, leaves `created_at` out, and the confirmed term is in the glossary at the handover | | | |
 | FR-SKL-29.3, FR-SKL-29.4 | Manual: approve a plan that leaves out a table the feature needs; the handover lists its provisional name. Repeat with a migration that must run on a database whose data stays; the agent asks first | | | |
 | FR-SKL-29.6 | Manual: plan a change to a module with a generic name; the plan proposes the rename with its file count, and nothing is renamed after a "no" | | | |
+| FR-SKL-30.1, FR-SKL-30.3 | Manual: in a scratch repository, run `/tightship:bootstrap editor`; the session reads `editor.md` and no other area's part. Run it with no area; the five run in order, each with its approval | | | |
+| FR-SKL-30.2 | Test: `crates/xtask/tests/build/content.rs` `a_command_carries_its_supporting_files` | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

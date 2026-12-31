@@ -8,13 +8,14 @@ covers:
 **Lives in:** `plugin/content/` · **Milestone:** M1, epics #1, #3, #4, #5, and #6
 
 The only authored copy of every workflow piece
-([NFR-MNT-01](../../../product/requirements/non-functional/maintainability.md#nfr-mnt-01)): `skills/<name>/SKILL.md`
-with its supporting files, `commands/<name>.md`, and `agents/<name>.md`. Each file opens with TOML front
-matter between `+++` lines. `options.toml` lists the adopter's [options](../concepts/options.md) (M1, #3), and
-`contract.md` is the [contract](../concepts/contract.md), its front matter naming the sections an option turns
-off (M1, #4). `vault-template/AGENTS.md` holds the rules a new [vault](../concepts/memory.md) starts with; it
-holds no token, because the binary embeds it as written (M1, #5). The command `handoff` is the first piece to
-read an option, through `{{option:memory}}`, and the closeout command checks memory again (M1, #6).
+([NFR-MNT-01](../../../product/requirements/non-functional/maintainability.md#nfr-mnt-01)):
+`skills/<name>/SKILL.md` with its supporting files, `commands/<name>.md` with its own in `commands/<name>/`,
+and `agents/<name>.md`. Each piece opens with TOML front matter between `+++` lines. `options.toml` lists
+the adopter's [options](../concepts/options.md) (M1, #3), and `contract.md` is the
+[contract](../concepts/contract.md), its front matter naming the sections an option turns off (M1, #4).
+`vault-template/AGENTS.md` holds the rules a new [vault](../concepts/memory.md) starts with; it holds no
+token, because the binary embeds it as written (M1, #5). The command `handoff` is the first piece to read an
+option, through `{{option:memory}}`, and the closeout command checks memory again (M1, #6).
 Since M3 (#118), `skills/delivery/` carries the rules from an approved plan to its diff, and to the
 commit and the pull request when the adopter asks for them (#218). The bootstrap
 names the project skills' folder through the capability `project-skills-folder`, since `.agents/` belongs to
@@ -44,6 +45,10 @@ The interface skills follow the order of the work: `brand` decides positioning a
 `design-system` turns them into tokens and components, `frontend` builds screens from both, and `pwa` adds
 installation and offline use. `frontend` keeps the rules every stack shares in its `SKILL.md` and one file
 per UI library, framework, and styling layer under `layers/`, read only for the layers the project uses.
+
+Since #242, a command keeps the text of a single case in a supporting file it links, such as
+`commands/bootstrap/site.md`, and the agent reads it only in that case. The file opens with a `#` title, always
+is Markdown, and never holds `{{capability:arguments}}`, which a harness fills only in the command itself.
 
 A text that has to differ in one harness is changed by that harness's
 [override](../concepts/overrides.md), and the canonical file stays as it is for the others (#222).

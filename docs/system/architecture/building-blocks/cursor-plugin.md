@@ -20,6 +20,9 @@ from the `/` menu
 ([report](https://forum.cursor.com/t/disable-model-invocation-true-completely-hides-plugin-delivered-skills-from-command-palette/155748)),
 and no fix was confirmed as of 2026-12-22.
 
+A command here is one file, so the build appends the command's supporting files to it and turns each link to one
+into a link to its title (#242). A run therefore loads every part, as before the split.
+
 The manifest declares [options](../concepts/options.md) as `variables` for Customize → Configure. Hooks and
 the binary read option state only from `$HOME/.cursor/tightship/options.json`, which `tightship options`
 maintains (M2, #58).
