@@ -167,8 +167,9 @@ pub(in crate::vault) fn rewrite_all(
 ) -> Result<(), Error> {
     for file in markdown_files(vault, &vault.join("notes"))? {
         let path = vault.join(&file);
-        let text = fs::read_to_string(&path)
-            .map_err(|error| Error::NoteUnreadable(file.clone(), error))?;
+        let Some(text) = read_listed(vault, &file)? else {
+            continue;
+        };
         let rewritten = rewrite(&file, &text);
         if rewritten != text {
             fs::write(&path, rewritten).map_err(|error| Error::NoteUnwritable(file, error))?;
@@ -180,11 +181,27 @@ pub(in crate::vault) fn rewrite_all(
 fn texts(vault: &Path) -> Result<Vec<(PathBuf, String)>, Error> {
     let mut texts = Vec::new();
     for relative in markdown_files(vault, &vault.join("notes"))? {
-        let text = fs::read_to_string(vault.join(&relative))
-            .map_err(|error| Error::NoteUnreadable(relative.clone(), error))?;
-        texts.push((relative, text));
+        if let Some(text) = read_listed(vault, &relative)? {
+            texts.push((relative, text));
+        }
     }
     Ok(texts)
+}
+
+// Another session may claim or replace a handoff between the listing and the read, so a file that is gone
+// is no longer a note. A link to nowhere is still there, and still an error.
+fn read_listed(vault: &Path, relative: &Path) -> Result<Option<String>, Error> {
+    let path = vault.join(relative);
+    match fs::read_to_string(&path) {
+        Err(error)
+            if error.kind() == io::ErrorKind::NotFound && fs::symlink_metadata(&path).is_err() =>
+        {
+            Ok(None)
+        }
+        text => text
+            .map(Some)
+            .map_err(|error| Error::NoteUnreadable(relative.to_path_buf(), error)),
+    }
 }
 
 /// The `.md` files under the folder, as sorted paths under the vault with `/` between parts.
@@ -225,4 +242,23 @@ fn collect_markdown(vault: &Path, folder: &Path, files: &mut Vec<PathBuf>) -> Re
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_note_removed_after_the_listing_is_skipped() {
+        let vault = tempfile::tempdir().expect("a temporary vault");
+        fs::write(vault.path().join("kept.md"), "A fact.").expect("a note is written");
+
+        let read = |file: &str| read_listed(vault.path(), Path::new(file));
+
+        assert_eq!(read("claimed.md").expect("no error"), None);
+        assert_eq!(
+            read("kept.md").expect("no error").as_deref(),
+            Some("A fact.")
+        );
+    }
 }
