@@ -92,6 +92,13 @@ On Windows, run every command in Git Bash.
 | FR-SKL-34.2, FR-SKL-34.3 | Manual: in a backend with code, say you reject its structure and ask for the reorganization of one module; the plan starts from the tree of its ecosystem, and the session reads only that file | | | |
 | FR-SKL-34.4 | Manual: plan a module in a Ruby on Rails application; the plan names the page of the official docs it followed | | | |
 | FR-SKL-34.5 | Manual: open each file of `plugin/content/skills/backend-architecture/ecosystems/`; it links its sources and says what the official docs leave open | | | |
+| FR-SKL-35.1, FR-SKL-35.2 | Manual: in an empty repository, plan an API with no style named, then a store with a catalog search across products, brands, and stock; the first plan recommends REST with its signs, and the second weighs GraphQL for the search and may keep REST for the rest | | | |
+| FR-SKL-35.3 | Manual: add a route to an API that has an error shape of its own, then refuse the style recommended for a new API; the shape stays, and the agent follows the choice | | | |
+| FR-SKL-35.4, FR-SKL-35.5 | Manual: plan a REST route that creates an order; the session reads `SKILL.md` and `rest.md` of `api-design` and no other style, and the errors follow RFC 9457 with no `code` beside `type` | | | |
+| FR-SKL-35.4, FR-SKL-35.7 | Manual: plan a call to a SOAP service of a partner; the session reads `soap.md` and no other style, and the plan keeps the WSDL in the repository and treats a Fault as an answer | | | |
+| FR-SKL-35.6 | Manual: design a GraphQL mutation that creates a user; a taken e-mail is in the payload of the mutation, and a system failure in the top-level errors | | | |
+| FR-SKL-35.8 | Manual: design a webhook for a paid order; it carries an identifier that stays the same in a retry, and a signature | | | |
+| FR-SKL-35.9 | Manual: plan a service in Apache Thrift; the plan names the page of the official docs it followed | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

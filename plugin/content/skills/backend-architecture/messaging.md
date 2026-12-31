@@ -50,7 +50,8 @@ repetition harmless:
 ## The message
 
 It carries identifiers and what the consumer cannot look up, not the whole record. Its format is a contract
-once another system reads it: `{{skill:api-design}}`, loaded with {{capability:skill-tool}}.
+once another system reads it: the events part of `{{skill:api-design}}`, loaded with
+{{capability:skill-tool}}.
 
 ## Scheduled jobs
 

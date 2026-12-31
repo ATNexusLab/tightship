@@ -65,7 +65,7 @@ counts, growing an already bad file included. The rest is *pre-existing*.
 
 Loaded only when the area touches the surface, for the cases they hold:
 
-- an API contract (HTTP, RPC, GraphQL, webhooks, events) → `{{skill:api-design}}`;
+- an API contract (REST, SOAP, GraphQL, RPC, webhooks, events) → `{{skill:api-design}}`;
 - a schema, a migration, or a query → `{{skill:database-design}}`;
 - a backend module created or restructured, or a queue, a scheduled job, login, or logging →
   `{{skill:backend-architecture}}`;

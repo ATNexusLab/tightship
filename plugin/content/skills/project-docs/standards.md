@@ -10,7 +10,7 @@ exists. A doc type missing from the table is chosen by the same order.
 | SRS changelog | Keep a Changelog, as `{{skill:requirements-engineering}}` sets it | ecosystem |
 | Business processes | ours, [`processes.md`](processes.md); its diagram in BPMN (`{{skill:diagrams}}`) | own |
 | Architecture | [arc42](https://arc42.org/overview) sections | global |
-| API contracts | [OpenAPI](https://spec.openapis.org/oas/latest.html) for HTTP, [AsyncAPI](https://www.asyncapi.com/docs/reference/specification) for messages and events (`{{skill:api-design}}`) | global |
+| API contracts | [OpenAPI](https://spec.openapis.org/oas/latest.html) for REST, oRPC, and webhooks, [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) for events, and the format of the style itself for the rest: the GraphQL schema, `.proto`, WSDL, [OpenRPC](https://spec.open-rpc.org/), or the types of a tRPC router (`{{skill:api-design}}`) | global |
 | Diagrams | the notation `{{skill:diagrams}}` picks for the question | by notation |
 | Design tokens | the names and types of the [Design Tokens Format 2025.10](https://www.designtokens.org/TR/2025.10/) (W3C DTCG), in a Markdown table | global |
 | Brand, screens | ours; a screen cites [ISO 9241-161](https://www.iso.org/standard/85790.html) for its components | own |

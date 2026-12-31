@@ -1037,3 +1037,43 @@ architecture, and organize a backend by the one of its ecosystem.
   official docs of that ecosystem and names the page it used.
 - **FR-SKL-34.5** — Given a structure the system holds, when the adopter reads it, then it links its sources
   and says what the official docs leave open.
+
+<a id="fr-skl-35"></a>
+
+## FR-SKL-35 — Each API style has its own rules
+
+> As an adopter, I want the agent to weigh which style my API needs and to follow the standards of that style,
+> so that whoever calls it finds what the style promises.
+
+The system shall hold the rules of REST, SOAP, GraphQL, RPC, and events apart from the rules every API shares,
+and recommend the style of a new API by weighing the signs of the case.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Every style but HTTP shared four lines, SOAP had none, and no standard was named for errors, so the agent chose the style and its formats with no criterion the adopter could see. |
+| Source | Maintainer, change request [#238](https://github.com/ATNexusLab/tightship/issues/238) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.17.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-35.1** — Given a new API with no style chosen, when the agent plans it, then it recommends a style,
+  starting from REST, and names the signs behind it.
+- **FR-SKL-35.2** — Given a search that crosses several tables, such as the catalog of a store, when the agent
+  recommends the style, then it weighs GraphQL for that part, and the other parts may keep another style.
+- **FR-SKL-35.3** — Given an API that already follows a style or a format of its own, or an adopter who chooses
+  another, when the agent works on it, then it keeps that one.
+- **FR-SKL-35.4** — Given a task on one style, when the agent plans or writes it, then it reads the common rules
+  and the rules of that style, and of no other.
+- **FR-SKL-35.5** — Given a new REST API, when it returns an error, then the error follows RFC 9457, its `type`
+  alone identifies the problem, and a validation error lists each field that failed.
+- **FR-SKL-35.6** — Given a GraphQL mutation that can fail for a reason the user can cause, when the agent
+  designs it, then that failure is part of the result in the schema, and the top-level errors keep the rest.
+- **FR-SKL-35.7** — Given a SOAP service the project calls, changes, or has to offer, when the agent works on
+  it, then the WSDL is the contract and errors are the Faults of the standard.
+- **FR-SKL-35.8** — Given a new webhook or event, when the agent designs it, then the receiver can recognize a
+  repeated message, and can check who sent a webhook.
+- **FR-SKL-35.9** — Given an RPC technology the system holds no rules for, when the agent plans with it, then
+  it follows the official docs of that technology and names the page it used.

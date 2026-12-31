@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.17.0] - 2026-12-31
+
+Every API style but HTTP shared four lines, and the error rule named no standard. Issue
+[#238](https://github.com/ATNexusLab/tightship/issues/238).
+
+### Added
+
+- FR-SKL-35: REST, SOAP, GraphQL, RPC, and events each have their own rules, and the style of a new API is
+  recommended case by case.
+
 ## [6.16.0] - 2026-12-31
 
 With the single tree gone, no piece said how each language and framework organizes a backend. Issue

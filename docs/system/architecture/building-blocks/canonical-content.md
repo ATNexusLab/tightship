@@ -56,6 +56,11 @@ structure of nine backend ecosystems, one file each, and the agent reads only th
 docs recommend a structure it is theirs; where they leave it open, it is what guides and real projects share,
 and the file says so.
 
+Since #238, the `SKILL.md` of `api-design` holds the rules every API shares and the signs that point to each
+style, and `rest.md`, `soap.md`, `graphql.md`, `rpc.md`, and `events.md` hold the errors, the contract format,
+and the limits of one style each. The agent reads only the files of the styles the task touches. `events.md`
+covers what a webhook or an event promises its receiver; how it is sent stays in `backend-architecture`.
+
 Since #242, a command keeps the text of a single case in a supporting file it links, such as
 `commands/bootstrap/site.md`, and the agent reads it only in that case. The file opens with a `#` title, always
 is Markdown, and never holds `{{capability:arguments}}`, which a harness fills only in the command itself.
