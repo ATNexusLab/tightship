@@ -672,8 +672,8 @@ the work changed at five widths in a browser.
 **Acceptance criteria**
 
 - **FR-SKL-23.1** — Given the built plugin, when the frontend skill is loaded, then it names one file for
-  each of React, Vue, Svelte, Angular, plain HTML, Next.js, Nuxt, SvelteKit, Astro, Tailwind CSS, Sass, and
-  CSS, and each file resolves.
+  each of React, Vue, Svelte, Angular, plain HTML, Next.js, React Router, TanStack Router, Nuxt, SvelteKit,
+  Astro, Tailwind CSS, Sass, and CSS, and each file resolves.
 - **FR-SKL-23.2** — Given a screen the work changed, when the agent reports it done, then the report names
   the widths and states checked in a browser, or says the screen was not checked and why.
 
@@ -1077,3 +1077,40 @@ and recommend the style of a new API by weighing the signs of the case.
   repeated message, and can check who sent a webhook.
 - **FR-SKL-35.9** — Given an RPC technology the system holds no rules for, when the agent plans with it, then
   it follows the official docs of that technology and names the page it used.
+
+<a id="fr-skl-36"></a>
+
+## FR-SKL-36 — A frontend takes the recommended structure of its framework
+
+> As an adopter, I want the agent to know where files go in my frontend framework, so that a new screen lands
+> where a developer of that framework looks for it.
+
+The system shall hold where routes, components, state, and data access go in React, Next.js, React Router,
+TanStack Router, Angular, Svelte, SvelteKit, Astro, Vue, and Nuxt, and organize a frontend by the one the
+project uses.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The frontend skill held the traps of each framework and not its structure, so the agent guessed where a new file goes. |
+| Source | Maintainer, change request [#239](https://github.com/ATNexusLab/tightship/issues/239) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.18.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-36.1** — Given a frontend with no pattern of its own, in a framework that lets a route's folder hold
+  other files, when the agent plans a piece only one route uses, then the piece goes beside that route.
+- **FR-SKL-36.2** — Given such a frontend, when several routes of one subject use a piece, then it goes in the
+  folder of that subject, and a piece with no subject goes with the shared components.
+- **FR-SKL-36.3** — Given an Angular or a Nuxt project, when the agent plans where a file goes, then it follows
+  the structure the official docs of that framework set.
+- **FR-SKL-36.4** — Given a frontend that already has a pattern of its own, when the agent adds a screen, then
+  its files follow that pattern.
+- **FR-SKL-36.5** — Given a project that uses a framework on top of a UI library, when the agent plans where a
+  file goes, then it follows the structure of the framework and not the one of the library alone.
+- **FR-SKL-36.6** — Given a frontend framework or router the system holds no file for, when the agent plans a
+  screen, then it follows the official docs and names the page it used.
+- **FR-SKL-36.7** — Given a structure the system holds, when the adopter reads it, then it links its sources and
+  says what the official docs leave open.

@@ -4,6 +4,34 @@ Written against Svelte 5.61. Read when the project depends on `svelte`. The refe
 [Svelte docs](https://svelte.dev/docs/svelte/overview) and the
 [Svelte 5 migration guide](https://svelte.dev/docs/svelte/v5-migration-guide).
 
+## Structure
+
+With SvelteKit or Astro, the structure is in [`sveltekit.md`](sveltekit.md) or [`astro.md`](astro.md),
+and this one does not apply. For Svelte alone, the docs [recommend
+SvelteKit](https://svelte.dev/docs/svelte/getting-started) and set no folders. The tree starts from the
+[Vite template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-svelte-ts), which
+has `App.svelte` and `lib/`.
+
+```text
+src/
+  main.ts
+  App.svelte                  the router, when there is one
+  routes/orders/
+    OrdersPage.svelte
+    OrderFilters.svelte       used by this screen only
+  lib/
+    features/orders/          only when several screens use it
+      OrderStatus.svelte
+      orders.svelte.ts        shared state, with runes
+      orders-api.ts           data access
+    components/Button.svelte  no subject of its own
+```
+
+- **A piece one screen uses sits beside it.** It moves to `lib/features/<subject>/` when a second screen
+  of the subject uses it.
+- **A module with runes ends in `.svelte.ts`**; one without them is a plain `.ts`.
+- **An embedded widget with one screen** needs only `App.svelte` and `lib/`.
+
 ## Svelte 5 only
 
 New code never uses Svelte 4 syntax, which still compiles in legacy mode and mixes badly with runes:

@@ -99,6 +99,11 @@ On Windows, run every command in Git Bash.
 | FR-SKL-35.6 | Manual: design a GraphQL mutation that creates a user; a taken e-mail is in the payload of the mutation, and a system failure in the top-level errors | | | |
 | FR-SKL-35.8 | Manual: design a webhook for a paid order; it carries an identifier that stays the same in a retry, and a signature | | | |
 | FR-SKL-35.9 | Manual: plan a service in Apache Thrift; the plan names the page of the official docs it followed | | | |
+| FR-SKL-36.1, FR-SKL-36.2, FR-SKL-36.5 | Manual: in a new Next.js project, plan an orders screen with a filter, then a second orders screen that shows the same status badge; the filter sits beside its `page.tsx`, the badge goes in `features/orders/`, and the session reads `next.md` and neither router's file | | | |
+| FR-SKL-36.3 | Manual: plan the same screen in a new Angular project and in a new Nuxt one; the first has a folder per feature with no `components/`, and the second keeps the folders Nuxt imports from | | | |
+| FR-SKL-36.4 | Manual: ask for a new screen in a frontend organized by file type; its files follow the folders that exist | | | |
+| FR-SKL-36.6 | Manual: plan a screen in a SolidStart project; the plan names the page of the official docs it followed | | | |
+| FR-SKL-36.7 | Manual: open the "Structure" section of each framework file of `plugin/content/skills/frontend/layers/`; it links its sources and says what the official docs leave open | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

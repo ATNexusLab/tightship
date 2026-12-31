@@ -56,6 +56,12 @@ structure of nine backend ecosystems, one file each, and the agent reads only th
 docs recommend a structure it is theirs; where they leave it open, it is what guides and real projects share,
 and the file says so.
 
+Since #239, each framework file under `frontend/layers/` opens with a "Structure" section: a short tree,
+the rules it does not show, and the official link. It sits in the file the agent already reads, not in
+one of its own. A piece starts beside its route and moves to a folder of its subject when several routes
+use it, except where the framework sets another structure. React Router and TanStack Router have files of
+their own, so a Next.js project does not load them.
+
 Since #238, the `SKILL.md` of `api-design` holds the rules every API shares and the signs that point to each
 style, and `rest.md`, `soap.md`, `graphql.md`, `rpc.md`, and `events.md` hold the errors, the contract format,
 and the limits of one style each. The agent reads only the files of the styles the task touches. `events.md`

@@ -7,8 +7,35 @@ references are the [Nuxt docs](https://nuxt.com/docs/4.x/getting-started/introdu
 
 ## Structure
 
-- **The app lives in `app/`** (pages, components, composables, layouts); server code in `server/`. Code in
-  `app/` never imports from `server/`.
+Nuxt [fixes the folders](https://nuxt.com/docs/4.x/directory-structure) and imports from them by itself,
+so they stay by type, with the subject inside `components/`.
+
+```text
+app/
+  app.vue
+  pages/orders/index.vue
+  components/
+    orders/OrdersFilters.vue  used as <OrdersFilters>
+    BaseButton.vue            no subject of its own
+  composables/useOrders.ts    reads, and state with `useState`
+  stores/orders.ts            only with Pinia
+  layouts/
+server/
+  api/orders/index.get.ts     GET /api/orders
+  utils/orders.ts             data access
+shared/types/order.ts         what the app and the server both use
+```
+
+- **The app lives in `app/`**, and server code in `server/`. Code in `app/` never imports from `server/`;
+  what both use goes in `shared/`.
+- **A component's name [includes its
+  folders](https://nuxt.com/docs/4.x/directory-structure/app/components)**, with a repeated word dropped,
+  and the file carries the full name.
+- **Only the top level of
+  [`composables/`](https://nuxt.com/docs/4.x/directory-structure/app/composables)** and of `stores/` is
+  scanned. A nested file is imported by hand.
+- **A large system splits into [`layers/`](https://nuxt.com/docs/4.x/directory-structure/layers)**, one
+  per area, each with a `nuxt.config.ts` and these same folders.
 - **Configuration that differs by environment is `runtimeConfig`.** Only its `public` keys reach the
   browser.
 

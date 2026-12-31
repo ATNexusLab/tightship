@@ -77,6 +77,9 @@ One reason to confirm outweighs every reason to follow. When it is still unclear
 - **A backend module created, or one whose architecture changes:** load `{{skill:backend-architecture}}` with
   {{capability:skill-tool}} before the first question about it. A module that departs from the project's default
   shows the reason in its row of the plan's table.
+- **A new screen, or frontend files that move:** load `{{skill:frontend}}` with {{capability:skill-tool}}
+  before the first question about it, and take where each file goes from the structure of the project's
+  framework.
 - **Order the decisions** so that an answer able to remove others comes first.
 
 ## One question per turn

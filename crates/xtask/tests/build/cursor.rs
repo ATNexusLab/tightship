@@ -143,6 +143,11 @@ fn cursor_grilling_skill_holds_no_claude_code_literals() {
             "+++\nname = \"backend-architecture\"\ndescription = \"The skill grilling loads\"\n+++\nBody.\n"
                 .to_owned(),
         ),
+        (
+            "plugin/content/skills/frontend/SKILL.md".to_owned(),
+            "+++\nname = \"frontend\"\ndescription = \"The skill grilling loads\"\n+++\nBody.\n"
+                .to_owned(),
+        ),
     ]);
 
     assert_succeeds(&repository.run("build"));

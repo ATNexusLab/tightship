@@ -4,6 +4,38 @@ Written against Angular 22. Read when the project depends on `@angular/core`. Th
 [angular.dev](https://angular.dev/overview) and its
 [style guide](https://angular.dev/style-guide).
 
+## Structure
+
+The [style guide](https://angular.dev/style-guide#project-structure) organizes by feature area and
+advises against folders by type, such as `components/` or `services/`.
+
+```text
+src/
+  main.ts
+  styles.css
+  app/
+    app.ts
+    app.config.ts
+    app.routes.ts
+    orders/
+      orders.routes.ts        loaded with `loadChildren`
+      order-api.ts            data access, and state several screens share
+      order-list/             one folder per component
+        order-list.ts
+        order-list.html
+        order-list.css
+        order-list.spec.ts
+      order-status/
+    ui/button/                no subject of its own
+```
+
+- **A feature that grows splits into subfolders by theme**, and never into folders by type.
+- **A file has the name of its class, in kebab-case**: `OrderList` lives in `order-list.ts`, with no
+  `.component` or `.service` in the name. `helpers.ts`, `utils.ts`, and `common.ts` are too generic.
+- **State is signals in the component that owns it**, or in an injectable class in the feature's folder
+  when several components share it.
+- **The docs name no folder for shared pieces.** `ui/` here is a theme like any other.
+
 ## Components
 
 - **Components are standalone**, which is the default: new code adds no `NgModule`.

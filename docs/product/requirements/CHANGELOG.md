@@ -1,5 +1,23 @@
 # Changelog
 
+## [6.18.0] - 2026-12-31
+
+The frontend skill held the traps of each framework and not where its files go. Issue
+[#239](https://github.com/ATNexusLab/tightship/issues/239).
+
+### Added
+
+- FR-SKL-36: a frontend takes the recommended structure of its framework, for eight of them and for two React
+  routers.
+
+### Changed
+
+- FR-SKL-23.1: the frontend skill also has a file for React Router and one for TanStack Router.
+
+### Fixed
+
+- The SvelteKit file told the agent to read environment values from modules that SvelteKit 3 deprecates.
+
 ## [6.17.0] - 2026-12-31
 
 Every API style but HTTP shared four lines, and the error rule named no standard. Issue
