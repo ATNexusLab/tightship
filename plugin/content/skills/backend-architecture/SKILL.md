@@ -95,8 +95,10 @@ Weigh the signs together, case by case; none decides alone.
   docs.
 - **A service with one feature has no folder of modules.**
 - **A module uses another only through what the other exposes**, by the means the language or the framework
-  has: an export list, a visibility keyword, a package boundary. No file is created only for that. The data
-  and the internal files of a module are never reached from outside.
+  has: an export list, a visibility keyword, a package boundary. No file is created only for that. The
+  internal files of a module are never reached from outside, and its tables are never written from outside.
+  What another module may read from them is in `modeling.md` of `{{skill:database-design}}`, loaded with
+  {{capability:skill-tool}}.
 
 Where each file goes and when one splits follow the contract's "Where code goes".
 

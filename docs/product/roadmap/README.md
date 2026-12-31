@@ -153,6 +153,7 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-SKL-35 | #238 | — |
 | FR-SKL-36 | #239 | — |
 | FR-SKL-37 | #240 | — |
+| FR-SKL-38 | #241 | — |
 | FR-VER-01 | #2 | M1 |
 | FR-VER-02 | #2 | M1 |
 | FR-MEM-01 | #5 | M1 |

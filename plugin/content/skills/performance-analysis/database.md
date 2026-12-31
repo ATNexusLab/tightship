@@ -14,3 +14,4 @@
   query, and they have nothing to do with each other.
 - **Lock wait is not query time.** A fast query blocked for two seconds reports two seconds. Separate
   them before optimizing a query that was never slow.
+- **An index in use and a target still missed** is where [`scaling.md`](scaling.md) starts.

@@ -85,7 +85,7 @@ On Windows, run every command in Git Bash.
 | FR-SKL-31.4 | Manual: ask for a small change to the same file with no plan; the handover names the point that fails and proposes the split | | | |
 | FR-SKL-32.1, FR-SKL-32.3 | Manual: in a scratch repository with a framework and no architecture in its `AGENTS.md`, plan the records of customers and products; the agent recommends layered with its signs, and the plan has no file that only passes a call along | | | |
 | FR-SKL-32.2, FR-SKL-32.4 | Manual: in a repository whose `AGENTS.md` records layered as the default, plan a payroll module with many rules that combine; the plan's table shows hexagonal for that module alone, with the reason, and the `AGENTS.md` records it at the handover | | | |
-| FR-SKL-32.5, FR-SKL-32.7 | Manual: in the same repository, ask for a new field in a layered module and for one module to read another's data; the first keeps its architecture, and the second calls only what the other exposes | | | |
+| FR-SKL-32.5, FR-SKL-32.7 | Manual: in the same repository, ask for a new field in a layered module and for one module to apply a rule of another; the first keeps its architecture, and the second calls only what the other exposes | | | |
 | FR-SKL-32.6 | Manual: plan a feature in a new Laravel application; its files go in the framework's folders | | | |
 | FR-SKL-33.1–33.5 | Manual: in a scratch repository with a database, plan an e-mail sent after an order, then a sign-in for a web app and a mobile app, then the first route of a new backend; each plan starts from the recommendation, names the signs, and follows a different choice when given one. The session reads only the file of the case at hand | | | |
 | FR-SKL-34.1, FR-SKL-34.3 | Manual: in an empty FastAPI project, plan the records of customers; the files follow the tree of `ecosystems/fastapi.md`, and the session reads no other file of that folder | | | |
@@ -114,6 +114,13 @@ On Windows, run every command in Git Bash.
 | FR-SKL-37.10 | Manual: ask for a landing page with a cream background, a serif, and a terracotta accent; the draft has them | | | |
 | FR-SKL-37.11 | Manual: ask for the look of a product whose audience the docs describe; the agent names that audience and says what it took from each real screen it opened | | | |
 | FR-SKL-37.12 | Manual: ask to redesign a screen of a running app; the agent opens the current one first, and the message lists what each arrangement moves or drops | | | |
+| FR-SKL-38.1, FR-SKL-38.2, FR-SKL-38.3 | Manual: in a repository with a customers and an orders module in one database, plan a list of orders with the customer's name and a rule that a blocked customer cannot buy; the list uses a join or a relation, the rule asks the customers module, and the foreign key does not cascade | | | |
+| FR-SKL-38.4 | Manual: ask for the tables of a store; the order item stores the price charged, and no table repeats the customer's name | | | |
+| FR-SKL-38.5, FR-SKL-38.9 | Manual: give a slow report with its execution plan, which uses the index, and the times measured; the agent names the cause and the way out that serves it, and a stored result says what updates it, how late it may be, and how it is rebuilt | | | |
+| FR-SKL-38.6 | Manual: ask for categories of any depth; each row refers to its parent, and moving a category under its own descendant is refused | | | |
+| FR-SKL-38.7 | Manual: ask for a table of salaries; the agent asks which questions about the past the system has to answer before adding a history | | | |
+| FR-SKL-38.8 | Manual: ask for comments on orders, customers, and contracts; the plan recommends one form with its signs and its cost, and waits for the ok | | | |
+| FR-SKL-38.10 | Manual: read `modeling.md` of `database-design` and `scaling.md` of `performance-analysis`; neither names a database engine | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

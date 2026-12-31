@@ -33,8 +33,10 @@ express them however the chosen engine does.
    code, and how it is undone.
 7. **State the operational plan** — backup and restore, seeds per environment, what to watch after it ships.
 
-Read `migrations.md` before steps 6 and 7, and `document-stores.md` when the store is a document or
-key-value one.
+Read [`modeling.md`](modeling.md) before step 2 when the work creates or reshapes a table: it holds which module
+owns each table, when a fact is stored twice, and how to model a hierarchy, a history, and a relation to several
+kinds of entity. Read [`migrations.md`](migrations.md) before steps 6 and 7, and
+[`document-stores.md`](document-stores.md) when the store is a document or key-value one.
 
 ## Identity & keys
 
@@ -48,7 +50,8 @@ key-value one.
 - **A join table's key is the pair.** Make the natural composite the primary key or a unique constraint —
   otherwise the same relation is stored twice and nothing prevents it.
 - **Foreign keys declare their on-delete behavior explicitly.** Cascade, restrict, or nullify is a domain
-  decision about what deleting the parent *means*, not a default to accept silently.
+  decision about what deleting the parent *means*, not a default to accept silently. Between two modules it
+  never cascades.
 
 ## Shape & types
 
@@ -82,9 +85,8 @@ key-value one.
   it in both places means two implementations that will eventually disagree.
 - **Application-level checks are for what the database cannot express** — a rule spanning a request, an
   external system, or the user's permissions.
-- **Derived and denormalized values need a stated owner.** Counters, totals, and cached rollups either
-  come from a constraint the engine maintains or from exactly one code path, documented — never from
-  "wherever we remembered to update it".
+- **Derived and denormalized values need a stated owner**, counters and totals included. When one may exist
+  and what it has to state is in [`modeling.md`](modeling.md).
 
 ## Lifecycle
 
@@ -152,6 +154,8 @@ queries, reading a plan at real volume, separating lock and pool waits from quer
 
 - [ ] Access patterns listed before the model; indexes match them and the plan confirms it.
 - [ ] Keys chosen deliberately: surrogate PK, natural key constrained, exposed IDs opaque.
+- [ ] Each table has one owner, each fact one place, and each copy says what updates it, how late it may be, and
+      how it is rebuilt.
 - [ ] Invariants enforced by constraints, once — not duplicated in application code.
 - [ ] Every nullable column has a stated meaning; no predicate can silently yield `NULL`.
 - [ ] Types exact: money, instants, and closed value sets modeled correctly.

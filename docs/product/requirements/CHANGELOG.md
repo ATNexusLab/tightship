@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.20.0] - 2026-12-31
+
+The database skills said nothing on table ownership, deliberate copies, hierarchies, history, relations to
+several kinds of entity, or what comes after an index. Issue
+[#241](https://github.com/ATNexusLab/tightship/issues/241).
+
+### Added
+
+- FR-SKL-38: the data model and its growth are weighed case by case.
+
+### Changed
+
+- FR-SKL-32.7: a module still calls only what another exposes, and may now read its tables as FR-SKL-38 sets.
+
 ## [6.19.0] - 2026-12-31
 
 Interfaces still came out generic, because the agent built its first idea. Issue

@@ -24,7 +24,8 @@ Three roles, each with a file only when it has something to do:
 - **The ORM is enough** when the framework recommends using it directly. A repository of its own is worth
   it when the same query repeats, or when a query is long enough to hide the rule around it.
 - **A query lives in one place.** The rule layer asks for what it needs by a name that says it
-  (`overdueInvoices`), and does not assemble the query of another module.
+  (`overdueInvoices`). A join to another module's table to show, filter, or sort lives in the query of the
+  module that needs it, and a rule of the other module is asked of that module.
 
 ## An outside service that may change
 

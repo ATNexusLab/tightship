@@ -1,6 +1,6 @@
 +++
 name = "performance-analysis"
-description = "Use when investigating slowness or checking a change for performance impact."
+description = "Use when something is slow, before recommending a fix, a stored result, a replica, archiving, or partitioning, or when checking a change for performance impact."
 +++
 
 # Performance Analysis
@@ -78,6 +78,7 @@ Read the file of each layer the problem or the change touches, before measuring:
 | A page, a screen, or what the browser runs | [`frontend.md`](frontend.md) |
 | A request, a job, or a call to another service | [`backend.md`](backend.md) |
 | A query, an index, a connection, or a lock | [`database.md`](database.md) |
+| A query still slow with its index in use, or a table that outgrew the server | [`scaling.md`](scaling.md), after `database.md` |
 
 ## Budgets & regression
 

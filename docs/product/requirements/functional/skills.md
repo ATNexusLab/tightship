@@ -970,7 +970,8 @@ case, take the one most of the system calls for as the project's default, and le
 - **FR-SKL-32.6** — Given a framework with a structure of its own, when the agent organizes the backend, then
   it keeps the framework's folders and file names.
 - **FR-SKL-32.7** — Given a module that needs another, in either architecture, when the agent writes the call,
-  then it uses only what the other module exposes.
+  then it uses only what the other module exposes. Reading the other's tables follows
+  [FR-SKL-38](#fr-skl-38).
 
 <a id="fr-skl-33"></a>
 
@@ -1166,3 +1167,48 @@ product, and critique the built screen against the one chosen.
   opens real screens of it and names what the look takes from them, or says that it could not open them.
 - **FR-SKL-37.12** — Given a screen being redesigned, when the agent presents the draft, then it has opened
   the current screen, or says why it could not, and lists what each arrangement moves or drops from it.
+
+<a id="fr-skl-38"></a>
+
+## FR-SKL-38 — The data model and its growth are weighed case by case
+
+> As an adopter, I want the agent to weigh how my data is shaped, and what to do when it outgrows its indexes,
+> so that the database keeps protecting it and stays fast without copies I did not need.
+
+The system shall recommend, by the signs of the case and with the cost of the choice, which module owns each
+table, when a fact is stored twice, how a hierarchy, a history, and a relation to several kinds of entity are
+stored, and what to do when an index is not enough.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The database skill covered keys, types, constraints, and indexes, and left these cases to the agent's guess. The backend skill forbade any access to another module's data, while its own files for three frameworks accepted reading through a relation. |
+| Source | Maintainer, change request [#241](https://github.com/ATNexusLab/tightship/issues/241) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.20.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-38.1** — Given two modules in one database, when one of them needs to show, filter, or sort by the
+  other's data, then the agent reads it with a join or a relation, and every write goes through the module
+  that owns the table.
+- **FR-SKL-38.2** — Given two modules in one database, when a read decides a business rule, then the agent asks
+  the module that owns the data.
+- **FR-SKL-38.3** — Given a foreign key between tables of two modules, when the agent writes it, then deleting
+  the parent never deletes the other module's rows.
+- **FR-SKL-38.4** — Given a new model, when the agent designs it, then each fact is stored once, and a value
+  fixed at the moment of an event, such as the price charged, is stored with that event.
+- **FR-SKL-38.5** — Given a read that was measured as slow, when the agent proposes a copy of the data, then the
+  plan says what updates the copy, how late it may be, and how it is rebuilt.
+- **FR-SKL-38.6** — Given a hierarchy of variable depth, when the agent models it, then each row refers to its
+  parent, and a write that would create a cycle is refused.
+- **FR-SKL-38.7** — Given data about money, permissions, or the state of a process, when the agent models it,
+  then it asks which questions about the past the system has to answer, and adds no history without one.
+- **FR-SKL-38.8** — Given a relation that may point to several kinds of entity, when the agent plans it, then
+  the plan shows the recommended form, the signs behind it, and its cost, and the adopter confirms it.
+- **FR-SKL-38.9** — Given a query that stays slow with its index in use, when the agent proposes the next step,
+  then it names the cause it measured, and recommends precomputed results, a read replica, archiving, or
+  partitioning by that cause.
+- **FR-SKL-38.10** — Given the texts on these subjects, when the adopter reads them, then they name no database
+  engine.

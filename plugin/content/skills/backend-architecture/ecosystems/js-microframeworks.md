@@ -70,5 +70,5 @@ src/modules/payroll/
 
 ## Exposing
 
-- **No framework here defines it.** Another feature calls the service or the operation, never the repository
-  or the tables. A project that wants it checked uses an import rule of its linter.
+- **No framework here defines it.** Another feature calls the service or the operation, never the repository,
+  and never writes to the tables. A project that wants it checked uses an import rule of its linter.
