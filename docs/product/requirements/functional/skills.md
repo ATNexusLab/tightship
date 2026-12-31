@@ -1004,3 +1004,36 @@ signs that call for something else, and leave the choice to the adopter.
   calls for them.
 - **FR-SKL-33.5** — Given a recommendation of this requirement, when the adopter chooses otherwise, then the
   agent follows the choice.
+
+<a id="fr-skl-34"></a>
+
+## FR-SKL-34 — A backend takes the recommended structure of its ecosystem
+
+> As an adopter, I want the agent to know how my language and framework organize a backend, so that new code
+> goes where a developer of that ecosystem looks for it.
+
+The system shall hold the recommended structure of nine backend ecosystems, for the layered and the hexagonal
+architecture, and organize a backend by the one of its ecosystem.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | With the single tree gone, the agent would guess how each ecosystem organizes an application. |
+| Source | Maintainer, change request [#237](https://github.com/ATNexusLab/tightship/issues/237) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.16.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-34.1** — Given a backend with no pattern of its own, in one of the nine ecosystems, when the agent
+  plans a module, then its folders and file names are the ones that ecosystem recommends for the module's
+  architecture.
+- **FR-SKL-34.2** — Given an adopter who rejects the structure a backend has, when the agent plans its
+  reorganization, then the plan starts from the structure the ecosystem recommends.
+- **FR-SKL-34.3** — Given a backend in one of the nine ecosystems, when the agent plans or writes a module,
+  then it reads the structure of that ecosystem and of no other.
+- **FR-SKL-34.4** — Given a backend in any other ecosystem, when the agent plans a module, then it follows the
+  official docs of that ecosystem and names the page it used.
+- **FR-SKL-34.5** — Given a structure the system holds, when the adopter reads it, then it links its sources
+  and says what the official docs leave open.

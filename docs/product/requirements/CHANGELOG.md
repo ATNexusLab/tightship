@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.16.0] - 2026-12-31
+
+With the single tree gone, no piece said how each language and framework organizes a backend. Issue
+[#237](https://github.com/ATNexusLab/tightship/issues/237).
+
+### Added
+
+- FR-SKL-34: a backend takes the recommended structure of its ecosystem, for nine of them, in the layered and
+  the hexagonal architecture.
+
 ## [6.15.0] - 2026-12-31
 
 The architecture skill imposed one tree on every language and turned a simple application away. Issue

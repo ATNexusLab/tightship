@@ -88,6 +88,10 @@ On Windows, run every command in Git Bash.
 | FR-SKL-32.5, FR-SKL-32.7 | Manual: in the same repository, ask for a new field in a layered module and for one module to read another's data; the first keeps its architecture, and the second calls only what the other exposes | | | |
 | FR-SKL-32.6 | Manual: plan a feature in a new Laravel application; its files go in the framework's folders | | | |
 | FR-SKL-33.1–33.5 | Manual: in a scratch repository with a database, plan an e-mail sent after an order, then a sign-in for a web app and a mobile app, then the first route of a new backend; each plan starts from the recommendation, names the signs, and follows a different choice when given one. The session reads only the file of the case at hand | | | |
+| FR-SKL-34.1, FR-SKL-34.3 | Manual: in an empty FastAPI project, plan the records of customers; the files follow the tree of `ecosystems/fastapi.md`, and the session reads no other file of that folder | | | |
+| FR-SKL-34.2, FR-SKL-34.3 | Manual: in a backend with code, say you reject its structure and ask for the reorganization of one module; the plan starts from the tree of its ecosystem, and the session reads only that file | | | |
+| FR-SKL-34.4 | Manual: plan a module in a Ruby on Rails application; the plan names the page of the official docs it followed | | | |
+| FR-SKL-34.5 | Manual: open each file of `plugin/content/skills/backend-architecture/ecosystems/`; it links its sources and says what the official docs leave open | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

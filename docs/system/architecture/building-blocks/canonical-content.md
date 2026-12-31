@@ -51,7 +51,10 @@ per UI library, framework, and styling layer under `layers/`, read only for the 
 Since #236, `backend-architecture` replaces `hexagonal-architecture`. Its `SKILL.md` weighs the layered and the
 hexagonal architecture for the project and for each module, and one file per case holds the rules of each one,
 messaging, authentication, and observability. The bootstrap, `grilling`, `architecture-reading`, and
-`code-audit` load it when the architecture is being decided.
+`code-audit` load it when the architecture is being decided. Since #237, `ecosystems/` holds the recommended
+structure of nine backend ecosystems, one file each, and the agent reads only the project's. Where the official
+docs recommend a structure it is theirs; where they leave it open, it is what guides and real projects share,
+and the file says so.
 
 Since #242, a command keeps the text of a single case in a supporting file it links, such as
 `commands/bootstrap/site.md`, and the agent reads it only in that case. The file opens with a `#` title, always

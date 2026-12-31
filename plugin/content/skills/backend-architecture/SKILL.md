@@ -25,6 +25,28 @@ Planning counts: read the file of the case before the plan that includes it, not
 | Touches login, sessions, tokens, or logout | [`authentication.md`](authentication.md) |
 | Decides what the running system records | [`observability.md`](observability.md) |
 
+**The structure of the ecosystem.** Before planning where a module's files go, or writing them, read the one
+file of the project's ecosystem. It has the tree of a layered application and of one hexagonal module, the
+names, and the sources.
+
+| The backend uses | Read |
+| --- | --- |
+| NestJS | [`ecosystems/nestjs.md`](ecosystems/nestjs.md) |
+| Express, Elysia, Hono, Fastify, or another JavaScript framework with little structure of its own | [`ecosystems/js-microframeworks.md`](ecosystems/js-microframeworks.md) |
+| FastAPI | [`ecosystems/fastapi.md`](ecosystems/fastapi.md) |
+| Django | [`ecosystems/django.md`](ecosystems/django.md) |
+| Laravel | [`ecosystems/laravel.md`](ecosystems/laravel.md) |
+| Spring Boot | [`ecosystems/spring-boot.md`](ecosystems/spring-boot.md) |
+| ASP.NET Core | [`ecosystems/aspnet-core.md`](ecosystems/aspnet-core.md) |
+| Go, with any router | [`ecosystems/go.md`](ecosystems/go.md) |
+| Rust, with any framework | [`ecosystems/rust.md`](ecosystems/rust.md) |
+
+- **The tree is where a new project starts**, and where a reorganization starts when the user rejects the
+  current structure. A project with a pattern of its own keeps it.
+- **A tree is not a list to fill.** A file marked "only when there is one" is created when its role exists.
+- **Any other ecosystem** follows the principles of this skill and its official docs on project structure,
+  found and read first. The plan names the page used.
+
 ## The two architectures
 
 - **Layered:** the entry receives the request, the rule layer decides, and data access reads and writes.
