@@ -37,6 +37,37 @@ Common labels (reuse existing, create only what was agreed with `glab label crea
 **Board visibility (`isFilterableBoardView`):** on GitLab, Issues appear as board cards (`true`), while Epics
 and Tasks do not (`false`).
 
+## Execution order
+
+Mechanics for the rules of `SKILL.md`'s "Execution order". Backlog and Todo share one board list, so the
+sprint's items sit above the Backlog's. A new issue enters at the bottom of that list.
+
+- **Read the order** of the board's cards; a card is a row whose `issue_type` is `issue`:
+  `glab api "projects/:fullpath/issues?state=opened&order_by=relative_position&sort=asc&per_page=100"`
+  (add `--paginate` past 100). GitLab boards always use this manual order.
+- **Place a card** between two others. The parameters take global `id`s, not `iid`s, and `move_before_id` is
+  the issue that ends up **above** this one; pass one of them at either end of the list:
+
+  ```sh
+  glab api -X PUT projects/:fullpath/issues/<iid>/reorder -f move_before_id=<id-above> -f move_after_id=<id-below>
+  ```
+
+- **Order the child items** of an epic. GitLab puts each new child **first**, so children created `1 → N`
+  are listed `N → 1`: after creating them, place each one after the previous, then read them back.
+
+  ```sh
+  glab api graphql -f i=<child-id> -f a=<child-id-above> -f query='mutation($i: WorkItemID!, $a: WorkItemID!) {
+    workItemsHierarchyReorder(input: { id: $i, adjacentWorkItemId: $a, relativePosition: AFTER }) { errors } }'
+
+  glab api graphql -f p=<namespace-path> -f i=<parent-iid> -f query='query($p: ID!, $i: String!) {
+    namespace(fullPath: $p) { workItem(iid: $i) { widgets { ... on WorkItemWidgetHierarchy {
+      children(first: 100) { nodes { id iid title } } } } } } }'
+  ```
+
+- **Insert a child between two others:** link it to both, and remove the link it replaces with
+  `glab api -X DELETE projects/:fullpath/issues/<iid>/links/<issue_link_id>`, the `issue_link_id` read from
+  `glab api projects/:fullpath/issues/<iid>/links`.
+
 ## Card transitions and closing automation
 
 - Move the card **once**, when work starts (by `gitlab-free.md` or `gitlab-premium.md`).

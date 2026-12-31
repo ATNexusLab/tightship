@@ -68,7 +68,8 @@ defers something, or when the diff touches a security surface, and the repositor
 - Search the backlog and report each deferred item with the issue that already owns it (often the next
   delivery, named by its spec) or with none.
 - When the diff touches a security surface, review open `security-debt` issues touching this area.
-- A deferred item becomes a new issue, or a comment on an existing one, only on the user's word: label
+- A deferred item becomes a new issue, or a comment on an existing one, only on the user's word, filed and
+  placed on the board per `{{skill:project-host}}`, loaded with {{capability:skill-tool}}: label
   security findings `security-debt` (surface, risk, fix) and other deferred work `tech-debt`. Report every
   issue opened or updated.
 

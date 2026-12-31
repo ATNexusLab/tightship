@@ -40,7 +40,8 @@ an undecided item goes to Open questions.
 ## Change — the SRS exists
 
 Run the skill's Change control. The request comes from {{capability:arguments}} or a `requirement-change`
-issue; without an issue, open one first. Show me the impact analysis — including affected pages in
+issue; without an issue, open one first, per `{{skill:project-host}}`, loaded with
+{{capability:skill-tool}}. Show me the impact analysis — including affected pages in
 `docs/product/processes/` and `permissions.md` — before editing, and apply it only with my approval: a
 changed requirement keeps its ID, and a new one takes the next free ID in its group. Then run the skill's
 Validation.

@@ -102,8 +102,8 @@ Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the draft
 ## 4. Preview everything and wait
 
 Show the target repository, host scenario, mode (single issue vs. epic + `N` child items), every title,
-labels, full bodies, and planned board placement and order. Wait for explicit approval — nothing is created
-or edited on the host before the user says so.
+labels, full bodies, and the planned board order, with the queued cards the new ones land
+below. Wait for explicit approval — nothing is created or edited on the host before the user says so.
 
 ## 5. Publish in strict linear order
 
@@ -113,20 +113,19 @@ already exists. Never retry blindly or leave duplicates behind.
 **Mode A — Single issue:**
 
 1. Update the existing issue or create it with its labels.
-2. When a board and sprint are configured: add the issue to the board in `Todo` and assign it to the current
-   sprint per `{{skill:project-host}}`.
+2. When a board and sprint are configured: add the issue to the board in `Todo`, assign it to the current
+   sprint, place its card, and check the order, per `{{skill:project-host}}`'s "Execution order".
 
 **Mode B — Epic + child items:**
 
 1. Update or create the parent epic using the scenario's native type (GitHub Issue, GitLab Premium Epic, or
-   GitLab Free Issue). Leave the parent out of `Todo` when it has child items so only actionable items appear
-   in `Todo` (on GitLab Free, note that child Tasks have no board card).
+   GitLab Free Issue).
 2. Create each child item strictly in order `1 → 2 → … → N`, attaching the native parent link and native
    dependency link (`--blocked-by` on GitHub, `blocked by` on GitLab Premium, `relates to` + order in text on
    GitLab Free).
-3. When a board is configured, place each actionable child item in `Todo` and the current sprint, and order
-   cards top-to-bottom (`1 → N`) where the host supports manual board positioning (note if an automatic sort
-   overrides manual order).
+3. When a board is configured, put the epic and its child items in `Todo` and the current sprint, place their
+   cards below the work already queued, and check the order, per `{{skill:project-host}}`'s "Execution
+   order". Report a host limit that applies, such as an epic or a Task with no card.
 
 ## 6. Close the loop
 

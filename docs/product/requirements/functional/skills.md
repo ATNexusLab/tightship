@@ -791,3 +791,41 @@ commands and other skills stay host-neutral.
   when `delivery` handles them, then it triages comments and gets approval before replying or resolving
   threads, and before merging it checks the pipeline, approvals, and conflicts, uses the repository's
   configured merge method, and stops on a failing pipeline or missing approval.
+
+<a id="fr-skl-28"></a>
+
+## FR-SKL-28 — The board follows the execution order
+
+> As an adopter, I want the board to list the work in the order it will be done, so that the next card is
+> the next thing to do.
+
+The system shall keep an epic's written execution order, the order of its child items, their dependency
+links, and the board cards in agreement, placing each card when it creates an issue, adds one to an epic, or
+changes a dependency.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Only the epic command placed cards, once, at the top of the column, with the epic away from its child items, and no step read the board back. |
+| Source | Maintainer, change request [#235](https://github.com/ATNexusLab/tightship/issues/235) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.9.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-28.1** — Given a board with queued work, when the adopter publishes an epic, then its cards enter
+  `Todo` below that work, in execution order, with the epic right above its child items where the host shows
+  both as cards.
+- **FR-SKL-28.2** — Given a published epic, when a child item is added in the middle of its sequence, then
+  its card, the dependency links of its neighbors, the order of the child items, and the epic's written order
+  all place it there.
+- **FR-SKL-28.3** — Given an issue with no epic and no dependency, when the agent creates it, then its card
+  goes to the end of `Backlog`, unless the adopter says where it goes.
+- **FR-SKL-28.4** — Given a write to the board, the start of a delivery, or a sprint's plan or close, when
+  the agent reads the board, then it moves a card that sits above unfinished work it depends on, reports the
+  move, and shows any other difference for the adopter to decide.
+- **FR-SKL-28.5** — Given an epic whose first child item starts, when the agent moves that item, then the
+  epic moves to `In Progress` with it, and reaches a later stage only when every child item has.
+- **FR-SKL-28.6** — Given a board view with an automatic sort, when the agent checks the order, then it
+  reports that the sort hides the manual order and leaves the view as it is.

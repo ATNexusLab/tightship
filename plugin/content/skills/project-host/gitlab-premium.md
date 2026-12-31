@@ -43,6 +43,12 @@ Specific mechanics for the `GitLab Premium` scenario using native Premium featur
      (plus `--iteration <id>` when entering the current sprint).
      Note that on GitLab Premium, child Issues appear on the project board (`isFilterableBoardView: true`)
      while the parent Epic does not (`false`).
+  3. Order the cards of the child Issues in the list, and the children inside the Epic, by `gitlab.md`'s
+     "Execution order".
+- **Epic status:** the Epic has no card, but its native status follows its children:
+  `glab work-items update <epic-iid> --group <group> --status in-progress` with the first one. Status for
+  epics is on by default from GitLab 19.7; on an older instance leave the Epic as it is. Its absence is not a
+  plan mismatch.
 - **Estimates:** use native `Weight` (`1`, `2`, `3`, `5`, `8` points):
   `glab work-items update <iid> --weight <points>` (or `glab issue update <iid> --weight <points>`).
   An Epic with child Issues carries no weight of its own so points are not counted twice.

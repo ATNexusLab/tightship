@@ -52,7 +52,8 @@ since only the user starts it, and wait for the new version. The sprint then pla
 
 ### 3. The sprint
 
-- First check for stale board cards (merges made on the site) and fix them via `{{skill:project-host}}`.
+- First check for stale board cards (merges made on the site) and the execution order, and fix them via
+  `{{skill:project-host}}`.
 - Pick the Sprint Goal: one sentence a user could observe when it ends. Then the items that reach it,
   in dependency order: an epic whole, or the part of one that the Sprint Goal needs.
 - Estimate each item from `docs/product/roadmap/estimation.md` and the items that already closed: propose 1,
@@ -65,20 +66,20 @@ since only the user starts it, and wait for the new version. The sprint then pla
 - An item whose epic has no closed spec gets one before any code — list those specs as the sprint's
   first work, each a `{{command:spec}}` followed by `{{command:epic}}`, which the user runs to publish the issue
   (and child items only when the spec splits).
-- Agree the Sprint Goal, the items, and their estimates with me. Then assign each item to the sprint, record
-  its estimate (native field on GitHub/GitLab Premium, or the item × points table in `sprints/sprint-NN.md`
-  on GitLab Free), and move it to `Todo` via `{{skill:project-host}}`. Write
-  `docs/product/roadmap/sprints/sprint-NN.md` with its requirements baseline and its estimate, and link it
-  from the roadmap's `README.md`.
+- Agree the Sprint Goal, the items, their order, and their estimates with me. Then assign each item to the
+  sprint, record its estimate (native field on GitHub/GitLab Premium, or the item × points table in
+  `sprints/sprint-NN.md` on GitLab Free), move it to `Todo`, and place the cards in the agreed order, checked
+  as `{{skill:project-host}}`'s "Execution order" says. Write `docs/product/roadmap/sprints/sprint-NN.md`
+  with its requirements baseline and its estimate, and link it from the roadmap's `README.md`.
 
 Only this sprint is planned in detail. The next one is planned when this one closes.
 
 ## `close`
 
-1. Check for stale board cards (merges made on the site) and fix them via `{{skill:project-host}}`. List the
-   sprint's items from the host: done — Staging or Done (on GitLab with an integration branch, read Staging
-   from MRs already merged into it) — and not done. An item in Staging is done for the sprint; the release
-   closes it.
+1. Check for stale board cards (merges made on the site) and the execution order, and fix them via
+   `{{skill:project-host}}`. List the sprint's items from the host: done — Staging or Done (on GitLab with an
+   integration branch, read Staging from MRs already merged into it) — and not done. An item in Staging is
+   done for the sprint; the release closes it.
 2. For each item not done: why, and whether it carries over to the next sprint or returns to Backlog —
    I decide.
 3. Write the dated result into `docs/product/roadmap/sprints/sprint-NN.md`. On scenarios with native product

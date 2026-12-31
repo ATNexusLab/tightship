@@ -15,7 +15,9 @@ or merge operation.
 
 - **Board card at start.** When a delivery implements an issue on a configured board, check for stale cards
   from earlier merges on the site, fix them, and move the current issue's card to `In Progress` as part of
-  the step (no extra question), per `{{skill:project-host}}`.
+  the step (no extra question), with its epic's when it is the first child item to start. Check the execution
+  order in the same reading, and say before starting when the issue waits for an unfinished one. All of it per
+  `{{skill:project-host}}`.
 
 - **One delivery at a time.** The whole delivery is built and done, as the contract defines it, then I run
   `{{command:closeout}}` myself, and the handover carries its block. Report the gates I ran, what to read in

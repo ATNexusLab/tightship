@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.9.0] - 2026-12-30
+
+Issues reached the board with their dependencies recorded and their cards out of order, so the board did not
+show what comes next. Issue [#235](https://github.com/ATNexusLab/tightship/issues/235).
+
+### Added
+
+- FR-SKL-28: the cards follow the execution order, and the agent checks it after each write, at the start of
+  a delivery, and in the sprint's plan and close.
+
 ## [6.8.0] - 2026-12-30
 
 Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left
