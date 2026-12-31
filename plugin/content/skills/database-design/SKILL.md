@@ -20,6 +20,8 @@ express them however the chosen engine does.
 1. **List the access patterns first.** Every read and write the application will actually perform, with
    its filters, sort, and expected volume. A model designed without them is a guess.
 2. **Name the entities and their relations** — cardinality, optionality, and which side owns the link.
+   Entity and table names are the words the users and the glossary use, and the user confirms the new ones
+   before the schema is written, in the table of `{{skill:grilling}}`, loaded with {{capability:skill-tool}}.
    A structural model takes its shape from the product's functional source and is born complete; only
    its content grows slice by slice. "How many exist today" is the wrong question — "which shape does
    no future slice force us to redo" is the right one.
@@ -67,8 +69,8 @@ key-value one.
 - **A JSON column is legitimate for genuinely open payloads** — external responses, user-defined fields,
   event bodies. It is a smell when its keys are queried, filtered, or joined: that is a schema that was
   not decided, and it carries no constraints, no types, and no foreign keys.
-- **One naming convention**, applied to tables, columns, keys, and indexes alike. Consistency beats any
-  particular choice.
+- **One naming convention**, applied to tables, columns, keys, and indexes alike. For case, plural, and
+  prefixes, consistency beats any particular choice.
 
 ## Constraints & invariants
 

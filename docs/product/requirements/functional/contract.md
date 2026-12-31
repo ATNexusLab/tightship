@@ -365,3 +365,32 @@ the form its language uses, and to write any other comment only to explain why.
 | Status | approved |
 | Milestone | — |
 | Since | v6.7.0 |
+
+<a id="fr-ctr-14"></a>
+
+## FR-CTR-14 — A name says what the thing is
+
+> As an adopter, I want every name to say at first sight what the thing is, so that whoever maintains the
+> code understands it without asking the author.
+
+The system shall instruct the agent to name things in the words of the project's users and glossary, with no
+name invented, generic, longer than it needs, or repeating its folder.
+
+**Acceptance criteria**
+
+- **FR-CTR-14.1** — Given a project whose users have a word for a thing, when the agent names it in a file, in
+  code, in the database, or in an API, then the name uses that word.
+- **FR-CTR-14.2** — Given a file whose name the framework fixes, when the agent creates it, then it keeps the
+  framework's name.
+- **FR-CTR-14.3** — Given a change that adds names with a defect this requirement or
+  [FR-CTR-10](#fr-ctr-10) rules out, when the adopter audits it, then the report counts one Low finding for
+  all of them.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The contract said only that names say what a thing does. The agent still translated technical terms, invented names, and used generic, long, or repeated ones. |
+| Source | Maintainer, change request [#233](https://github.com/ATNexusLab/tightship/issues/233) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.10.0 |

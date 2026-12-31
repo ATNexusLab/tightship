@@ -181,4 +181,7 @@ sprint bumps the version; it enters the running sprint only by the user's decisi
    affected process pages), bumps the version, writes `CHANGELOG.md`, and updates the roadmap's coverage. The
    PR closes the request issue.
 
+**One exception:** a delivery adds to `glossary.md` a domain term whose name and meaning the user confirmed,
+with a PATCH bump and its changelog entry. It changes no requirement, so it needs no request.
+
 Backlog refinement in `{{command:sprint}}` is where pending change requests get decided.

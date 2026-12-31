@@ -21,13 +21,23 @@ or merge operation.
 
 - **One delivery at a time.** The whole delivery is built and done, as the contract defines it, then I run
   `{{command:closeout}}` myself, and the handover carries its block. Report the gates I ran, what to read in
-  the diff, and which checks still need you. Complete the delivery before starting the next one.
+  the diff, the names still to confirm, and which checks still need you. Complete the delivery before starting
+  the next one.
 - **A delivery too large to read in one sitting is built in stages.** The plan counts the files it touches,
   tests and fixtures included, and lists stages near 20 files each. A sweep across modules is its own stage,
   behind unchanged behavior and ahead of the change that needs it; the backend and frontend of one change
   are separate stages. Each stage ends with the gates that cover its files green, its diff shown, and one
   question: whether to commit it and go on. When you say to commit straight through, I commit each stage and
   do not stop. After the last stage, every gate runs once, then `{{command:closeout}}`.
+- **A structural name nobody confirmed**, a new module, entity, table, or route that the plan did not foresee,
+  or another name `{{skill:grilling}}` would ask about, gets a provisional name and the work goes on. The
+  handover lists each one in the table of that skill, and a name you change is renamed everywhere, with the
+  gates that cover it run again. I stop and ask first when the name would leave the diff before the handover,
+  such as a migration applied to a database whose data stays, or an API another system already calls.
+- **A new domain term you confirmed enters the glossary** in the same diff, when the repository has one, with
+  the meaning you confirmed, by the versioning rules of `{{skill:requirements-engineering}}`, loaded with
+  {{capability:skill-tool}}. Technical names and terms already there stay out, and a repository with no
+  glossary does not get one for this.
 - **What builds or ships a production artifact**: load `{{skill:production-artifact}}` with
   {{capability:skill-tool}} before writing it.
 - **A refactor that only moves files**, logic unchanged, takes one module per stage. Each stage also lists

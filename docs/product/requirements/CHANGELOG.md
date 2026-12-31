@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.10.0] - 2026-12-30
+
+The agent picked unclear names, above all in Portuguese, and nobody checked a module or a table name before
+the code used it. Issue [#233](https://github.com/ATNexusLab/tightship/issues/233).
+
+### Added
+
+- FR-CTR-14: a name says at first sight what the thing is, and an audit reports the five defects.
+- FR-SKL-29: the adopter confirms the names that structure the system before the code uses them.
+
 ## [6.9.0] - 2026-12-30
 
 Issues reached the board with their dependencies recorded and their cards out of order, so the board did not

@@ -66,7 +66,7 @@ before it, and the rule that governs it. Then:
 
 - what was already there before the work (counted as *pre-existing*);
 - what the linter, the type checker, or CI already catches;
-- style, naming taste, and nitpicks, except the comments the `maint` axis covers;
+- style, naming taste, and nitpicks, except the comments and the naming defects the `maint` axis covers;
 - lines the work did not touch, unless the work made them reachable;
 - "what if in the future", with no path today;
 - paranoia about trusted internal input.

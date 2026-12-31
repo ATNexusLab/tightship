@@ -50,6 +50,12 @@ No lens. Concrete hazards that hurt the next change:
 Comments are also checked against the comment rule in the repository's `AGENTS.md`, or the contract's when it
 has none. Everything outside that rule goes into one Low finding for the whole audit, with each `path:line`.
 
+Names the work added are checked the same way, against the repository's naming rule or the contract's, and go
+into one Low finding of their own. Only five defects count: a technical term translated, a name invented where
+the users have a word, a generic name, a long name where a short one is clear, and a name that repeats its
+folder. A name the framework fixes is never a defect, and neither is one you would only
+have picked differently.
+
 ## Conditional lenses
 
 Loaded only when the area touches the surface, for the cases they hold:

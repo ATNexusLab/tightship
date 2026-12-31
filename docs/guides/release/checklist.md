@@ -72,6 +72,9 @@ On Windows, run every command in Git Bash.
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `crates/xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
 | FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `crates/tightship/tests/docs_export.rs` | | | |
+| FR-SKL-29.1, FR-SKL-29.2, FR-SKL-29.5 | Manual: in a scratch repository with a glossary, plan a feature with a new table and route; one table asks for both names before the plan, leaves `created_at` out, and the confirmed term is in the glossary at the handover | | | |
+| FR-SKL-29.3, FR-SKL-29.4 | Manual: approve a plan that leaves out a table the feature needs; the handover lists its provisional name. Repeat with a migration that must run on a database whose data stays; the agent asks first | | | |
+| FR-SKL-29.6 | Manual: plan a change to a module with a generic name; the plan proposes the rename with its file count, and nothing is renamed after a "no" | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |
@@ -103,6 +106,8 @@ On Windows, run every command in Git Bash.
 | FR-CTR-13.2 | Manual: in the same session, every other comment gives a reason, and none holds history, a date, or a ticket number | | | |
 | FR-CTR-13.3 | Manual: add "No doc comments" to that repository's `AGENTS.md`, start a new session, and ask for another function; it has none | | | |
 | FR-CTR-13.4 | Manual: commit a comment that contradicts its code and two that repeat it, then run the audit command; the report lists one Medium and counts one Low | | | |
+| FR-CTR-14.1, FR-CTR-14.2 | Manual: in a scratch repository with a glossary, ask for a feature in a framework that fixes file names; its names use the glossary's words, and the framework's files keep theirs. Test: `crates/xtask/tests/contract.rs` `the_shipped_contract_carries_the_rules_within_its_budget` | | | |
+| FR-CTR-14.3 | Manual: commit a module with a generic name and one that repeats its folder, then run the audit command; the report counts one Low for both | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `crates/xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
 
 ## Memory

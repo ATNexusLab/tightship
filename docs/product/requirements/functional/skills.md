@@ -829,3 +829,40 @@ changes a dependency.
   epic moves to `In Progress` with it, and reaches a later stage only when every child item has.
 - **FR-SKL-28.6** — Given a board view with an automatic sort, when the agent checks the order, then it
   reports that the sort hides the manual order and leaves the view as it is.
+
+<a id="fr-skl-29"></a>
+
+## FR-SKL-29 — The adopter confirms the names that structure the system
+
+> As an adopter, I want to confirm the names the system is built on before the code uses them, so that I do
+> not find a bad one when it is expensive to change.
+
+The system shall have the adopter confirm each new name of a module, entity, table, or route, and each other
+new name that data or people outside the code depend on and that leaves a doubt.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The agent decided every name alone, so a wrong module or table name was found only after code and data depended on it. |
+| Source | Maintainer, change request [#233](https://github.com/ATNexusLab/tightship/issues/233) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.10.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-29.1** — Given planned work that adds a module, an entity, a table, or a route, when no decision
+  remains, then the agent shows the new names in one table, each with its meaning and where the word comes
+  from, before the plan.
+- **FR-SKL-29.2** — Given a new column, API field, event, permission role, command, or environment variable,
+  when its word is neither in the glossary nor in the system, or more than one name fits, then it is in that
+  table, and otherwise it is not.
+- **FR-SKL-29.3** — Given a structural name that appears while the agent builds, when the name stays inside
+  the diff, then the work goes on with a provisional name that the handover lists to confirm.
+- **FR-SKL-29.4** — Given the same case, when the name would leave the diff before the handover, then the agent
+  asks before using it.
+- **FR-SKL-29.5** — Given a repository with a glossary, when the adopter confirms a new domain term, then the
+  term and its meaning enter the glossary in the same diff. A repository with no glossary gets none.
+- **FR-SKL-29.6** — Given work that changes something whose structural name has a defect, when the agent
+  presents the plan, then the plan shows the current name, the proposed one, and how many files the rename
+  touches, and nothing is renamed without the adopter's agreement.

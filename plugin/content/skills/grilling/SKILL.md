@@ -16,7 +16,28 @@ Anything that changes what gets built, its size, or its structure: a tool, a lib
 or a format, where data lives, a limit or a retention, an architectural boundary, what a user sees, the
 scope, and the stages.
 
-The agent decides alone only names and wording.
+The agent decides alone the wording and the names of variables and functions. The names that structure the
+system are the user's, by the next section.
+
+## Names that structure the system
+
+A module, an entity, a table, or a route is hard to rename once other code, data, or people depend on it, so
+the user confirms its name before the code is written. The same holds for a column, an API field, an event, a
+permission role, a command, or an environment variable whose name leaves a doubt: its word is neither in the
+glossary nor in the system, or more than one name fits. `created_at` leaves none.
+
+- **Where a name comes from.** The words the users say and read, in the project's glossary, its requirements,
+  and its screens. A thing the system already names keeps that name. When no word is found, the table says so.
+- **How it is asked.** Every new name comes in one table, after the last decision and before the plan, to
+  confirm or correct in one pass. A name the user contests becomes a question of its own.
+
+  | Name | What it is | Meaning in one line | Where the word comes from |
+  | --- | --- | --- | --- |
+
+- **A structural name that is already bad**, on something this work changes, goes in the plan with the
+  proposed name and the number of files the rename touches. A bad one is invented, generic, too long,
+  repeats its folder, or translates a technical term. If the user agrees, the rename is a stage of its
+  own, before the change. Otherwise the work keeps the current name everywhere.
 
 ## What the repository already answers
 
