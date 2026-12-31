@@ -14,6 +14,12 @@ looks comes first, from `{{skill:brand}}`; when the project has no brand descrip
 {{capability:skill-tool}} before choosing colors or type. How a screen uses the components is
 `{{skill:frontend}}`. Where the docs live is `{{skill:project-docs}}`.
 
+## A new look
+
+Creating a design system, or reworking the look of one, starts with [`new-look.md`](new-look.md): the
+base the look comes from, a plan, its review against [`generic-look.md`](generic-look.md), and a drawn
+draft the user chooses from before any token is written. Each rule below then applies to the chosen look.
+
 ## Where the tokens live
 
 Ask the adopter which source the project keeps, with the cost of each, and record the answer in the
@@ -91,15 +97,6 @@ whatever the source.
 - **A component library is a base, not the design**: when the project builds on one, its components are
   restyled with the project's tokens; the library's default look never ships.
 - **One icon family**, at one stroke width, sized from the type scale.
-
-## Not looking generic
-
-A design system that takes every default looks like every other generated interface. Before calling the
-look done, check it against the brand's personality, and replace each of these unless the brand asks for
-it: a purple or blue-to-violet gradient, the same sans-serif for every role, cards with a large shadow and
-a large radius everywhere, glass and blur as decoration, a centered hero over three feature cards, emoji
-used as icons, and stock gradients behind text. The brand's own color, type, shape, and one memorable
-detail (an illustration style, a texture, a way of drawing data) are what make it its own.
 
 ## The docs
 

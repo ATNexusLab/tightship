@@ -104,6 +104,16 @@ On Windows, run every command in Git Bash.
 | FR-SKL-36.4 | Manual: ask for a new screen in a frontend organized by file type; its files follow the folders that exist | | | |
 | FR-SKL-36.6 | Manual: plan a screen in a SolidStart project; the plan names the page of the official docs it followed | | | |
 | FR-SKL-36.7 | Manual: open the "Structure" section of each framework file of `plugin/content/skills/frontend/layers/`; it links its sources and says what the official docs leave open | | | |
+| FR-SKL-37.1 | Manual: in a project whose docs site has a color theme and that has no design system, ask for one; the agent names the colors it found and where, and asks when a sister project has others | | | |
+| FR-SKL-37.2 | Manual: ask for the design system of a project whose brand direction was chosen; the draft asks only about what the brand left open | | | |
+| FR-SKL-37.3, FR-SKL-37.4, FR-SKL-37.5 | Manual: ask for a new screen in a project with a design system; one HTML draft opens on one arrangement at its real size, says what the screen is, switches among two or three, and the message gives the cost of each and what was replaced for being generic | | | |
+| FR-SKL-37.6 | Manual: answer that draft with "ok"; the agent asks which arrangement before writing code | | | |
+| FR-SKL-37.7 | Manual: ask for one more field on a form that exists; no plan of the look and no draft appear | | | |
+| FR-SKL-37.8 | Manual: let the agent build the chosen arrangement; the report compares the built screen with it | | | |
+| FR-SKL-37.9 | Manual: ask for a new screen in a session with no browser, and refuse Playwright; the report gives the critique made from the code and says that the screen was not seen | | | |
+| FR-SKL-37.10 | Manual: ask for a landing page with a cream background, a serif, and a terracotta accent; the draft has them | | | |
+| FR-SKL-37.11 | Manual: ask for the look of a product whose audience the docs describe; the agent names that audience and says what it took from each real screen it opened | | | |
+| FR-SKL-37.12 | Manual: ask to redesign a screen of a running app; the agent opens the current one first, and the message lists what each arrangement moves or drops | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

@@ -79,7 +79,10 @@ One reason to confirm outweighs every reason to follow. When it is still unclear
   shows the reason in its row of the plan's table.
 - **A new screen, or frontend files that move:** load `{{skill:frontend}}` with {{capability:skill-tool}}
   before the first question about it, and take where each file goes from the structure of the project's
-  framework.
+  framework. A new or redesigned screen has a drawn draft, made before the plan and linked in it.
+- **A design system created, or its look reworked:** load `{{skill:design-system}}` with
+  {{capability:skill-tool}} before the first question about it. The base of the look is confirmed first,
+  and its draft is chosen before the plan.
 - **Order the decisions** so that an answer able to remove others comes first.
 
 ## One question per turn

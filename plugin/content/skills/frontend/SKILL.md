@@ -13,6 +13,9 @@ code before changing component boundaries, rendering, or navigation, and use the
 [`verification.md`](verification.md) before calling the work done. A screen is designed at phone width
 first; a desktop-only screen is a bug unless the project says it supports desktop only.
 
+**Read when a screen is created or redesigned:** [`new-screen.md`](new-screen.md), before planning it. It has
+the arrangements to draw, the draft the user chooses from, and the critique of the built screen.
+
 ## The project's layers
 
 The rules below hold for every stack. The structure and the traps of each one sit in a file per layer:

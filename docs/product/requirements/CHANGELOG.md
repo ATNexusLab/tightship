@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.19.0] - 2026-12-31
+
+Interfaces still came out generic, because the agent built its first idea. Issue
+[#240](https://github.com/ATNexusLab/tightship/issues/240).
+
+### Added
+
+- FR-SKL-37: a new look starts from its audience and from what the project already uses, a new screen is
+  chosen among drawn arrangements, and the built screen is critiqued.
+
 ## [6.18.0] - 2026-12-31
 
 The frontend skill held the traps of each framework and not where its files go. Issue

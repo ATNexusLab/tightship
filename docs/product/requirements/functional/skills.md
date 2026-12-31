@@ -1114,3 +1114,55 @@ project uses.
   screen, then it follows the official docs and names the page it used.
 - **FR-SKL-36.7** — Given a structure the system holds, when the adopter reads it, then it links its sources and
   says what the official docs leave open.
+
+<a id="fr-skl-37"></a>
+
+## FR-SKL-37 — The look is chosen before the code and critiqued on the screen
+
+> As an adopter, I want to choose among drawn arrangements before the code and have the agent critique the
+> finished screen, so that my product is well put together and does not look like every other generated one.
+
+The system shall start the look of a new or reworked design system from the people who use the product
+and from what the project and its family already use, draw two or three arrangements of each new or
+redesigned screen for the adopter to choose from, compare them with what it would make for any similar
+product, and critique the built screen against the one chosen.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The design system skill listed generic looks to avoid and gave no method, and a new screen in a project with a design system was never planned, so the agent built its first idea. In the first trial, a single draft per screen came with invented colors and a structure the maintainer could only refuse. In the next ones, the screens fell back on the admin template, and then copied the personality of a product with another audience. |
+| Source | Maintainer, change request [#240](https://github.com/ATNexusLab/tightship/issues/240) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.19.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-37.1** — Given a design system being created or its look reworked, when the agent starts, then
+  it names who uses the product and the colors, the type, and the references it found, with the place of
+  each, and asks which to follow when they disagree or when it found none.
+- **FR-SKL-37.2** — Given a look the adopter already chose in the brand, when the agent drafts the design
+  system, then the draft asks for approval only of what the brand left open.
+- **FR-SKL-37.3** — Given a new or redesigned screen, when the agent plans it, then the adopter gets one HTML
+  draft with two or three arrangements that differ in structure and hold at phone width with real content,
+  shown at phone and desktop width, and no code of the screen is written before the choice.
+- **FR-SKL-37.4** — Given a draft, when the adopter opens it, then it shows one arrangement at its real
+  size with the product's header, navigation, and brand, and says which screen it is, who uses it, and
+  for what.
+- **FR-SKL-37.5** — Given a draft about to be shown, when the agent presents it, then it says what each
+  arrangement gives and costs, and which parts it replaced for being generic.
+- **FR-SKL-37.6** — Given a draft with several arrangements, when the adopter answers without naming one, then
+  the agent asks which one before writing code.
+- **FR-SKL-37.7** — Given a small change to a screen that exists, such as a field, a text, or a fix, when the
+  agent works on it, then it makes no plan of the look and no draft.
+- **FR-SKL-37.8** — Given a built screen with a chosen arrangement, when the agent critiques its screenshots,
+  then it fixes every difference from it, or asks the adopter about one it cannot fix, and reports what is
+  left of its other remarks after one round.
+- **FR-SKL-37.9** — Given a session with no browser and no Playwright, when the agent critiques a screen, then
+  it does so from the code, and the report says that the screen was not seen.
+- **FR-SKL-37.10** — Given a brief or a brand that asks for one of the looks the system lists as generic, when
+  the agent plans, then it follows the brief.
+- **FR-SKL-37.11** — Given a new look being planned, when the agent uses a product as a reference, then it
+  opens real screens of it and names what the look takes from them, or says that it could not open them.
+- **FR-SKL-37.12** — Given a screen being redesigned, when the agent presents the draft, then it has opened
+  the current screen, or says why it could not, and lists what each arrangement moves or drops from it.

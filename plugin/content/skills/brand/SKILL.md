@@ -77,7 +77,7 @@ components.
 
 ## Not looking generic
 
-A direction fails when it could belong to any product. Each one names its single memorable idea (a color
-nobody in the category uses, a typeface with a voice, a way of drawing, a tone of writing), and none falls
-back on the defaults of generated design: a purple gradient, a geometric sans-serif for everything, glass
-cards, a rocket or a lightbulb as the logo.
+A direction fails when it could belong to any product. Each one names its single memorable idea: a color
+nobody in the category uses, a typeface with a voice, a way of drawing, a tone of writing. Before showing the
+directions, load `{{skill:design-system}}` with {{capability:skill-tool}}, compare each one with its
+`generic-look.md`, and replace what matches. A rocket or a lightbulb as the logo fails too.
