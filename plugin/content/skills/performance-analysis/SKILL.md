@@ -69,55 +69,15 @@ Four buckets with opposite fixes. Identify the bucket before proposing anything.
 **The one-line test: is the resource busy, or waiting?** Those are opposite fixes, and the number that
 separates them is utilization, not latency. Latency alone cannot tell you which bucket you are in.
 
-## Frontend
+## By layer
 
-- **Load and interaction are two problems.** First paint / LCP is a network and critical-path problem.
-  Interaction latency / INP is a main-thread problem. Same page, unrelated fixes — say which one is slow.
-- **Measure on a mid-tier phone with a throttled network**, not your laptop on fibre. The gap is an
-  order of magnitude; every decision made on the laptop number is a decision made on fiction.
-- **The waterfall is the diagnosis.** Read it before touching code: requests chained that could have
-  been parallel, render-blocking resources, a font that delays text, a redirect nobody knew about.
-- **Layout shift is a performance bug with a visual symptom.** CLS above zero means the reserved space
-  is wrong — the fix is the loading state occupying the final content's box (`{{skill:frontend}}`),
-  not smoothing the movement.
-- **Shipped is not the same as used.** Measure what parses and executes on the critical path, not total
-  transfer size. Duplicated dependency, no code-splitting, a polyfill for browsers you don't support.
-- **Render count is a number — get it before memoizing.** Memoization has a cost, and with unstable
-  dependencies it is pure loss. Structure decisions live in `{{skill:frontend}}`; proving
-  the need is here.
+Read the file of each layer the problem or the change touches, before measuring:
 
-## Backend
-
-- **Trace one request end to end with time per hop.** The distribution across hops is the finding; the
-  total is only the symptom.
-- **Serial I/O is the default bug.** Independent calls awaited one after another. Done concurrently the
-  ceiling is the slowest one, not the sum — and most "slow endpoint" reports are exactly this.
-- **Timeouts and retries amplify.** A retry storm turns a slow dependency into an outage. Every outbound
-  call needs a timeout shorter than its caller's, bounded retries with backoff and jitter, and a way to
-  stop calling entirely.
-- **Work that doesn't have to happen inside the request shouldn't.** Mail, thumbnails, webhooks,
-  analytics, search indexing — off the response path.
-- **Payload size is latency.** Over-fetching, unbounded collections, and serializing objects to render
-  three fields. The contract's shape is `{{skill:api-design}}`'s call; measuring its cost is this one's.
-- **Memory pressure looks like CPU.** Collection pauses appear as latency spikes with no hot path in the
-  profile. Check allocation rate before optimizing an algorithm that isn't the problem.
-
-## Database
-
-- **Count queries as a function of rows.** Run the same operation at n = 1, 10, 100 and count. Linear
-  growth per row is N+1 — the most common backend killer, and invisible on a seeded dev database.
-  Designing the model against it is `{{skill:database-design}}`; catching it at runtime is here.
-- **Read the execution plan at production-like volume.** A plan on a near-empty table is fiction: the
-  engine picks a scan because the table is small, and the index you added is never used where it counts.
-- **The slow query log is the cheapest instrument that exists.** Turn it on before profiling application
-  code — the answer is usually already sitting in it.
-- **An unused index is pure write cost.** Check usage statistics, not existence. The reverse is a candidate
-  finding too: a hot filter with nothing supporting it.
-- **Pool exhaustion looks like a slow database.** The request is waiting for a *connection*, not for the
-  query. Measure wait-for-connection separately from query time — one is capacity, the other is the
-  query, and they have nothing to do with each other.
-- **Lock wait is not query time.** A fast query blocked for two seconds reports two seconds. Separate
-  them before optimizing a query that was never slow.
+| Layer | Read |
+| --- | --- |
+| A page, a screen, or what the browser runs | [`frontend.md`](frontend.md) |
+| A request, a job, or a call to another service | [`backend.md`](backend.md) |
+| A query, an index, a connection, or a lock | [`database.md`](database.md) |
 
 ## Budgets & regression
 

@@ -36,7 +36,8 @@ commands by situation. What a command needs before it starts and the `Next:` lin
 command itself since #234, so no run loads that skill for one row.
 
 Since #198, a large skill (`architecture-reading`, `database-design`, `project-docs`) keeps a short
-`SKILL.md` and moves what only some tasks need to files it names and reads on demand. A piece that needs
+`SKILL.md` and moves what only some tasks need to files it names and reads on demand. Since #234,
+`project-host`, `delivery`, `requirements-engineering`, and `performance-analysis` do too. A piece that needs
 another tells the agent to load it, and a rule that decides the adopter's project, such as the pagination
 style or the rate-limit keys, is asked of the adopter instead. `api-design` keeps only the rules that
 change what the agent would write without it, and its description fires when a route changes, not only

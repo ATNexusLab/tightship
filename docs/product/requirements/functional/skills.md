@@ -897,3 +897,6 @@ have the agent read it only when that case applies.
 - **FR-SKL-30.4** — Given a command whose steps split by case, such as planning or closing a sprint, when the
   adopter runs one case in a harness that reads a command's parts apart, then the agent loads the steps of the
   others only when that case calls for them.
+- **FR-SKL-30.5** — Given a skill with a part that serves one case, such as merging or measuring a database,
+  when the agent works on a task outside that case, then it does not load that part, and when the task is in
+  that case, it loads the part before the step that needs it.

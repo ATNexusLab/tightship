@@ -39,30 +39,8 @@ docs/product/requirements/
   CHANGELOG.md               version history
 ```
 
-`README.md`:
-
-```markdown
-# <Product> — Software Requirements Specification
-
-**Version:** <MAJOR.MINOR.PATCH> · **Date:** <YYYY-MM-DD> · [Changelog](CHANGELOG.md)
-
-## Purpose
-The problem the product solves and why it exists.
-
-## Scope
-In scope. Out of scope, each with its reason.
-
-## Contents
-[Overview](overview.md) · [Glossary](glossary.md) · [Permissions](permissions.md) ·
-[Business rules](business-rules.md) · [Open questions](open-questions.md)
-
-## Requirements
-| ID | Name | Priority | Status | Milestone |
-| --- | --- | --- | --- | --- |
-| [FR-<AREA>-01](functional/<area>.md#fr-<area>-01) | <short name> | Must | approved | M1 |
-```
-
-The index table is how the whole set is read at a glance; every row links to the requirement.
+The front page, a requirement, and `permissions.md` each have a template in [`templates.md`](templates.md):
+read it before writing one of them or adding a requirement.
 
 Each area file (`functional/<area>.md`) opens with its uppercase code (`<AREA>`) and a plain-language
 summary: what the system does in that area, for whom, and what it does not do.
@@ -71,29 +49,6 @@ summary: what the system does in that area, for whom, and what it does not do.
 
 One text serves both the team and the developer. Every requirement reads in this order: name, story, what
 the system does, acceptance criteria, attributes.
-
-```markdown
-<a id="fr-<area>-nn"></a>
-
-## FR-<AREA>-NN — <short name>
-
-> As a <role>, I want <capability>, so that <benefit>.
-
-The system shall <one capability, stated so it can be tested>.
-
-**Acceptance criteria**
-
-- **FR-<AREA>-NN.1** — Given <state>, when <action>, then <observable result>.
-
-| Attribute | Value |
-| --- | --- |
-| Rationale | <why it exists> |
-| Source | <stakeholder, process, ADR, or regulation> |
-| Priority | Must / Should / Could / Won't (this release) |
-| Status | proposed / approved / retired |
-| Milestone | M<N> |
-| Since | v<version that introduced it> |
-```
 
 - **Functional:** `FR-<AREA>-NN`, with the user story. **Non-functional:** `NFR-<CHARACTERISTIC>-NN`,
   without a story, with a measurable criterion (a number and its unit). **Business rule:** `BR-NN` in
@@ -118,16 +73,6 @@ The system shall <one capability, stated so it can be tested>.
 and one column per role. Write cells in plain words: `Yes`, `—`, or a short condition such as `Own only`
 or `With approval`.
 
-```markdown
-# Permissions
-
-## <Area>
-
-| Action | Requirement | <Role 1> | <Role 2> |
-| --- | --- | --- | --- |
-| <plain-language action> | [FR-<AREA>-01](functional/<area>.md#fr-<area>-01) | Yes | Own only |
-```
-
 ## Quality checklist (ISO/IEC/IEEE 29148)
 
 Each requirement is:
@@ -143,7 +88,7 @@ Each requirement is:
 - **Feasible** — achievable within the stated constraints.
 - **Verifiable** — each acceptance criterion has an observable result or a measurable number with its unit.
 - **Correct** — states the need its source expressed.
-- **Conforming** — follows the template and order above, using `glossary.md` terms.
+- **Conforming** — follows the template and the order above, using `glossary.md` terms.
 
 The set as a whole is **complete** (every stakeholder need and process outcome is covered), **consistent**
 (no two requirements or business rules contradict, and terms match `glossary.md`), **feasible**,

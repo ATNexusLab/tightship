@@ -39,8 +39,8 @@ and Tasks do not (`false`).
 
 ## Execution order
 
-Mechanics for the rules of `SKILL.md`'s "Execution order". Backlog and Todo share one board list, so the
-sprint's items sit above the Backlog's. A new issue enters at the bottom of that list.
+Mechanics for the rules of [`execution-order.md`](execution-order.md). Backlog and Todo share one board list,
+so the sprint's items sit above the Backlog's. A new issue enters at the bottom of that list.
 
 - **Read the order** of the board's cards; a card is a row whose `issue_type` is `issue`:
   `glab api "projects/:fullpath/issues?state=opened&order_by=relative_position&sort=asc&per_page=100"`

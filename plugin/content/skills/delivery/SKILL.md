@@ -97,23 +97,9 @@ you approve it with no commit proposed, I ask once: "Commit it?"
 
 ## Review comments on your own PR/MR
 
-When asked to review or address comments received on your own PR/MR:
-
-1. Fetch open review threads and top-level comments via `{{skill:project-host}}`.
-2. Present a critical triage in chat: for each comment, state whether it is a real bug/improvement to fix, a
-   misunderstanding to clarify, or a trade-off to push back on.
-3. Apply only the fixes you approve, run the gates that cover them, and show the diff.
-4. Draft replies (in the repository's review language) and show the exact text; post replies and resolve
-   threads via `{{skill:project-host}}` only after you approve them.
+When asked to review or address comments received on your own PR/MR: read
+[`review-comments.md`](review-comments.md) before anything else, and follow it.
 
 ## Merging
 
-Only when you ask to merge a PR/MR:
-
-1. Check CI/pipeline status, required approvals, and conflicts via `{{skill:project-host}}`. Stop on a
-   failing pipeline, missing approval, or conflict — never bypass them.
-2. Merge using the repository's configured merge method, without deleting the branch automatically.
-3. Verify the linked issue state and update the board card per `{{skill:project-host}}` (GitHub: `Staging`
-   on integration branch, `Done` on `main`; GitLab: closing handles `Done`).
-4. Ask separately before deleting the local or remote branch. Release stays with each project; this flow only
-   ensures delivered issues are closed and the board reflects it.
+Only when you ask to merge a PR/MR: read [`merging.md`](merging.md) before anything else, and follow it.

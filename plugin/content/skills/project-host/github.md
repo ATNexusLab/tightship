@@ -59,7 +59,7 @@ Validate with `gh project field-list <number> --owner <owner>`, `gh label list`,
 
 ## Execution order
 
-Mechanics for the rules of `SKILL.md`'s "Execution order".
+Mechanics for the rules of [`execution-order.md`](execution-order.md).
 
 - **Read the order.** Items come in board order across all columns, so filter them by `Status`. Repeat with
   `after: "<endCursor>"` while `hasNextPage` is true. A view with nodes in `sortByFields` has an automatic

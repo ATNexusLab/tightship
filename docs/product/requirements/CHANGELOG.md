@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.13.0] - 2026-12-31
+
+Five skills loaded the text of every case, such as how to merge or how to measure a database, whatever the
+task was. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-SKL-30.5: a skill loads the part that serves one case only when the task is in that case.
+
 ## [6.12.0] - 2026-12-31
 
 Seven commands loaded a whole skill to read one row of a table, and four loaded the steps of a case that did

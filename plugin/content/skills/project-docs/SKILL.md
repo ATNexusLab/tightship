@@ -20,85 +20,14 @@ the style of the prose is `{{skill:prose-editing}}`.
 
 ## Standards
 
-Each doc type follows one standard, chosen in this order: a global standard the industry already uses,
-then ISO, then the convention of the doc's ecosystem, and our own convention only where none of those
-exists. A doc type missing from the table is chosen by the same order.
-
-| Doc type | Standard | Rung |
-| --- | --- | --- |
-| SRS | ISO/IEC/IEEE 29148 and the ISO/IEC 25010 quality model, with [SemVer](https://semver.org/) on the document | ISO |
-| SRS changelog | Keep a Changelog, as `{{skill:requirements-engineering}}` sets it | ecosystem |
-| Business processes | ours, [`processes.md`](processes.md); its diagram in BPMN (`{{skill:diagrams}}`) | own |
-| Architecture | [arc42](https://arc42.org/overview) sections | global |
-| API contracts | [OpenAPI](https://spec.openapis.org/oas/latest.html) for HTTP, [AsyncAPI](https://www.asyncapi.com/docs/reference/specification) for messages and events (`{{skill:api-design}}`) | global |
-| Diagrams | the notation `{{skill:diagrams}}` picks for the question | by notation |
-| Design tokens | the names and types of the [Design Tokens Format 2025.10](https://www.designtokens.org/TR/2025.10/) (W3C DTCG), in a Markdown table | global |
-| Brand, screens | ours; a screen cites [ISO 9241-161](https://www.iso.org/standard/85790.html) for its components | own |
-| Sprints | the [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html): Sprint Goal, Product Goal, Definition of Done | global |
-| Roadmap | ours: milestones, then epics | own |
-| Feature spec | ours, `{{skill:spec-writing}}`; its scenarios in [Gherkin](https://cucumber.io/docs/gherkin/reference/) | own |
-| ADR | [Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), plus `Alternatives considered` | global |
-| User-facing pages, in `guides/` | [Diátaxis](https://diataxis.fr/): each page is a tutorial, a how-to guide, a reference, or an explanation; a page that mixes two is split, and the folder's index names each page's type | global |
-| Presentation docs | [ISO 24495-1](https://www.iso.org/standard/78907.html) (plain language) for every page, and [Diátaxis](https://diataxis.fr/) for the manual, in [`presentation.md`](presentation.md) | ISO / global |
-| README, runbook | ours, `{{skill:technical-writing}}` | own |
+Each doc type follows one standard: read [`standards.md`](standards.md) before creating a doc, changing its
+format, or choosing the standard of a type.
 
 ## Structure
 
-Each folder of `docs/` answers to one reader, and what can leave the project sits in one of them. The names
-below are the English ones. Docs in another language name their folders in it, as
-[`folder-names.md`](folder-names.md) sets; read that file when the docs are not in English or
-`docs/README.md` has `folders`.
-
-```text
-docs/
-  README.md                      map of the documentation; how to open the local site
-  presentation/                  whoever is outside the project: what can be sent as it is
-    README.md                    overview
-    scope.md                     what is in, what is out and why, the phase of each part
-    features.md                  what each kind of user can do, with the screens
-    how-it-works.md              the parts, the systems it talks to, how data is protected
-    technical-sheet.md           for the outside engineer: architecture, technologies, security
-    manual/                      getting-started.md, one page per task, environments.md
-    assets/                      copies of screens and C4 diagrams the pages show, and the client site's files
-  product/                       the team: what the product must be — living
-    README.md
-    processes/                   one page per business process
-      diagrams/process-<name>.drawio.svg
-    requirements/                the SRS — `{{skill:requirements-engineering}}`
-    design/
-      README.md                  the design tool the repo adopted, and the index
-      brand/                     description, brand book, logo, banner and every brand asset
-      tokens.md                  the design tokens, and where the app's source of them lives
-      pages/<feature>/<page>.md  one screen: its exported image and its specification
-    roadmap/
-      README.md                  milestones → epics, and requirement coverage
-      estimation.md              velocity per sprint and the estimates that missed
-      sprints/sprint-NN.md       one sprint: plan, baseline, estimate, result — history
-  system/                        the developer: how the system is built — living
-    README.md
-    architecture/                arc42 sections, C4 diagrams — see `system/architecture/`
-      README.md                  goals, context and scope, solution strategy, and the index
-      building-blocks/           the system decomposed, one file per building block
-      runtime/                   scenarios, end to end across every layer
-      deployment.md              where every building block runs
-      concepts/                  crosscutting concepts, one file each
-      risks.md                   risks and technical debt
-      diagrams/<topic>.drawio.svg
-    data-model/
-      README.md                  conceptual and physical models, invariants, and the entity index
-      access-patterns.md
-      storage.md                 engine, indexes, policies, migrations — or files on disk
-      diagrams/<topic>.drawio.svg
-  specs/<slug>.md                the developer: one feature in depth — history (or <epic>/<feature>.md)
-  decisions/NNNN-<slug>.md       the developer: ADRs — never edited once accepted
-  guides/                        whoever installs, operates, or releases; each page one Diátaxis type
-    README.md
-    <subject>/                   one folder per subject, such as install/
-  assets/
-    stylesheets/                 the local site's docs-theme.css, image-viewer.css, pdf-export.css
-    javascripts/                 the local site's image-viewer.js, pdf-export.js
-    templates/                   the organization's templates of the files to send
-```
+Each folder of `docs/` answers to one reader, and what can leave the project sits in one of them. The whole
+tree is in [`structure.md`](structure.md): read it before creating, moving, renaming, or checking a file or a
+folder of `docs/`.
 
 - **`presentation/`** — its rules, templates, and client site: [`presentation.md`](presentation.md).
 - **One file, one subject**, readable in one sitting. A file that grows a second subject splits.
