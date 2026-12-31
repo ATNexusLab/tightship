@@ -28,12 +28,8 @@ glossary nor in the system, or more than one name fits. `created_at` leaves none
 
 - **Where a name comes from.** The words the users say and read, in the project's glossary, its requirements,
   and its screens. A thing the system already names keeps that name. When no word is found, the table says so.
-- **How it is asked.** Every new name comes in one table, after the last decision and before the plan, to
-  confirm or correct in one pass. A name the user contests becomes a question of its own.
-
-  | Name | What it is | Meaning in one line | Where the word comes from |
-  | --- | --- | --- | --- |
-
+- **How it is asked.** Every new name comes in the table of [the plan](#the-plan), to confirm or correct in
+  one pass. A name the user contests becomes a question of its own.
 - **A structural name that is already bad**, on something this work changes, goes in the plan with the
   proposed name and the number of files the rename touches. A bad one is invented, generic, too long,
   repeats its folder, or translates a technical term. If the user agrees, the rename is a stage of its
@@ -76,6 +72,8 @@ One reason to confirm outweighs every reason to follow. When it is still unclear
   owned it.
 - **Count the files the work touches**, consumers of anything it deletes or moves included. A count too
   large to read in one sitting makes the stages a decision of their own.
+- **Read in full the files and folders the work touches**, and weigh by the contract's "Where code goes" where
+  each piece of the change belongs and whether what is there already fails it.
 - **Order the decisions** so that an answer able to remove others comes first.
 
 ## One question per turn
@@ -120,6 +118,19 @@ each risk is a settled decision or a test that locks the behavior, and anything 
 asked first, and the plan waits. The user answers "ok" or corrects it in free text, and
 work starts at the ok. The decisions open the plan, or the spec when the grilling serves one, so they are
 written down and none is asked twice.
+
+**The files and the names** come in one table, and the same ok confirms them. It has a row for each file or
+folder the work creates, changes, moves, or splits, one row for a group of equivalent files, and a row for each
+new name of [the section above](#names-that-structure-the-system):
+
+| File or name | Action | What it does | Where the word comes from |
+| --- | --- | --- | --- |
+
+The last cell is filled only for a new name.
+
+**A file or folder already badly organized** that the work touches gets its split proposed as a stage of its
+own, before the change, with the point of "Where code goes" that fails. If the user refuses, it stays as it is
+and the new code goes to its own file beside it. One the work does not touch is left out.
 
 ## Never do
 

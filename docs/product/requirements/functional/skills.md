@@ -95,15 +95,19 @@ shape, which the adopter may change.
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
-| Since | v2.0.0 |
+| Since | v2.0.0, changed in v6.14.0 |
 
 **Acceptance criteria**
 
 - **FR-SKL-04.1** — Given a repository with no `AGENTS.md`, when the adopter runs the bootstrap command,
   then the `AGENTS.md` it writes states no command, path, or structure the repository's files state, and no
-  procedure of one area or step.
+  procedure of one area or step, except the pattern of FR-SKL-04.3.
 - **FR-SKL-04.2** — Given a repository whose `AGENTS.md` holds such text, when the adopter runs the
   bootstrap command, then it proposes the cut and changes the file only once the adopter approves.
+- **FR-SKL-04.3** — Given a repository with code, when the bootstrap writes its `AGENTS.md`, then the file
+  records in a few lines the pattern new code follows and names what departs from it, and never the whole tree.
+- **FR-SKL-04.4** — Given code that holds two patterns, or none that suits its language and framework, when the
+  bootstrap runs, then it asks which one new code follows and recommends the one of the language or framework.
 
 <a id="fr-skl-05"></a>
 
@@ -847,13 +851,13 @@ new name that data or people outside the code depend on and that leaves a doubt.
 | Priority | Must |
 | Status | approved |
 | Milestone | — |
-| Since | v6.10.0 |
+| Since | v6.10.0, changed in v6.14.0 |
 
 **Acceptance criteria**
 
 - **FR-SKL-29.1** — Given planned work that adds a module, an entity, a table, or a route, when no decision
-  remains, then the agent shows the new names in one table, each with its meaning and where the word comes
-  from, before the plan.
+  remains, then the plan shows the new names in the table of its files, each with its meaning and where the word
+  comes from.
 - **FR-SKL-29.2** — Given a new column, API field, event, permission role, command, or environment variable,
   when its word is neither in the glossary nor in the system, or more than one name fits, then it is in that
   table, and otherwise it is not.
@@ -900,3 +904,34 @@ have the agent read it only when that case applies.
 - **FR-SKL-30.5** — Given a skill with a part that serves one case, such as merging or measuring a database,
   when the agent works on a task outside that case, then it does not load that part, and when the task is in
   that case, it loads the part before the step that needs it.
+
+<a id="fr-skl-31"></a>
+
+## FR-SKL-31 — The plan shows where the code goes
+
+> As an adopter, I want the plan to list the files it creates, changes, or splits, so that I can correct where
+> the code goes before it is written.
+
+The system shall show, inside the plan, each file and folder the work creates, changes, moves, or splits, with
+what it does, together with the new names to confirm.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The adopter found where the code went only in the diff, when moving it costs a second round. |
+| Source | Maintainer, change request [#234](https://github.com/ATNexusLab/tightship/issues/234) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.14.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-31.1** — Given planned work, when the agent presents the plan, then one table lists each file or
+  name with the action, what it does, and where the word of a new name comes from.
+- **FR-SKL-31.2** — Given planned work that touches a file or folder already badly organized, when the agent
+  presents the plan, then it proposes the split as a stage of its own, before the change.
+- **FR-SKL-31.3** — Given that split refused, when the agent builds, then the old file is not split and the new
+  code goes to its own file beside it.
+- **FR-SKL-31.4** — Given such a file found during the work, or in work with no plan, when the work is handed
+  over, then the handover reports it with a proposed split.
+- **FR-SKL-31.5** — Given an edit judged at a glance, when the agent makes it, then it shows no table.

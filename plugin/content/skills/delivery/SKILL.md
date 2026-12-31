@@ -21,8 +21,8 @@ or merge operation.
 
 - **One delivery at a time.** The whole delivery is built and done, as the contract defines it, then I run
   `{{command:closeout}}` myself, and the handover carries its block. Report the gates I ran, what to read in
-  the diff, the names still to confirm, and which checks still need you. Complete the delivery before starting
-  the next one.
+  the diff, the names still to confirm, the splits I propose, and which checks still need you. Complete the
+  delivery before starting the next one.
 - **A delivery too large to read in one sitting is built in stages.** The plan counts the files it touches,
   tests and fixtures included, and lists stages near 20 files each. A sweep across modules is its own stage,
   behind unchanged behavior and ahead of the change that needs it; the backend and frontend of one change
@@ -34,6 +34,8 @@ or merge operation.
   handover lists each one in the table of that skill, and a name you change is renamed everywhere, with the
   gates that cover it run again. I stop and ask first when the name would leave the diff before the handover,
   such as a migration applied to a database whose data stays, or an API another system already calls.
+- **Where the code goes is weighed again while building**, by the contract's "Where code goes", when a file the
+  plan did not foresee is needed or one grows past what was expected.
 - **A new domain term you confirmed enters the glossary** in the same diff, when the repository has one, with
   the meaning you confirmed, by the versioning rules of `{{skill:requirements-engineering}}`, loaded with
   {{capability:skill-tool}}. Technical names and terms already there stay out, and a repository with no
@@ -59,6 +61,10 @@ These four get a check beyond the gates, and the handover says which one ran and
 
 ## Before handing it over
 
+- **Organization**: reread in full the files and folders the work touched, against the contract's "Where code
+  goes", before the last run of the gates. What this work caused is fixed now, growing an already bad file
+  included. What was already there is reported with the point that fails and a proposed split, never split
+  without your ok, and the new code sits in its own file beside it.
 - **Performance sanity**: no N+1, no repeated work, nothing heavy on a hot path.
 - **Nothing I start outlives my work.** A dev server, watcher, or background job I start serves a gate or my
   own run-to-verify, and is stopped before you get the delivery. The exception is a tab I opened for a

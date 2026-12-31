@@ -1,5 +1,21 @@
 # Changelog
 
+## [6.14.0] - 2026-12-31
+
+The agent added to a file until it was huge, or created files with nothing to put in them, because two rules
+pulled in opposite directions. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-CTR-15: one criterion says where code goes, and an audit reports a file or folder that fails it.
+- FR-SKL-31: the plan shows every file it creates, changes, or splits, and proposes the split of what was
+  already badly organized.
+- FR-SKL-04.3 and FR-SKL-04.4: the `AGENTS.md` records the pattern new code follows and what departs from it.
+
+### Changed
+
+- FR-SKL-29: the new names are confirmed inside the plan, in the table of its files, and no longer before it.
+
 ## [6.13.0] - 2026-12-31
 
 Five skills loaded the text of every case, such as how to merge or how to measure a database, whatever the

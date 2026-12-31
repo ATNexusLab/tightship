@@ -43,10 +43,6 @@ with none of them reads [`layers/html.md`](layers/html.md).
   keep a constant holding a string of classes, or assemble a variant by joining such strings. A piece that
   makes sense outside where it was born (a pill button, a selector, a menu item, a row icon) is a generic
   component in the shared components folder; a domain piece stays in its module.
-- **A folder never piles up many files on one level.** When adding a file, look at the folder and split it
-  into subfolders by subject in the same delivery. A components folder that grows splits per screen.
-- **Types that pile up at the top of a file move to a `types` file next to it**, in the same delivery,
-  including when the new type is the one that makes the pile grow.
 - **Each state value has one source of truth**, kept with the owner that controls its lifetime. Derive
   what can be derived instead of syncing a copy.
 - **Navigation is restorable.** Reload, deep links, sharing, and back and forward work for every view that

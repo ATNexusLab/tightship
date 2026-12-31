@@ -419,6 +419,10 @@ fn the_shipped_contract_carries_the_rules_within_its_budget() {
             contract.contains("A name says at first sight what the thing is"),
             "{harness}: no rule on names"
         );
+        assert!(
+            contract.contains("Where code goes is weighed case by case"),
+            "{harness}: no rule on where code goes"
+        );
         for companion in ["ponytail", "i-have-adhd", "humanizer"] {
             assert!(
                 !contract.contains(companion),

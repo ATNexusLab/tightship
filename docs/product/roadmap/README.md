@@ -121,10 +121,11 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-CTR-12 | #226 | — |
 | FR-CTR-13 | #219 | — |
 | FR-CTR-14 | #233 | — |
+| FR-CTR-15 | #234 | — |
 | FR-SKL-01 | #2 | M1 |
 | FR-SKL-02 | #2 | M1 |
 | FR-SKL-03 | #1 | M1 |
-| FR-SKL-04 | #120 | M3 |
+| FR-SKL-04 | #120, #234 | M3 |
 | FR-SKL-05 | #120 | M3 |
 | FR-SKL-06 | #140 | M3 |
 | FR-SKL-07 | #158, and #202 since 5.0.0 | M3, M5 |
@@ -143,8 +144,9 @@ Every approved requirement of M1 to M4 maps to exactly one epic, or to one issue
 | FR-SKL-20 | #213 | — |
 | FR-SKL-21 | #213 | — |
 | FR-SKL-22 | #213 | — |
-| FR-SKL-29 | #233 | — |
+| FR-SKL-29 | #233, #234 | — |
 | FR-SKL-30 | #242, #234 | — |
+| FR-SKL-31 | #234 | — |
 | FR-VER-01 | #2 | M1 |
 | FR-VER-02 | #2 | M1 |
 | FR-MEM-01 | #5 | M1 |

@@ -56,6 +56,11 @@ the users have a word, a generic name, a long name where a short one is clear, a
 folder. A name the framework fixes is never a defect, and neither is one you would only
 have picked differently.
 
+A file or folder that fails the contract's "Where code goes", or the repository's own rule, is one Medium
+finding each, placed by its path alone. It names the point that failed (role, subject, dependency, growth, or
+reading) and the concrete harm to the next change; without both it is not a finding. Only what the work caused
+counts, growing an already bad file included. The rest is *pre-existing*.
+
 ## Conditional lenses
 
 Loaded only when the area touches the surface, for the cases they hold:

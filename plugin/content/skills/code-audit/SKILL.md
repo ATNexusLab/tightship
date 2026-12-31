@@ -66,7 +66,8 @@ before it, and the rule that governs it. Then:
 
 - what was already there before the work (counted as *pre-existing*);
 - what the linter, the type checker, or CI already catches;
-- style, naming taste, and nitpicks, except the comments and the naming defects the `maint` axis covers;
+- style, naming taste, and nitpicks, except the comments, the naming defects, and the organization the `maint`
+  axis covers;
 - lines the work did not touch, unless the work made them reachable;
 - "what if in the future", with no path today;
 - paranoia about trusted internal input.
@@ -88,8 +89,8 @@ In the chat's language, one screen, no jargon the scenario does not explain:
 
 Nothing more is printed until the user asks. On demand, from the ledger:
 
-- `open <n>` or `next`: the scenario, the snippet at `path:line`, how it was confirmed, the fix, and its
-  rough effort.
+- `open <n>` or `next`: the scenario, the snippet at `path:line`, how it was confirmed, the fix (for a finding
+  on organization, the proposed split), and its rough effort.
 - the detail of any count: the Low findings, the pre-existing ones, the refuted candidates and why.
 - `verify <n>`: dispatch `{{agent:adversarial-verifier}}` on that one finding.
 

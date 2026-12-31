@@ -15,7 +15,8 @@ The contract is the always-on text that tells the agent how to work
 ([FR-CTR-01](../../../product/requirements/functional/contract.md#fr-ctr-01)). It has one authored copy,
 `plugin/content/contract.md`, and each harness renders it into whatever puts text in a session's context.
 Since #140 it also carries the rules the companion plugins held: the smallest change that fully works, in
-**Code**, and the shape of a reply, in **Replies**.
+**Code**, and the shape of a reply, in **Replies**. Since #234 **Code** also
+holds the criterion for where code goes, which `grilling`, `delivery`, `closeout`, and `code-audit` apply.
 
 ## How it reaches a Claude Code session
 

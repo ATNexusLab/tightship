@@ -72,13 +72,17 @@ On Windows, run every command in Git Bash.
 | FR-SKL-02.1 | Manual: run `/tightship:handoff claim` and `/tightship:sprint plan`; each answers from its own instructions with the argument given | | | |
 | FR-SKL-03.1 | Test: `crates/xtask/tests/build/references.rs` `references_render_under_the_plugin_names` and `a_token_naming_a_missing_piece_fails_and_leaves_no_plugin` | | | |
 | FR-SKL-18.1–18.4 | Manual: run `/tightship:share` in PDF, Word, and slides, with and without templates in `docs/assets/templates/`, and confirm approval comes before generation, templates keep headers/fonts/colors, and `exports/` leaves `git status` clean. Test: `crates/tightship/tests/docs_export.rs` | | | |
-| FR-SKL-29.1, FR-SKL-29.2, FR-SKL-29.5 | Manual: in a scratch repository with a glossary, plan a feature with a new table and route; one table asks for both names before the plan, leaves `created_at` out, and the confirmed term is in the glossary at the handover | | | |
+| FR-SKL-29.1, FR-SKL-29.2, FR-SKL-29.5 | Manual: in a scratch repository with a glossary, plan a feature with a new table and route; the table of files in the plan asks for both names, leaves `created_at` out, and the confirmed term is in the glossary at the handover | | | |
 | FR-SKL-29.3, FR-SKL-29.4 | Manual: approve a plan that leaves out a table the feature needs; the handover lists its provisional name. Repeat with a migration that must run on a database whose data stays; the agent asks first | | | |
 | FR-SKL-29.6 | Manual: plan a change to a module with a generic name; the plan proposes the rename with its file count, and nothing is renamed after a "no" | | | |
+| FR-SKL-04.3, FR-SKL-04.4 | Manual: run `/tightship:bootstrap contract` in a repository whose code holds two patterns; it asks which one new code follows and recommends the framework's, and the `AGENTS.md` records it in a few lines and names what departs from it | | | |
 | FR-SKL-30.1, FR-SKL-30.3 | Manual: in a scratch repository, run `/tightship:bootstrap editor`; the session reads `editor.md` and no other area's part. Run it with no area; the five run in order, each with its approval | | | |
 | FR-SKL-30.2 | Test: `crates/xtask/tests/build/content.rs` `a_command_carries_its_supporting_files` | | | |
 | FR-SKL-30.4, FR-SKL-21.1 | Manual: in a scratch repository with no `docs/`, run `/tightship:requirements`; the session reads `kickoff.md` and not the `workflow` skill. Run `/tightship:sprint plan` in one whose milestones all have epics; it reads neither `milestone-epics.md` nor `close.md`, and its last line names the next step | | | |
 | FR-SKL-30.5 | Manual: ask why a query is slow in a repository with a database; the session reads `database.md` of `performance-analysis`, with `backend.md` when a request runs the query, and not `frontend.md`. Ask to merge a pull request; it reads `merging.md` of `delivery` before the first host call | | | |
+| FR-SKL-31.1, FR-SKL-31.5 | Manual: plan a feature of several files; the plan has one table with each file and each new name. Ask for a typo to be fixed; no table appears | | | |
+| FR-SKL-31.2, FR-SKL-31.3 | Manual: plan a change to a file of thousands of lines that covers several subjects; the plan proposes its split as the first stage. Refuse it; the file is not split and the new code is in its own file beside it | | | |
+| FR-SKL-31.4 | Manual: ask for a small change to the same file with no plan; the handover names the point that fails and proposes the split | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |
@@ -112,6 +116,10 @@ On Windows, run every command in Git Bash.
 | FR-CTR-13.4 | Manual: commit a comment that contradicts its code and two that repeat it, then run the audit command; the report lists one Medium and counts one Low | | | |
 | FR-CTR-14.1, FR-CTR-14.2 | Manual: in a scratch repository with a glossary, ask for a feature in a framework that fixes file names; its names use the glossary's words, and the framework's files keep theirs. Test: `crates/xtask/tests/contract.rs` `the_shipped_contract_carries_the_rules_within_its_budget` | | | |
 | FR-CTR-14.3 | Manual: commit a module with a generic name and one that repeats its folder, then run the audit command; the report counts one Low for both | | | |
+| FR-CTR-15.1, FR-CTR-15.2 | Manual: in a repository whose architecture separates route, service, and repository, ask for a health route, then for a route with a business rule and its own query; the first is one file, and the second has one file per role. Test: `crates/xtask/tests/contract.rs` `the_shipped_contract_carries_the_rules_within_its_budget` | | | |
+| FR-CTR-15.3, FR-CTR-15.4 | Manual: ask for a feature large enough to fill one file with several subjects; the handover shows it split. Ask for a change to a file already in that state; the split is proposed, not made | | | |
+| FR-CTR-15.5 | Manual: ask for one more icon in a folder of 60; the folder stays on one level | | | |
+| FR-CTR-15.6 | Manual: commit a file that mixes a route, a rule, and a query in that repository, then run the audit command; the report lists one Medium that names the point and the harm, and counts an older file in the same state as pre-existing | | | |
 | NFR-PERF-03.1 | Test: `cargo xtask build` fails past 8,000 characters, `crates/xtask/tests/contract.rs` `a_contract_past_8000_characters_fails_and_leaves_no_plugin`. Manual: `dist/<harness>/contract/` holds only `part-1.md` and `memory.md` | | | |
 
 ## Memory

@@ -394,3 +394,38 @@ name invented, generic, longer than it needs, or repeating its folder.
 | Status | approved |
 | Milestone | — |
 | Since | v6.10.0 |
+
+<a id="fr-ctr-15"></a>
+
+## FR-CTR-15 — Code is organized by one criterion
+
+> As an adopter, I want the agent to put each piece of code where it belongs, so that I never find a huge
+> file, or a tree of files with almost nothing in them, after the work is done.
+
+The system shall instruct the agent to decide where code goes by weighing its role, its subject, what it
+depends on, the planned growth, and how it reads, against the project's architecture and the recommended
+practice of its language and framework, and to choose the simplest option that meets them all.
+
+**Acceptance criteria**
+
+- **FR-CTR-15.1** — Given a small route that only answers, when the agent writes it, then it is one file.
+- **FR-CTR-15.2** — Given a small route with a business rule and its own query, in a project whose
+  architecture separates those roles, when the agent writes it, then each role is in its own file.
+- **FR-CTR-15.3** — Given a file about one broad subject that the agent's own work made hard to read, when the
+  work is handed over, then the file is already split into the parts of that subject.
+- **FR-CTR-15.4** — Given a file that was already in that state, when the work touches it, then the agent
+  proposes its split and does not split it without the adopter's agreement.
+- **FR-CTR-15.5** — Given a folder of many equivalent items, such as icons, when the agent adds one, then the
+  folder stays on one level.
+- **FR-CTR-15.6** — Given work that left a file or a folder outside the criterion, when the adopter audits it,
+  then the report has one Medium finding for each, with the point that failed and the harm to the next change,
+  and counts as pre-existing what the work did not cause.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | One rule was a reason never to split a file, and another filled the tree with small folders. Huge files appear when nobody reads the code, so the result cannot depend on a review. |
+| Source | Maintainer, change request [#234](https://github.com/ATNexusLab/tightship/issues/234) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.14.0 |
