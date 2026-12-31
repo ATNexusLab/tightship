@@ -600,7 +600,7 @@ the project, the design, and the user guides.
 > workflow without remembering its order.
 
 The system shall end each command of the development loop with the next step for the repository's
-situation, taken from one table of situations the agent can load at any time.
+situation, and keep the order of the commands by situation in one table the agent can load at any time.
 
 | Attribute | Value |
 | --- | --- |
@@ -609,14 +609,14 @@ situation, taken from one table of situations the agent can load at any time.
 | Priority | Must |
 | Status | approved |
 | Milestone | — |
-| Since | v6.0.0 |
+| Since | v6.0.0, changed in v6.12.0 |
 
 **Acceptance criteria**
 
 - **FR-SKL-21.1** — Given a command of the development loop, when it ends, then its last line names the next
   command for the repository's situation.
 - **FR-SKL-21.2** — Given a session outside any command, when the adopter asks what comes next, then the
-  agent answers from the same table of situations.
+  agent answers from the table of situations.
 - **FR-SKL-21.3** — Given the next step, when the command ends, then it does not start that step; the
   adopter starts it, in the same session or another.
 
@@ -894,3 +894,6 @@ have the agent read it only when that case applies.
   holds every part.
 - **FR-SKL-30.3** — Given the bootstrap with no area, when it runs, then it goes through the five areas in the
   same order and with the same approvals as before.
+- **FR-SKL-30.4** — Given a command whose steps split by case, such as planning or closing a sprint, when the
+  adopter runs one case in a harness that reads a command's parts apart, then the agent loads the steps of the
+  others only when that case calls for them.

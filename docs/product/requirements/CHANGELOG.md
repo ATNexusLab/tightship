@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.12.0] - 2026-12-31
+
+Seven commands loaded a whole skill to read one row of a table, and four loaded the steps of a case that did
+not apply. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-SKL-30.4: a command whose steps split by case loads only the case that applies.
+
+### Changed
+
+- FR-SKL-21: each command states its own next step, and one table keeps the order by situation.
+
 ## [6.11.0] - 2026-12-31
 
 A bootstrap of one area loaded the text of the five, and the command was close to the size one harness stops

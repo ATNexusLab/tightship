@@ -11,37 +11,24 @@ The backlog lives on the project host (configured by `{{command:bootstrap}}`); t
 live in `docs/product/roadmap/`, written with the templates of `{{skill:project-docs}}`'s `roadmap.md`,
 loaded with {{capability:skill-tool}}. Status is never mirrored into the docs — the host owns it.
 
-Load `{{skill:workflow}}` and `{{skill:project-host}}` with {{capability:skill-tool}} and run the entry check
-for this command before anything else; the report ends with `{{skill:workflow}}`'s `Next:` line. Board
-stages, sprint fields, product milestones, and estimates follow the repository's scenario in
+Load `{{skill:project-host}}` with {{capability:skill-tool}}. Before anything else, check that the project
+host's board and sprint setup exist (`{{command:bootstrap}} project` creates them), and the SRS
+(`{{command:requirements}}`). When something is missing, say what it is and the command that creates
+it, and ask whether to go on before writing anything.
+
+Board stages, sprint fields, product milestones, and estimates follow the repository's scenario in
 `{{skill:project-host}}`. Only the current sprint is planned in detail; the next one is planned when it
 closes.
+
+The report ends with one line, `Next: <command or skill> — <why, in one clause>`: the sprint's first item,
+with `{{command:spec}}` when it is a feature with no closed spec, otherwise `{{skill:grilling}}`. The next
+step is named, never started: no command runs the next one by itself.
 
 ## `plan`
 
 ### 1. Roadmap — only when `docs/product/roadmap/` is missing, or a milestone has no epics yet
 
-- Split the next unplanned milestone of `docs/product/requirements/` into epics. An epic is one
-  capability a user can observe, sized to be specced as one `{{command:spec}}`.
-- The requirement coverage of `roadmap.md` holds before anything is written: a requirement with no
-  epic, or with two, is fixed first.
-- Run a `{{skill:grilling}}` session over the split: the epics, their order, and what each covers. Nothing is
-  created before it closes.
-- On scenarios with native product milestones (GitHub, GitLab Premium), create the milestone `M<N> — <name>`
-  on the host if it does not exist. On GitLab Free, milestones serve sprints, so product milestones live only
-  in `docs/product/roadmap/`.
-- Create each epic on the host via `{{skill:project-host}}` (in Backlog, with its `area:*` label, and the
-  product milestone when native). Body:
-
-  ```markdown
-  <One sentence: what the user can do when this epic is done.>
-
-  **Covers:** FR-<AREA>-NN, NFR-<CHAR>-NN
-  **Spec:** pending — written when the epic enters a sprint.
-  ```
-
-- Write `docs/product/roadmap/README.md`: the milestone (with its host link when native), its epics with
-  issue/epic numbers, and the requirement coverage table.
+Read [`milestone-epics.md`](sprint/milestone-epics.md) and follow it.
 
 ### 2. Refinement
 
@@ -76,26 +63,7 @@ Only this sprint is planned in detail. The next one is planned when this one clo
 
 ## `close`
 
-1. Check for stale board cards (merges made on the site) and the execution order, and fix them via
-   `{{skill:project-host}}`. List the sprint's items from the host: done — Staging or Done (on GitLab with an
-   integration branch, read Staging from MRs already merged into it) — and not done. An item in Staging is
-   done for the sprint; the release closes it.
-2. For each item not done: why, and whether it carries over to the next sprint or returns to Backlog —
-   I decide.
-3. Write the dated result into `docs/product/roadmap/sprints/sprint-NN.md`. On scenarios with native product
-   milestones, close the host milestone once every issue in it is closed; on GitLab Free, close the sprint
-   milestone.
-4. Measure the estimates. Sum the points planned, delivered, and carried. For each item, propose its
-   actual size in points from its diff and its days in progress, and I confirm it. Each item whose actual
-   size is more than half over or under its estimate gets one line with its cause: scope grew, a
-   dependency, underestimated, or overestimated. Append the sprint's row and those lines to
-   `docs/product/roadmap/estimation.md`, with the average of the last three sprints recomputed.
-5. Run `tightship docs check`, and read each doc under `docs/system/` against the code its `covers` lists:
-   does it still hold? Each finding, and each doc that no longer holds, is proposed as an item of the next
-   sprint, to be realigned by `{{command:docs}}` with its group; it becomes one at my word.
-6. A requirement or architecture change the sprint revealed → report it here, naming
-   `{{command:requirements}}` for the user to run, or the ADR to write.
-7. Then run `plan` for the next sprint.
+Read [`close.md`](sprint/close.md) and follow it.
 
 ## Output
 

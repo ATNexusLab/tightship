@@ -6,8 +6,14 @@ argument-hint = "[system|presentation|design|guides | optional notes]"
 
 Write or realign the docs that describe what the project is and how it is built, for: {{capability:arguments}}
 
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
+Before anything else, check that `docs/README.md` exists (`{{command:bootstrap}} site` creates it) and, for
+`presentation`, the SRS (`{{command:requirements}}`). When something is missing, say what it is
+and the command that creates it, and ask whether to go on before writing anything.
+
+The report ends with one line, `Next: <command or skill> — <why, in one clause>`: with no
+`product/roadmap/` or no sprint running, `{{command:sprint}} plan`; otherwise the work in progress. The
+next step is named, never started: no command runs the next one by itself. Run by
+`{{command:closeout}}`, this command is not a next step: it is part of the delivery being closed.
 
 This command manages four groups of `docs/`, each written on first run and realigned alone on later runs:
 

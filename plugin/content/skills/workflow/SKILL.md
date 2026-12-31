@@ -1,12 +1,12 @@
 +++
 name = "workflow"
-description = "Use when a command starts or ends, or when unsure what comes next: the order of the commands by situation, what each one needs first, and its Next line."
+description = "Use when unsure what comes next: the order of the commands by situation, and which command owns each doc."
 +++
 
 # Workflow
 
 The workflow has no single order: the situation picks the sequence. Each command checks at its start that
-what it reads exists, and ends by naming the next step.
+what it reads exists, and ends by naming the next step; both are in the command itself.
 
 ## Sequences by situation
 
@@ -36,27 +36,9 @@ Each doc belongs to the command whose work produces its facts:
 | Describe what exists | `{{command:docs}}` | `system/`, `presentation/`, `product/design/`, `guides/` |
 | Prepare the repository | `{{command:bootstrap}}` | `AGENTS.md`, project skills, the project host setup, `docs/README.md` and the site, the editor |
 
-## Entry check and next step, per command
+## Who starts a command
 
-| Command | Needs before it starts | Next, by what the repository has |
-| --- | --- | --- |
-| `{{command:requirements}}` | nothing; on a repository with no `docs/`, it asks the docs' language first | no `gates` project skill → `{{command:bootstrap}}`; no `system/` or `presentation/` → `{{command:docs}}`; a change → `{{command:sprint}} plan` |
-| `{{command:bootstrap}}` | nothing | no SRS → `{{command:requirements}}`; otherwise → `{{command:docs}}` |
-| `{{command:docs}}` | `docs/README.md` (`{{command:bootstrap}} site`); for `presentation`, the SRS (`{{command:requirements}}`) | no `product/roadmap/` or no sprint running → `{{command:sprint}} plan`; otherwise the work in progress |
-| `{{command:sprint}}` | the project host board and sprint setup (`{{command:bootstrap}} project`); the SRS (`{{command:requirements}}`) | the sprint's first item: `{{command:spec}}` when it is a feature with no closed spec, otherwise `{{skill:grilling}}` |
-| `{{command:spec}}` | the SRS, when the feature cites requirements (`{{command:requirements}}`) | `{{command:epic}}` |
-| `{{command:epic}}` | a closed spec (`{{command:spec}}`) | `{{skill:grilling}}` on the first issue |
-| `{{command:closeout}}` | stated in the command itself | the user reads the diff; then the sprint's next item |
-
-**Entry check.** When something a command needs is missing, say what it is and the command that creates it,
-and ask whether to go on before writing anything.
-
-**Next line.** A command's report ends with one line: `Next: <command or skill> — <why, in one clause>`. When
-two conditions of its Next cell hold, name the first one and why. The next step is named, never started:
-no command runs the next one by itself. `{{command:docs}}` run by `{{command:closeout}}` is not a next step: it
-is part of the delivery being closed. The same holds for `{{command:sync}}` inside `{{command:handoff}}`.
-
-**Who starts it.** The agent can start `{{command:audit}}`, `{{command:spec}}`, `{{command:closeout}}`,
+The agent can start `{{command:audit}}`, `{{command:spec}}`, `{{command:closeout}}`,
 `{{command:docs}}`, and `{{command:sync}}`, the last one only as its text says. Only the user starts the
 others: the agent reports why one is needed and names it.
 

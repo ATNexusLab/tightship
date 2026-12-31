@@ -25,7 +25,6 @@ the session:
 | `{{skill:technical-writing}}` | the closeout itself is about to create or edit a doc, such as `README.md` |
 | `{{skill:delivery}}` | the repository uses an issue tracker |
 | `{{skill:prose-editing}}` | the delivery wrote text for people beyond a one-line commit message |
-| `{{skill:workflow}}` | always, at the end, for the `Next:` line |
 
 ## 1. Docs upkeep — always
 
@@ -95,7 +94,8 @@ a one-line commit message.
 
 ## Output
 
-The block ends with the `Next:` line of `{{skill:workflow}}`.
+The block ends with the `Next:` line: the user reads the diff, then the sprint's next item, with the reason in
+one clause. The next step is named, never started.
 
 ```text
 Closeout:

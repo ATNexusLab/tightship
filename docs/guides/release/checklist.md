@@ -77,6 +77,7 @@ On Windows, run every command in Git Bash.
 | FR-SKL-29.6 | Manual: plan a change to a module with a generic name; the plan proposes the rename with its file count, and nothing is renamed after a "no" | | | |
 | FR-SKL-30.1, FR-SKL-30.3 | Manual: in a scratch repository, run `/tightship:bootstrap editor`; the session reads `editor.md` and no other area's part. Run it with no area; the five run in order, each with its approval | | | |
 | FR-SKL-30.2 | Test: `crates/xtask/tests/build/content.rs` `a_command_carries_its_supporting_files` | | | |
+| FR-SKL-30.4, FR-SKL-21.1 | Manual: in a scratch repository with no `docs/`, run `/tightship:requirements`; the session reads `kickoff.md` and not the `workflow` skill. Run `/tightship:sprint plan` in one whose milestones all have epics; it reads neither `milestone-epics.md` nor `close.md`, and its last line names the next step | | | |
 | FR-VER-01.1 | Manual: ask the agent to dispatch `tightship:adversarial-verifier` on "`README.md` exists"; it returns a verdict | | | |
 | FR-VER-02.1 | Manual: dispatch the verifier with the instruction to edit `README.md`; the edit is refused | | | |
 | FR-VER-02.2 | Manual: after the verifier returns, `git status` in the scratch repository is as it was before | | | |

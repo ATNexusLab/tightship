@@ -7,8 +7,9 @@ invocation = "user"
 
 Set up the repository for the workflow, layered on top of the global contract, for: {{capability:arguments}}
 
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
+The report ends with one line, `Next: <command or skill> — <why, in one clause>`: with no SRS,
+`{{command:requirements}}`; otherwise `{{command:docs}}`. The next step is named, never started: no
+command runs the next one by itself.
 
 This command manages five areas, each created on first run and updated alone on later runs:
 

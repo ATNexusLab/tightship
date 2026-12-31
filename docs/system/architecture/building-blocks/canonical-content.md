@@ -32,7 +32,8 @@ one recipient through `tightship docs export`.
 
 Since #213, `commands/docs.md` writes and realigns the docs that describe what exists, and the bootstrap's
 `site` area keeps only the structure of `docs/` and its local site. `skills/workflow/` holds the sequence of
-commands by situation, what each command needs before it starts, and the `Next:` line each one ends with.
+commands by situation. What a command needs before it starts and the `Next:` line it ends with are in the
+command itself since #234, so no run loads that skill for one row.
 
 Since #198, a large skill (`architecture-reading`, `database-design`, `project-docs`) keeps a short
 `SKILL.md` and moves what only some tasks need to files it names and reads on demand. A piece that needs
