@@ -1,9 +1,9 @@
 ---
 covers:
-  - harnesses/codex/plugin/terminal-displays.toml
-  - tightship/src/install/provider/status_line.rs
-  - tightship/src/status/**
-  - tightship/src/hook/integrations/status_line.rs
+  - plugin/harnesses/codex/plugin/terminal-displays.toml
+  - crates/tightship/src/install/provider/status_line.rs
+  - crates/tightship/src/status/**
+  - crates/tightship/src/hook/integrations/status_line.rs
 ---
 
 # Status line

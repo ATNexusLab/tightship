@@ -1,6 +1,6 @@
 ---
 covers:
-  - tightship/src/vault/**
+  - crates/tightship/src/vault/**
 ---
 
 # Vault

@@ -1,12 +1,12 @@
 ---
 covers:
-  - tightship/src/hook/session/context.rs
-  - tightship/src/hook/session/event.rs
-  - tightship/src/install/lifecycle/session.rs
-  - tightship/src/install/lifecycle/activation.rs
-  - tightship/src/update/**
-  - tightship/src/hook/update.rs
-  - tightship/src/hook/integrations/marketplace_auto_update.rs
+  - crates/tightship/src/hook/session/context.rs
+  - crates/tightship/src/hook/session/event.rs
+  - crates/tightship/src/install/lifecycle/session.rs
+  - crates/tightship/src/install/lifecycle/activation.rs
+  - crates/tightship/src/update/**
+  - crates/tightship/src/hook/update.rs
+  - crates/tightship/src/hook/integrations/marketplace_auto_update.rs
 ---
 
 # Update

@@ -11,8 +11,9 @@ their word. The pipeline is in the [release spec](../../specs/release-m1/release
    against a build of `develop`. Use the versions and platforms specified for each row. The Codex
    verifier isolation checks gate publication on macOS and run directly in production on Linux and
    native Windows.
-3. **Release `develop` into `main`.** Open a pull request from `develop` to `main`, wait for its gates, and
-   merge it as a merge commit, so every `Closes #<n>` it carries closes its issue.
+3. **Release `develop` into `main`.** Open a pull request from `develop` to `main`, wait for its checks, and
+   merge it as a merge commit, so every `Closes #<n>` it carries closes its issue. The Rust checks it shows
+   come from the last push to `develop`, and GitHub does not hold the merge until they pass.
 4. **The merge publishes it.** The push to `main` runs `.github/workflows/release.yml`, which tags the merge
    commit `v<version>` from `Cargo.toml`, unless that version already has a release. It then builds the
    binary for the four platforms and publishes `v<version>` as the latest release, with

@@ -1,0 +1,22 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.158", features = ["preserve_order"] }
+sha2 = "=0.11.3"
+tempfile = "=3.27.0"
+toml = { version = "=1.2.3", features = ["preserve_order"] }
+zip = { version = "=9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+portable-pty = "=0.9.0"
+
+[target.'cfg(unix)'.dev-dependencies]
+libc = "=0.2.192"
+
+[lints]
+workspace = true

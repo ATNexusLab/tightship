@@ -1,5 +1,235 @@
 # Changelog
 
+## [6.20.0] - 2026-12-31
+
+The database skills said nothing on table ownership, deliberate copies, hierarchies, history, relations to
+several kinds of entity, or what comes after an index. Issue
+[#241](https://github.com/ATNexusLab/tightship/issues/241).
+
+### Added
+
+- FR-SKL-38: the data model and its growth are weighed case by case.
+
+### Changed
+
+- FR-SKL-32.7: a module still calls only what another exposes, and may now read its tables as FR-SKL-38 sets.
+
+## [6.19.0] - 2026-12-31
+
+Interfaces still came out generic, because the agent built its first idea. Issue
+[#240](https://github.com/ATNexusLab/tightship/issues/240).
+
+### Added
+
+- FR-SKL-37: a new look starts from its audience and from what the project already uses, a new screen is
+  chosen among drawn arrangements, and the built screen is critiqued.
+
+## [6.18.0] - 2026-12-31
+
+The frontend skill held the traps of each framework and not where its files go. Issue
+[#239](https://github.com/ATNexusLab/tightship/issues/239).
+
+### Added
+
+- FR-SKL-36: a frontend takes the recommended structure of its framework, for eight of them and for two React
+  routers.
+
+### Changed
+
+- FR-SKL-23.1: the frontend skill also has a file for React Router and one for TanStack Router.
+
+### Fixed
+
+- The SvelteKit file told the agent to read environment values from modules that SvelteKit 3 deprecates.
+
+## [6.17.0] - 2026-12-31
+
+Every API style but HTTP shared four lines, and the error rule named no standard. Issue
+[#238](https://github.com/ATNexusLab/tightship/issues/238).
+
+### Added
+
+- FR-SKL-35: REST, SOAP, GraphQL, RPC, and events each have their own rules, and the style of a new API is
+  recommended case by case.
+
+## [6.16.0] - 2026-12-31
+
+With the single tree gone, no piece said how each language and framework organizes a backend. Issue
+[#237](https://github.com/ATNexusLab/tightship/issues/237).
+
+### Added
+
+- FR-SKL-34: a backend takes the recommended structure of its ecosystem, for nine of them, in the layered and
+  the hexagonal architecture.
+
+## [6.15.0] - 2026-12-31
+
+The architecture skill imposed one tree on every language and turned a simple application away. Issue
+[#236](https://github.com/ATNexusLab/tightship/issues/236).
+
+### Added
+
+- FR-SKL-32: the agent weighs the layered and the hexagonal architecture case by case, with a default for the
+  project and modules that may depart from it.
+- FR-SKL-33: background work, sign-in, and observability each have a recommended starting point and the signs
+  that call for something else.
+
+## [6.14.0] - 2026-12-31
+
+The agent added to a file until it was huge, or created files with nothing to put in them, because two rules
+pulled in opposite directions. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-CTR-15: one criterion says where code goes, and an audit reports a file or folder that fails it.
+- FR-SKL-31: the plan shows every file it creates, changes, or splits, and proposes the split of what was
+  already badly organized.
+- FR-SKL-04.3 and FR-SKL-04.4: the `AGENTS.md` records the pattern new code follows and what departs from it.
+
+### Changed
+
+- FR-SKL-29: the new names are confirmed inside the plan, in the table of its files, and no longer before it.
+
+## [6.13.0] - 2026-12-31
+
+Five skills loaded the text of every case, such as how to merge or how to measure a database, whatever the
+task was. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-SKL-30.5: a skill loads the part that serves one case only when the task is in that case.
+
+## [6.12.0] - 2026-12-31
+
+Seven commands loaded a whole skill to read one row of a table, and four loaded the steps of a case that did
+not apply. Issue [#234](https://github.com/ATNexusLab/tightship/issues/234).
+
+### Added
+
+- FR-SKL-30.4: a command whose steps split by case loads only the case that applies.
+
+### Changed
+
+- FR-SKL-21: each command states its own next step, and one table keeps the order by situation.
+
+## [6.11.0] - 2026-12-31
+
+A bootstrap of one area loaded the text of the five, and the command was close to the size one harness stops
+reading at. Issue [#242](https://github.com/ATNexusLab/tightship/issues/242).
+
+### Added
+
+- FR-SKL-30: a command or a skill loads the text of one case only when that case applies.
+
+## [6.10.0] - 2026-12-30
+
+The agent picked unclear names, above all in Portuguese, and nobody checked a module or a table name before
+the code used it. Issue [#233](https://github.com/ATNexusLab/tightship/issues/233).
+
+### Added
+
+- FR-CTR-14: a name says at first sight what the thing is, and an audit reports the five defects.
+- FR-SKL-29: the adopter confirms the names that structure the system before the code uses them.
+
+## [6.9.0] - 2026-12-30
+
+Issues reached the board with their dependencies recorded and their cards out of order, so the board did not
+show what comes next. Issue [#235](https://github.com/ATNexusLab/tightship/issues/235).
+
+### Added
+
+- FR-SKL-28: the cards follow the execution order, and the agent checks it after each write, at the start of
+  a delivery, and in the sprint's plan and close.
+
+## [6.8.0] - 2026-12-30
+
+Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left
+GitLab, merging, and received review comments uncovered. Issue
+[#220](https://github.com/ATNexusLab/tightship/issues/220).
+
+### Added
+
+- FR-SKL-27: one skill handles GitHub, GitLab Free, and GitLab Premium natively on demand, covering
+  boards, epics, sprints, estimates, dependencies, PR/MR reviews, received review comments, and merging.
+
+### Changed
+
+- FR-CTR-06.1 and FR-CTR-11: the hard line on git and host actions is host-neutral and covers moving the
+  board card as part of the requested step.
+
+## [6.7.0] - 2026-12-23
+
+The contract left code comments to each project's conventions, so in a project that records none, each harness
+decided alone how much to comment. Issue [#219](https://github.com/ATNexusLab/tightship/issues/219).
+
+### Added
+
+- FR-CTR-13: code comments follow one standard, which a project can replace and an audit checks.
+
+## [6.6.0] - 2026-12-23
+
+A harness could change only a phrase of a canonical piece, and the harnesses now differ in whole rules. Issue
+[#222](https://github.com/ATNexusLab/tightship/issues/222).
+
+### Added
+
+- NFR-MNT-01.2 and NFR-MNT-01.3: an override is reviewed when the canonical text changes, and states its reason.
+- NFR-FLEX-06.2: an override names no harness but its own.
+
+### Changed
+
+- NFR-MNT-01: each piece has one canonical copy, and a harness holds only its differences from it.
+- NFR-FLEX-06: a harness's overrides are one of the places that may name it.
+
+## [6.5.0] - 2026-12-23
+
+The contract said which gates a delivery passes and not how often they run, so an agent could repeat the full
+suite over code that had not changed. Issue [#226](https://github.com/ATNexusLab/tightship/issues/226).
+
+### Added
+
+- FR-CTR-12: every gate runs once, at the end of a delivery, and a risky change gets a check of its own.
+
+## [6.4.0] - 2026-12-22
+
+The grilling told the agent to confirm every fact the repository shows, and the bootstrap and docs commands
+told it to ask none of them again. Whether to ask now depends on the situation. Issue
+[#223](https://github.com/ATNexusLab/tightship/issues/223).
+
+### Added
+
+- FR-SKL-19.4: the bootstrap confirms a fact that is questioned, contradicted, or about to change.
+
+### Changed
+
+- FR-SKL-19.3: a recorded decision is not asked again when there is no reason to doubt it.
+
+## [6.3.0] - 2026-12-22
+
+The closeout told the agent to run the docs command, which only the adopter could start, and the command
+committed each group while a delivery keeps its changes in the diff. Issue
+[#224](https://github.com/ATNexusLab/tightship/issues/224).
+
+### Added
+
+- FR-SKL-20.6: a delivery can run the docs command, which then leaves its change in the diff.
+- Permissions: the agent invokes the commands not reserved to the adopter.
+
+## [6.2.0] - 2026-12-22
+
+The contract said that approving a plan authorizes only local preparation, while the delivery, the closeout,
+and the bootstrap described a commit as the normal end of the work, so an agent could commit before the
+adopter read the diff. Request [#218](https://github.com/ATNexusLab/tightship/issues/218).
+
+### Added
+
+- FR-CTR-11: the agent commits, pushes, and opens a pull request only when the adopter asks for it.
+
+### Changed
+
+- FR-CTR-06.1: the hard lines cover the local commit, and the list names faithful reports, which the contract
+  already held.
+
 ## [6.1.0] - 2026-12-15
 
 The maintainer corrected the same interface mistakes almost daily, and the frontend skill held only general

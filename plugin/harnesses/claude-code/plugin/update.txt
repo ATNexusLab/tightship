@@ -1,0 +1,3 @@
+Claude Code updates tightship itself. To update now, run:
+  claude plugin marketplace update tightship
+  claude plugin update tightship@tightship

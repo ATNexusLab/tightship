@@ -95,15 +95,19 @@ shape, which the adopter may change.
 | Priority | Must |
 | Status | approved |
 | Milestone | M3 |
-| Since | v2.0.0 |
+| Since | v2.0.0, changed in v6.14.0 |
 
 **Acceptance criteria**
 
 - **FR-SKL-04.1** — Given a repository with no `AGENTS.md`, when the adopter runs the bootstrap command,
   then the `AGENTS.md` it writes states no command, path, or structure the repository's files state, and no
-  procedure of one area or step.
+  procedure of one area or step, except the pattern of FR-SKL-04.3.
 - **FR-SKL-04.2** — Given a repository whose `AGENTS.md` holds such text, when the adopter runs the
   bootstrap command, then it proposes the cut and changes the file only once the adopter approves.
+- **FR-SKL-04.3** — Given a repository with code, when the bootstrap writes its `AGENTS.md`, then the file
+  records in a few lines the pattern new code follows and names what departs from it, and never the whole tree.
+- **FR-SKL-04.4** — Given code that holds two patterns, or none that suits its language and framework, when the
+  bootstrap runs, then it asks which one new code follows and recommends the one of the language or framework.
 
 <a id="fr-skl-05"></a>
 
@@ -540,7 +544,7 @@ docs structure and site, and update only the areas the adopter picks.
 | Priority | Must |
 | Status | approved |
 | Milestone | M5 |
-| Since | v5.0.0, changed in v6.0.0 |
+| Since | v5.0.0, changed in v6.0.0 and v6.4.0 |
 
 **Acceptance criteria**
 
@@ -548,8 +552,11 @@ docs structure and site, and update only the areas the adopter picks.
   state of each area and changes nothing until the adopter picks.
 - **FR-SKL-19.2** — Given an area named in the command, when it runs, then only that area is compared,
   approved, and changed.
-- **FR-SKL-19.3** — Given a decision the repository already records and nothing contradicts, when the
-  bootstrap runs, then it is not asked again.
+- **FR-SKL-19.3** — Given a decision the repository already records and no reason to doubt it, when the
+  bootstrap updates an area, then it is not asked again.
+- **FR-SKL-19.4** — Given a recorded or detected fact that the adopter questions, that the code contradicts,
+  or that the work is about to change, when the bootstrap runs the area it belongs to, then the adopter
+  confirms it before anything is written.
 
 <a id="fr-skl-20"></a>
 
@@ -585,6 +592,9 @@ the project, the design, and the user guides.
   decisions.
 - **FR-SKL-20.5** — Given a doc the closeout or the sprint review finds out of date, when either reports it,
   then the report names the docs command.
+- **FR-SKL-20.6** — Given a delivery whose closeout finds a doc out of date, when the agent runs the docs
+  command, then it asks for approval before writing and leaves the change uncommitted next to the code; run by
+  the adopter, the command commits each group.
 
 <a id="fr-skl-21"></a>
 
@@ -594,7 +604,7 @@ the project, the design, and the user guides.
 > workflow without remembering its order.
 
 The system shall end each command of the development loop with the next step for the repository's
-situation, taken from one table of situations the agent can load at any time.
+situation, and keep the order of the commands by situation in one table the agent can load at any time.
 
 | Attribute | Value |
 | --- | --- |
@@ -603,14 +613,14 @@ situation, taken from one table of situations the agent can load at any time.
 | Priority | Must |
 | Status | approved |
 | Milestone | — |
-| Since | v6.0.0 |
+| Since | v6.0.0, changed in v6.12.0 |
 
 **Acceptance criteria**
 
 - **FR-SKL-21.1** — Given a command of the development loop, when it ends, then its last line names the next
   command for the repository's situation.
 - **FR-SKL-21.2** — Given a session outside any command, when the adopter asks what comes next, then the
-  agent answers from the same table of situations.
+  agent answers from the table of situations.
 - **FR-SKL-21.3** — Given the next step, when the command ends, then it does not start that step; the
   adopter starts it, in the same session or another.
 
@@ -662,8 +672,8 @@ the work changed at five widths in a browser.
 **Acceptance criteria**
 
 - **FR-SKL-23.1** — Given the built plugin, when the frontend skill is loaded, then it names one file for
-  each of React, Vue, Svelte, Angular, plain HTML, Next.js, Nuxt, SvelteKit, Astro, Tailwind CSS, Sass, and
-  CSS, and each file resolves.
+  each of React, Vue, Svelte, Angular, plain HTML, Next.js, React Router, TanStack Router, Nuxt, SvelteKit,
+  Astro, Tailwind CSS, Sass, and CSS, and each file resolves.
 - **FR-SKL-23.2** — Given a screen the work changed, when the agent reports it done, then the report names
   the widths and states checked in a browser, or says the screen was not checked and why.
 
@@ -743,3 +753,462 @@ reading, offline writing, and push, read for the level the adopter chooses and e
 - **FR-SKL-26.1** — Given a project with no recorded level, when the agent starts progressive web app
   work, then it asks the adopter the level with the cost of each, records it in the repository's
   `AGENTS.md`, and reads only the files of that level and the levels it needs.
+
+<a id="fr-skl-27"></a>
+
+## FR-SKL-27 — A skill handles the project host natively
+
+> As an adopter working on GitHub or GitLab, I want the workflow to use each host's native resources
+> without my repeating CLI commands or moving board cards by hand, so that planning, delivery, reviews,
+> and merges work cleanly on every plan.
+
+The system shall ship one skill, loaded on demand from one file per scenario, that handles project-host
+operations natively for GitHub, GitLab Free, and GitLab Premium — boards, epics, sprints, estimates,
+dependencies, pull or merge requests, review publishing, received review comments, and merging — while
+commands and other skills stay host-neutral.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Commands and skills named GitHub and `gh` directly, never moved board cards during delivery, and left GitLab, merging, and received review comments uncovered. |
+| Source | Maintainer, [#220](https://github.com/ATNexusLab/tightship/issues/220) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.8.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-27.1** — Given a repository with no `Project host` line in its `AGENTS.md`, when `bootstrap`
+  runs, then it detects the host and plan, confirms them with the adopter, and records the line; outside
+  `bootstrap`, the agent detects on the spot and suggests recording it, and whenever a feature fails
+  because of the plan, it stops and states that the recorded line is outdated.
+- **FR-SKL-27.2** — Given a recorded scenario (GitHub, GitLab Free, or GitLab Premium), when an epic,
+  sprint, delivery, or review step runs, then the agent uses that scenario's native resources and loads
+  only the files that scenario needs.
+- **FR-SKL-27.3** — Given a requested delivery or sprint step that changes an issue's stage, when the
+  agent carries it out, then it moves the board card as part of the step without an extra question and
+  fixes cards left behind by merges made on the site.
+- **FR-SKL-27.4** — Given a review of another person's pull or merge request, when the adopter asks to
+  publish it, then the agent shows the briefing and the exact text for approval first, and submits a
+  formal approval or change request only when the adopter asks for it explicitly.
+- **FR-SKL-27.5** — Given comments on the adopter's own pull or merge request or a request to merge it,
+  when `delivery` handles them, then it triages comments and gets approval before replying or resolving
+  threads, and before merging it checks the pipeline, approvals, and conflicts, uses the repository's
+  configured merge method, and stops on a failing pipeline or missing approval.
+
+<a id="fr-skl-28"></a>
+
+## FR-SKL-28 — The board follows the execution order
+
+> As an adopter, I want the board to list the work in the order it will be done, so that the next card is
+> the next thing to do.
+
+The system shall keep an epic's written execution order, the order of its child items, their dependency
+links, and the board cards in agreement, placing each card when it creates an issue, adds one to an epic, or
+changes a dependency.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Only the epic command placed cards, once, at the top of the column, with the epic away from its child items, and no step read the board back. |
+| Source | Maintainer, change request [#235](https://github.com/ATNexusLab/tightship/issues/235) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.9.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-28.1** — Given a board with queued work, when the adopter publishes an epic, then its cards enter
+  `Todo` below that work, in execution order, with the epic right above its child items where the host shows
+  both as cards.
+- **FR-SKL-28.2** — Given a published epic, when a child item is added in the middle of its sequence, then
+  its card, the dependency links of its neighbors, the order of the child items, and the epic's written order
+  all place it there.
+- **FR-SKL-28.3** — Given an issue with no epic and no dependency, when the agent creates it, then its card
+  goes to the end of `Backlog`, unless the adopter says where it goes.
+- **FR-SKL-28.4** — Given a write to the board, the start of a delivery, or a sprint's plan or close, when
+  the agent reads the board, then it moves a card that sits above unfinished work it depends on, reports the
+  move, and shows any other difference for the adopter to decide.
+- **FR-SKL-28.5** — Given an epic whose first child item starts, when the agent moves that item, then the
+  epic moves to `In Progress` with it, and reaches a later stage only when every child item has.
+- **FR-SKL-28.6** — Given a board view with an automatic sort, when the agent checks the order, then it
+  reports that the sort hides the manual order and leaves the view as it is.
+
+<a id="fr-skl-29"></a>
+
+## FR-SKL-29 — The adopter confirms the names that structure the system
+
+> As an adopter, I want to confirm the names the system is built on before the code uses them, so that I do
+> not find a bad one when it is expensive to change.
+
+The system shall have the adopter confirm each new name of a module, entity, table, or route, and each other
+new name that data or people outside the code depend on and that leaves a doubt.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The agent decided every name alone, so a wrong module or table name was found only after code and data depended on it. |
+| Source | Maintainer, change request [#233](https://github.com/ATNexusLab/tightship/issues/233) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.10.0, changed in v6.14.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-29.1** — Given planned work that adds a module, an entity, a table, or a route, when no decision
+  remains, then the plan shows the new names in the table of its files, each with its meaning and where the word
+  comes from.
+- **FR-SKL-29.2** — Given a new column, API field, event, permission role, command, or environment variable,
+  when its word is neither in the glossary nor in the system, or more than one name fits, then it is in that
+  table, and otherwise it is not.
+- **FR-SKL-29.3** — Given a structural name that appears while the agent builds, when the name stays inside
+  the diff, then the work goes on with a provisional name that the handover lists to confirm.
+- **FR-SKL-29.4** — Given the same case, when the name would leave the diff before the handover, then the agent
+  asks before using it.
+- **FR-SKL-29.5** — Given a repository with a glossary, when the adopter confirms a new domain term, then the
+  term and its meaning enter the glossary in the same diff. A repository with no glossary gets none.
+- **FR-SKL-29.6** — Given work that changes something whose structural name has a defect, when the agent
+  presents the plan, then the plan shows the current name, the proposed one, and how many files the rename
+  touches, and nothing is renamed without the adopter's agreement.
+
+<a id="fr-skl-30"></a>
+
+## FR-SKL-30 — A run loads only the part it works on
+
+> As an adopter, I want each command and skill to load only what the work at hand uses, so that a session
+> spends its context and its cost on my work.
+
+The system shall keep the text of a command or a skill that serves a single case apart from the rest, and
+have the agent read it only when that case applies.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | A bootstrap of one area loaded the text of all five, about three times what the run used. |
+| Source | Maintainer, [#242](https://github.com/ATNexusLab/tightship/issues/242) and [#234](https://github.com/ATNexusLab/tightship/issues/234) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.11.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-30.1** — Given a harness that reads a command's parts apart, when the adopter runs the bootstrap on
+  one area, then the agent loads that area's text and the common part, and no other area's.
+- **FR-SKL-30.2** — Given a harness that reads a command as one file, when the plugin is built, then that file
+  holds every part.
+- **FR-SKL-30.3** — Given the bootstrap with no area, when it runs, then it goes through the five areas in the
+  same order and with the same approvals as before.
+- **FR-SKL-30.4** — Given a command whose steps split by case, such as planning or closing a sprint, when the
+  adopter runs one case in a harness that reads a command's parts apart, then the agent loads the steps of the
+  others only when that case calls for them.
+- **FR-SKL-30.5** — Given a skill with a part that serves one case, such as merging or measuring a database,
+  when the agent works on a task outside that case, then it does not load that part, and when the task is in
+  that case, it loads the part before the step that needs it.
+
+<a id="fr-skl-31"></a>
+
+## FR-SKL-31 — The plan shows where the code goes
+
+> As an adopter, I want the plan to list the files it creates, changes, or splits, so that I can correct where
+> the code goes before it is written.
+
+The system shall show, inside the plan, each file and folder the work creates, changes, moves, or splits, with
+what it does, together with the new names to confirm.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The adopter found where the code went only in the diff, when moving it costs a second round. |
+| Source | Maintainer, change request [#234](https://github.com/ATNexusLab/tightship/issues/234) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.14.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-31.1** — Given planned work, when the agent presents the plan, then one table lists each file or
+  name with the action, what it does, and where the word of a new name comes from.
+- **FR-SKL-31.2** — Given planned work that touches a file or folder already badly organized, when the agent
+  presents the plan, then it proposes the split as a stage of its own, before the change.
+- **FR-SKL-31.3** — Given that split refused, when the agent builds, then the old file is not split and the new
+  code goes to its own file beside it.
+- **FR-SKL-31.4** — Given such a file found during the work, or in work with no plan, when the work is handed
+  over, then the handover reports it with a proposed split.
+- **FR-SKL-31.5** — Given an edit judged at a glance, when the agent makes it, then it shows no table.
+
+<a id="fr-skl-32"></a>
+
+## FR-SKL-32 — Each part of a backend gets the architecture it needs
+
+> As an adopter, I want the agent to weigh which architecture my backend and each of its modules need, so that
+> a simple part stays simple and a part full of rules is protected.
+
+The system shall recommend the layered or the hexagonal architecture for a backend by weighing the signs of the
+case, take the one most of the system calls for as the project's default, and let a module depart from it.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The skill imposed one tree, born in one language, on every stack, and turned a simple application away with no architecture. |
+| Source | Maintainer, change request [#236](https://github.com/ATNexusLab/tightship/issues/236) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.15.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-32.1** — Given a backend whose modules only create, read, update, and delete records, when the agent
+  plans it, then it recommends the layered architecture, and no file only passes a call along.
+- **FR-SKL-32.2** — Given a project with a recorded default, when a new module calls for the other architecture,
+  then the plan's table of files shows the departure and its reason, and the adopter's ok confirms it.
+- **FR-SKL-32.3** — Given a backend with no recorded default, when the bootstrap runs or the first backend work
+  is planned, then the agent asks for the default once, with its recommendation and the signs behind it.
+- **FR-SKL-32.4** — Given a default or a departure the adopter confirmed, when the work is handed over, then
+  the `AGENTS.md` records it.
+- **FR-SKL-32.5** — Given a change inside an existing module, when the agent makes it, then the module keeps
+  its architecture. If the module no longer fits it, the plan proposes the switch as a stage of its own.
+- **FR-SKL-32.6** — Given a framework with a structure of its own, when the agent organizes the backend, then
+  it keeps the framework's folders and file names.
+- **FR-SKL-32.7** — Given a module that needs another, in either architecture, when the agent writes the call,
+  then it uses only what the other module exposes. Reading the other's tables follows
+  [FR-SKL-38](#fr-skl-38).
+
+<a id="fr-skl-33"></a>
+
+## FR-SKL-33 — Background work, sign-in, and observability start from a recommendation
+
+> As an adopter, I want the agent to recommend where to start with background work, sign-in, and observability,
+> so that my project takes on a new service only when the case calls for it.
+
+The system shall recommend a starting point for background work, for sign-in, and for observability, with the
+signs that call for something else, and leave the choice to the adopter.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | No piece said where to start, so the agent chose a message service or a sign-in mechanism with no criterion the adopter could see. |
+| Source | Maintainer, change request [#236](https://github.com/ATNexusLab/tightship/issues/236) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.15.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-33.1** — Given a project with a database and no message service, when it needs background work, then
+  the agent recommends a queue in that database, or names the signs that call for a message service.
+- **FR-SKL-33.2** — Given a system people use in a browser, when the agent plans its sign-in, then it recommends
+  a session for the browser and tokens for the other clients.
+- **FR-SKL-33.3** — Given a project with no sign-in, when the agent plans one, then it recommends the
+  framework's own accounts, or names the signs that call for an external provider.
+- **FR-SKL-33.4** — Given a new backend, when the agent writes its first request, then the log is structured and
+  each entry carries the identifier of the request, and metrics and traces are recommended only with a sign that
+  calls for them.
+- **FR-SKL-33.5** — Given a recommendation of this requirement, when the adopter chooses otherwise, then the
+  agent follows the choice.
+
+<a id="fr-skl-34"></a>
+
+## FR-SKL-34 — A backend takes the recommended structure of its ecosystem
+
+> As an adopter, I want the agent to know how my language and framework organize a backend, so that new code
+> goes where a developer of that ecosystem looks for it.
+
+The system shall hold the recommended structure of nine backend ecosystems, for the layered and the hexagonal
+architecture, and organize a backend by the one of its ecosystem.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | With the single tree gone, the agent would guess how each ecosystem organizes an application. |
+| Source | Maintainer, change request [#237](https://github.com/ATNexusLab/tightship/issues/237) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.16.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-34.1** — Given a backend with no pattern of its own, in one of the nine ecosystems, when the agent
+  plans a module, then its folders and file names are the ones that ecosystem recommends for the module's
+  architecture.
+- **FR-SKL-34.2** — Given an adopter who rejects the structure a backend has, when the agent plans its
+  reorganization, then the plan starts from the structure the ecosystem recommends.
+- **FR-SKL-34.3** — Given a backend in one of the nine ecosystems, when the agent plans or writes a module,
+  then it reads the structure of that ecosystem and of no other.
+- **FR-SKL-34.4** — Given a backend in any other ecosystem, when the agent plans a module, then it follows the
+  official docs of that ecosystem and names the page it used.
+- **FR-SKL-34.5** — Given a structure the system holds, when the adopter reads it, then it links its sources
+  and says what the official docs leave open.
+
+<a id="fr-skl-35"></a>
+
+## FR-SKL-35 — Each API style has its own rules
+
+> As an adopter, I want the agent to weigh which style my API needs and to follow the standards of that style,
+> so that whoever calls it finds what the style promises.
+
+The system shall hold the rules of REST, SOAP, GraphQL, RPC, and events apart from the rules every API shares,
+and recommend the style of a new API by weighing the signs of the case.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | Every style but HTTP shared four lines, SOAP had none, and no standard was named for errors, so the agent chose the style and its formats with no criterion the adopter could see. |
+| Source | Maintainer, change request [#238](https://github.com/ATNexusLab/tightship/issues/238) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.17.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-35.1** — Given a new API with no style chosen, when the agent plans it, then it recommends a style,
+  starting from REST, and names the signs behind it.
+- **FR-SKL-35.2** — Given a search that crosses several tables, such as the catalog of a store, when the agent
+  recommends the style, then it weighs GraphQL for that part, and the other parts may keep another style.
+- **FR-SKL-35.3** — Given an API that already follows a style or a format of its own, or an adopter who chooses
+  another, when the agent works on it, then it keeps that one.
+- **FR-SKL-35.4** — Given a task on one style, when the agent plans or writes it, then it reads the common rules
+  and the rules of that style, and of no other.
+- **FR-SKL-35.5** — Given a new REST API, when it returns an error, then the error follows RFC 9457, its `type`
+  alone identifies the problem, and a validation error lists each field that failed.
+- **FR-SKL-35.6** — Given a GraphQL mutation that can fail for a reason the user can cause, when the agent
+  designs it, then that failure is part of the result in the schema, and the top-level errors keep the rest.
+- **FR-SKL-35.7** — Given a SOAP service the project calls, changes, or has to offer, when the agent works on
+  it, then the WSDL is the contract and errors are the Faults of the standard.
+- **FR-SKL-35.8** — Given a new webhook or event, when the agent designs it, then the receiver can recognize a
+  repeated message, and can check who sent a webhook.
+- **FR-SKL-35.9** — Given an RPC technology the system holds no rules for, when the agent plans with it, then
+  it follows the official docs of that technology and names the page it used.
+
+<a id="fr-skl-36"></a>
+
+## FR-SKL-36 — A frontend takes the recommended structure of its framework
+
+> As an adopter, I want the agent to know where files go in my frontend framework, so that a new screen lands
+> where a developer of that framework looks for it.
+
+The system shall hold where routes, components, state, and data access go in React, Next.js, React Router,
+TanStack Router, Angular, Svelte, SvelteKit, Astro, Vue, and Nuxt, and organize a frontend by the one the
+project uses.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The frontend skill held the traps of each framework and not its structure, so the agent guessed where a new file goes. |
+| Source | Maintainer, change request [#239](https://github.com/ATNexusLab/tightship/issues/239) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.18.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-36.1** — Given a frontend with no pattern of its own, in a framework that lets a route's folder hold
+  other files, when the agent plans a piece only one route uses, then the piece goes beside that route.
+- **FR-SKL-36.2** — Given such a frontend, when several routes of one subject use a piece, then it goes in the
+  folder of that subject, and a piece with no subject goes with the shared components.
+- **FR-SKL-36.3** — Given an Angular or a Nuxt project, when the agent plans where a file goes, then it follows
+  the structure the official docs of that framework set.
+- **FR-SKL-36.4** — Given a frontend that already has a pattern of its own, when the agent adds a screen, then
+  its files follow that pattern.
+- **FR-SKL-36.5** — Given a project that uses a framework on top of a UI library, when the agent plans where a
+  file goes, then it follows the structure of the framework and not the one of the library alone.
+- **FR-SKL-36.6** — Given a frontend framework or router the system holds no file for, when the agent plans a
+  screen, then it follows the official docs and names the page it used.
+- **FR-SKL-36.7** — Given a structure the system holds, when the adopter reads it, then it links its sources and
+  says what the official docs leave open.
+
+<a id="fr-skl-37"></a>
+
+## FR-SKL-37 — The look is chosen before the code and critiqued on the screen
+
+> As an adopter, I want to choose among drawn arrangements before the code and have the agent critique the
+> finished screen, so that my product is well put together and does not look like every other generated one.
+
+The system shall start the look of a new or reworked design system from the people who use the product
+and from what the project and its family already use, draw two or three arrangements of each new or
+redesigned screen for the adopter to choose from, compare them with what it would make for any similar
+product, and critique the built screen against the one chosen.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The design system skill listed generic looks to avoid and gave no method, and a new screen in a project with a design system was never planned, so the agent built its first idea. In the first trial, a single draft per screen came with invented colors and a structure the maintainer could only refuse. In the next ones, the screens fell back on the admin template, and then copied the personality of a product with another audience. |
+| Source | Maintainer, change request [#240](https://github.com/ATNexusLab/tightship/issues/240) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.19.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-37.1** — Given a design system being created or its look reworked, when the agent starts, then
+  it names who uses the product and the colors, the type, and the references it found, with the place of
+  each, and asks which to follow when they disagree or when it found none.
+- **FR-SKL-37.2** — Given a look the adopter already chose in the brand, when the agent drafts the design
+  system, then the draft asks for approval only of what the brand left open.
+- **FR-SKL-37.3** — Given a new or redesigned screen, when the agent plans it, then the adopter gets one HTML
+  draft with two or three arrangements that differ in structure and hold at phone width with real content,
+  shown at phone and desktop width, and no code of the screen is written before the choice.
+- **FR-SKL-37.4** — Given a draft, when the adopter opens it, then it shows one arrangement at its real
+  size with the product's header, navigation, and brand, and says which screen it is, who uses it, and
+  for what.
+- **FR-SKL-37.5** — Given a draft about to be shown, when the agent presents it, then it says what each
+  arrangement gives and costs, and which parts it replaced for being generic.
+- **FR-SKL-37.6** — Given a draft with several arrangements, when the adopter answers without naming one, then
+  the agent asks which one before writing code.
+- **FR-SKL-37.7** — Given a small change to a screen that exists, such as a field, a text, or a fix, when the
+  agent works on it, then it makes no plan of the look and no draft.
+- **FR-SKL-37.8** — Given a built screen with a chosen arrangement, when the agent critiques its screenshots,
+  then it fixes every difference from it, or asks the adopter about one it cannot fix, and reports what is
+  left of its other remarks after one round.
+- **FR-SKL-37.9** — Given a session with no browser and no Playwright, when the agent critiques a screen, then
+  it does so from the code, and the report says that the screen was not seen.
+- **FR-SKL-37.10** — Given a brief or a brand that asks for one of the looks the system lists as generic, when
+  the agent plans, then it follows the brief.
+- **FR-SKL-37.11** — Given a new look being planned, when the agent uses a product as a reference, then it
+  opens real screens of it and names what the look takes from them, or says that it could not open them.
+- **FR-SKL-37.12** — Given a screen being redesigned, when the agent presents the draft, then it has opened
+  the current screen, or says why it could not, and lists what each arrangement moves or drops from it.
+
+<a id="fr-skl-38"></a>
+
+## FR-SKL-38 — The data model and its growth are weighed case by case
+
+> As an adopter, I want the agent to weigh how my data is shaped, and what to do when it outgrows its indexes,
+> so that the database keeps protecting it and stays fast without copies I did not need.
+
+The system shall recommend, by the signs of the case and with the cost of the choice, which module owns each
+table, when a fact is stored twice, how a hierarchy, a history, and a relation to several kinds of entity are
+stored, and what to do when an index is not enough.
+
+| Attribute | Value |
+| --- | --- |
+| Rationale | The database skill covered keys, types, constraints, and indexes, and left these cases to the agent's guess. The backend skill forbade any access to another module's data, while its own files for three frameworks accepted reading through a relation. |
+| Source | Maintainer, change request [#241](https://github.com/ATNexusLab/tightship/issues/241) |
+| Priority | Must |
+| Status | approved |
+| Milestone | — |
+| Since | v6.20.0 |
+
+**Acceptance criteria**
+
+- **FR-SKL-38.1** — Given two modules in one database, when one of them needs to show, filter, or sort by the
+  other's data, then the agent reads it with a join or a relation, and every write goes through the module
+  that owns the table.
+- **FR-SKL-38.2** — Given two modules in one database, when a read decides a business rule, then the agent asks
+  the module that owns the data.
+- **FR-SKL-38.3** — Given a foreign key between tables of two modules, when the agent writes it, then deleting
+  the parent never deletes the other module's rows.
+- **FR-SKL-38.4** — Given a new model, when the agent designs it, then each fact is stored once, and a value
+  fixed at the moment of an event, such as the price charged, is stored with that event.
+- **FR-SKL-38.5** — Given a read that was measured as slow, when the agent proposes a copy of the data, then the
+  plan says what updates the copy, how late it may be, and how it is rebuilt.
+- **FR-SKL-38.6** — Given a hierarchy of variable depth, when the agent models it, then each row refers to its
+  parent, and a write that would create a cycle is refused.
+- **FR-SKL-38.7** — Given data about money, permissions, or the state of a process, when the agent models it,
+  then it asks which questions about the past the system has to answer, and adds no history without one.
+- **FR-SKL-38.8** — Given a relation that may point to several kinds of entity, when the agent plans it, then
+  the plan shows the recommended form, the signs behind it, and its cost, and the adopter confirms it.
+- **FR-SKL-38.9** — Given a query that stays slow with its index in use, when the agent proposes the next step,
+  then it names the cause it measured, and recommends precomputed results, a read replica, archiving, or
+  partitioning by that cause.
+- **FR-SKL-38.10** — Given the texts on these subjects, when the adopter reads them, then they name no database
+  engine.

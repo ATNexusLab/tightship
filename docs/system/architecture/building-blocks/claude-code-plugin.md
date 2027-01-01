@@ -1,9 +1,9 @@
 ---
 covers:
-  - harnesses/claude-code/**
-  - xtask/src/build/harnesses/claude_code.rs
-  - tightship/src/hook/**
-  - installer/**
+  - plugin/harnesses/claude-code/**
+  - crates/xtask/src/build/harnesses/claude_code.rs
+  - crates/tightship/src/hook/**
+  - plugin/installer/**
 ---
 
 # Claude Code plugin
@@ -14,6 +14,8 @@ The `tightship` plugin as Claude Code loads it: `.claude-plugin/plugin.json`, on
 skill and per command, and `agents/<name>.md` for the subagent. Commands ship as skills, because Claude
 Code documents its `commands/` folder as legacy and runs a skill as a command. A command only the adopter starts
 carries `disable-model-invocation: true`, which keeps it out of the skill listing every session loads.
+Those are `requirements`, `bootstrap`, `sprint`, `epic`, `handoff`, `share`, and `pr-review`. The agent can
+start the rest: `docs` inside a delivery, and `sync` inside a handoff (#224).
 
 The same folder is the plugin's catalog, `.claude-plugin/marketplace.json`, with the plugin's source `./`
 (M1, #2). The manifest declares no dependency, and the catalog allows no other catalog (#140). The manifest
@@ -37,7 +39,8 @@ and older versions of tightship left, from `clean.json` (#140).
 
 Another `startup` hook runs `tightship hook marketplace-auto-update`, which sets `autoUpdate` on the
 plugin's marketplace entry in the user settings from the `auto_update` option, so Claude Code installs each
-release by itself ([auto-update spec](../../../specs/auto-update/update-the-plugin.md)).
+release by itself ([auto-update spec](../../../specs/auto-update/update-the-plugin.md)). `tightship update`
+downloads nothing here: it prints `update.txt`, which holds the commands to update now (#232).
 
 Every hook line that runs the binary, and the status line command, calls the launcher through `sh`, so an
 install that drops the executable bit still runs it (M1, #8).

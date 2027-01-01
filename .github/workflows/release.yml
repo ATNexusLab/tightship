@@ -129,11 +129,11 @@ jobs:
           path: binaries/windows-x64/tightship.exe
           if-no-files-found: error
 
-      - name: signpath/github-action-submit-signing-request v2
+      - name: signpath/github-action-submit-signing-request v3
         id: sign
         if: steps.unsigned.outcome == 'success'
         continue-on-error: true
-        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}

@@ -1,8 +1,8 @@
 ---
 covers:
-  - harnesses/cursor/**
-  - xtask/src/build/harnesses/cursor.rs
-  - tightship/src/hook/**
+  - plugin/harnesses/cursor/**
+  - crates/xtask/src/build/harnesses/cursor.rs
+  - crates/tightship/src/hook/**
 ---
 
 # Cursor plugin
@@ -12,6 +12,16 @@ covers:
 The `tightship` plugin as Cursor loads it: `.cursor-plugin/plugin.json`, `skills/<name>/`, `commands/<name>.md`,
 and `agents/<name>.md`. Skills and commands are separate folders; nothing is prefixed with the plugin name in
 the UI.
+
+The agent can start any command here, the ones Claude Code and Codex reserve to the adopter included (#224).
+Cursor documents `disable-model-invocation` for skills, and this plugin ships commands as command files. Moving
+them to skills would not help: in March 2026 Cursor confirmed a bug that hides a plugin's skill with that key
+from the `/` menu
+([report](https://forum.cursor.com/t/disable-model-invocation-true-completely-hides-plugin-delivered-skills-from-command-palette/155748)),
+and no fix was confirmed as of 2026-12-22.
+
+A command here is one file, so the build appends the command's supporting files to it and turns each link to one
+into a link to its title (#242). A run therefore loads every part, as before the split.
 
 The manifest declares [options](../concepts/options.md) as `variables` for Customize → Configure. Hooks and
 the binary read option state only from `$HOME/.cursor/tightship/options.json`, which `tightship options`
@@ -39,8 +49,8 @@ hands the binary that command, with `${CURSOR_PLUGIN_ROOT}` left for the CLI to 
 The plugin depends on no other plugin (#140). Its session-start hook runs `tightship hook clean`, which
 removes the companion plugins the installer of M2 copied into `~/.cursor/plugins/local/<name>/`.
 
-**It never** gets edited. Every change goes to the canonical content or `harnesses/cursor/harness.toml`, then
-through the build.
+**It never** gets edited. Every change goes to the canonical content or `plugin/harnesses/cursor/harness.toml`,
+then through the build.
 
 **To try it:** copy `dist/cursor/` to `~/.cursor/plugins/local/tightship/` and reload the window, or
 `agent --plugin-dir dist/cursor`. **To install it:** follow `docs/guides/install/cursor/`.

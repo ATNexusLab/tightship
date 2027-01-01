@@ -1,14 +1,14 @@
 ---
 covers:
-  - xtask/src/scan.rs
-  - xtask/src/scan/**
-  - tightship/src/update/**
-  - content/options.toml
-  - tightship/src/hook/**
-  - tightship/src/verifier/**
-  - xtask/src/build/harnesses/**
-  - harnesses/*/harness.toml
-  - harnesses/codex/plugin/verifier.toml
+  - crates/xtask/src/scan.rs
+  - crates/xtask/src/scan/**
+  - crates/tightship/src/update/**
+  - plugin/content/options.toml
+  - crates/tightship/src/hook/**
+  - crates/tightship/src/verifier/**
+  - crates/xtask/src/build/harnesses/**
+  - plugin/harnesses/*/harness.toml
+  - plugin/harnesses/codex/plugin/verifier.toml
 ---
 
 # Security

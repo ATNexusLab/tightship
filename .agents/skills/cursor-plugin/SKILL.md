@@ -8,21 +8,10 @@ description: Use when building, rendering, or debugging the Cursor plugin of thi
 What Cursor does with a plugin, as observed by probing, not as its docs promise. The docs are wrong or silent
 on several points below, so a fact marked **docs** is a hypothesis until a probe confirms it.
 
-Probed on 2026-10-15, Windows 11: editor 3.25.6, CLI `agent` 2026.10.14-941492e. On 2026-10-16, Linux
-(maintainer dev, editor 3.25.6) confirmed Unix hook execution and the 10 000-character kit payload (issue
-65). Plugin **code** is cross-checked in CI (`rust.yml` on ubuntu, macos, windows); hook behavior in the
-editor is documented from the maintainer's dev machine plus the Windows probe, not from manual sessions on
-every OS. Re-probe a fact before relying on it at a newer version.
-
-## Probe checklist (#65)
-
-Issue 65 is **closed** when this table matches what you measured. Git marketplace install E2E is tasks 72
-and 75, not this task.
-
-| Platform | Hooks (shell, paths, JSON stdout) | `additional_context` size cap |
-| --- | --- | --- |
-| Windows | Done 2026-10-15: PowerShell 7 wrapper; `${CURSOR_PLUGIN_ROOT}/bin/…` resolves `.cmd` | **10000** (M2 contract limit; kit payload matches spec) |
-| Linux | Done 2026-10-16: `${CURSOR_PLUGIN_ROOT}/bin/…` runs directly (no `pwsh`); `workspace_roots` absolute paths | **10000** (kit `limit-10000.json` prints one line, 10 000 chars inside `additional_context`) |
+Probed on 2026-10-15 on Windows 11, with editor 3.25.6 and CLI `agent` 2026.10.14-941492e, and on 2026-10-16
+on Linux, with editor 3.25.6. A fact from another date or version carries its own. CI cross-checks the
+plugin's code on Linux, macOS, and Windows (`rust.yml`), but no hook in a live editor. Re-probe a fact before
+relying on it at a newer version.
 
 ## Layout
 
@@ -40,8 +29,8 @@ A path field in the manifest replaces the default folder; it does not add to it 
 no field for dependencies (probed 2026-10-15: no `dependencies` key in `.cursor-plugin/plugin.json`).
 
 The catalog is `.cursor-plugin/marketplace.json` at a git repository's root. Adopters add it with
-`agent plugin marketplace add <owner>/<repo>` (same shape as `claude plugin marketplace add`, **docs** until
-E2E probe) or from the editor under Customize → Plugins. Every documented source is git.
+`agent plugin marketplace add <owner>/<repo>` (same shape as `claude plugin marketplace add`,
+**docs**) or from the editor under Customize → Plugins. Every documented source is git.
 
 ## Loading a plugin to test it
 
@@ -51,8 +40,8 @@ E2E probe) or from the editor under Customize → Plugins. Every documented sour
 - **CLI only:** `agent --plugin-dir <folder>`.
 - **Non-interactive:** `agent -p --trust "<prompt>"`. `-p` skips some hooks (below), so confirm a hook's
   behavior in an interactive session too.
-- **Hook probe kit:** `harnesses/cursor/probe/` (issue #65). Same `${CURSOR_PLUGIN_ROOT}/bin/…` command
-  shape as tightship; logs under `.cursor-hook-probe/` in the workspace.
+- **Hook probe kit:** `plugin/harnesses/cursor/probe/`. Same `${CURSOR_PLUGIN_ROOT}/bin/…` command shape
+  as tightship; logs under `.cursor-hook-probe/` in the workspace.
 
 ## What each piece does
 
@@ -72,7 +61,7 @@ The agent's tools in the CLI include `Shell`, `Read`, `Write`, `StrReplace`, `Gr
 
 ### How a command runs
 
-On Windows, the editor and the CLI run every command hook through PowerShell 7:
+On Windows, the editor and the CLI run every command hook through PowerShell 7 (probed 2026-10-15):
 
 ```text
 pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -c "... Get-Content <payload.json> -Raw | & { $input | <command> }"
@@ -80,11 +69,14 @@ pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -c "... Get-Content <pay
 
 - The command is PowerShell, not `sh`. `sh` is not on the Windows `PATH`, so `sh "<file>"` fails.
 - A command that is only a path, `${CURSOR_PLUGIN_ROOT}/bin/<name> <args>`, resolves `<name>.cmd` through
-  `PATHEXT` on Windows (probed). On Linux the same string runs the executable without `.cmd` (probed
-  2026-10-16; `parent_comm` is not `pwsh` or `powershell`).
+  `PATHEXT` on Windows (probed 2026-10-15). On Linux the same string runs the executable without `.cmd`
+  (probed 2026-10-16; `parent_comm` is not `pwsh` or `powershell`).
 - Never wrap the path in `sh`; that is the form tightship ships in `hooks/hooks.json`.
 - Contract and memory hooks must print **one line** of JSON on stdout, for example
   `{"additional_context":"<text>"}`. Multi-line stdout is untested.
+- One line with 10,000 characters inside `additional_context` went through on Linux (probed 2026-10-16, editor
+  3.25.6). That is a size that passed, not Cursor's cap, which is unknown. tightship's `[contract] limit` is
+  10,000 to match Claude Code.
 - **Trap:** the CLI hands that PowerShell text to the agent's shell. Started from Git Bash, where `SHELL` is
   set, the shell is bash and every hook fails with `syntax error near unexpected token '&'`. A failing
   `beforeShellExecution` hook then blocks every shell call. Probe from PowerShell with `$env:SHELL = $null`.
@@ -142,8 +134,8 @@ Uninstall: turn `status_line` off, run one session or `hook status-line`, then r
 
 ## Probing a behavior
 
-1. Prefer `harnesses/cursor/probe/` for hook shell, JSON stdout, 10 000-character `additional_context`,
-   and `workspace_roots` shape (issue #65).
+1. Prefer `plugin/harnesses/cursor/probe/` for hook shell, JSON stdout, 10,000-character
+   `additional_context`, and `workspace_roots` shape.
 2. For other markers, build a throwaway plugin with one distinctive marker per piece and per hook, such as
    `RULE-MARK-2W`.
 3. Ask the agent, in a new chat, which markers its context holds, and read `.cursor-hook-probe/` or your logs.
@@ -152,6 +144,7 @@ Uninstall: turn `status_line` off, run one session or `hook status-line`, then r
 
 ## Not probed yet
 
+- The cap of `additional_context` on any system, and whether 10,000 characters pass on Windows and macOS.
 - Whether `beforeSubmitPrompt`'s `additional_context` reaches the agent in the CLI.
 - Whether `preToolUse` or `subagentStart` tells which subagent calls a tool, so a hook can deny edits to a
   read-only one.

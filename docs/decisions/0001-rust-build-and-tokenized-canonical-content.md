@@ -24,6 +24,10 @@
 - Amended: 2026-10-16, by the [epic #59 spec](../specs/antigravity-cli-plugin/antigravity-cli-plugin.md):
   a harness's plugin files, its launcher variables, and its hook output shape live in its folder, and the
   build and the package read them from there
+- Amended: 2026-12-22, by [ADR 0008](0008-the-repository-root-is-grouped-by-subject.md): the
+  folders move under `plugin/` and `crates/`
+- Amended: 2026-12-23, by [ADR 0009](0009-a-harness-overrides-the-canonical-content-by-section.md): a
+  harness's folder also holds its overrides of the canonical content
 
 ## Context
 

@@ -1,10 +1,10 @@
 ---
 covers:
-  - content/options.toml
-  - tightship/src/options/**
-  - tightship/src/hook/**
-  - xtask/src/build/harnesses/**
-  - harnesses/*/harness.toml
+  - plugin/content/options.toml
+  - crates/tightship/src/options/**
+  - crates/tightship/src/hook/**
+  - crates/xtask/src/build/harnesses/**
+  - plugin/harnesses/*/harness.toml
 ---
 
 # Options
@@ -29,7 +29,7 @@ adopter's user settings:
 
 | Attribute | Type | Domain | Written by |
 | --- | --- | --- | --- |
-| Name | key | `contract`, `memory`, `status_line`, `auto_update`, `subscription_billing`, from `content/options.toml` | The maintainer, in the manifest |
+| Name | key | `contract`, `memory`, `status_line`, `auto_update`, `subscription_billing`, from `plugin/content/options.toml` | The maintainer, in the manifest |
 | State | boolean | `true` or `false`; the key is absent until the adopter sets it | Claude Code, when the adopter chooses |
 | `vault_folder` | string, a `directory` setting | An absolute or `~` folder; absent until the adopter sets it, with no default | Claude Code, when the adopter chooses (M1, #5) |
 

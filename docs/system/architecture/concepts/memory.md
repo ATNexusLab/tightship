@@ -1,9 +1,9 @@
 ---
 covers:
-  - tightship/src/vault/**
-  - tightship/src/hook/**
-  - content/vault-template/**
-  - xtask/src/build/harnesses/**
+  - crates/tightship/src/vault/**
+  - crates/tightship/src/hook/**
+  - plugin/content/vault-template/**
+  - crates/xtask/src/build/harnesses/**
 ---
 
 # Memory

@@ -33,7 +33,7 @@ sozinho ganha o mesmo rigor que um time exigiria.
 | --- | --- |
 | Contrato | Regras em toda sessão: como o agente planeja, escreve código, testa, lida com git e segredos, e o que conta como pronto |
 | 12 comandos | Um por etapa: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; e para qualquer momento: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
-| 19 skills | Carregadas sob demanda: workflow, grilling, delivery, leitura de arquitetura, docs de projeto, diagramas, arquitetura de API, de banco de dados, de frontend e hexagonal, engenharia de requisitos, escrita de spec, auditoria de código, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
+| 23 skills | Carregadas sob demanda: workflow, grilling, delivery, host do projeto, leitura de arquitetura, docs de projeto, diagramas, arquitetura de backend, design de API e de banco de dados, frontend, marca, design system, apps web instaláveis, engenharia de requisitos, escrita de spec, auditoria de código, auditoria de segurança, testes, performance, artefatos de produção, edição de prosa e escrita técnica |
 | Verificador | Um subagente somente leitura que tenta refutar uma correção, um achado ou um "pronto" antes que você confie nele |
 | Memória | Opcional. Notas curadas num repositório git seu, compartilhadas entre sessões, máquinas e harnesses |
 | Status line | Opcional. Gravada nas suas configurações só enquanto você a deixa ligada |
@@ -47,8 +47,8 @@ A situação escolhe a sequência, e cada comando termina dizendo o próximo pas
 | --- | --- |
 | Projeto novo, sem código | `/requirements` → `/bootstrap` → `/docs` → `/sprint plan` |
 | Repositório com código, fora do workflow | `/bootstrap` → `/requirements` → `/docs` → `/sprint plan` |
-| Feature do sprint | `/spec` → `/epic` → grilling em cada issue → testes, código, gates → `/closeout` → commit → PR |
-| Correção ou ajuste | grilling → testes, código, gates → `/closeout` → commit → PR |
+| Feature do sprint | `/spec` → `/epic` → grilling em cada issue → testes, código, gates → `/closeout` → você lê o diff → commit e PR quando você pedir |
+| Correção ou ajuste | grilling → testes, código, gates → `/closeout` → você lê o diff → commit e PR quando você pedir |
 | Mudança de requisito | `/requirements` com uma issue `requirement-change` → `/sprint plan` decide quando entra |
 | Fim do sprint | `/sprint close`, depois o próximo `/sprint plan` |
 | Doc que não bate mais com o que descreve | `/docs` com o seu grupo |
@@ -58,8 +58,8 @@ Cada doc tem um comando que o escreve: `/requirements` decide o que o produto de
 repositório.
 
 Todo requisito tem um ID. A spec cita os IDs que cobre. O épico e as sub-issues saem da spec. Todo commit e
-todo pull request apontam para a sua issue. Nada é commitado antes de os gates passarem com zero erros e
-zero avisos e de você ter lido a mudança.
+todo pull request apontam para a sua issue. Nada é commitado até você pedir, depois de os gates
+passarem com zero erros e zero avisos e de você ter lido a mudança.
 
 ## Início rápido
 
@@ -133,8 +133,8 @@ unzip -q -o /tmp/tightship.zip -d ~/.cursor/plugins/local/tightship
 | Antigravity CLI | Disponível | M3 |
 | Codex | Disponível | M4 |
 
-Cada peça é escrita uma vez em `content/`, que não cita nenhum harness. Um build em Rust a transforma no
-formato de plugin nativo de cada harness
+Cada peça é escrita uma vez em `plugin/content/`, que não cita nenhum harness. Um build em Rust a
+transforma no formato de plugin nativo de cada harness
 ([ADR 0001](docs/decisions/0001-rust-build-and-tokenized-canonical-content.md)). Roda em macOS, Linux e
 Windows.
 

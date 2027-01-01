@@ -117,7 +117,7 @@ The system shall run with the same behavior on macOS, Linux, and Windows without
 
 The system shall keep every name of a harness, its paths, and its tools out of the canonical content,
 except in the per-harness places [ADR 0001](../../../decisions/0001-rust-build-and-tokenized-canonical-content.md)
-sets apart.
+and [ADR 0009](../../../decisions/0009-a-harness-overrides-the-canonical-content-by-section.md) set apart.
 
 | Attribute | Value |
 | --- | --- |
@@ -132,6 +132,8 @@ sets apart.
 
 - **NFR-FLEX-06.1** — A scan of the canonical content outside the per-harness places finds 0 harness
   names, harness paths, and harness tool names.
+- **NFR-FLEX-06.2** — A scan of each harness's overrides finds 0 names, paths, and tool names that belong only
+  to another harness.
 
 <a id="nfr-flex-07"></a>
 

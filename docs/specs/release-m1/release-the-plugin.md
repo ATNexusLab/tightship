@@ -102,12 +102,14 @@ checked against the bytes it packs.
 #### The gate workflows, `.github/workflows/`
 
 Each runs on a `pull_request` into `develop` or `main`, with `contents: read`. A workflow runs only when the
-pull request, compared with its base, touches one of its paths.
+pull request, compared with its base, touches one of its paths. `rust.yml` also runs at each push to
+`develop`, whatever it touches, and runs no gate in the pull request from `develop` to `main`, which shows
+the checks of that push (#248).
 
 | Workflow | Paths | Systems | Steps |
 | --- | --- | --- | --- |
-| `rust.yml` | `xtask/`, `tightship/`, `content/`, `harnesses/`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, itself | `ubuntu-latest`, `macos-latest`, `windows-latest`; on Windows, steps run in Git Bash | gitleaks 8.30.1 from its release, checked against the sha256 pinned in the workflow, for the scan's tests; `git config user.name` and `user.email` set to the Actions bot; `.identity-terms` from the repository secret `IDENTITY_TERMS`, written only when the secret is set; `USER` cleared, since the runner's user name, `runner`, is a word the content uses; then `cargo clippy --workspace --all-targets -- -D warnings`, `cargo check --workspace --all-targets`, `cargo fmt --all --check`, `cargo xtask build`, `cargo test --workspace --no-fail-fast` |
-| `docs.yml` | Every `.md`, `docs/`, `zensical.toml`, `.markdownlint-cli2.jsonc`, itself | `ubuntu-latest` | `npx markdownlint-cli2@0.23.3`, `uvx zensical==0.0.70 build` |
+| `rust.yml` | `xtask/`, `tightship/`, `content/`, `harnesses/`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, itself | `ubuntu-latest`, `macos-latest`, `windows-latest`; on Windows, steps run in Git Bash | gitleaks 8.30.1 from its release, checked against the sha256 pinned in the workflow, for the scan's tests; `git config user.name` and `user.email` set to the Actions bot; `.identity-terms` from the repository secret `IDENTITY_TERMS`, written only when the secret is set; `USER` cleared, since the runner's user name, `runner`, is a word the content uses; then `cargo clippy --workspace --all-targets -- -D warnings`, `cargo check --workspace --all-targets`, `cargo fmt --all --check`, `cargo xtask build`, `cargo nextest run --workspace --no-fail-fast` with cargo-nextest 0.9.155, checked the same way |
+| `docs.yml` | Every `.md`, `docs/`, `zensical.toml`, `.markdownlint-cli2.jsonc`, itself | `ubuntu-latest` | `npx markdownlint-cli2@0.25.0`, `uvx zensical==0.1.8 build` |
 | `scan.yml` | Any, since a secret can enter through any file | `ubuntu-latest` | gitleaks 8.30.1, checked against its pinned sha256; the whole history and every branch fetched, `cargo xtask scan` |
 
 #### `.github/workflows/release.yml`
@@ -383,7 +385,7 @@ Each message is printed on stderr after the prefix `error:`, as every xtask erro
 Given a pull request into develop whose gates pass on the maintainer's machine
 When GitHub runs rust.yml and scan.yml
 Then the jobs of rust.yml on ubuntu-latest, macos-latest, and windows-latest each succeed
-And each job ran cargo xtask build and cargo test --workspace, and scan.yml ran cargo xtask scan
+And each job ran cargo xtask build and the workspace's tests, and scan.yml ran cargo xtask scan
 ```
 
 ### Scenario 2 — A gate fails on one system (exception)
@@ -391,7 +393,7 @@ And each job ran cargo xtask build and cargo test --workspace, and scan.yml ran 
 ```gherkin
 Given a pull request with a test that fails only on Windows
 When GitHub runs rust.yml
-Then the windows-latest job fails at the step cargo test --workspace
+Then the windows-latest job fails at the step cargo nextest run
 And the pull request shows a failed check
 ```
 

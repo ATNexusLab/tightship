@@ -61,6 +61,7 @@ Confirmed by the maintainer on 2026-10-23, and recorded in
 | `TIGHTSHIP_MANIFEST` | `update`, `hook marketplace-auto-update` | Yes | The launcher (Cursor, Antigravity CLI) or the hook's command (Claude Code) |
 | `TIGHTSHIP_HARNESS` | `update` | Yes | The launcher: `cursor` or `antigravity-cli` |
 | `TIGHTSHIP_SETTINGS` | `hook marketplace-auto-update` | Yes | The hook's command: `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json` |
+| `TIGHTSHIP_UPDATE_GUIDE` | `update` | No | The launcher of a harness that updates the plugin itself (Claude Code): a text file, `update.txt` in the plugin |
 | `TIGHTSHIP_AUTO_UPDATE` | Every command | No | Claude Code's `CLAUDE_PLUGIN_OPTION_AUTO_UPDATE`. Empty or absent falls back to the options file |
 
 #### The plugin's manifest
@@ -119,8 +120,9 @@ Nothing otherwise. The text goes through the hook output template, as every hook
 | The latest release is not newer | "tightship \<version\> is the latest release." |
 | The release was applied | "Updated tightship from \<from\> to \<to\>. The next session loads it." |
 | Another update holds the lock | "Another tightship update is running." |
+| `TIGHTSHIP_UPDATE_GUIDE` is set | The file it names: who updates the plugin, and the commands that do it now (#232) |
 
-All three exit 0.
+All four exit 0. With `TIGHTSHIP_UPDATE_GUIDE`, `update` reads no other variable and no option.
 
 ### Roles and privileges
 
@@ -143,7 +145,7 @@ plugin can edit.
 `auto_update` off (exactly `false`, in `TIGHTSHIP_AUTO_UPDATE` or in the options file) means:
 
 - `hook update` prints a pending notice but starts nothing;
-- `update` prints nothing and exits 0;
+- `update` prints nothing and exits 0, unless `TIGHTSHIP_UPDATE_GUIDE` is set;
 - `hook marketplace-auto-update` writes `"autoUpdate": false`.
 
 Absent or anything else is on.

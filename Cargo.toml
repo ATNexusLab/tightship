@@ -1,9 +1,9 @@
 [workspace]
-members = ["tightship", "xtask"]
+members = ["crates/tightship", "crates/xtask"]
 resolver = "3"
 
 [workspace.package]
-version = "2.0.0"
+version = "3.0.0"
 edition = "2024"
 
 [workspace.lints.rust]
@@ -11,3 +11,9 @@ deprecated = "deny"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
+
+# The installer tests pack and hash whole plugins; unoptimized, these crates take most of their time.
+[profile.dev.package]
+crc32fast.opt-level = 3
+sha2.opt-level = 3
+zlib-rs.opt-level = 3

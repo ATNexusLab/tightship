@@ -32,7 +32,7 @@ alone gets the same rigor a team would demand.
 | --- | --- |
 | Contract | Rules in every session: how the agent plans, writes code, tests, handles git and secrets, and what counts as done |
 | 12 commands | One per step: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; and for any time: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
-| 19 skills | Loaded on demand: workflow, grilling, delivery, architecture reading, project docs, diagrams, API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, code audit, security audit, testing, performance, production artifacts, prose editing, and technical writing |
+| 23 skills | Loaded on demand: workflow, grilling, delivery, project host, architecture reading, project docs, diagrams, backend architecture, API and database design, frontend, brand, design system, installable web apps, requirements engineering, spec writing, code audit, security audit, testing, performance, production artifacts, prose editing, and technical writing |
 | Verifier | A read-only subagent that tries to disprove a fix, a finding, or a "done" before you trust it |
 | Memory | Optional. Curated notes in a git repository you own, shared across sessions, machines, and harnesses |
 | Status line | Optional. Written to your settings only while you have it turned on |
@@ -46,8 +46,8 @@ The situation picks the sequence, and each command ends by naming the next step:
 | --- | --- |
 | A new project, with no code | `/requirements` → `/bootstrap` → `/docs` → `/sprint plan` |
 | A repository with code, not on the workflow | `/bootstrap` → `/requirements` → `/docs` → `/sprint plan` |
-| A feature of the sprint | `/spec` → `/epic` → grilling on each issue → tests, code, gates → `/closeout` → commit → PR |
-| A fix or an adjustment | grilling → tests, code, gates → `/closeout` → commit → PR |
+| A feature of the sprint | `/spec` → `/epic` → grilling on each issue → tests, code, gates → `/closeout` → you read the diff → commit and PR when you ask |
+| A fix or an adjustment | grilling → tests, code, gates → `/closeout` → you read the diff → commit and PR when you ask |
 | A requirement changes | `/requirements` with a `requirement-change` issue → `/sprint plan` decides when it enters |
 | The sprint ends | `/sprint close`, then the next `/sprint plan` |
 | A doc no longer matches what it describes | `/docs` with its group |
@@ -57,8 +57,8 @@ Each doc has one command that writes it: `/requirements` decides what the produc
 repository.
 
 Every requirement has an ID. A spec cites the IDs it covers. An epic and its sub-issues come from the
-spec. Every commit and pull request points back to its issue. Nothing is committed until the gates pass
-with zero errors and zero warnings and you have read the change.
+spec. Every commit and pull request points back to its issue. Nothing is committed until you
+ask, after the gates pass with zero errors and zero warnings and you have read the change.
 
 ## Quickstart
 
@@ -131,7 +131,7 @@ unzip -q -o /tmp/tightship.zip -d ~/.cursor/plugins/local/tightship
 | Antigravity CLI | Available | M3 |
 | Codex | Available | M4 |
 
-Every piece is written once in `content/`, which names no harness. A Rust build turns it into each
+Every piece is written once in `plugin/content/`, which names no harness. A Rust build turns it into each
 harness's native plugin format ([ADR 0001](docs/decisions/0001-rust-build-and-tokenized-canonical-content.md)).
 It runs on macOS, Linux, and Windows.
 

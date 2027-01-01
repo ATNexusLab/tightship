@@ -1,11 +1,11 @@
 ---
 covers:
-  - tightship/**
+  - crates/tightship/**
 ---
 
 # tightship binary
 
-**Lives in:** `tightship/` · **Technology:** Rust · **Milestone:** M1, from epic #5; epic #6 adds the handoff;
+**Lives in:** `crates/tightship/` · **Technology:** Rust · **Milestone:** M1, from epic #5; epic #6 adds the handoff;
 M3, epic #59 adds `options.toml` and `injectSteps` output
 
 The one program the plugin ships, with a subcommand per function. Epic #5 builds the first two:
@@ -19,7 +19,7 @@ The one program the plugin ships, with a subcommand per function. Epic #5 builds
 | `tightship status-line render` | Claude Code, Cursor's CLI, and Antigravity CLI, as the status line | Prints the baseline's two rows for the session's JSON (M1, #7; M2, #58; M3, #59) |
 | `tightship hook contract-part <file>` | The plugin's hooks in Cursor (M2, #58) and Antigravity CLI (#89) | Prints one packed contract part from `${TIGHTSHIP_ROOT}/contract/` unless its option is `false` |
 | `tightship hook update` | The session-start hook in Cursor and Antigravity CLI | Prints the pending update notice once, and starts `tightship update` as a detached process when the last check is more than a day old |
-| `tightship update` | That hook, or the adopter | Downloads the latest release when it is newer, checks its sha256, and swaps the plugin's files in place, rolling back on failure |
+| `tightship update` | That hook, or the adopter | Downloads the latest release when it is newer, checks its sha256, and swaps the plugin's files in place, rolling back on failure. In Claude Code, which updates the plugin itself, prints the commands that do it (#232) |
 | `tightship hook map` | The adopter or agent, on demand | Lists relative paths from the working folder as plain text, up to 2,000 characters; a longer list folds its deepest folders into one line each with their file count, and a truncation notice comes only when the top folders alone do not fit |
 | `tightship hook clean` | The session-start hook at `startup`, and the installer | Removes every leftover `clean.json` lists that still exists, and every older version folder of the plugin no session uses (#140) |
 | `tightship hook marketplace-auto-update` | Claude Code's hook, at `startup` | Writes `autoUpdate` on the plugin's entry in `extraKnownMarketplaces`, following the `auto_update` option |
@@ -40,9 +40,10 @@ harness folder ships that file (M3, #59). The memory checkpoint takes its shape 
 `TIGHTSHIP_CHECKPOINT_OUTPUT` when it is set. `hook start` reads the project's folder at the JSON pointer
 `TIGHTSHIP_PROJECT_POINTER` names in the hook's input, when it is set. `update` reads the plugin's name,
 version, and repository from the manifest `TIGHTSHIP_MANIFEST` names, and picks its archive by
-`TIGHTSHIP_HARNESS`. `TIGHTSHIP_STATUS_LINE_COMMAND` replaces the status line command the binary writes
+`TIGHTSHIP_HARNESS`; when `TIGHTSHIP_UPDATE_GUIDE` names a text file, it prints that file and does nothing
+else. `TIGHTSHIP_STATUS_LINE_COMMAND` replaces the status line command the binary writes
 into the settings, and `status-line render` strips `TIGHTSHIP_MODEL_PREFIX` from the model's name (#78).
-`cargo xtask build` fails when a harness's neutrality term appears in `tightship/src/`.
+`cargo xtask build` fails when a harness's neutrality term appears in `crates/tightship/src/`.
 
 `bin/tightship` is a `sh` launcher (and `bin/tightship.cmd` is a Windows batch launcher that PowerShell, cmd,
 and hooks under `cmd /c` find, M3, #59, #116) that runs `bin/<platform>/tightship` for the machine, among
@@ -56,7 +57,7 @@ blocked by Windows, as Smart App Control blocks an unsigned one: both launchers 
 about it on stderr and exit 0, so a hook does not fail at every session. A signed release keeps that path,
 since Smart App Control can block a newly signed binary until it builds reputation (#176).
 
-In `tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
+In `crates/tightship/src/`, `main.rs` calls the CLI, which parses arguments, dispatches commands, and
 maps their results to exit codes. The command declarations generate help for each level of the CLI.
 For example, `tightship vault new --help` shows the flags for creating a note. An invocation error
 prints the Tightship diagnostic and the root help on stderr, then exits with code 1.
@@ -80,4 +81,4 @@ lists. Command failures leave the session running
 [epic #5](../../../specs/memory/keep-the-vault.md), [epic #6](../../../specs/handoff/hand-off-the-session.md),
 [epic #7](../../../specs/status-line/show-the-status-line.md),
 [epic #59](../../../specs/antigravity-cli-plugin/antigravity-cli-plugin.md), and
-[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `tightship/` lock them.
+[auto-update](../../../specs/auto-update/update-the-plugin.md), and the tests in `crates/tightship/` lock them.

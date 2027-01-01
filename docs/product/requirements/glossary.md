@@ -13,7 +13,7 @@
 | Harness | An agent tool that runs a coding agent: Claude Code, Cursor, Antigravity CLI, or Codex. |
 | Note | One Markdown file under the vault's `notes/`, with front matter and an id unique in the vault. |
 | Option | A part of the plugin the adopter turns on or off: the contract, the memory layer, or the status line. |
-| Per-harness place | The folder of the repository where one harness's names, paths, and tools may appear: `harnesses/<harness>/`. |
+| Per-harness place | The folder of the repository where one harness's names, paths, and tools may appear: `plugin/harnesses/<harness>/`. |
 | Pinned note | A vault note marked to be listed at every session start. |
 | Pre-plugin install | The workflow installed by merging files into a harness's user directory, as the baseline does. |
 | Presentation docs | The docs that can leave the project, for a reader who does not know technology and for an engineer from outside. |

@@ -1,7 +1,7 @@
 ---
 covers:
   - .github/workflows/release.yml
-  - xtask/src/package.rs
+  - crates/xtask/src/package.rs
 ---
 
 # Release pipeline
