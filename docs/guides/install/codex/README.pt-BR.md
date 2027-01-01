@@ -73,6 +73,9 @@ o caminho do vault e a aprovação dos hooks são preservados. A primeira sessã
 anuncia a atualização uma vez. Para atualizar à mão, feche as sessões locais do Codex e rode o
 instalador da versão desejada.
 
+O instalador para quando a versão que você instala já está lá com arquivos diferentes, como pode
+acontecer com um build local. Desinstale antes, ou instale o build em um `CODEX_HOME` descartável.
+
 ## Desinstalar
 
 Feche as sessões locais do Codex. Na pasta do Codex, leia `tightship/active-version` e encontre

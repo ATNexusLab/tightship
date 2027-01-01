@@ -167,6 +167,7 @@ policy can prevent hook execution and delegated verification.
 | Hook trust pending or blocked by policy | Codex skips the hook. The install guide describes the native review path and the effect on the contract and memory. |
 | Hook failure or invalid input | Use the shared diagnostics and let the session continue under NFR-REL-01. |
 | Source registration or enablement fails | Report install failure through the existing installer diagnostics. A retry must preserve unrelated config and existing choices. |
+| The installed release has the same version and different files | The installer fails before it writes anything and says to uninstall first, or to install into a throwaway `CODEX_HOME` (#245). |
 | Release checksum differs | Keep the current installed version and use the existing refusal notice under FR-INS-10.4. |
 
 ## Side Effects
