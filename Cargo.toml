@@ -11,3 +11,9 @@ deprecated = "deny"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
+
+# The installer tests pack and hash whole plugins; unoptimized, these crates take most of their time.
+[profile.dev.package]
+crc32fast.opt-level = 3
+sha2.opt-level = 3
+zlib-rs.opt-level = 3

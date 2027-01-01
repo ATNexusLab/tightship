@@ -1,12 +1,12 @@
 //! The `tightship` binaries a plugin ships: compiled for this machine, or copied from a release build.
 
 use std::env;
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, OpenOptions};
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
 
-use crate::diagnostics::Diagnostic;
+use crate::diagnostics::{Diagnostic, with_path};
 
 /// Each platform folder under `bin/` and the binary's file name in it.
 pub const PLATFORMS: [(&str, &str); 4] = [
@@ -19,8 +19,8 @@ pub const PLATFORMS: [(&str, &str); 4] = [
 /// A built binary and the platform folder it goes into.
 pub struct Binary {
     pub platform: &'static str,
-    pub path: PathBuf,
-    _build_lock: Option<File>,
+    pub file_name: &'static str,
+    pub bytes: Vec<u8>,
 }
 
 /// The platform folder of the machine running the build.
@@ -44,7 +44,7 @@ pub fn platform() -> io::Result<&'static str> {
 ///
 /// # Errors
 ///
-/// When cargo cannot run or the build fails.
+/// When cargo cannot run, the build fails, or the binary cannot be read.
 pub fn compile(platform: &'static str) -> io::Result<Binary> {
     let workspace = Path::new(env!("CARGO_MANIFEST_DIR"))
         .ancestors()
@@ -58,7 +58,8 @@ pub fn compile(platform: &'static str) -> io::Result<Binary> {
         .create(true)
         .truncate(false)
         .open(target.join("tightship-build.lock"))?;
-    // Cargo can replace the executable after it releases its own lock.
+    // Cargo can replace the executable after it releases its own lock, so the binary is read under this
+    // one, which ends with this function: the rest of a build runs alongside other builds.
     build_lock.lock()?;
     let mut remaps = Vec::new();
     if let Some(home) = env::home_dir() {
@@ -76,12 +77,12 @@ pub fn compile(platform: &'static str) -> io::Result<Binary> {
     if !status.success() {
         return Err(io::Error::other("cargo build --package tightship failed"));
     }
-    let file_name = format!("tightship{}", env::consts::EXE_SUFFIX);
-    Ok(Binary {
-        platform,
-        path: target.join("release").join(file_name),
-        _build_lock: Some(build_lock),
-    })
+    let file_name = if cfg!(windows) {
+        "tightship.exe"
+    } else {
+        "tightship"
+    };
+    read(platform, file_name, &target.join("release"))
 }
 
 /// Reports each of the four platform binaries missing from a `--binaries` folder.
@@ -97,13 +98,22 @@ pub fn check_prebuilt(folder: &Path, diagnostics: &mut Vec<Diagnostic>) {
 }
 
 /// The four platform binaries of a `--binaries` folder.
-pub fn prebuilt(folder: &Path) -> Vec<Binary> {
+///
+/// # Errors
+///
+/// When a binary cannot be read.
+pub fn prebuilt(folder: &Path) -> io::Result<Vec<Binary>> {
     PLATFORMS
         .into_iter()
-        .map(|(platform, file_name)| Binary {
-            platform,
-            path: folder.join(platform).join(file_name),
-            _build_lock: None,
-        })
+        .map(|(platform, file_name)| read(platform, file_name, &folder.join(platform)))
         .collect()
+}
+
+fn read(platform: &'static str, file_name: &'static str, folder: &Path) -> io::Result<Binary> {
+    let file = folder.join(file_name);
+    Ok(Binary {
+        platform,
+        file_name,
+        bytes: fs::read(&file).map_err(with_path(&file))?,
+    })
 }

@@ -1,5 +1,7 @@
 //! The manifest and launcher of every plugin, built from the canonical content.
 
+use std::process::Stdio;
+
 use super::*;
 
 #[test]
@@ -110,6 +112,40 @@ fn the_launcher_runs_the_binary_built_for_this_machine() {
         String::from_utf8_lossy(&output.stdout),
         format!("{}\n", vault.display())
     );
+}
+
+#[test]
+fn two_builds_at_once_ship_the_same_whole_binary() {
+    let repositories = [(), ()].map(|()| {
+        Repository::with(&[piece("plugin/content/commands/epic.md", "Open the epic.\n")])
+    });
+
+    let builds = repositories.each_ref().map(|repository| {
+        repository
+            .xtask("build")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("xtask starts")
+    });
+    for build in builds {
+        assert_succeeds(&build.wait_with_output().expect("xtask ends"));
+    }
+
+    let [one, other] = repositories.each_ref().map(|repository| {
+        let first_entry = |folder: &Path, is_wanted: fn(&Path) -> bool| {
+            fs::read_dir(folder)
+                .expect("a folder")
+                .map(|entry| entry.expect("an entry").path())
+                .find(|path| is_wanted(path))
+                .expect("the binary of this machine")
+        };
+        let platform = first_entry(&repository.path("dist/claude-code/bin"), Path::is_dir);
+        let binary = first_entry(&platform, Path::is_file);
+        fs::read(binary).expect("the binary")
+    });
+    assert!(!one.is_empty());
+    assert!(one == other, "the two binaries differ");
 }
 
 #[test]

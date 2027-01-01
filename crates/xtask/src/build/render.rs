@@ -86,7 +86,7 @@ pub fn assemble(
         written.push((staging.join(file), text.into_bytes()));
     }
     written.extend(harness_files(root, &staging, harness)?);
-    written.extend(binary_files(&staging, binaries)?);
+    written.extend(binary_files(&staging, binaries));
     staging::write_files(&staging, &harness.name, &written)?;
     Ok((staging, written.len()))
 }
@@ -369,13 +369,12 @@ fn harness_files(
     Ok(files)
 }
 
-fn binary_files(staging: &Path, binaries: &[Binary]) -> io::Result<Vec<(PathBuf, Vec<u8>)>> {
-    let mut files = Vec::new();
-    for binary in binaries {
-        let file_name = binary.path.file_name().unwrap_or_default();
-        let copy = staging.join("bin").join(binary.platform).join(file_name);
-        let bytes = fs::read(&binary.path).map_err(with_path(&binary.path))?;
-        files.push((copy, bytes));
-    }
-    Ok(files)
+fn binary_files(staging: &Path, binaries: &[Binary]) -> Vec<(PathBuf, Vec<u8>)> {
+    binaries
+        .iter()
+        .map(|binary| {
+            let folder = staging.join("bin").join(binary.platform);
+            (folder.join(binary.file_name), binary.bytes.clone())
+        })
+        .collect()
 }
