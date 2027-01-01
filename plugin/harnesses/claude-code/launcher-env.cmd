@@ -17,3 +17,6 @@ if not defined TIGHTSHIP_CONFIG (
     set "TIGHTSHIP_CONFIG=%USERPROFILE%\.claude"
   )
 )
+if not defined TIGHTSHIP_UPDATE_GUIDE (
+  set "TIGHTSHIP_UPDATE_GUIDE=%~dp0..\update.txt"
+)

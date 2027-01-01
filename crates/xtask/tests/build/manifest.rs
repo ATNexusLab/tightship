@@ -113,6 +113,37 @@ fn the_launcher_runs_the_binary_built_for_this_machine() {
 }
 
 #[test]
+fn update_says_how_when_the_harness_updates_the_plugin_itself() {
+    let repository =
+        Repository::with(&[piece("plugin/content/commands/epic.md", "Open the epic.\n")]);
+    assert_succeeds(&repository.run("build"));
+    let launcher = repository.path("dist/claude-code/bin/tightship");
+    let mut launchers = vec![("sh".into(), vec![launcher.clone()])];
+    if cfg!(windows) {
+        launchers.push((launcher.with_extension("cmd"), vec![]));
+    }
+
+    for (program, arguments) in launchers {
+        for auto_update in ["true", "false"] {
+            let output = Command::new(&program)
+                .args(&arguments)
+                .arg("update")
+                .env("TIGHTSHIP_AUTO_UPDATE", auto_update)
+                .env_remove("TIGHTSHIP_ROOT")
+                .output()
+                .expect("the launcher runs");
+
+            assert_succeeds(&output);
+            assert_eq!(
+                String::from_utf8_lossy(&output.stdout),
+                "Claude Code updates tightship itself. To update now, run:\n  claude plugin marketplace update tightship\n  claude plugin update tightship@tightship\n",
+                "{program:?}, auto_update {auto_update}"
+            );
+        }
+    }
+}
+
+#[test]
 fn both_harnesses_build_from_canonical_content_and_pass_validation() {
     let harness_files = harness_files("antigravity-cli");
     let mut files: Vec<(&str, String)> = harness_files
