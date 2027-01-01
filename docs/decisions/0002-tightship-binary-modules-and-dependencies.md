@@ -49,13 +49,13 @@ build dependency `winresource`. Each one is pinned to an exact version:
 
 | Crate | For | Why not the alternative |
 | --- | --- | --- |
-| `clap` 4.6.7, derive | Arguments, subcommands, required flags | Parsing by hand, or with `lexopt`, means about 150 more lines of our own for missing values and unknown flags |
-| `jiff` 0.2.38 | The local date of a note, the age of a note | The standard library has no time zone |
-| `serde_json` 1.0.157 | The JSON a hook reads on stdin | Already in the workspace |
+| `clap` 4.6.10, derive | Arguments, subcommands, required flags | Parsing by hand, or with `lexopt`, means about 150 more lines of our own for missing values and unknown flags |
+| `jiff` 1.2.0 | The local date of a note, the age of a note | The standard library has no time zone |
+| `serde_json` 1.0.158 | The JSON a hook reads on stdin | Already in the workspace |
 | `deunicode` 1.6.2 | Folding a title to the ASCII of its slug | Unicode normalization drops what it cannot decompose, where `deunicode` transliterates it |
-| `unicode-width` 0.2.2 | The width a terminal gives the status line's text (M1, #7) | Counting characters overstates nothing for ASCII and gets every wide character, such as CJK or an emoji, wrong |
-| `toml` 1.1.8, preserve_order | Reading `options.toml` (M3, #59) | Parsing by hand gets string escapes wrong, such as the backslashes of a Windows path; already in the workspace through `xtask` |
-| `zip` 9.9.0, `deflate-flate2-zlib-rs` | Reading organization `.docx`/`.pptx` templates and writing OOXML archives (M5, #206) | The standard library has no DEFLATE codec, and `zip` is not pre-installed on minimal Linux; already in the workspace through `xtask` |
+| `unicode-width` 0.2.3 | The width a terminal gives the status line's text (M1, #7) | Counting characters overstates nothing for ASCII and gets every wide character, such as CJK or an emoji, wrong |
+| `toml` 1.2.3, preserve_order | Reading `options.toml` (M3, #59) | Parsing by hand gets string escapes wrong, such as the backslashes of a Windows path; already in the workspace through `xtask` |
+| `zip` 9.10.1, `deflate-flate2-zlib-rs` | Reading organization `.docx`/`.pptx` templates and writing OOXML archives (M5, #206) | The standard library has no DEFLATE codec, and `zip` is not pre-installed on minimal Linux; already in the workspace through `xtask` |
 | `typst`, `typst-layout`, `typst-pdf`, `typst-render`, `typst-assets` 0.15.1 | Compiling presentation Markdown and `.typ` templates to PDF and per-page PNG previews (M5, #206) | Keeps adopters free of installing Pandoc or Typst CLI and renders page PNGs with no external rasterizer; pure-Rust layout from scratch would duplicate a full typesetting engine |
 | `winresource` 0.1.34, build only, no default features | The product name and version in the `VERSIONINFO` of `tightship.exe`, which SignPath checks before it signs (#176) | `embed-resource` takes a hand-written `.rc` file that repeats the version; calling `rc.exe` from `build.rs` means finding the Windows SDK ourselves; it never reaches the binary |
 

@@ -4,7 +4,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
 use jiff::ToSpan;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::Date;
 
 use super::linted;
@@ -29,7 +29,7 @@ const STALE_DAYS: i64 = 180;
 /// reported.
 pub(crate) fn run(scope: Option<&str>) -> Result<(), Error> {
     let vault = crate::vault::folder()?;
-    let today = Zoned::now().date();
+    let today = ZonedDateTime::now().date();
     let notes = note_store::read_all(&vault)?;
     let stems: HashSet<String> = note_store::markdown_files(&vault, &vault)?
         .iter()

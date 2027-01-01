@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use jiff::ToSpan;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 
 use crate::vault::Error;
 use crate::vault::maintenance::linted;
@@ -134,7 +134,7 @@ pub(in crate::vault) fn render(vault: &Path, scope: &str, notes: &[Note]) -> (St
 /// The notice that the whole vault is due a lint, when its last one is older than the notice's days.
 fn lint_due(vault: &Path) -> Option<String> {
     let last = linted::last(vault);
-    let today = Zoned::now().date();
+    let today = ZonedDateTime::now().date();
     if last.is_some_and(|last| last.saturating_add(linted::NOTICE_DAYS.days()) >= today) {
         return None;
     }

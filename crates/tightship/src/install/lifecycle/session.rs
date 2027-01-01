@@ -38,7 +38,7 @@ fn on_event(
     }
 
     let (mut active, release) = active_release(data)?;
-    let processes = process_table();
+    let processes = process_table(data)?;
     record.forget_ended_sessions(&processes);
     let options = crate::options::load()?;
     let mut install = installation(data, &release)?;

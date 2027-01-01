@@ -35,10 +35,10 @@ fn installation(data: &Path, release: &Path) -> Result<Installation, Error> {
 ///
 /// # Errors
 ///
-/// When the installation is in use or its lifecycle record cannot be read.
+/// When the installation is in use, or its lifecycle record or the running processes cannot be read.
 pub(super) fn check_idle(install: &Installation) -> Result<(), Error> {
     let data = &install.data;
-    let processes = process_table();
+    let processes = process_table(data)?;
     let mut record = Lifecycle::read(data)?;
     record.forget_ended_sessions(&processes);
     if !record.sessions.is_empty()
@@ -57,7 +57,8 @@ pub(super) fn check_idle(install: &Installation) -> Result<(), Error> {
 ///
 /// # Errors
 ///
-/// When the release is in use or a previous activation cannot be recovered.
+/// When the release is in use, the running processes cannot be read, or a previous activation cannot be
+/// recovered.
 pub(super) fn check_reinstall(install: &Installation, version: &str) -> Result<bool, Error> {
     let data = &install.data;
     let mut record = Lifecycle::read(data)?;
@@ -65,7 +66,7 @@ pub(super) fn check_reinstall(install: &Installation, version: &str) -> Result<b
         return Ok(true);
     }
     let (active, release) = active_release(data)?;
-    let processes = process_table();
+    let processes = process_table(data)?;
     record.forget_ended_sessions(&processes);
     if record.sessions.is_empty()
         && !running_from(&processes, &release)

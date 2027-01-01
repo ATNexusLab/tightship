@@ -5,22 +5,22 @@ edition.workspace = true
 publish = false
 
 [dependencies]
-clap = { version = "=4.6.7", features = ["derive"] }
+clap = { version = "=4.6.10", features = ["derive"] }
 deunicode = "=1.6.2"
-jiff = "=0.2.38"
+jiff = "=1.2.0"
 serde = { version = "=1.0.230", features = ["derive"] }
-serde_json = { version = "=1.0.157", features = ["preserve_order"] }
-sysinfo = { version = "=0.38.4", default-features = false, features = ["system"] }
+serde_json = { version = "=1.0.158", features = ["preserve_order"] }
+sysinfo = { version = "=0.40.5", default-features = false, features = ["system"] }
 tempfile = "=3.27.0"
-toml = { version = "=1.1.8", features = ["preserve_order"] }
-toml_edit = "=0.25.17"
+toml = { version = "=1.2.3", features = ["preserve_order"] }
+toml_edit = "=0.25.22"
 typst = "=0.15.1"
 typst-assets = { version = "=0.15.1", features = ["fonts"] }
 typst-layout = "=0.15.1"
 typst-pdf = "=0.15.1"
 typst-render = "=0.15.1"
-unicode-width = "=0.2.2"
-zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+unicode-width = "=0.2.3"
+zip = { version = "=9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [build-dependencies]
 winresource = { version = "=0.1.34", default-features = false }

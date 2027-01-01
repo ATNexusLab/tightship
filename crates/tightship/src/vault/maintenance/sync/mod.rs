@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 
 use super::{expire, linted, rules};
 
@@ -125,7 +125,7 @@ fn keep_later_lint(vault: &Path) -> Result<(), Error> {
 }
 
 fn expire(vault: &Path) -> Result<usize, Error> {
-    let expired = expire::run(vault, Zoned::now().date())?;
+    let expired = expire::run(vault, ZonedDateTime::now().date())?;
     if expired > 0 {
         commit(vault, &["-A", "notes"], "vault: expire notes")?;
     }

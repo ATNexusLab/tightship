@@ -27,13 +27,13 @@ covers changed since.
 
 | Gate | Command | Covers |
 | --- | --- | --- |
-| Static analysis | `npx markdownlint-cli2@0.23.3` | Every `.md` git does not ignore, configured in `.markdownlint-cli2.jsonc` |
+| Static analysis | `npx markdownlint-cli2@0.25.0` | Every `.md` git does not ignore, configured in `.markdownlint-cli2.jsonc` |
 | Static analysis | `cargo clippy --workspace --all-targets -- -D warnings` | The Rust workspace |
 | Static analysis | `cargo xtask scan` | gitleaks over every commit of every branch, and no tracked vault note |
 | Static analysis | `cargo run -q -p tightship -- docs check` | Links, references, `covers`, and markers in `docs/`, against the code |
 | Type checking | `cargo check --workspace --all-targets` | The Rust workspace |
 | Formatting | `cargo fmt --all --check` | rustfmt defaults |
-| Build | `uvx zensical==0.0.70 build` | The docs site into `site/`, configured in `zensical.toml` |
+| Build | `uvx zensical==0.1.8 build` | The docs site into `site/`, configured in `zensical.toml` |
 | Build | `cargo xtask build` | The plugins, with the `tightship` binary for this machine, into `dist/claude-code/`, `dist/cursor/`, `dist/antigravity-cli/`, and `dist/codex/`, and the installers into `dist/install.sh` and `dist/install.ps1` |
 | Tests | `cargo test --workspace` | The build's, the package's, the scan's, the installers', and the binary's scenarios, over fixtures in a temporary folder, each installer scenario against both `install.sh` and `install.ps1` |
 
@@ -41,7 +41,7 @@ covers changed since.
 
 | What | Command |
 | --- | --- |
-| The docs | `uvx zensical==0.0.70 serve --open`, at `http://localhost:8000` |
+| The docs | `uvx zensical==0.1.8 serve --open`, at `http://localhost:8000` |
 | A built plugin | The `session-check` skill |
 
 ## CI

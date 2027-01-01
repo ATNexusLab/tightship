@@ -59,13 +59,13 @@ Run them cheapest first. Each must exit 0 with no warnings.
 
 | Gate | Command |
 | --- | --- |
-| Markdown lint | `npx markdownlint-cli2@0.23.3` |
+| Markdown lint | `npx markdownlint-cli2@0.25.0` |
 | Rust lint | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Secrets and identity scan | `cargo xtask scan` |
 | Docs drift check | `cargo run -q -p tightship -- docs check` |
 | Type check | `cargo check --workspace --all-targets` |
 | Formatting | `cargo fmt --all --check` |
-| Docs build | `uvx zensical==0.0.70 build` |
+| Docs build | `uvx zensical==0.1.8 build` |
 | Plugin build | `cargo xtask build` |
 | Tests | `cargo test --workspace` |
 

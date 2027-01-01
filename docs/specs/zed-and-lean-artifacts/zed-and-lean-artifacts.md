@@ -121,7 +121,7 @@ Neither folder present → the assumption proposes both. The assumption line, wo
 `.zed/tasks.json`:
 
 ```json
-[{ "label": "docs: serve", "command": "uvx zensical==0.0.70 serve --open" }]
+[{ "label": "docs: serve", "command": "uvx zensical==0.1.8 serve --open" }]
 ```
 
 `docs/README.md`, section `Editor`: the Zed extensions `markdownlint`, `toml`, and `powershell`; Rust

@@ -3,7 +3,7 @@
 use std::path::{Component, Path, PathBuf};
 
 use clap::Args;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::Date;
 
 use crate::vault::Error;
@@ -66,7 +66,7 @@ pub(crate) fn run(arguments: &Arguments) -> Result<(), Error> {
         .map(note::one_line)
         .filter(|tag| !tag.is_empty())
         .collect();
-    let today = Zoned::now().date().to_string();
+    let today = ZonedDateTime::now().date().to_string();
     let created = match &arguments.created {
         None => today.clone(),
         Some(text) => parse_created(text)?,

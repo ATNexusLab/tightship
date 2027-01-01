@@ -6,17 +6,17 @@ publish = false
 
 [dependencies]
 serde = { version = "=1.0.230", features = ["derive"] }
-serde_json = { version = "=1.0.157", features = ["preserve_order"] }
-sha2 = "=0.11.1"
+serde_json = { version = "=1.0.158", features = ["preserve_order"] }
+sha2 = "=0.11.3"
 tempfile = "=3.27.0"
-toml = { version = "=1.1.8", features = ["preserve_order"] }
-zip = { version = "=9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+toml = { version = "=1.2.3", features = ["preserve_order"] }
+zip = { version = "=9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [dev-dependencies]
 portable-pty = "=0.9.0"
 
 [target.'cfg(unix)'.dev-dependencies]
-libc = "=0.2.190"
+libc = "=0.2.192"
 
 [lints]
 workspace = true

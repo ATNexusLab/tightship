@@ -63,13 +63,13 @@ Rode do mais barato ao mais caro. Cada um precisa sair com 0 e sem avisos.
 
 | Gate | Comando |
 | --- | --- |
-| Lint de Markdown | `npx markdownlint-cli2@0.23.3` |
+| Lint de Markdown | `npx markdownlint-cli2@0.25.0` |
 | Lint de Rust | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Scan de segredos e identidade | `cargo xtask scan` |
 | Checagem de drift das docs | `cargo run -q -p tightship -- docs check` |
 | Checagem de tipos | `cargo check --workspace --all-targets` |
 | Formatação | `cargo fmt --all --check` |
-| Build das docs | `uvx zensical==0.0.70 build` |
+| Build das docs | `uvx zensical==0.1.8 build` |
 | Build do plugin | `cargo xtask build` |
 | Testes | `cargo test --workspace` |
 
