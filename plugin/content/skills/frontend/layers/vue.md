@@ -4,6 +4,37 @@ Written against Vue 3.5. Read when the project depends on `vue`. The references 
 [Vue guide](https://vuejs.org/guide/introduction.html) and its
 [API reference](https://vuejs.org/api/).
 
+## Structure
+
+With Nuxt or Astro, the structure is in [`nuxt.md`](nuxt.md) or [`astro.md`](astro.md), and this one does
+not apply. For Vue alone, the docs set no folders beyond the names of components. The tree starts from
+the one the official [create-vue](https://github.com/vuejs/create-vue) generates, with `views/`,
+`router/`, `stores/`, and `components/`.
+
+```text
+src/
+  main.ts
+  App.vue
+  router/index.ts
+  views/OrdersView.vue        one per route
+  features/orders/
+    OrderFilters.vue
+    useOrders.ts              composable: reads and writes
+    ordersStore.ts            only when several screens share state
+  stores/session.ts           state of the whole application
+  components/BaseButton.vue   no subject of its own
+```
+
+- **A view's pieces start in `features/<subject>/`**, since the view has no folder of its own. The view
+  composes them and reads the route.
+- **A shared component with no subject [starts with `Base`, `App`, or
+  `V`](https://vuejs.org/style-guide/rules-strongly-recommended.html#base-component-names)**, and never
+  reads a store.
+- **A component's name [has more than one
+  word](https://vuejs.org/style-guide/rules-essential.html#use-multi-word-component-names)**, in
+  PascalCase: `OrderFilters.vue`, never `Filters.vue`.
+- **A small application may stay as it was generated**, with every component in `components/`.
+
 ## Components
 
 - **New components use `<script setup lang="ts">`** with the Composition API. Props are typed with

@@ -51,7 +51,7 @@ fn build_plugin(root: &Path, prebuilt: Option<&Path>) -> Result<String, Failure>
     let binaries = match prebuilt {
         Some(folder) => {
             println!("> Copying the four binaries from {}", folder.display());
-            binary::prebuilt(folder)
+            binary::prebuilt(folder)?
         }
         None => {
             let platform = binary::platform()?;

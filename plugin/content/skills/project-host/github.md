@@ -45,32 +45,67 @@ Validate with `gh project field-list <number> --owner <owner>`, `gh label list`,
 - **Single issue:** update with `gh issue edit <n> --body-file <file>` or create with
   `gh issue create --title "<title>" --body-file <file> --label <labels> [--milestone "<title>"]`.
 - **Split epic (parent + ordered sub-issues):**
-  1. Create or update the parent epic. Leave it in `Backlog` (or out of `Todo`) when it has sub-issues so only
-     actionable sub-issues appear in `Todo`.
+  1. Create or update the parent epic.
   2. Create each sub-issue in strict linear order `1 → N`:
      `gh issue create --title "<title>" --body-file <file> --parent <epic>`
      (plus `--blocked-by <prev-numbers>` and `--label <labels>`; `--parent` attaches native sub-issues in
      order and `--blocked-by` records dependencies).
-  3. Add each sub-issue to the Project in order (`1 → N`) and capture its item ID (`item_1`..`item_N`):
-     `gh project item-add <number> --owner <owner> --url <issue-url> --format json`.
-  4. Set `Status` to `Todo` (and `Sprint` to the current iteration when present) via `gh project item-edit`.
-  5. Position cards top-to-bottom with GraphQL `updateProjectV2ItemPosition`:
-     - Move `item_1` to the top (omit `afterId`, or pass an existing item's ID to place below it).
-     - For `k = 2..N`, call `updateProjectV2ItemPosition` with
-       `{ projectId, itemId: item_k, afterId: item_{k-1} }`.
-     - If the Project view has an automatic sort active, note that manual order applies only without it.
+  3. Add the epic and then each sub-issue to the Project and capture the item IDs:
+     `gh project item-add <number> --owner <owner> --url <issue-url> --format json`. It returns the existing
+     item when the Project's automation has already added the issue.
+  4. Set `Status` to `Todo` on each of them, and `Sprint` to the current iteration when present, via
+     `gh project item-edit`.
+  5. Place the cards by "Execution order" below: the epic, then each sub-issue after the previous one.
+
+## Execution order
+
+Mechanics for the rules of [`execution-order.md`](execution-order.md).
+
+- **Read the order.** Items come in board order across all columns, so filter them by `Status`. Repeat with
+  `after: "<endCursor>"` while `hasNextPage` is true. A view with nodes in `sortByFields` has an automatic
+  sort.
+
+  ```sh
+  gh api graphql -f p=<project-id> -f query='query($p: ID!) { node(id: $p) { ... on ProjectV2 {
+    views(first: 20) { nodes { name layout sortByFields(first: 5) { nodes { direction } } } }
+    items(first: 100, orderBy: { field: POSITION, direction: ASC }) {
+      pageInfo { hasNextPage endCursor }
+      nodes { id
+        fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+        content { ... on Issue { number title state parent { number }
+          blockedBy(first: 50) { nodes { number state } } } } } } } } }'
+  ```
+
+- **Place a card** right below another one. Without `afterId` the card goes to the top of the board:
+
+  ```sh
+  gh api graphql -f p=<project-id> -f i=<item-id> -f a=<item-id-above> -f query='mutation($p: ID!, $i: ID!, $a: ID) {
+    updateProjectV2ItemPosition(input: { projectId: $p, itemId: $i, afterId: $a }) { clientMutationId } }'
+  ```
+
+- **Set `Status` on every new card**, a Backlog one included: the "Item added to project" automation puts it
+  in a status of its own, often `Todo`.
+- **Insert a sub-issue between two others:** create it with `--parent <epic> --blocked-by <prev>
+  --blocking <next>`, then drop the link it replaces with `gh issue edit <next> --remove-blocked-by <prev>`.
+- **Order the native sub-issues,** with node IDs from `gh issue view <n> --json id`:
+
+  ```sh
+  gh api graphql -f e=<epic-id> -f s=<sub-issue-id> -f a=<sub-issue-id-above> -f query='mutation($e: ID!, $s: ID!, $a: ID!) {
+    reprioritizeSubIssue(input: { issueId: $e, subIssueId: $s, afterId: $a }) { clientMutationId } }'
+  ```
 
 ## Sprints and board cards
 
-- **Read items:** `gh project item-list <number> --owner <owner> --format json` (and `gh project field-list`
-  for field and option IDs).
+- **Read items:** `gh project item-list <number> --owner <owner> --limit 1000 --format json`
+  (and `gh project field-list` for field and option IDs).
 - **Set fields:** `gh project item-edit --project-id <pid> --id <item-id> --field-id <fid>` with:
   - `--single-select-option-id <opt-id>` for `Status` (`Backlog`, `Todo`, `In Progress`, `In Review`,
     `Staging`, `Done`)
   - `--iteration-id <iter-id>` for `Sprint`
   - `--number <points>` for `Estimate`
 - **Card transitions during delivery:**
-  - Start work on an issue → set `Status` to `In Progress`.
+  - Start work on an issue → set `Status` to `In Progress`, and the parent epic's too when it is the first
+    sub-issue to start.
   - Open PR → set `Status` to `In Review`.
   - Merge PR into integration branch → set `Status` to `Staging`.
   - Issue closed (release into `main`, or merge into `main` when sole branch) → native automation moves to

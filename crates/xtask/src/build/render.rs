@@ -62,9 +62,22 @@ pub fn assemble(
                 staging.join("skills").join(&piece.name).join("SKILL.md")
             }
         };
-        written.push((file, (layout.document)(piece, harness)?.into_bytes()));
+        let mut document = (layout.document)(piece, harness)?;
+        if piece.kind == Kind::Command {
+            document = if layout.commands_as_files {
+                join_supporting_files(document, piece, content, harness)?
+            } else {
+                document.replace(&format!("]({}/", piece.name), "](")
+            };
+        }
+        written.push((file, document.into_bytes()));
     }
-    written.extend(supporting_files(&staging, content, harness)?);
+    written.extend(supporting_files(
+        &staging,
+        content,
+        harness,
+        layout.commands_as_files,
+    )?);
     for part in parts {
         let file = staging.join("contract").join(&part.file);
         written.push((file, part.text.clone().into_bytes()));
@@ -73,7 +86,7 @@ pub fn assemble(
         written.push((staging.join(file), text.into_bytes()));
     }
     written.extend(harness_files(root, &staging, harness)?);
-    written.extend(binary_files(&staging, binaries)?);
+    written.extend(binary_files(&staging, binaries));
     staging::write_files(&staging, &harness.name, &written)?;
     Ok((staging, written.len()))
 }
@@ -250,13 +263,47 @@ pub fn document(
     Ok(document)
 }
 
+/// Appends a command's supporting files to it, and points its links at their titles.
+fn join_supporting_files(
+    mut document: String,
+    command: &Piece,
+    content: &Content,
+    harness: &Harness,
+) -> io::Result<String> {
+    for supporting in &content.supporting {
+        let SupportingBody::Markdown(text) = &supporting.body else {
+            continue;
+        };
+        if supporting.owner != Kind::Command || supporting.owner_name != command.name {
+            continue;
+        }
+        let text = resolve(text, &supporting.path, harness)?;
+        let title = text.lines().next().unwrap_or_default();
+        let anchor = title
+            .trim_start_matches("# ")
+            .to_lowercase()
+            .replace(' ', "-");
+        document = document.replace(
+            &format!("]({}/{})", command.name, supporting.relative),
+            &format!("](#{anchor})"),
+        );
+        document.push('\n');
+        document.push_str(&text);
+    }
+    Ok(document)
+}
+
 fn supporting_files(
     staging: &Path,
     content: &Content,
     harness: &Harness,
+    commands_as_files: bool,
 ) -> io::Result<Vec<(PathBuf, Vec<u8>)>> {
     let mut files = Vec::new();
     for supporting in &content.supporting {
+        if commands_as_files && supporting.owner == Kind::Command {
+            continue;
+        }
         let bytes = match &supporting.body {
             SupportingBody::Markdown(text) => {
                 resolve(text, &supporting.path, harness)?.into_bytes()
@@ -265,7 +312,7 @@ fn supporting_files(
         };
         let file = staging
             .join("skills")
-            .join(&supporting.skill)
+            .join(&supporting.owner_name)
             .join(&supporting.relative);
         files.push((file, bytes));
     }
@@ -322,13 +369,12 @@ fn harness_files(
     Ok(files)
 }
 
-fn binary_files(staging: &Path, binaries: &[Binary]) -> io::Result<Vec<(PathBuf, Vec<u8>)>> {
-    let mut files = Vec::new();
-    for binary in binaries {
-        let file_name = binary.path.file_name().unwrap_or_default();
-        let copy = staging.join("bin").join(binary.platform).join(file_name);
-        let bytes = fs::read(&binary.path).map_err(with_path(&binary.path))?;
-        files.push((copy, bytes));
-    }
-    Ok(files)
+fn binary_files(staging: &Path, binaries: &[Binary]) -> Vec<(PathBuf, Vec<u8>)> {
+    binaries
+        .iter()
+        .map(|binary| {
+            let folder = staging.join("bin").join(binary.platform);
+            (folder.join(binary.file_name), binary.bytes.clone())
+        })
+        .collect()
 }

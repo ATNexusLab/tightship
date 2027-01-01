@@ -16,7 +16,24 @@ Anything that changes what gets built, its size, or its structure: a tool, a lib
 or a format, where data lives, a limit or a retention, an architectural boundary, what a user sees, the
 scope, and the stages.
 
-The agent decides alone only names and wording.
+The agent decides alone the wording and the names of variables and functions. The names that structure the
+system are the user's, by the next section.
+
+## Names that structure the system
+
+A module, an entity, a table, or a route is hard to rename once other code, data, or people depend on it, so
+the user confirms its name before the code is written. The same holds for a column, an API field, an event, a
+permission role, a command, or an environment variable whose name leaves a doubt: its word is neither in the
+glossary nor in the system, or more than one name fits. `created_at` leaves none.
+
+- **Where a name comes from.** The words the users say and read, in the project's glossary, its requirements,
+  and its screens. A thing the system already names keeps that name. When no word is found, the table says so.
+- **How it is asked.** Every new name comes in the table of [the plan](#the-plan), to confirm or correct in
+  one pass. A name the user contests becomes a question of its own.
+- **A structural name that is already bad**, on something this work changes, goes in the plan with the
+  proposed name and the number of files the rename touches. A bad one is invented, generic, too long,
+  repeats its folder, or translates a technical term. If the user agrees, the rename is a stage of its
+  own, before the change. Otherwise the work keeps the current name everywhere.
 
 ## What the repository already answers
 
@@ -55,6 +72,17 @@ One reason to confirm outweighs every reason to follow. When it is still unclear
   owned it.
 - **Count the files the work touches**, consumers of anything it deletes or moves included. A count too
   large to read in one sitting makes the stages a decision of their own.
+- **Read in full the files and folders the work touches**, and weigh by the contract's "Where code goes" where
+  each piece of the change belongs and whether what is there already fails it.
+- **A backend module created, or one whose architecture changes:** load `{{skill:backend-architecture}}` with
+  {{capability:skill-tool}} before the first question about it. A module that departs from the project's default
+  shows the reason in its row of the plan's table.
+- **A new screen, or frontend files that move:** load `{{skill:frontend}}` with {{capability:skill-tool}}
+  before the first question about it, and take where each file goes from the structure of the project's
+  framework. A new or redesigned screen has a drawn draft, made before the plan and linked in it.
+- **A design system created, or its look reworked:** load `{{skill:design-system}}` with
+  {{capability:skill-tool}} before the first question about it. The base of the look is confirmed first,
+  and its draft is chosen before the plan.
 - **Order the decisions** so that an answer able to remove others comes first.
 
 ## One question per turn
@@ -99,6 +127,19 @@ each risk is a settled decision or a test that locks the behavior, and anything 
 asked first, and the plan waits. The user answers "ok" or corrects it in free text, and
 work starts at the ok. The decisions open the plan, or the spec when the grilling serves one, so they are
 written down and none is asked twice.
+
+**The files and the names** come in one table, and the same ok confirms them. It has a row for each file or
+folder the work creates, changes, moves, or splits, one row for a group of equivalent files, and a row for each
+new name of [the section above](#names-that-structure-the-system):
+
+| File or name | Action | What it does | Where the word comes from |
+| --- | --- | --- | --- |
+
+The last cell is filled only for a new name.
+
+**A file or folder already badly organized** that the work touches gets its split proposed as a stage of its
+own, before the change, with the point of "Where code goes" that fails. If the user refuses, it stays as it is
+and the new code goes to its own file beside it. One the work does not touch is left out.
 
 ## Never do
 

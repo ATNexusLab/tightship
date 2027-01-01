@@ -1,5 +1,7 @@
 //! Release verification, native selection, and stable hook registration for Codex.
 
+use std::collections::BTreeMap;
+
 use super::*;
 
 const CODEX: &str = r#"#!/bin/sh
@@ -36,6 +38,20 @@ case "$*" in
     *) exit 1 ;;
 esac
 "#;
+
+fn tree(folder: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+    let mut files = BTreeMap::new();
+    for entry in fs::read_dir(folder).expect("a folder") {
+        let path = entry.expect("an entry").path();
+        if path.is_dir() {
+            files.extend(tree(&path));
+        } else {
+            let bytes = fs::read(&path).expect("a file");
+            files.insert(path, bytes);
+        }
+    }
+    files
+}
 
 #[test]
 fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices() {
@@ -117,6 +133,30 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
             .expect("release zip")
             .extract(&alternate)
             .expect("extract alternate fixture");
+        let alternate_path = alternate.to_str().expect("path");
+        fs::write(alternate.join("added.md"), "another build\n").expect("different content");
+        let before = tree(&codex_home);
+        let attempt = env.run(
+            installer,
+            &[
+                "--harness",
+                "codex",
+                "--yes",
+                "--memory",
+                "true",
+                "--from-dir",
+                alternate_path,
+            ],
+        );
+        assert_installer_fails_with(
+            installer,
+            &attempt,
+            &format!(
+                "tightship {version} is already installed with different files; nothing changed. Uninstall it first, or install into a throwaway CODEX_HOME."
+            ),
+        );
+        assert!(tree(&codex_home) == before, "{installer:?}: files changed");
+
         let mut alternate_manifest = manifest.clone();
         alternate_manifest["version"] = "9.9.9".into();
         fs::write(
@@ -124,7 +164,6 @@ fn verified_release_installs_with_one_stable_hook_and_preserves_existing_choices
             alternate_manifest.to_string(),
         )
         .expect("alternate manifest");
-        let alternate_path = alternate.to_str().expect("path");
         let install_alternate = ["--harness", "codex", "--yes", "--from-dir", alternate_path];
         #[cfg(unix)]
         {

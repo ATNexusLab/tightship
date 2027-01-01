@@ -15,17 +15,31 @@ or merge operation.
 
 - **Board card at start.** When a delivery implements an issue on a configured board, check for stale cards
   from earlier merges on the site, fix them, and move the current issue's card to `In Progress` as part of
-  the step (no extra question), per `{{skill:project-host}}`.
+  the step (no extra question), with its epic's when it is the first child item to start. Check the execution
+  order in the same reading, and say before starting when the issue waits for an unfinished one. All of it per
+  `{{skill:project-host}}`.
 
 - **One delivery at a time.** The whole delivery is built and done, as the contract defines it, then I run
   `{{command:closeout}}` myself, and the handover carries its block. Report the gates I ran, what to read in
-  the diff, and which checks still need you. Complete the delivery before starting the next one.
+  the diff, the names still to confirm, the splits I propose, and which checks still need you. Complete the
+  delivery before starting the next one.
 - **A delivery too large to read in one sitting is built in stages.** The plan counts the files it touches,
   tests and fixtures included, and lists stages near 20 files each. A sweep across modules is its own stage,
   behind unchanged behavior and ahead of the change that needs it; the backend and frontend of one change
   are separate stages. Each stage ends with the gates that cover its files green, its diff shown, and one
   question: whether to commit it and go on. When you say to commit straight through, I commit each stage and
   do not stop. After the last stage, every gate runs once, then `{{command:closeout}}`.
+- **A structural name nobody confirmed**, a new module, entity, table, or route that the plan did not foresee,
+  or another name `{{skill:grilling}}` would ask about, gets a provisional name and the work goes on. The
+  handover lists each one in the table of that skill, and a name you change is renamed everywhere, with the
+  gates that cover it run again. I stop and ask first when the name would leave the diff before the handover,
+  such as a migration applied to a database whose data stays, or an API another system already calls.
+- **Where the code goes is weighed again while building**, by the contract's "Where code goes", when a file the
+  plan did not foresee is needed or one grows past what was expected.
+- **A new domain term you confirmed enters the glossary** in the same diff, when the repository has one, with
+  the meaning you confirmed, by the versioning rules of `{{skill:requirements-engineering}}`, loaded with
+  {{capability:skill-tool}}. Technical names and terms already there stay out, and a repository with no
+  glossary does not get one for this.
 - **What builds or ships a production artifact**: load `{{skill:production-artifact}}` with
   {{capability:skill-tool}} before writing it.
 - **A refactor that only moves files**, logic unchanged, takes one module per stage. Each stage also lists
@@ -47,6 +61,10 @@ These four get a check beyond the gates, and the handover says which one ran and
 
 ## Before handing it over
 
+- **Organization**: reread in full the files and folders the work touched, against the contract's "Where code
+  goes", before the last run of the gates. What this work caused is fixed now, growing an already bad file
+  included. What was already there is reported with the point that fails and a proposed split, never split
+  without your ok, and the new code sits in its own file beside it.
 - **Performance sanity**: no N+1, no repeated work, nothing heavy on a hot path.
 - **Nothing I start outlives my work.** A dev server, watcher, or background job I start serves a gate or my
   own run-to-verify, and is stopped before you get the delivery. The exception is a tab I opened for a
@@ -85,23 +103,9 @@ you approve it with no commit proposed, I ask once: "Commit it?"
 
 ## Review comments on your own PR/MR
 
-When asked to review or address comments received on your own PR/MR:
-
-1. Fetch open review threads and top-level comments via `{{skill:project-host}}`.
-2. Present a critical triage in chat: for each comment, state whether it is a real bug/improvement to fix, a
-   misunderstanding to clarify, or a trade-off to push back on.
-3. Apply only the fixes you approve, run the gates that cover them, and show the diff.
-4. Draft replies (in the repository's review language) and show the exact text; post replies and resolve
-   threads via `{{skill:project-host}}` only after you approve them.
+When asked to review or address comments received on your own PR/MR: read
+[`review-comments.md`](review-comments.md) before anything else, and follow it.
 
 ## Merging
 
-Only when you ask to merge a PR/MR:
-
-1. Check CI/pipeline status, required approvals, and conflicts via `{{skill:project-host}}`. Stop on a
-   failing pipeline, missing approval, or conflict — never bypass them.
-2. Merge using the repository's configured merge method, without deleting the branch automatically.
-3. Verify the linked issue state and update the board card per `{{skill:project-host}}` (GitHub: `Staging`
-   on integration branch, `Done` on `main`; GitLab: closing handles `Done`).
-4. Ask separately before deleting the local or remote branch. Release stays with each project; this flow only
-   ensures delivered issues are closed and the board reflects it.
+Only when you ask to merge a PR/MR: read [`merging.md`](merging.md) before anything else, and follow it.

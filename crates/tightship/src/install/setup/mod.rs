@@ -55,7 +55,7 @@ pub(crate) fn run(arguments: &Arguments) -> Result<(), Error> {
     let _lock = state::lock(&install.data)?
         .ok_or_else(|| problem("another Tightship installation or update is running"))?;
     let _session_lock = lifecycle::lock(&install.data)?;
-    let prepared = prepare::prepare(&mut install, &manifest, &version, arguments)?;
+    let prepared = prepare::prepare(&mut install, &version, arguments)?;
     let mut rollback = Rollback::default();
     if let Err(error) = apply(
         &install,

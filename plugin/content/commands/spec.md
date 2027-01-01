@@ -6,8 +6,12 @@ argument-hint = "[the feature to spec, or a path to a draft spec to continue]"
 
 Produce the design document before any implementation, for: {{capability:arguments}}
 
-Load `{{skill:workflow}}` with {{capability:skill-tool}} and run its entry check for this command before
-anything else; the report ends with its `Next:` line.
+Before anything else, when the feature cites requirements, check that the SRS exists
+(`{{command:requirements}}` creates it). When something is missing, say what it is and the command that creates
+it, and ask whether to go on before writing anything.
+
+The report ends with one line, `Next: <command or skill> — <why, in one clause>`: `{{command:epic}}`. The
+next step is named, never started: no command runs the next one by itself.
 
 This command designs and closes the spec; it does not write code. Load `{{skill:spec-writing}}` with
 {{capability:skill-tool}} first, and read its `templates.md`.

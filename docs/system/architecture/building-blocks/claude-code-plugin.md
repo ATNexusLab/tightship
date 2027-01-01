@@ -39,7 +39,8 @@ and older versions of tightship left, from `clean.json` (#140).
 
 Another `startup` hook runs `tightship hook marketplace-auto-update`, which sets `autoUpdate` on the
 plugin's marketplace entry in the user settings from the `auto_update` option, so Claude Code installs each
-release by itself ([auto-update spec](../../../specs/auto-update/update-the-plugin.md)).
+release by itself ([auto-update spec](../../../specs/auto-update/update-the-plugin.md)). `tightship update`
+downloads nothing here: it prints `update.txt`, which holds the commands to update now (#232).
 
 Every hook line that runs the binary, and the status line command, calls the launcher through `sh`, so an
 install that drops the executable bit still runs it (M1, #8).

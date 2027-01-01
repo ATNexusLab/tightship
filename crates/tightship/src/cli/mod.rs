@@ -10,7 +10,7 @@ use arguments::{
 use clap::Parser;
 use error::{finish, report};
 use std::{
-    panic,
+    fs, panic,
     process::{self, ExitCode},
 };
 
@@ -106,6 +106,12 @@ fn run_options(command: OptionsCommand) -> ExitCode {
 }
 
 fn run_update() -> Result<(), Box<dyn std::error::Error>> {
+    if let Some(guide) = crate::system::env::optional_variable("TIGHTSHIP_UPDATE_GUIDE") {
+        let text = fs::read_to_string(&guide)
+            .map_err(|error| format!("cannot read {}: {error}", guide.display()))?;
+        print!("{text}");
+        return Ok(());
+    }
     if !options::load()?.auto_update {
         return Ok(());
     }

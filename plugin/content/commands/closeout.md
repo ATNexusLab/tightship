@@ -25,7 +25,6 @@ the session:
 | `{{skill:technical-writing}}` | the closeout itself is about to create or edit a doc, such as `README.md` |
 | `{{skill:delivery}}` | the repository uses an issue tracker |
 | `{{skill:prose-editing}}` | the delivery wrote text for people beyond a one-line commit message |
-| `{{skill:workflow}}` | always, at the end, for the `Next:` line |
 
 ## 1. Docs upkeep — always
 
@@ -62,17 +61,22 @@ Fix what this delivery built; defer only what it did not create, such as a pre-e
 task or work held back by a limitation or an explicit call. A deliberate trade-off with mitigations goes into
 an ADR or `AGENTS.md`, never into debt.
 
+A file or folder the diff touches that fails the contract's "Where code goes" is fixed when this delivery caused
+it, and otherwise listed here with the point that fails and a proposed split. When the delivery has not reread
+those files in full, reread them now.
+
 Report every deferred item, whether deferred explicitly or raised and left unanswered. When this delivery
 defers something, or when the diff touches a security surface, and the repository uses an issue tracker:
 
 - Search the backlog and report each deferred item with the issue that already owns it (often the next
   delivery, named by its spec) or with none.
 - When the diff touches a security surface, review open `security-debt` issues touching this area.
-- A deferred item becomes a new issue, or a comment on an existing one, only on the user's word: label
+- A deferred item becomes a new issue, or a comment on an existing one, only on the user's word, filed and
+  placed on the board per `{{skill:project-host}}`, loaded with {{capability:skill-tool}}: label
   security findings `security-debt` (surface, risk, fix) and other deferred work `tech-debt`. Report every
   issue opened or updated.
 
-Leave this item out when nothing is deferred and no open `security-debt` touches the diff.
+Leave this item out when nothing is deferred, no split is proposed, and no open `security-debt` touches the diff.
 
 ## 4. Memory
 
@@ -94,13 +98,14 @@ a one-line commit message.
 
 ## Output
 
-The block ends with the `Next:` line of `{{skill:workflow}}`.
+The block ends with the `Next:` line: the user reads the diff, then the sprint's next item, with the reason in
+one clause. The next step is named, never started.
 
 ```text
 Closeout:
 - Docs:         [per doc `docs affected` named: still holds / realigned by docs <group>; others: <command> run, or named for the user]
 - Traceability: [issue #n · branch · commits, if any · Project Status/Sprint ok]
-- Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item>]
+- Deferred:     [issues #… / filed #… (security-debt | tech-debt) / unowned: <item> / split proposed: <path>]
 - Memory:       [promoted <note> / nothing durable] · lint [clean / <n> fixed / <n> await the user]
 - Prose:        [done at <paths>]
 - Next:         [read the diff at <paths>; then <command or skill> — why]

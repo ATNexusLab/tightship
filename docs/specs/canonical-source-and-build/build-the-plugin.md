@@ -151,7 +151,7 @@ maintainer writes the file by hand.
 | --- | --- |
 | `.claude-plugin/plugin.json` | `[plugin]` of `harness.toml`, plus `version` from `[workspace.package]` of the root `Cargo.toml` |
 | `skills/<name>/SKILL.md` | A canonical skill, or a canonical command: Claude Code documents `commands/` as legacy and runs a skill as a command |
-| `skills/<name>/<file>` | A skill's supporting file: a `.md` file with its tokens replaced, any other file byte for byte |
+| `skills/<name>/<file>` | A skill's supporting file: a `.md` file with its tokens replaced, any other file byte for byte. Or a command's, always a `.md` file (#242) |
 | `agents/<name>.md` | A canonical subagent |
 
 Each generated Markdown file opens with YAML front matter between `---` lines: `name`, `description`,

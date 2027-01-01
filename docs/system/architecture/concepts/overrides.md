@@ -15,7 +15,7 @@ plugin/content/skills/prose-editing/SKILL.md                     canonical
 plugin/harnesses/codex/content/skills/prose-editing/SKILL.md     Codex's override
 ```
 
-It reaches skills, their supporting Markdown, commands, agents, and `contract.md`.
+It reaches skills and commands, their supporting Markdown, agents, and `contract.md`.
 
 ## The format
 

@@ -50,11 +50,24 @@ No lens. Concrete hazards that hurt the next change:
 Comments are also checked against the comment rule in the repository's `AGENTS.md`, or the contract's when it
 has none. Everything outside that rule goes into one Low finding for the whole audit, with each `path:line`.
 
+Names the work added are checked the same way, against the repository's naming rule or the contract's, and go
+into one Low finding of their own. Only five defects count: a technical term translated, a name invented where
+the users have a word, a generic name, a long name where a short one is clear, and a name that repeats its
+folder. A name the framework fixes is never a defect, and neither is one you would only
+have picked differently.
+
+A file or folder that fails the contract's "Where code goes", or the repository's own rule, is one Medium
+finding each, placed by its path alone. It names the point that failed (role, subject, dependency, growth, or
+reading) and the concrete harm to the next change; without both it is not a finding. Only what the work caused
+counts, growing an already bad file included. The rest is *pre-existing*.
+
 ## Conditional lenses
 
 Loaded only when the area touches the surface, for the cases they hold:
 
-- an API contract (HTTP, RPC, GraphQL, webhooks, events) → `{{skill:api-design}}`;
+- an API contract (REST, SOAP, GraphQL, RPC, webhooks, events) → `{{skill:api-design}}`;
 - a schema, a migration, or a query → `{{skill:database-design}}`;
+- a backend module created or restructured, or a queue, a scheduled job, login, or logging →
+  `{{skill:backend-architecture}}`;
 - screens, components, forms, or client routing → `{{skill:frontend}}`;
 - containers, build or release workflows, deploy config, or packaging → `{{skill:production-artifact}}`.

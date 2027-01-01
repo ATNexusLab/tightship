@@ -27,8 +27,9 @@ Specific mechanics for the `GitLab Free` scenario. Read alongside [`SKILL.md`](S
   (with `--milestone "Sprint <N>"` when entering a sprint), or
   `glab issue update <id> --description-file <file>`.
 - **Split epic:**
-  1. Create or update the parent as a native Issue with label `epic` (plus `area:*`), left without a sprint
-     milestone so only actionable items enter the sprint.
+  1. Create or update the parent as a native Issue with label `epic` (plus `area:*`) and the sprint milestone.
+     It is the epic's only card, so it holds the epic's place in the queue and moves to `In progress` with
+     the first Task. It carries no points, so nothing counts twice.
   2. Create each child as a native Task in strict linear order `1 → N`:
      `glab work-items create --type task --title "<title>" --description-file <file> --parent <epic-iid>`
      Assign the sprint milestone and labels to each Task as needed
@@ -44,7 +45,10 @@ Specific mechanics for the `GitLab Free` scenario. Read alongside [`SKILL.md`](S
     -f link_type=relates_to
   ```
 
-  State the execution order explicitly in the item body (`After #<prev>`).
+  State the execution order explicitly in the item body (`After #<prev>`): `relates to` has no direction, so
+  this line and the order of the Tasks are what the check reads.
+- **Order:** place the parent's card in the list and the Tasks inside the parent, by `gitlab.md`'s "Execution
+  order".
 
 ## Estimates
 

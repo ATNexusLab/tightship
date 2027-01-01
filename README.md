@@ -32,7 +32,7 @@ alone gets the same rigor a team would demand.
 | --- | --- |
 | Contract | Rules in every session: how the agent plans, writes code, tests, handles git and secrets, and what counts as done |
 | 12 commands | One per step: `/requirements`, `/bootstrap`, `/docs`, `/sprint`, `/spec`, `/epic`, `/closeout`; and for any time: `/audit`, `/pr-review`, `/handoff`, `/sync`, `/share` |
-| 19 skills | Loaded on demand: workflow, grilling, delivery, architecture reading, project docs, diagrams, API, database, frontend, and hexagonal architecture, requirements engineering, spec writing, code audit, security audit, testing, performance, production artifacts, prose editing, and technical writing |
+| 23 skills | Loaded on demand: workflow, grilling, delivery, project host, architecture reading, project docs, diagrams, backend architecture, API and database design, frontend, brand, design system, installable web apps, requirements engineering, spec writing, code audit, security audit, testing, performance, production artifacts, prose editing, and technical writing |
 | Verifier | A read-only subagent that tries to disprove a fix, a finding, or a "done" before you trust it |
 | Memory | Optional. Curated notes in a git repository you own, shared across sessions, machines, and harnesses |
 | Status line | Optional. Written to your settings only while you have it turned on |

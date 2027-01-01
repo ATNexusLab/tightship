@@ -1,6 +1,6 @@
 # Workflow — Software Requirements Specification
 
-**Version:** 6.8.0 · **Date:** 2026-12-30 · [Changelog](CHANGELOG.md)
+**Version:** 6.20.0 · **Date:** 2026-12-31 · [Changelog](CHANGELOG.md)
 
 ## Purpose
 
@@ -67,6 +67,8 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-CTR-11](functional/contract.md#fr-ctr-11) | Commits only on request | Must | approved | — |
 | [FR-CTR-12](functional/contract.md#fr-ctr-12) | Gates run once, at the end | Must | approved | — |
 | [FR-CTR-13](functional/contract.md#fr-ctr-13) | One standard for code comments | Must | approved | — |
+| [FR-CTR-14](functional/contract.md#fr-ctr-14) | A name says what the thing is | Must | approved | — |
+| [FR-CTR-15](functional/contract.md#fr-ctr-15) | Code is organized by one criterion | Must | approved | — |
 | [FR-SKL-01](functional/skills.md#fr-skl-01) | Skills available | Must | approved | M1 |
 | [FR-SKL-02](functional/skills.md#fr-skl-02) | Commands invocable | Must | approved | M1 |
 | [FR-SKL-03](functional/skills.md#fr-skl-03) | References resolve | Must | approved | M1 |
@@ -94,6 +96,17 @@ Milestones M1 to M4 are defined by [BR-01](business-rules.md#br-01), and M5 by t
 | [FR-SKL-25](functional/skills.md#fr-skl-25) | A skill turns the brand into a design system | Should | approved | — |
 | [FR-SKL-26](functional/skills.md#fr-skl-26) | A skill makes a web app installable and offline | Could | approved | — |
 | [FR-SKL-27](functional/skills.md#fr-skl-27) | A skill handles the project host natively | Must | approved | — |
+| [FR-SKL-28](functional/skills.md#fr-skl-28) | The board follows the execution order | Must | approved | — |
+| [FR-SKL-29](functional/skills.md#fr-skl-29) | The adopter confirms the names that structure the system | Must | approved | — |
+| [FR-SKL-30](functional/skills.md#fr-skl-30) | A run loads only the part it works on | Must | approved | — |
+| [FR-SKL-31](functional/skills.md#fr-skl-31) | The plan shows where the code goes | Must | approved | — |
+| [FR-SKL-32](functional/skills.md#fr-skl-32) | Each part of a backend gets the architecture it needs | Must | approved | — |
+| [FR-SKL-33](functional/skills.md#fr-skl-33) | Background work, sign-in, and observability start from a recommendation | Must | approved | — |
+| [FR-SKL-34](functional/skills.md#fr-skl-34) | A backend takes the recommended structure of its ecosystem | Must | approved | — |
+| [FR-SKL-35](functional/skills.md#fr-skl-35) | Each API style has its own rules | Must | approved | — |
+| [FR-SKL-36](functional/skills.md#fr-skl-36) | A frontend takes the recommended structure of its framework | Must | approved | — |
+| [FR-SKL-37](functional/skills.md#fr-skl-37) | The look is chosen before the code and critiqued on the screen | Must | approved | — |
+| [FR-SKL-38](functional/skills.md#fr-skl-38) | The data model and its growth are weighed case by case | Must | approved | — |
 | [FR-VER-01](functional/verifier.md#fr-ver-01) | Verifier can be dispatched | Must | approved | M1 |
 | [FR-VER-02](functional/verifier.md#fr-ver-02) | Verifier changes only a private copy | Must | approved | M1 |
 | [FR-MEM-01](functional/memory.md#fr-mem-01) | Memory context at session start | Must | approved | M1 |

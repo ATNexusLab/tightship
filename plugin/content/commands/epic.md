@@ -7,8 +7,10 @@ invocation = "user"
 
 Publish the closed spec at {{capability:arguments}} to the project host.
 
-Load `{{skill:workflow}}` and `{{skill:project-host}}` with {{capability:skill-tool}} and run the entry check
-for this command before anything else; the report ends with `{{skill:workflow}}`'s `Next:` line.
+Load `{{skill:project-host}}` with {{capability:skill-tool}} before anything else.
+
+The report ends with one line, `Next: <command or skill> — <why, in one clause>`: `{{skill:grilling}}` on
+the first issue. The next step is named, never started: no command runs the next one by itself.
 
 This command does not design. If the spec is not `closed`, stop and tell the user what `{{command:spec}}`
 must finish first.
@@ -65,45 +67,16 @@ has issues. Titles are plain imperatives with no `[EPIC]` or `[1/3]` prefixes.
 <Concise verification summary citing the spec's acceptance criteria.>
 ```
 
-**Mode B — Epic + ordered sub-issues (only when `Execution plan` splits into sub-issues):**
-
-Parent epic:
-
-```markdown
-<One sentence: what this delivers and to whom.>
-
-**Spec:** `<path>`
-
-## Scope
-- <Short summary of what the epic delivers.>
-
-## Out of scope
-- <Copied concisely from the spec.>
-
-## Execution order
-1. <Step 1 title>
-2. <Step 2 title>
-```
-
-Each sub-issue:
-
-```markdown
-**Step <k> of <N>** · <After #<prev> / First step> · **Spec:** `<path>`
-
-## Scope
-<2–4 lines: what this step builds and the files/area it touches.>
-
-## Done when
-<Observable check that proves this step is green, citing the spec's scenario or rule numbers.>
-```
+**Mode B — Epic + ordered sub-issues (only when `Execution plan` splits into sub-issues):** read
+[`sub-issues.md`](epic/sub-issues.md) for the bodies, and for how to publish them in section 5.
 
 Load `{{skill:prose-editing}}` with {{capability:skill-tool}} and pass the drafted issue bodies through it.
 
 ## 4. Preview everything and wait
 
 Show the target repository, host scenario, mode (single issue vs. epic + `N` child items), every title,
-labels, full bodies, and planned board placement and order. Wait for explicit approval — nothing is created
-or edited on the host before the user says so.
+labels, full bodies, and the planned board order, with the queued cards the new ones land
+below. Wait for explicit approval — nothing is created or edited on the host before the user says so.
 
 ## 5. Publish in strict linear order
 
@@ -113,20 +86,10 @@ already exists. Never retry blindly or leave duplicates behind.
 **Mode A — Single issue:**
 
 1. Update the existing issue or create it with its labels.
-2. When a board and sprint are configured: add the issue to the board in `Todo` and assign it to the current
-   sprint per `{{skill:project-host}}`.
+2. When a board and sprint are configured: add the issue to the board in `Todo`, assign it to the current
+   sprint, place its card, and check the order, per `{{skill:project-host}}`'s "Execution order".
 
-**Mode B — Epic + child items:**
-
-1. Update or create the parent epic using the scenario's native type (GitHub Issue, GitLab Premium Epic, or
-   GitLab Free Issue). Leave the parent out of `Todo` when it has child items so only actionable items appear
-   in `Todo` (on GitLab Free, note that child Tasks have no board card).
-2. Create each child item strictly in order `1 → 2 → … → N`, attaching the native parent link and native
-   dependency link (`--blocked-by` on GitHub, `blocked by` on GitLab Premium, `relates to` + order in text on
-   GitLab Free).
-3. When a board is configured, place each actionable child item in `Todo` and the current sprint, and order
-   cards top-to-bottom (`1 → N`) where the host supports manual board positioning (note if an automatic sort
-   overrides manual order).
+**Mode B — Epic + child items:** by `Publishing` in [`sub-issues.md`](epic/sub-issues.md).
 
 ## 6. Close the loop
 

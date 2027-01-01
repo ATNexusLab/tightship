@@ -70,16 +70,17 @@ GitLab uses its own naming in three states/columns, with no group-level custom s
 - **Native automation stays:** keep closing keywords (`Closes #<n>`) and built-in "closed → Done" automation
   active; never duplicate what the host already automates.
 
+## Execution order
+
+The board shows what comes next, from top to bottom. Where each card goes and how the order is checked are in
+[`execution-order.md`](execution-order.md): read it before placing a card, when a child item of an epic
+changes stage, at the start of a delivery, and in `{{command:sprint}}` `plan` and `close`.
+
 ## Pull / merge request rules
 
-- **Reviewing someone else's PR/MR (`{{command:pr-review}}`):** always present the briefing in chat first.
-  Publish a review or comment on the host only when the user asks, after showing the exact text and getting
-  approval. Submit a formal `approve` or `request-changes` only when the user asks for it explicitly.
-- **Comments received on your own PR/MR (`{{skill:delivery}}`):** fetch open review threads, triage each
-  comment critically in chat (fix, clarify, or push back), apply only approved changes, and post replies or
-  resolve threads only after the user approves the exact text.
-- **Merging (`{{skill:delivery}}`):** merge only when the user asks. Before merging, check CI/pipeline status,
-  required approvals, and merge conflicts; stop immediately on a failing pipeline or missing approval. Use the
-  repository's configured merge method, then verify issue state and board card. Deleting the branch is still
-  asked separately. Release stays with each project; this flow only ensures delivered issues are closed and
-  the board reflects it.
+The active scenario's file holds only the commands. Each of these runs only when the user asks, by the rules
+of the piece that owns it:
+
+- **Reviewing someone else's PR/MR:** `{{command:pr-review}}`.
+- **Comments received on your own PR/MR, and merging:** `{{skill:delivery}}`, loaded with
+  {{capability:skill-tool}} before the first host call.

@@ -1,5 +1,7 @@
 //! The manifest and launcher of every plugin, built from the canonical content.
 
+use std::process::Stdio;
+
 use super::*;
 
 #[test]
@@ -113,6 +115,71 @@ fn the_launcher_runs_the_binary_built_for_this_machine() {
 }
 
 #[test]
+fn two_builds_at_once_ship_the_same_whole_binary() {
+    let repositories = [(), ()].map(|()| {
+        Repository::with(&[piece("plugin/content/commands/epic.md", "Open the epic.\n")])
+    });
+
+    let builds = repositories.each_ref().map(|repository| {
+        repository
+            .xtask("build")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("xtask starts")
+    });
+    for build in builds {
+        assert_succeeds(&build.wait_with_output().expect("xtask ends"));
+    }
+
+    let [one, other] = repositories.each_ref().map(|repository| {
+        let first_entry = |folder: &Path, is_wanted: fn(&Path) -> bool| {
+            fs::read_dir(folder)
+                .expect("a folder")
+                .map(|entry| entry.expect("an entry").path())
+                .find(|path| is_wanted(path))
+                .expect("the binary of this machine")
+        };
+        let platform = first_entry(&repository.path("dist/claude-code/bin"), Path::is_dir);
+        let binary = first_entry(&platform, Path::is_file);
+        fs::read(binary).expect("the binary")
+    });
+    assert!(!one.is_empty());
+    assert!(one == other, "the two binaries differ");
+}
+
+#[test]
+fn update_says_how_when_the_harness_updates_the_plugin_itself() {
+    let repository =
+        Repository::with(&[piece("plugin/content/commands/epic.md", "Open the epic.\n")]);
+    assert_succeeds(&repository.run("build"));
+    let launcher = repository.path("dist/claude-code/bin/tightship");
+    let mut launchers = vec![("sh".into(), vec![launcher.clone()])];
+    if cfg!(windows) {
+        launchers.push((launcher.with_extension("cmd"), vec![]));
+    }
+
+    for (program, arguments) in launchers {
+        for auto_update in ["true", "false"] {
+            let output = Command::new(&program)
+                .args(&arguments)
+                .arg("update")
+                .env("TIGHTSHIP_AUTO_UPDATE", auto_update)
+                .env_remove("TIGHTSHIP_ROOT")
+                .output()
+                .expect("the launcher runs");
+
+            assert_succeeds(&output);
+            assert_eq!(
+                String::from_utf8_lossy(&output.stdout),
+                "Claude Code updates tightship itself. To update now, run:\n  claude plugin marketplace update tightship\n  claude plugin update tightship@tightship\n",
+                "{program:?}, auto_update {auto_update}"
+            );
+        }
+    }
+}
+
+#[test]
 fn both_harnesses_build_from_canonical_content_and_pass_validation() {
     let harness_files = harness_files("antigravity-cli");
     let mut files: Vec<(&str, String)> = harness_files
@@ -140,7 +207,7 @@ fn both_harnesses_build_from_canonical_content_and_pass_validation() {
         "spec-writing",
         "frontend",
         "technical-writing",
-        "hexagonal-architecture",
+        "backend-architecture",
         "requirements-engineering",
         "grilling",
         "security-audit",

@@ -4,6 +4,33 @@ Written against React 19.3. Read when the project depends on `react`. The refere
 [react.dev](https://react.dev/reference/react) and its guide
 [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect).
 
+## Structure
+
+With a framework or a router that has its own file, that file's structure applies and this one does not.
+For React alone, [the docs take no position](https://legacy.reactjs.org/docs/faq-structure.html). The
+tree keeps together what changes together, as [Bulletproof
+React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) does.
+
+```text
+src/
+  main.tsx
+  App.tsx                     providers and the router
+  routes/orders/
+    OrdersPage.tsx
+    OrderFilters.tsx          used by this screen only
+  features/orders/            only when several screens use it
+    OrderStatus.tsx
+    useOrders.ts              reads and writes of the subject
+  components/Button.tsx       no subject of its own
+```
+
+- **A piece one screen uses sits beside it**, its hook and its data access included. It moves to
+  `features/<subject>/` when a second screen of the subject uses it.
+- **`components/` holds only what knows no subject.** `features/` never imports from `routes/`.
+- **State stays with its owner**: in the component, in a hook beside it, or in a context in the subject's
+  folder. Only what the whole application reads is provided in `App.tsx`.
+- **No `index.ts` that re-exports a folder**: files are imported directly.
+
 ## State and effects
 
 - **Derived values are computed during render**, never copied into state and synced by an effect. A value

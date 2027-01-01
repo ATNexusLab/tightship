@@ -5,6 +5,37 @@ Written against Next.js 16.5 with the App Router. Read when the project depends 
 [version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16), and
 [Migrating to Cache Components](https://nextjs.org/docs/app/guides/migrating-to-cache-components).
 
+## Structure
+
+Next [leaves the organization open](https://nextjs.org/docs/app/getting-started/project-structure) and
+fixes only the special files of `app/`. In a route's folder, only what `page` and `route` return is
+public, so other files can sit there.
+
+```text
+src/
+  proxy.ts                    only when there is one
+  app/
+    layout.tsx
+    orders/
+      page.tsx
+      loading.tsx
+      order-filters.tsx       used by this route only
+  features/orders/            only when several routes use it
+    order-status.tsx
+    orders-data.ts            reads and writes, with `server-only`
+    orders-actions.ts         `"use server"`
+  components/button.tsx       no subject of its own
+```
+
+- **A piece one route uses sits beside its `page.tsx`**, its data access and actions included. It moves
+  to `features/<subject>/` when a second route of the subject uses it.
+- **Data access is a module of its own**, which checks permission and returns only what the screen needs:
+  the docs [recommend this layer](https://nextjs.org/docs/app/guides/data-security#data-access-layer). An
+  action stays thin and calls it.
+- **A route group, `(shop)/`, exists for a shared layout** or a section of the site, and never changes
+  the URL.
+- **Without `src/`, the same folders sit at the root.** `proxy.ts` goes beside `app/`.
+
 ## Server and client
 
 - **A component is a Server Component unless it needs the browser.** `"use client"` goes on the smallest

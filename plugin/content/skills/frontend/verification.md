@@ -8,7 +8,8 @@ or changed is opened, looked at, and measured.
 
 Use the browser the session can drive. With none, drive one from the terminal with Playwright, installed as
 a development dependency of the project; if the project has no Playwright, ask before installing it. With
-neither, say in the report that the screen was not verified in a browser, and what remains to check.
+neither, say in the report that the screen was not verified in a browser, and what remains to check. A new or
+redesigned screen still gets its critique from the code, as [`new-screen.md`](new-screen.md) sets.
 
 The app runs the way it will ship: its dev server, or the built app when the bug can only appear there. A
 phone check on a real iPhone runs over `https://` (the deployed preview or a tunnel), never a local
@@ -73,4 +74,5 @@ A touch target smaller than 44 px is acceptable only inside a line of text. Beyo
 ## The report
 
 The report names each screen checked, the widths and states seen, what the measurements found, what was
-fixed, and what could not be checked and why.
+fixed, and what could not be checked and why. For a new or redesigned screen, it also says how the screen
+compares with the chosen arrangement and which remarks of the critique are left.

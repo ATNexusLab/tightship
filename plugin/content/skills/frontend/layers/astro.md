@@ -5,6 +5,37 @@ framework its islands use, or [`html.md`](html.md) when it has none. The referen
 [Astro docs](https://docs.astro.build/en/getting-started/) and the
 [upgrade guide](https://docs.astro.build/en/guides/upgrade-to/v7/).
 
+## Structure
+
+Astro [reserves only `src/pages/`](https://docs.astro.build/en/basics/project-structure/); `components/`,
+`layouts/`, and `styles/` are conventions. Every supported file in `src/pages/` becomes a route, so a
+page's pieces live outside it.
+
+```text
+src/
+  pages/orders/index.astro    composes the page
+  features/orders/
+    OrderFilters.astro
+    OrderChart.tsx            an island
+    order-store.ts            state its islands share
+    orders-data.ts            data access
+  components/Button.astro     no subject of its own
+  layouts/BaseLayout.astro
+  styles/global.css
+  content.config.ts           only when there is a collection
+  actions/index.ts            only when there is an action, which needs an adapter
+```
+
+- **A page's pieces start in `features/<subject>/`**, since the page has no folder of its own for them. A
+  site whose pages share most pieces needs only `components/`.
+- **A file inside `src/pages/` that is not a route** [starts with
+  `_`](https://docs.astro.build/en/guides/routing/#excluding-pages). Keep it for a rare case, such as a
+  test.
+- **Every action is exported from
+  [`src/actions/index.ts`](https://docs.astro.build/en/guides/actions/#organizing-actions)**, which
+  imports one file per subject, such as `actions/orders.ts`.
+- **`public/` holds only what is served untouched**, such as `robots.txt`.
+
 ## Islands
 
 - **A page ships no JavaScript by default.** A framework component becomes interactive only with a

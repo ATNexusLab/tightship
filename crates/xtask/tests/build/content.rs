@@ -153,3 +153,55 @@ fn an_invocation_other_than_user_fails() {
         "error: plugin/content/commands/sprint.md: front matter: \"invocation\" is outside its domain",
     );
 }
+
+#[test]
+fn a_command_carries_its_supporting_files() {
+    let mut files: Vec<(String, String)> = harness_files("cursor");
+    files.extend(
+        [
+            piece(
+                "plugin/content/commands/setup.md",
+                "Read [`site.md`](setup/site.md).\n",
+            ),
+            (
+                "plugin/content/commands/setup/site.md",
+                "# The site\n\nLoad {{skill:docs}}.\n".to_owned(),
+            ),
+            piece("plugin/content/skills/docs/SKILL.md", "Write docs.\n"),
+        ]
+        .map(|(path, text)| (path.to_owned(), text)),
+    );
+    let files: Vec<(&str, String)> = files
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.clone()))
+        .collect();
+    let repository = Repository::with(&files);
+
+    assert_succeeds(&repository.run("build"));
+    let built = |path: &str| fs::read_to_string(repository.path(path)).expect("a built file");
+    assert!(
+        built("dist/claude-code/skills/setup/SKILL.md").ends_with("Read [`site.md`](site.md).\n")
+    );
+    assert_eq!(
+        built("dist/claude-code/skills/setup/site.md"),
+        "# The site\n\nLoad tightship:docs.\n"
+    );
+    assert!(
+        built("dist/cursor/commands/setup.md")
+            .ends_with("Read [`site.md`](#the-site).\n\n# The site\n\nLoad docs.\n")
+    );
+    assert!(!repository.path("dist/cursor/commands/setup").exists());
+}
+
+#[test]
+fn a_supporting_file_of_a_missing_command_fails() {
+    let repository = Repository::with(&[(
+        "plugin/content/commands/setup/site.md",
+        "# The site\n".to_owned(),
+    )]);
+
+    assert_fails_with(
+        &repository.run("build"),
+        "error: plugin/content/commands/setup/site.md: plugin/content/commands/setup.md is missing",
+    );
+}

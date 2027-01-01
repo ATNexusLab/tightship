@@ -63,6 +63,7 @@ impl Sandbox {
             .env_remove("TIGHTSHIP_STATUS_LINE_COMMAND")
             .env_remove("TIGHTSHIP_UPDATE_FILE")
             .env_remove("TIGHTSHIP_UPDATE_FOLDER")
+            .env_remove("TIGHTSHIP_UPDATE_GUIDE")
             .env_remove("TIGHTSHIP_UPDATE_URL")
             .env("GIT_CONFIG_GLOBAL", self.write(".gitconfig", ""))
             .env("GIT_CONFIG_NOSYSTEM", "1");

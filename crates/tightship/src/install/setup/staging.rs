@@ -1,6 +1,12 @@
 //! Stages the launcher and release before publishing them in the local store.
 
-use std::{fs, io, path::Path};
+use std::{
+    collections::BTreeMap,
+    ffi::OsString,
+    fs::{self, FileType},
+    io,
+    path::Path,
+};
 
 use super::super::at;
 use crate::install::Error;
@@ -24,6 +30,32 @@ pub(super) fn stage_release(source: &Path, release: &Path) -> Result<(), Error> 
     let candidate = staging.path().join("release");
     copy_tree(&source, &candidate).map_err(|error| at(release, error))?;
     fs::rename(candidate, release).map_err(|error| at(release, error))
+}
+
+/// Whether two folders hold the same files, by name and content.
+pub(super) fn holds_same_files(one: &Path, other: &Path) -> io::Result<bool> {
+    let entries = kinds_by_name(one)?;
+    if entries != kinds_by_name(other)? {
+        return Ok(false);
+    }
+    for (name, kind) in entries {
+        let (one, other) = (one.join(&name), other.join(&name));
+        let same = if kind.is_dir() {
+            holds_same_files(&one, &other)?
+        } else {
+            fs::read(one)? == fs::read(other)?
+        };
+        if !same {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+fn kinds_by_name(folder: &Path) -> io::Result<BTreeMap<OsString, FileType>> {
+    fs::read_dir(folder)?
+        .map(|entry| entry.and_then(|entry| Ok((entry.file_name(), entry.file_type()?))))
+        .collect()
 }
 
 fn staging_parent(destination: &Path) -> Result<&Path, Error> {

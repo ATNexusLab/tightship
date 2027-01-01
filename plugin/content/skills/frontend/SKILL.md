@@ -1,6 +1,6 @@
 +++
 name = "frontend"
-description = "Use when building, changing, or reviewing interface code: screens, components, state, data, styling, mobile, and accessibility."
+description = "Use when planning, building, changing, or reviewing interface code: where its files go, screens, components, state, data, styling, mobile, and accessibility."
 +++
 
 # Frontend
@@ -13,11 +13,15 @@ code before changing component boundaries, rendering, or navigation, and use the
 [`verification.md`](verification.md) before calling the work done. A screen is designed at phone width
 first; a desktop-only screen is a bug unless the project says it supports desktop only.
 
+**Read when a screen is created or redesigned:** [`new-screen.md`](new-screen.md), before planning it. It has
+the arrangements to draw, the draft the user chooses from, and the critique of the built screen.
+
 ## The project's layers
 
-The rules below hold for every stack. The traps of each one sit in a file per layer: read the file of each
-layer the project uses, found in its `package.json` and its config files, before writing code. A project
-with none of them reads [`layers/html.md`](layers/html.md).
+The rules below hold for every stack. The structure and the traps of each one sit in a file per layer:
+read the file of each layer the project uses, found in its `package.json` and its config files, before
+planning where a file goes and before writing code. A project with none of them reads
+[`layers/html.md`](layers/html.md).
 
 | Layer | The project has | Read |
 | --- | --- | --- |
@@ -27,12 +31,28 @@ with none of them reads [`layers/html.md`](layers/html.md).
 | UI library | `@angular/core`, `angular.json` | [`layers/angular.md`](layers/angular.md) |
 | UI library | none of the above | [`layers/html.md`](layers/html.md) |
 | Framework | `next` | [`layers/next.md`](layers/next.md) |
+| Framework | `react-router` | [`layers/react-router.md`](layers/react-router.md) |
+| Framework | `@tanstack/react-router` | [`layers/tanstack-router.md`](layers/tanstack-router.md) |
 | Framework | `nuxt` | [`layers/nuxt.md`](layers/nuxt.md) |
 | Framework | `@sveltejs/kit` | [`layers/sveltekit.md`](layers/sveltekit.md) |
 | Framework | `astro` | [`layers/astro.md`](layers/astro.md) |
 | Styling | `tailwindcss` | [`layers/tailwind.md`](layers/tailwind.md) and [`layers/css.md`](layers/css.md) |
 | Styling | `sass`, `*.scss` files | [`layers/scss.md`](layers/scss.md) and [`layers/css.md`](layers/css.md) |
 | Styling | any other | [`layers/css.md`](layers/css.md) |
+
+## Where files go
+
+The "Structure" section of the project's framework has the tree, what the official docs fix, and what
+they leave open. With no framework, it is the one of the UI library.
+
+- **The tree is where a new project starts**, and where a reorganization starts when the user rejects the
+  current structure. A project with a pattern of its own keeps it.
+- **A tree is not a list to fill.** A folder is created with its first file, and one marked "only when"
+  waits for that case.
+- **Any other framework or router** follows its official docs on project structure, found and read first.
+  The plan names the page used.
+
+Where each piece goes and when a file splits follow the contract's "Where code goes".
 
 ## Components and files
 
@@ -43,10 +63,6 @@ with none of them reads [`layers/html.md`](layers/html.md).
   keep a constant holding a string of classes, or assemble a variant by joining such strings. A piece that
   makes sense outside where it was born (a pill button, a selector, a menu item, a row icon) is a generic
   component in the shared components folder; a domain piece stays in its module.
-- **A folder never piles up many files on one level.** When adding a file, look at the folder and split it
-  into subfolders by subject in the same delivery. A components folder that grows splits per screen.
-- **Types that pile up at the top of a file move to a `types` file next to it**, in the same delivery,
-  including when the new type is the one that makes the pile grow.
 - **Each state value has one source of truth**, kept with the owner that controls its lifetime. Derive
   what can be derived instead of syncing a copy.
 - **Navigation is restorable.** Reload, deep links, sharing, and back and forward work for every view that

@@ -5,10 +5,11 @@ use super::super::{
     configuration::parse_json,
     lifecycle,
     metadata::Installation,
+    problem,
     provider::hooks::{hook_command, prepare_hook},
     store::{ACTIVE, LAUNCHER, RELEASES, release_root},
 };
-use super::{Arguments, rollback::Snapshot};
+use super::{Arguments, rollback::Snapshot, staging::holds_same_files};
 use crate::{install::Error, update::Manifest};
 use serde_json::{Value, json};
 use std::path::PathBuf;
@@ -31,11 +32,20 @@ pub(super) struct Prepared {
 
 pub(super) fn prepare(
     install: &mut Installation,
-    manifest: &Manifest,
     version: &str,
     arguments: &Arguments,
 ) -> Result<Prepared, Error> {
     let data = &install.data;
+    let release = data.join(RELEASES).join(version);
+    let candidate_is_new = !release.exists();
+    if !candidate_is_new
+        && !holds_same_files(&arguments.source, &release).map_err(|error| at(&release, error))?
+    {
+        return Err(problem(format!(
+            "tightship {version} is already installed with different files; nothing changed. Uninstall it first, or install into a throwaway {}.",
+            install.home_environment
+        )));
+    }
     let replace = lifecycle::check_reinstall(install, version)?;
     let registered = install.owns_registration()?;
     let active = Snapshot::read(data.join(ACTIVE))?;
@@ -46,20 +56,6 @@ pub(super) fn prepare(
             Manifest::read(&release.join(&install.manifest)).map_err(Error::from)
         })
         .transpose()?;
-    let release = data.join(RELEASES).join(version);
-    let candidate_is_new = !release.exists();
-    if !candidate_is_new {
-        let existing = Manifest::read(&release.join(&install.manifest))?;
-        if existing.version != manifest.version
-            || existing.name != manifest.name
-            || existing.repository != manifest.repository
-        {
-            return Err(at(
-                &release,
-                "the stored release does not match the candidate",
-            ));
-        }
-    }
     let launcher = data.join(LAUNCHER);
     let launcher_is_new = !launcher.exists();
     let options_file = Snapshot::read(data.join("options.toml"))?;

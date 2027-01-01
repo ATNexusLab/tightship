@@ -71,6 +71,9 @@ activates a staged release after prior sessions release the current version. Opt
 and hook approval carry over, and the first session on the new version reports the update once.
 To update manually, close local Codex sessions and rerun the installer from the desired release.
 
+The installer stops when the version you install is already there with different files, as a local build
+can be. Uninstall first, or install the build into a throwaway `CODEX_HOME`.
+
 ## Uninstall
 
 Close local Codex sessions. In the Codex home, read `tightship/active-version` and look under
