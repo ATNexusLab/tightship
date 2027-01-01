@@ -23,4 +23,5 @@ Windows build waits up to an hour for the maintainer to approve the SignPath sig
 
 `develop` is merged into `main` only when every row of
 [the release checklist](../../../docs/guides/release/checklist.md) passes on a build of `develop` on macOS, Linux,
-and Windows: the merge is the promotion.
+and Windows: the merge is the promotion. The Rust gates do not run again in that pull request: wait for
+the ones the last push to `develop` started, which it shows, to pass.

@@ -53,6 +53,13 @@ on Linux when `plugin/content/` alone changes; `docs.yml` markdownlint on Linux 
 plus the docs build when `docs/` or `zensical.toml` changes; `scan.yml` the scan and the docs check on
 Linux every time. Each reads the pull request's files from the GitHub API to pick its jobs and steps.
 
+Each push to `develop` runs every gate of `rust.yml` on the three systems. It fills the dependency cache the
+pull requests start from, and its checks are the ones the pull request from `develop` to `main` shows, where
+`rust.yml` runs nothing.
+
+CI runs the tests with `cargo nextest run --workspace`, which is faster than `cargo test --workspace` and runs
+the same tests; either one is the gate on your machine.
+
 `rust.yml` writes `.identity-terms` from the repository secret `IDENTITY_TERMS`, so a change to the file is
 copied there with `gh secret set IDENTITY_TERMS < .identity-terms`. It clears `USER`: the build counts the
 system's user name as an identity term, and a runner's, `runner`, is a word the content uses.
