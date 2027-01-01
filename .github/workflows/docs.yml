@@ -44,12 +44,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: markdownlint
-        run: npx markdownlint-cli2@0.23.3
+        run: npx markdownlint-cli2@0.25.0
 
-      - name: astral-sh/setup-uv v10.3.0
+      - name: astral-sh/setup-uv v10.4.2
         if: steps.paths.outputs.site == 'true'
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
 
       - name: zensical build
         if: steps.paths.outputs.site == 'true'
-        run: uvx zensical==0.0.70 build
+        run: uvx zensical==0.1.8 build

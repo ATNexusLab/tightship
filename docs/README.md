@@ -21,7 +21,7 @@ adopters already served by the root `README.md` and [guides/install/](guides/ins
 ## Local site
 
 ```sh
-uvx zensical==0.0.70 serve --open
+uvx zensical==0.1.8 serve --open
 ```
 
 It opens at `http://localhost:8000`, with a light and a dark theme. In VS Code, the `docs: serve` task runs
