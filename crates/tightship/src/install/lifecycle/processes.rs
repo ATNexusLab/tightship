@@ -4,16 +4,18 @@ use std::{fs, path::Path};
 
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
 
-use super::Owner;
+use super::{super::at, Owner};
+use crate::install::Error;
 
-pub(super) fn process_table() -> System {
-    let mut processes = System::new();
+pub(super) fn process_table(data: &Path) -> Result<System, Error> {
+    let mut processes = System::new()
+        .map_err(|error| at(data, format!("cannot list the running processes: {error}")))?;
     processes.refresh_processes_specifics(
         ProcessesToUpdate::All,
         true,
         ProcessRefreshKind::nothing().with_exe(UpdateKind::Always),
     );
-    processes
+    Ok(processes)
 }
 
 pub(super) fn owner(processes: &System, provider: &Path) -> Option<Owner> {

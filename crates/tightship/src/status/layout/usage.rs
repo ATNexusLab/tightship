@@ -64,7 +64,7 @@ fn reset(second: Option<i64>, format: &str) -> String {
         return String::new();
     };
     timestamp
-        .to_zoned(TimeZone::system())
+        .to_zoned_datetime(TimeZone::system())
         .strftime(format)
         .to_string()
 }

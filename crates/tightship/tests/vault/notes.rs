@@ -283,7 +283,7 @@ fn search_with_no_match_says_so_and_exits_0() {
 fn new_writes_the_note_and_rejects_a_short_why_a_bad_scope_and_no_body() {
     let sandbox = Sandbox::new();
     note(&sandbox, "all", "mem-0631", "", "The highest id.");
-    let today = jiff::Zoned::now().date();
+    let today = jiff::ZonedDateTime::now().date();
 
     let output = with_stdin(&mut new_note(&sandbox, ("--source", "session")), NOTE_BODY);
 
@@ -711,6 +711,6 @@ fn lint_reports_large_stale_misplaced_and_alike_notes_within_the_scope_asked_but
     );
     assert_eq!(
         fs::read_to_string(sandbox.path("vault/.tightship/lint.toml")).expect("the lint date"),
-        format!("last = {}\n", jiff::Zoned::now().date())
+        format!("last = {}\n", jiff::ZonedDateTime::now().date())
     );
 }

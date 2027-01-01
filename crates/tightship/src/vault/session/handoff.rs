@@ -5,7 +5,7 @@ use std::io;
 use std::path::PathBuf;
 
 use clap::Subcommand;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 
 use crate::vault::Error;
 use crate::vault::notes::note::{self, NewNote, Note};
@@ -86,7 +86,7 @@ fn release(title: &str) -> Result<(), Error> {
     let vault = crate::vault::folder()?;
     let scope = scope::scope(&vault)?;
     let mut earlier: Vec<PathBuf> = Vec::new();
-    let today = Zoned::now().date().to_string();
+    let today = ZonedDateTime::now().date().to_string();
     // The earlier handoffs are read under the write lock, so that a release running at the same time
     // is one of them and two releases leave one handoff.
     let written = note_store::write_unless(

@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use typst::diag::{FileError, FileResult};
 use typst::foundations::{Bytes, Datetime};
 use typst::syntax::{FileId, RootedPath, Source, VirtualPath, VirtualRoot};
@@ -434,7 +434,7 @@ fn parse_date(date: Option<&str>) -> Option<Datetime> {
 }
 
 fn current_date() -> Option<Datetime> {
-    let now = Zoned::now();
+    let now = ZonedDateTime::now();
     let date = now.date();
     Datetime::from_ymd(
         i32::from(date.year()),

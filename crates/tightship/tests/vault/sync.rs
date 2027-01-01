@@ -206,7 +206,7 @@ fn a_vault_with_no_remote_is_committed_kept_local_and_expired() {
 fn an_expired_note_and_its_links_leave_the_vault_and_the_remote() {
     let sandbox = Sandbox::new();
     let (remote, a, _) = machines(&sandbox, "mem-0001-x");
-    let today = jiff::Zoned::now().date();
+    let today = jiff::ZonedDateTime::now().date();
     let expired_on = today - 31.days();
     let session = |updated: Date| {
         format!("type: gotcha\nsource: session\ncreated: {updated}\nupdated: {updated}\n")
