@@ -86,7 +86,9 @@ jobs:
       - name: Swatinem/rust-cache v2.9.3
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
-          shared-key: gates
+          # The cache's key ignores [profile] in Cargo.toml, and a key is written once: after a change there,
+          # rename this one, here and in scan.yml, or every run compiles the dependencies again.
+          shared-key: workspace
           # Without clippy's artifacts the cache would be saved incomplete.
           save-if: ${{ needs.changes.outputs.code == 'true' }}
 
